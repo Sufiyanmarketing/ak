@@ -1,0 +1,12 @@
+{
+  "mcpServers": {
+    "ghl": {
+      "type": "http",
+      "url": "https://services.leadconnectorhq.com/mcp/",
+      "headers": {
+        "Authorization": "Bearer pit-placeholder-injected-by-proxy",
+        "locationId": "wjUeL0RkWMNnUuXoozav"
+      }
+    }
+  }
+}
