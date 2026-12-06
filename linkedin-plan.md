@@ -238,3 +238,104 @@ Edit them into your own words. Read them out loud once; if a line sounds like a 
 - Which post got the most comments (do more like that)
 
 If after 4 weeks you have views but no DMs, the problem is the call to action, not the content. Make post 10 more direct and post it again.
+
+---
+
+## 7. Posts for recruiters and hiring managers
+
+These posts are about how you work, how much you've managed and what you built that the team still uses. Hiring managers read them to judge whether they can trust you with their ad accounts.
+
+### R1: Open to work (direct)
+
+> I'm looking for my next role, starting January.
+>
+> For the last 3 years I've run paid media for coaching and service businesses in Norway, the US and the UK.
+>
+> What I've handled:
+> - $250K+ a month in ad spend across 10+ client accounts
+> - 170+ Meta campaigns live at the same time
+> - 5-6x average client ROI
+> - One client: 800k NOK in ads → 11M NOK in sales
+> - Promoted from media buyer to project manager in 8 months
+>
+> What I'm good at: Meta and Google ads, webinar funnels, Go High Level automation and tracking that holds up (Conversions API, GTM).
+>
+> Looking for: Senior Media Buyer, Paid Media Manager or Growth Marketer roles. Remote, with teams in Europe, the UK or the US.
+>
+> If you're hiring, or know someone who is, I'd be grateful for an intro. Comments help this reach the right people.
+
+### R2: What I built that the team still uses
+
+> The thing I'm proudest of from this year isn't an ad result.
+>
+> Every new client funnel used to be built from scratch. Same pipeline stages, same emails, same tracking, rebuilt by hand every time.
+>
+> So I built a library of Go High Level snapshots and step-by-step SOPs:
+> - webinar funnel template
+> - pipeline stages and lead scoring
+> - email and SMS follow-up sequences
+> - tracking checklist
+>
+> Setup got much faster, and fewer things broke at launch. The agency now uses it as the standard for every new client.
+>
+> Good media buyers find winning ads. Great ones also make the team faster.
+
+### R3: How I manage a big ad budget (process)
+
+> People ask how I manage $250K+ a month across 10+ ad accounts without losing track.
+>
+> My weekly routine:
+>
+> Monday: check spend against plan for every account. Move budget where results are strongest.
+> Tuesday: launch new creative tests, 3-5 per ad set, small budgets.
+> Wednesday: review cost per lead and cost per sale. Cut anything over target.
+> Thursday: scale the winners. Brief the next round of creative.
+> Friday: report to clients: what worked, what didn't, what's next.
+>
+> Every day: check that tracking is firing. Bad data is the fastest way to waste a budget.
+>
+> No magic. A system I run every week.
+
+### R4: A mistake and what I learned (builds trust)
+
+> Early on I cost a client money by trusting the numbers in Ads Manager.
+>
+> ROAS looked great. Then the client said: "Sales aren't matching what you're showing me."
+>
+> The pixel was counting purchases twice and missing others. We were scaling the wrong ads.
+>
+> What I do on every account now:
+> - Conversions API alongside the pixel
+> - One UTM naming rule for every campaign
+> - CRM sales checked against Meta every week
+>
+> The mistake taught me to check the data before I spend more money.
+>
+> If you hire a media buyer, ask how they check their tracking. It tells you a lot.
+
+### R5: Career story
+
+> 4 years ago I was an agriculture student in Gujarat.
+>
+> Today I manage $250K+ a month in ad spend for clients in Norway, the US and the UK.
+>
+> How I got here:
+> 2022: internship in Mumbai, running Facebook ads for local shops
+> 2023: media buyer at a US agency, coaching, dental, roofing clients
+> 2025: joined a Norwegian agency as media buyer and funnel specialist
+> 2026: promoted to project manager after 8 months
+>
+> Along the way: $800K+ in client revenue at my first agency, and one client who turned 800k NOK in ads into 11M NOK.
+>
+> Next step: a senior paid media role with a team that wants to scale.
+>
+> If that's your team, my DMs are open.
+
+### Before you post these
+
+- Only write "my contract ends in December" if that's true. If you're still employed and haven't told Awesm, use "open to new opportunities" and keep the green Open to Work banner off.
+- If the R4 story didn't happen to you, change it to a real mistake. Recruiters ask about these in interviews.
+- Pin R1 to your Featured section and attach your resume PDF.
+
+**Message to a recruiter after they view your profile:**
+> Hi [name], I saw you looked at my profile. I'm looking for senior paid media roles starting January ($250K+/month spend managed, promoted to PM in 8 months). Are you hiring for anything like that right now?
