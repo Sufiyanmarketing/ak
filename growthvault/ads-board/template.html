@@ -1,0 +1,286 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Growth Vault Meta ad board</title>
+<meta name="claude:search" content="A research board of live Meta Ad Library ads from e-commerce agencies that sell free store audits, showing how long each ad has run, its delivery strength, full ad copy and a link to the ad. Below it sit five ready-to-run ad scripts with copy buttons and a launch plan. Like a swipe file or competitor ad tracker.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light dark;
+--bg:light-dark(#ffffff,#0e1524);--soft:light-dark(#f5efe7,#162036);--card:light-dark(#ffffff,#131c30);
+--ink:light-dark(#182338,#eef1f7);--muted:light-dark(#5d6576,#a3acbe);--line:light-dark(#e6e1d8,#26314a);
+--navy:#182338;--gold:#b08d57;--gold-ink:light-dark(#8a6a3c,#d6b27a);--chip:light-dark(#f1ebe1,#1d2840);
+--s5:#b08d57;--s4:#c9a875;--s3:#dcc7a3;--s0:light-dark(#c9ced8,#3a4560)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html{scroll-padding-top:72px}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 "Plus Jakarta Sans",system-ui,sans-serif;overflow-x:clip}
+a{color:var(--gold-ink)}
+h1,h2,h3{line-height:1.08;margin:0 0 .5rem;letter-spacing:-.02em}
+h1{font-size:clamp(30px,5vw,50px);font-weight:800}
+h2{font-size:clamp(24px,3.4vw,34px);font-weight:800}
+h3{font-size:18px;letter-spacing:-.01em}
+.wrap{width:min(1240px,100% - 32px);margin-inline:auto}
+header.top{background:var(--navy);color:#fff;padding:40px 0 34px}
+header.top h1{color:#fff;max-width:900px}
+header.top p{color:#c3cad7;max-width:720px;margin:0}
+.kpis{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:12px;margin-top:28px}
+.kpi{background:rgba(255,255,255,.06);border:1px solid rgba(255,255,255,.12);border-radius:14px;padding:16px}
+.kpi b{display:block;font-size:clamp(26px,3.4vw,38px);color:var(--gold);letter-spacing:-.03em;line-height:1.1}
+.kpi span{font-size:14px;color:#c3cad7}
+nav.scroll{position:sticky;top:0;z-index:5;background:color-mix(in srgb,var(--bg) 85%,transparent);backdrop-filter:blur(16px);-webkit-backdrop-filter:blur(16px);border-bottom:1px solid var(--line)}
+nav.scroll .wrap{display:flex;gap:6px;overflow-x:auto;padding:10px 0}
+nav.scroll a{flex:none;text-decoration:none;color:var(--ink);font-weight:600;font-size:14px;padding:8px 14px;border-radius:999px}
+nav.scroll a:hover{background:var(--chip)}
+section{padding:48px 0}
+section.soft{background:var(--soft)}
+.lead{color:var(--muted);max-width:760px;margin:0 0 24px}
+/* timeline */
+.tl{display:grid;gap:8px}
+.row{display:grid;grid-template-columns:200px minmax(0,1fr) 92px;gap:12px;align-items:center;font-size:14px}
+.row .nm{font-weight:700;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.track{height:26px;background:var(--chip);border-radius:7px;position:relative;overflow:hidden}
+.bar{position:absolute;inset:0 auto 0 0;border-radius:7px;display:flex;align-items:center;padding-left:8px;font-size:12px;font-weight:700;color:#fff;white-space:nowrap}
+.row .d{text-align:end;font-weight:700;font-variant-numeric:tabular-nums}
+.legend{display:flex;flex-wrap:wrap;gap:16px;font-size:13px;color:var(--muted);margin-top:14px}
+.legend i{display:inline-block;width:12px;height:12px;border-radius:3px;margin-right:6px;vertical-align:-1px}
+/* controls */
+.controls{display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin-bottom:20px}
+.seg{display:flex;flex-wrap:wrap;gap:6px}
+button,select{font:inherit}
+.seg button{min-height:44px;padding:0 16px;border-radius:999px;border:1.5px solid var(--line);background:var(--card);color:var(--ink);font-weight:600;cursor:pointer;font-size:14px}
+.seg button[aria-pressed=true]{background:var(--navy);border-color:var(--navy);color:#fff}
+:root[data-theme=dark] .seg button[aria-pressed=true]{background:var(--gold);border-color:var(--gold);color:#111}
+@media (prefers-color-scheme:dark){:root:not([data-theme=light]) .seg button[aria-pressed=true]{background:var(--gold);border-color:var(--gold);color:#111}}
+select{min-height:44px;padding:0 12px;border-radius:10px;border:1.5px solid var(--line);background:var(--card);color:var(--ink);font-size:16px;margin-left:auto}
+button:focus-visible,select:focus-visible,a:focus-visible,summary:focus-visible{outline:3px solid var(--gold);outline-offset:2px}
+/* cards */
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,360px),1fr));gap:16px}
+.ad{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:20px;display:flex;flex-direction:column;gap:12px}
+.ad .hd{display:flex;justify-content:space-between;gap:12px;align-items:flex-start}
+.ad .hd h3{margin:0}
+.days{text-align:end;flex:none}
+.days b{display:block;font-size:26px;line-height:1;letter-spacing:-.03em;color:var(--gold-ink)}
+.days span{font-size:12px;color:var(--muted)}
+.chips{display:flex;flex-wrap:wrap;gap:6px}
+.chip{font-size:12px;font-weight:600;background:var(--chip);border-radius:999px;padding:3px 10px;color:var(--ink)}
+.chip.s{background:var(--gold);color:#fff}
+.chip.off{background:#b2453a;color:#fff}
+.hook{font-weight:700;font-size:16px;line-height:1.4;margin:0}
+.ttl{font-size:14px;color:var(--muted);margin:0}
+.copy{white-space:pre-wrap;font-size:14.5px;color:var(--ink);background:var(--soft);border-radius:10px;padding:12px 14px;max-height:180px;overflow:hidden;position:relative;margin:0}
+.copy.open{max-height:none}
+.copy:not(.open)::after{content:"";position:absolute;inset:auto 0 0 0;height:48px;background:linear-gradient(transparent,var(--soft))}
+.acts{display:flex;flex-wrap:wrap;gap:8px;margin-top:auto}
+.btn{display:inline-flex;align-items:center;justify-content:center;min-height:44px;padding:0 16px;border-radius:999px;font-weight:700;font-size:14px;text-decoration:none;cursor:pointer;border:1.5px solid var(--line);background:transparent;color:var(--ink)}
+.btn.pri{background:var(--navy);border-color:var(--navy);color:#fff}
+.btn:active{transform:scale(.97)}
+.meta{font-size:13px;color:var(--muted);margin:0;overflow-wrap:anywhere}
+.empty{color:var(--muted);padding:24px 0}
+/* ours */
+.ours{display:grid;gap:20px}
+.our{background:var(--card);border:1px solid var(--line);border-radius:18px;padding:24px;display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.3fr);gap:24px}
+.our .n{color:var(--gold-ink);font-weight:800;font-size:14px}
+.our h3{font-size:24px;margin:.2rem 0 .4rem}
+.our .fmt{font-size:14px;color:var(--muted);margin:0 0 12px}
+.our .note{font-size:14px;margin:0 0 12px}
+.blk{margin-bottom:14px}
+.blk .lb{display:flex;justify-content:space-between;align-items:center;gap:8px;font-size:13px;font-weight:700;color:var(--muted);margin-bottom:6px}
+.blk .lb button{min-height:36px;padding:0 12px;border-radius:999px;border:1.5px solid var(--line);background:transparent;color:var(--ink);font-weight:700;font-size:13px;cursor:pointer}
+.blk .tx{white-space:pre-wrap;background:var(--soft);border-radius:10px;padding:12px 14px;font-size:14.5px;margin:0}
+.blk .tx.big{font-weight:700;font-size:16px}
+.plan{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,260px),1fr));gap:16px}
+.step{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:20px}
+.step p{margin:0;color:var(--muted);font-size:15px}
+.step b.k{display:block;font-size:28px;color:var(--gold-ink);letter-spacing:-.03em}
+footer{padding:28px 0 40px;font-size:13px;color:var(--muted);border-top:1px solid var(--line)}
+.toast{position:fixed;left:50%;bottom:24px;translate:-50% 20px;opacity:0;background:var(--navy);color:#fff;padding:10px 18px;border-radius:999px;font-weight:600;font-size:14px;transition:.25s;pointer-events:none;z-index:9}
+.toast.on{opacity:1;translate:-50% 0}
+@media(max-width:760px){.kpis{grid-template-columns:repeat(2,minmax(0,1fr))}.row{grid-template-columns:110px minmax(0,1fr) 64px}.our{grid-template-columns:minmax(0,1fr)}select{margin-left:0;width:100%}}
+@media(prefers-reduced-motion:reduce){*{transition:none!important}}
+</style>
+</head>
+<body>
+<header class="top">
+  <div class="wrap">
+    <h1>Agency ads that last on Meta sell a free audit, in the founder's own voice</h1>
+    <p>17 live Meta Ad Library ads from e-commerce agencies with the same offer as Growth Vault: how long each has run, how strongly Meta is delivering it, the full copy and a link. Below them are 5 ready-to-run ads for Growth Vault.</p>
+    <div class="kpis">
+      <div class="kpi"><b id="k1">17</b><span>competitor ads tracked</span></div>
+      <div class="kpi"><b id="k2">—</b><span>longest run (<span id="k2n"></span>)</span></div>
+      <div class="kpi"><b>2</b><span>ads at top delivery (5/5)</span></div>
+      <div class="kpi"><b>0</b><span>ads Growth Vault runs today</span></div>
+    </div>
+  </div>
+</header>
+
+<nav class="scroll" aria-label="Sections"><div class="wrap">
+  <a href="#timeline">How long they've run</a>
+  <a href="#swipe">Competitor ads &amp; copy</a>
+  <a href="#ours">Growth Vault ads</a>
+  <a href="#launch">Launch plan</a>
+</div></nav>
+
+<section id="timeline">
+  <div class="wrap">
+    <h2>The longest runners are free-audit and no-retainer offers</h2>
+    <p class="lead">Days each ad has been live, counted to today. Agencies don't keep paying for an ad that doesn't book calls, so a long run is the best sign that an ad is working when Meta gives no strength score.</p>
+    <div class="tl" id="tl"></div>
+    <div class="legend">
+      <span><i style="background:var(--s5)"></i>Strength 5/5</span>
+      <span><i style="background:var(--s4)"></i>4/5</span>
+      <span><i style="background:var(--s3)"></i>2–3/5</span>
+      <span><i style="background:var(--s0)"></i>Not scored</span>
+    </div>
+  </div>
+</section>
+
+<section id="swipe" class="soft">
+  <div class="wrap">
+    <h2>Every ad, with its full copy</h2>
+    <p class="lead">Strength is Meta's 1–5 delivery indicator, as reported by Upspring. Video ads show their spoken script; image ads show their primary text. Tap "View in Ad Library" to see the creative itself.</p>
+    <div class="controls">
+      <div class="seg" role="group" aria-label="Filter">
+        <button type="button" data-f="all" aria-pressed="true">All</button>
+        <button type="button" data-f="audit" aria-pressed="false">Free audit</button>
+        <button type="button" data-f="perf" aria-pressed="false">No retainer / pay on results</button>
+        <button type="button" data-f="top" aria-pressed="false">Strength 4–5</button>
+      </div>
+      <select id="sort" aria-label="Sort">
+        <option value="days">Longest running first</option>
+        <option value="strength">Strongest delivery first</option>
+        <option value="new">Newest first</option>
+      </select>
+    </div>
+    <div class="grid" id="grid"></div>
+  </div>
+</section>
+
+<section id="ours">
+  <div class="wrap">
+    <h2>Five Growth Vault ads built from those patterns</h2>
+    <p class="lead">Every one sends traffic to the free 1:1 audit landing page. Copy buttons give you text ready to paste into Ads Manager. Numbers come from the client's own site; confirm each one before launch.</p>
+    <div class="ours" id="oursList"></div>
+  </div>
+</section>
+
+<section id="launch" class="soft">
+  <div class="wrap">
+    <h2>How to launch</h2>
+    <p class="lead">Test hooks before audiences. Judge each ad by booked calls from stores doing $10k+/month, not by cheap leads.</p>
+    <div class="plan">
+      <div class="step"><b class="k">$50–100/day</b><p>One Leads campaign, Advantage+ audience, US/UK/CA/AU. Optimise for the qualified Lead event the landing page fires.</p></div>
+      <div class="step"><b class="k">Ads 1–3</b><p>Put them in one ad set. After ~$150 each, pause any ad with hook rate (3-second views ÷ impressions) under 25% or CTR under 1%.</p></div>
+      <div class="step"><b class="k">10–20%</b><p>of budget for retargeting: people who watched 50%+ of the video or visited the page without booking see Ads 4 and 5.</p></div>
+      <div class="step"><b class="k">15 Dec – 5 Jan</b><p>Seasonal opener for any ad: "Q1 audits are open: get your 2027 growth plan before January ad costs reset."</p></div>
+    </div>
+  </div>
+</section>
+
+<footer><div class="wrap">Sources: Meta Ad Library via Adyntel (keyword and advertiser searches) and Upspring (delivery strength, transcripts), pulled 14 Dec 2026. Ads may be paused after that date; a link that no longer loads means the advertiser turned the ad off.</div></footer>
+<div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+<script>
+{
+const DATA = /*DATA*/null;
+const esc = s => String(s ?? '').replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const now = new Date(); const today = new Date(now.getFullYear(), now.getMonth(), now.getDate());
+const parse = s => { const [y,m,d] = s.split('-').map(Number); return new Date(y, m-1, d); };
+const ads = DATA.ads.map(a => ({...a, days: Math.max(1, Math.round((today - parse(a.start)) / 864e5))}));
+const fmtDate = s => parse(s).toLocaleDateString('en-GB', {day:'numeric', month:'short', year:'numeric'});
+const col = s => s >= 5 ? 'var(--s5)' : s === 4 ? 'var(--s4)' : s ? 'var(--s3)' : 'var(--s0)';
+const tagLabel = {audit:'Free audit', perf:'Pay on results', call:'Book a call'};
+
+const longest = [...ads].sort((a,b) => b.days - a.days)[0];
+document.getElementById('k1').textContent = ads.length;
+document.getElementById('k2').textContent = longest.days + ' days';
+document.getElementById('k2n').textContent = longest.name;
+
+// timeline
+const maxD = longest.days;
+document.getElementById('tl').innerHTML = [...ads].sort((a,b) => b.days - a.days).map(a => `
+  <div class="row">
+    <span class="nm" title="${esc(a.name)}">${esc(a.name)}</span>
+    <div class="track"><div class="bar" style="width:${Math.max(4, a.days / maxD * 100)}%;background:${col(a.strength)}">${a.days / maxD > .25 ? 'since ' + esc(fmtDate(a.start)) : ''}</div></div>
+    <span class="d">${a.days}d</span>
+  </div>`).join('');
+
+// cards
+let filter = 'all', sort = 'days';
+const grid = document.getElementById('grid');
+function render() {
+  let list = ads.filter(a => filter === 'all' || (filter === 'top' ? a.strength >= 4 : a.tag === filter));
+  list.sort((a,b) => sort === 'days' ? b.days - a.days : sort === 'new' ? a.days - b.days : (b.strength||0) - (a.strength||0) || b.days - a.days);
+  grid.innerHTML = list.length ? list.map(a => `
+    <article class="ad">
+      <div class="hd">
+        <div>
+          <h3>${esc(a.name)}</h3>
+          <div class="chips">
+            ${a.strength ? `<span class="chip s">Strength ${a.strength}/5</span>` : `<span class="chip">Not scored</span>`}
+            <span class="chip">${esc(a.fmt)}</span>
+            <span class="chip">${esc(tagLabel[a.tag])}</span>
+            ${a.active ? '' : '<span class="chip off">Stopped</span>'}
+          </div>
+        </div>
+        <div class="days"><b>${a.days}d</b><span>since ${esc(fmtDate(a.start))}</span></div>
+      </div>
+      ${a.hook ? `<p class="hook">"${esc(a.hook)}"</p>` : ''}
+      ${a.title ? `<p class="ttl">Headline: <strong>${esc(a.title)}</strong></p>` : ''}
+      <p class="copy" data-copy>${esc(a.copy || 'No text captured for this ad. Open it in the Ad Library.')}</p>
+      <p class="meta">${a.cta ? 'CTA: ' + esc(a.cta) : ''}${a.cta && a.lp ? ' · ' : ''}${a.lp ? 'Landing page: ' + esc(a.lp.split('?')[0]) : ''}</p>
+      <div class="acts">
+        <a class="btn pri" href="https://www.facebook.com/ads/library/?id=${esc(a.id)}" target="_blank" rel="noopener">View in Ad Library ↗</a>
+        <button class="btn" type="button" data-more>Show full copy</button>
+        <button class="btn" type="button" data-cp="${esc(a.id)}">Copy text</button>
+      </div>
+    </article>`).join('') : '<p class="empty">No ads match this filter.</p>';
+}
+render();
+document.querySelectorAll('.seg button').forEach(b => b.addEventListener('click', () => {
+  filter = b.dataset.f;
+  document.querySelectorAll('.seg button').forEach(x => x.setAttribute('aria-pressed', x === b));
+  render();
+}));
+document.getElementById('sort').addEventListener('change', e => { sort = e.target.value; render(); });
+
+const toast = document.getElementById('toast'); let tt;
+function say(m) { toast.textContent = m; toast.classList.add('on'); clearTimeout(tt); tt = setTimeout(() => toast.classList.remove('on'), 1600); }
+async function copyText(t) {
+  try { await navigator.clipboard.writeText(t); say('Copied'); }
+  catch (e) { say('Copy blocked: select the text instead'); }
+}
+grid.addEventListener('click', e => {
+  const m = e.target.closest('[data-more]');
+  if (m) { const c = m.closest('.ad').querySelector('[data-copy]'); const o = c.classList.toggle('open'); m.textContent = o ? 'Show less' : 'Show full copy'; }
+  const c = e.target.closest('[data-cp]');
+  if (c) { const a = ads.find(x => x.id === c.dataset.cp); copyText([a.hook, a.title, a.copy].filter(Boolean).join('\n\n')); }
+});
+
+// ours
+const blocks = [['hook','Hook (first 3 seconds)',true],['script','Script / creative',false],['primary','Primary text',false],['headline','Headline',true],['desc','Description',false]];
+const oursEl = document.getElementById('oursList');
+oursEl.innerHTML = DATA.ours.map((o,i) => `
+  <article class="our">
+    <div>
+      <span class="n">${esc(o.n)}</span>
+      <h3>${esc(o.name)}</h3>
+      <p class="fmt">${esc(o.fmt)}</p>
+      <p class="note">${esc(o.note)}</p>
+      <div class="blk"><div class="lb">${blocks[0][1]}<button type="button" data-o="${i}" data-k="hook">Copy</button></div><p class="tx big">${esc(o.hook)}</p></div>
+      <div class="blk"><div class="lb">Headline<button type="button" data-o="${i}" data-k="headline">Copy</button></div><p class="tx big">${esc(o.headline)}</p></div>
+      <div class="blk"><div class="lb">Description<button type="button" data-o="${i}" data-k="desc">Copy</button></div><p class="tx">${esc(o.desc)}</p></div>
+    </div>
+    <div>
+      <div class="blk"><div class="lb">Primary text<button type="button" data-o="${i}" data-k="primary">Copy</button></div><p class="tx">${esc(o.primary)}</p></div>
+      ${o.script ? `<div class="blk"><div class="lb">Script / creative<button type="button" data-o="${i}" data-k="script">Copy</button></div><p class="tx">${esc(o.script)}</p></div>` : ''}
+    </div>
+  </article>`).join('');
+oursEl.addEventListener('click', e => { const b = e.target.closest('[data-o]'); if (b) copyText(DATA.ours[b.dataset.o][b.dataset.k]); });
+}
+</script>
+</body>
+</html>
