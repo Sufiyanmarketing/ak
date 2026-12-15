@@ -188,7 +188,7 @@ code, .mono, pre { font-family: var(--mono); }
 .badge-test { font-size: 10.5px; font-weight: 700; text-transform: uppercase; letter-spacing: .05em; padding: 1px 6px; border-radius: 5px; background: var(--brand-soft); color: var(--brand); }
 
 /* ---------- canvas ---------- */
-.content:not(.content-runs):not(.content-empty) {
+.content:not(.content-runs):not(.content-empty):not(.content-apps) {
   background-color: var(--bg);
   background-image: radial-gradient(var(--border) 1px, transparent 1px);
   background-size: 18px 18px;
@@ -399,3 +399,87 @@ input:focus, select:focus, textarea:focus { outline: none; border-color: var(--f
 .modal-actions { display: flex; justify-content: flex-end; gap: 8px; }
 .btn-danger-solid { background: var(--err); border-color: var(--err); }
 .btn-danger-solid:hover { background: var(--err); filter: brightness(.92); }
+
+/* ---------- apps & connections ---------- */
+input[type="password"] {
+  width: 100%; border: 1px solid var(--border-strong); background: var(--surface); border-radius: var(--radius-sm);
+  padding: 7px 9px; min-width: 0;
+}
+.side-nav {
+  display: flex; align-items: center; gap: 9px; width: 100%; background: none; border: 0; padding: 9px 8px;
+  border-radius: var(--radius-sm); cursor: pointer; text-align: left; font-weight: 550; color: var(--text-2);
+}
+.side-nav:hover { background: var(--sunken); color: var(--text); }
+.side-nav[aria-current="page"] { background: var(--brand-soft); color: var(--brand); font-weight: 650; }
+
+.app-tile {
+  display: inline-flex; align-items: center; justify-content: center; flex: none;
+  width: 36px; height: 36px; border-radius: 10px; background: var(--i-choose); color: #fff;
+  font-weight: 700; font-size: 14px; line-height: 1; letter-spacing: .01em; user-select: none;
+  box-shadow: inset 0 0 0 1px rgba(0, 0, 0, .08);
+}
+.app-tile-sm { width: 28px; height: 28px; border-radius: 8px; font-size: 12px; }
+.app-tile-lg { width: 44px; height: 44px; border-radius: 12px; font-size: 17px; }
+
+.content-apps { background: var(--bg); }
+.apps-page { max-width: 780px; margin: 0 auto; padding: 28px 20px 80px; display: flex; flex-direction: column; gap: 16px; }
+.apps-head { display: flex; align-items: center; gap: 12px; flex-wrap: wrap; }
+.apps-titles { flex: 1 1 240px; min-width: 0; }
+.apps-titles h1 { font-size: 22px; margin: 0 0 2px; letter-spacing: -.01em; }
+.back-btn { color: var(--brand); }
+.apps-empty {
+  text-align: center; padding: 32px 16px; border: 1.5px dashed var(--border-strong); border-radius: var(--radius);
+  display: flex; flex-direction: column; gap: 4px; background: var(--surface-2);
+}
+.conn-group { background: var(--surface); border: 1px solid var(--border); border-radius: var(--radius); box-shadow: var(--shadow); }
+.conn-group-head { display: flex; align-items: center; gap: 10px; padding: 12px 14px; border-bottom: 1px solid var(--border); }
+.conn-group-head strong { flex: 1; min-width: 0; font-size: 15px; }
+.conn-row { display: flex; align-items: center; gap: 10px 14px; padding: 12px 14px; flex-wrap: wrap; }
+.conn-row + .conn-row { border-top: 1px solid var(--border); }
+.conn-main { flex: 1 1 240px; min-width: 0; display: flex; flex-direction: column; gap: 3px; }
+.conn-name { font-weight: 600; overflow-wrap: anywhere; }
+.conn-cred { font-family: var(--mono); font-size: 12px; color: var(--text-2); overflow-wrap: anywhere; }
+.conn-test { display: flex; align-items: center; gap: 6px; font-size: 12.5px; flex-wrap: wrap; }
+.conn-test-ok { color: var(--ok); }
+.conn-test-err { color: var(--err); }
+.conn-test-msg { overflow-wrap: anywhere; min-width: 0; }
+.conn-actions { display: flex; gap: 4px; flex-wrap: wrap; }
+
+.app-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(210px, 1fr)); gap: 10px; }
+.app-opt {
+  display: flex; align-items: flex-start; gap: 12px; text-align: left; padding: 14px; min-width: 0;
+  border: 1.5px solid var(--border); background: var(--surface); border-radius: var(--radius); cursor: pointer; box-shadow: var(--shadow);
+}
+.app-opt:hover { border-color: var(--brand); }
+.app-opt-text { display: flex; flex-direction: column; gap: 2px; min-width: 0; }
+.app-opt-text span { font-size: 12.5px; color: var(--muted); line-height: 1.35; }
+
+.apps-form-card { background: var(--surface); border: 1px solid var(--border); border-radius: var(--radius); padding: 18px; box-shadow: var(--shadow); max-width: 540px; width: 100%; }
+.connect-form { display: flex; flex-direction: column; gap: 14px; }
+.connect-head { display: flex; align-items: center; gap: 10px; }
+.connect-titles { display: flex; flex-direction: column; min-width: 0; }
+.secret-row { display: flex; gap: 6px; }
+.secret-row input { flex: 1; min-width: 0; }
+.secret-toggle { min-width: 56px; }
+.help-link { color: var(--brand); font-size: 13px; align-self: flex-start; font-weight: 550; }
+.connect-actions { display: flex; gap: 8px; flex-wrap: wrap; }
+.connect-status:empty { display: none; }
+.inline-connect { margin-top: 6px; padding: 12px; border: 1px solid var(--border); border-radius: var(--radius-sm); background: var(--surface-2); }
+.conn-pick { display: flex; gap: 6px; align-items: center; }
+.conn-pick select { flex: 1; min-width: 0; }
+
+.popover-chooser { max-height: 460px; }
+.chooser-apps { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 2px; padding: 0 0 4px; }
+.chooser-app {
+  display: flex; flex-direction: column; align-items: center; gap: 5px; padding: 8px 2px; min-width: 0;
+  border: 0; background: transparent; border-radius: 8px; cursor: pointer;
+}
+.chooser-app:hover, .chooser-app:focus { background: var(--sunken); outline: none; }
+.chooser-app:focus-visible { outline: 2px solid var(--focus); outline-offset: -2px; }
+.chooser-app-label { font-size: 11.5px; max-width: 100%; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.chooser-app-head { display: flex; align-items: center; gap: 8px; padding: 2px 2px 6px; border-bottom: 1px solid var(--border); margin-bottom: 4px; }
+.chooser-back { color: var(--brand); margin-right: auto; }
+.chooser-item:disabled { cursor: not-allowed; }
+.chooser-item:disabled:hover { background: transparent; }
+.chooser-item:disabled strong, .chooser-item:disabled .app-tile { opacity: .5; }
+.chooser-text span.chooser-note { color: var(--warn); font-weight: 600; }

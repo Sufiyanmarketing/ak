@@ -52,6 +52,7 @@
     braces: [['path', { d: 'M8 4c-2 0-3 1-3 3v2c0 1.5-1 3-2 3 1 0 2 1.5 2 3v2c0 2 1 3 3 3M16 4c2 0 3 1 3 3v2c0 1.5 1 3 2 3-1 0-2 1.5-2 3v2c0 2-1 3-3 3' }]],
     copy: [['rect', { x: 8, y: 8, width: 12, height: 12, rx: 2 }], ['path', { d: 'M16 8V5a1 1 0 0 0-1-1H5a1 1 0 0 0-1 1v10a1 1 0 0 0 1 1h3' }]],
     refresh: [['path', { d: 'M20 11a8 8 0 1 0-2.3 5.7M20 4v7h-7' }]],
+    app: [['rect', { x: 4, y: 4, width: 7, height: 7, rx: 2 }], ['rect', { x: 13, y: 4, width: 7, height: 7, rx: 2 }], ['rect', { x: 4, y: 13, width: 7, height: 7, rx: 2 }], ['rect', { x: 13, y: 13, width: 7, height: 7, rx: 2 }]],
   };
   function icon(name, size) {
     const s = document.createElementNS(SVGNS, 'svg');
@@ -115,6 +116,11 @@
     runsTimer: null,
     insertAt: null,       // index where the "add step" chooser will insert
     triggerChosen: new Set(),
+    view: 'workflows',    // 'workflows' | 'apps'
+    connections: [],      // masked connections from /api/connections
+    appsPage: { mode: 'list' }, // apps page: { mode: 'list' | 'grid' | 'form', app?, conn? }
+    connTesting: new Set(),
+    inlineConnect: null,  // stepId whose panel shows the inline connect form
   };
 
   // ---------- API ----------
@@ -252,6 +258,15 @@
       }
       case 'delay': return 'Wait ' + (c.seconds || 0) + ' s';
       case 'storage': return c.key ? (c.action || 'get') + ' “' + short(c.key, 30) + '”' : 'Set a key';
+      case 'app': {
+        const am = appMeta(c.app);
+        const act = actionMeta(am, c.action);
+        const label = act ? act.label : (c.action ? humanize(String(c.action)) : 'App action');
+        if (act && actionBlocked(act)) return label + ' · ' + SERVER_ONLY;
+        if (!c.connectionId) return label + ' · Choose a connection';
+        const f = act && (act.fields || []).find((x) => x.kind !== 'select' && typeof c[x.key] === 'string' && c[x.key]);
+        return f ? label + ' · ' + short(c[f.key], 40) : label;
+      }
       default: {
         for (const k of Object.keys(c)) if (typeof c[k] === 'string' && c[k]) return short(c[k], 50);
         return '';
@@ -460,6 +475,8 @@
       wf.trigger.config = wf.trigger.config || {};
       wf.steps = (wf.steps || []).map((s) => Object.assign({}, s, { config: s.config || {} }));
       state.cur = wf;
+      state.view = 'workflows';
+      state.inlineConnect = null;
       state.editVersion = state.savedVersion = 0;
       setSaveState('saved');
       state.testResults = {};
@@ -535,13 +552,16 @@
   }
   function renderSidebar() {
     const ul = $('wf-list');
+    const nav = $('nav-apps');
+    nav.hidden = !hasApps();
+    if (state.view === 'apps') nav.setAttribute('aria-current', 'page'); else nav.removeAttribute('aria-current');
     clear(ul);
     if (!state.workflows.length) {
       ul.appendChild(h('li', { class: 'side-empty', text: 'No workflows yet.' }));
       return;
     }
     for (const w of state.workflows) {
-      const active = state.cur && state.cur.id === w.id;
+      const active = state.view !== 'apps' && state.cur && state.cur.id === w.id;
       const name = active ? state.cur.name : w.name;
       const enabled = active ? state.cur.enabled : w.enabled;
       const lastStatus = active && state.lastRunStatus ? state.lastRunStatus : (w.lastRun && w.lastRun.status);
@@ -556,7 +576,7 @@
   // ---------- render: header ----------
   function renderHeader() {
     const wf = state.cur;
-    $('topbar').hidden = !wf;
+    $('topbar').hidden = !wf || state.view === 'apps';
     if (!wf) return;
     const name = $('wf-name');
     if (document.activeElement !== name) name.value = wf.name || '';
@@ -571,7 +591,8 @@
   function renderAll() {
     renderSidebar();
     renderHeader();
-    if (state.tab === 'runs' && state.cur) renderRuns(); else renderCanvas();
+    if (state.view === 'apps') renderAppsPage();
+    else if (state.tab === 'runs' && state.cur) renderRuns(); else renderCanvas();
     renderPanel();
   }
   function renderEmpty() {
@@ -596,6 +617,7 @@
   }
   function renderCanvas() {
     const content = $('content');
+    if (state.view === 'apps') return;
     if (state.tab === 'runs' && state.cur) return;
     if (!state.cur) { renderEmpty(); return; }
     clear(content);
@@ -613,9 +635,12 @@
     wf.steps.forEach((st, i) => {
       chain.appendChild(addButton(i));
       const m = stepMeta(st.type);
+      const am = isAppStep(st) ? appMeta(st.config.app) : null;
+      const typeLabel = isAppStep(st) ? (am ? am.label : 'App') : (m ? m.label : st.type);
       chain.appendChild(card({
-        id: st.id, kind: st.type, badge: String(i + 1), title: st.name || (m ? m.label : st.type),
-        typeLabel: m ? m.label : st.type, summary: stepSummary(st), status: state.stepStatus[st.id], index: i,
+        id: st.id, kind: st.type, badge: String(i + 1), title: st.name || typeLabel,
+        typeLabel, summary: stepSummary(st), status: state.stepStatus[st.id], index: i,
+        iconEl: isAppStep(st) ? appTile(am || { app: st.config.app, label: st.config.app || '?' }, 'md') : null,
       }));
     });
     chain.appendChild(h('div', { class: 'connector connector-end' }));
@@ -638,7 +663,7 @@
       onclick: () => select(o.id),
       onkeydown: (e) => { if ((e.key === 'Enter' || e.key === ' ') && e.target === e.currentTarget) { e.preventDefault(); select(o.id); } },
     },
-      h('div', { class: 'card-icon icon-' + o.kind }, icon(o.kind, 20)),
+      o.iconEl || h('div', { class: 'card-icon icon-' + o.kind }, icon(o.kind, 20)),
       h('div', { class: 'card-body' },
         h('div', { class: 'card-top' },
           h('span', { class: 'card-badge', text: o.isTrigger ? 'Trigger' : 'Step ' + o.badge }),
@@ -659,30 +684,76 @@
   function openStepChooser(btn, index) {
     closePopover();
     const list = h('div', { class: 'pop-list chooser' });
-    for (const m of state.meta.steps) {
-      list.appendChild(h('button', { type: 'button', class: 'chooser-item', 'data-type': m.type, onclick: () => { closePopover(); addStep(index, m.type); } },
-        h('span', { class: 'card-icon icon-' + m.type }, icon(m.type, 18)),
-        h('span', { class: 'chooser-text' }, h('strong', { text: m.label }), h('span', { text: m.description || '' }))));
+    const head = h('div', { class: 'pop-head', text: 'Add a step' });
+    let appSel = null;
+    const focusFirst = () => { const f = list.querySelector('button:not(:disabled)'); if (f) f.focus(); };
+    function draw() {
+      clear(list);
+      if (hasApps() && appSel) {
+        const am = appSel;
+        list.appendChild(h('div', { class: 'chooser-app-head' },
+          h('button', { type: 'button', class: 'btn btn-small btn-ghost chooser-back', onclick: () => { appSel = null; draw(); focusFirst(); } }, '‹ All apps'),
+          appTile(am, 'sm'), h('strong', { text: am.label })));
+        const acts = am.actions || [];
+        if (!acts.length) list.appendChild(h('div', { class: 'pop-empty', text: 'No actions for this app yet.' }));
+        for (const act of acts) {
+          const blocked = actionBlocked(act);
+          list.appendChild(h('button', {
+            type: 'button', class: 'chooser-item' + (blocked ? ' is-blocked' : ''), 'data-action': act.action, disabled: blocked,
+            title: blocked ? SERVER_ONLY : null,
+            onclick: () => { if (blocked) return; closePopover(); addAppStep(index, am, act); },
+          }, appTile(am, 'sm'),
+          h('span', { class: 'chooser-text' }, h('strong', { text: act.label || act.action }),
+            h('span', { class: blocked ? 'chooser-note' : null, text: blocked ? SERVER_ONLY : (act.description || '') }))));
+        }
+        return;
+      }
+      if (hasApps()) {
+        list.appendChild(h('div', { class: 'pop-group', text: 'Apps' }));
+        const grid = h('div', { class: 'chooser-apps' });
+        for (const am of state.meta.apps) {
+          grid.appendChild(h('button', {
+            type: 'button', class: 'chooser-app', 'data-app': am.app, title: am.description || am.label,
+            onclick: () => { appSel = am; draw(); focusFirst(); },
+          }, appTile(am, 'md'), h('span', { class: 'chooser-app-label', text: am.label })));
+        }
+        list.appendChild(grid);
+        list.appendChild(h('div', { class: 'pop-group', text: 'Built-in tools' }));
+      }
+      for (const m of state.meta.steps) {
+        if (m.type === 'app') continue;
+        list.appendChild(h('button', { type: 'button', class: 'chooser-item', 'data-type': m.type, onclick: () => { closePopover(); addStep(index, m.type); } },
+          h('span', { class: 'card-icon icon-' + m.type }, icon(m.type, 18)),
+          h('span', { class: 'chooser-text' }, h('strong', { text: m.label }), h('span', { text: m.description || '' }))));
+      }
     }
-    popover = h('div', { class: 'popover', role: 'dialog', 'aria-label': 'Choose a step type', dataset: { for: 'chooser' + index } },
-      h('div', { class: 'pop-head', text: 'Add a step' }), list);
+    draw();
+    popover = h('div', { class: 'popover popover-chooser', role: 'dialog', 'aria-label': 'Choose a step type', dataset: { for: 'chooser' + index } }, head, list);
     document.body.appendChild(popover);
     const r = btn.getBoundingClientRect();
     const w = 320;
     popover.style.width = w + 'px';
     popover.style.left = Math.max(8, Math.min(window.innerWidth - w - 8, r.left + r.width / 2 - w / 2)) + 'px';
     const below = window.innerHeight - r.bottom;
-    if (below < 320 && r.top > below) popover.style.bottom = (window.innerHeight - r.top + 6) + 'px';
+    const above = below < 320 && r.top > below;
+    if (above) popover.style.bottom = (window.innerHeight - r.top + 6) + 'px';
     else popover.style.top = (r.bottom + 6) + 'px';
-    const first = list.querySelector('button');
-    if (first) first.focus();
+    popover.style.maxHeight = Math.max(200, Math.min(460, (above ? r.top : below) - 14)) + 'px';
+    focusFirst();
   }
   document.addEventListener('mousedown', (e) => {
     if (popover && !popover.contains(e.target) && !e.target.closest('.add-between,.add-final,.var-btn')) closePopover();
   });
   function addStep(index, type) {
     const m = stepMeta(type);
-    const st = { id: uid('st_'), type, name: m ? m.label : type, config: defaultConfig(m) };
+    insertStep(index, { id: uid('st_'), type, name: m ? m.label : type, config: defaultConfig(m) });
+  }
+  function addAppStep(index, am, act) {
+    const first = appConnections(am.app)[0];
+    const config = Object.assign(defaultConfig({ fields: act.fields || [] }), { app: am.app, action: act.action, connectionId: first ? first.id : '' });
+    insertStep(index, { id: uid('st_'), type: 'app', name: am.label + ': ' + (act.label || act.action), config });
+  }
+  function insertStep(index, st) {
     state.cur.steps.splice(index, 0, st);
     state.triggerChosen.add(state.cur.id);
     state.selected = st.id;
@@ -718,7 +789,7 @@
     closePopover();
     clear(panel);
     const wf = state.cur;
-    const show = wf && state.tab === 'editor' && state.selected &&
+    const show = wf && state.view !== 'apps' && state.tab === 'editor' && state.selected &&
       (state.selected === 'trigger' || wf.steps.some((s) => s.id === state.selected));
     app.classList.toggle('panel-closed', !show);
     if (!show) { panel.hidden = true; return; }
@@ -797,6 +868,7 @@
   }
 
   function renderStepPanel(panel, wf, st) {
+    if (isAppStep(st)) { renderAppStepPanel(panel, wf, st); return; }
     const idx = wf.steps.indexOf(st);
     const m = stepMeta(st.type);
     panel.appendChild(panelHead(st.type, 'Step ' + (idx + 1) + ' · ' + (m ? m.label : st.type), st.name || (m ? m.label : st.type)));
@@ -807,8 +879,10 @@
     if (m && m.description) body.appendChild(h('p', { class: 'muted small', text: m.description }));
     if (!m) body.appendChild(h('p', { class: 'note note-warn', text: 'Unknown step type “' + st.type + '”.' }));
     else body.appendChild(fieldsForm(m.fields, st.config, { pickers: true }));
-
-    // test section
+    body.appendChild(testSection(st, idx));
+    panel.appendChild(body);
+  }
+  function testSection(st, idx) {
     const res = state.testResults[st.id];
     const testBtn = h('button', { type: 'button', class: 'btn btn-primary', id: 'test-step', disabled: state.testing === st.id, onclick: () => testStep(st) },
       state.testing === st.id ? 'Testing…' : 'Test this step');
@@ -816,8 +890,354 @@
       h('div', { class: 'section-title' }, 'Test', h('span', { class: 'muted small', text: ' — runs the trigger sample through ' + (idx === 0 ? 'step 1' : 'steps 1–' + (idx + 1)) })),
       testBtn);
     if (res) section.appendChild(stepResultView(res.step, res.run, true));
-    body.appendChild(section);
+    return section;
+  }
+
+  // ---------- apps & connections ----------
+  const SERVER_ONLY = 'Needs the server version';
+  const isBrowserEdition = () => window.RELAYFLOW_EDITION === 'browser';
+  const hasApps = () => Array.isArray(state.meta.apps) && state.meta.apps.length > 0;
+  const appMeta = (app) => (state.meta.apps || []).find((a) => a.app === app) || null;
+  const actionMeta = (am, action) => (am && (am.actions || []).find((x) => x.action === action)) || null;
+  const appConnections = (app) => state.connections.filter((c) => c.app === app);
+  const actionBlocked = (act) => isBrowserEdition() && !!act && act.browser === false;
+  const isAppStep = (st) => st && st.type === 'app' && hasApps();
+  const enc = encodeURIComponent;
+
+  function appInitials(am) {
+    if (am && am.initials) return String(am.initials).slice(0, 2);
+    const label = String((am && (am.label || am.app)) || '?').trim();
+    const words = label.split(/[\s_.-]+/).filter(Boolean);
+    if (words.length >= 2) return (words[0][0] + words[1][0]).toUpperCase();
+    const caps = label.match(/[A-Z]/g);
+    if (caps && caps.length === 2 && label[0] === caps[0]) return caps.join('');
+    return label.charAt(0).toUpperCase() || '?';
+  }
+  function safeColor(c) { return typeof c === 'string' && /^#([0-9a-f]{3}|[0-9a-f]{6})$/i.test(c) ? c : null; }
+  function isLightColor(hex) {
+    let x = hex.slice(1);
+    if (x.length === 3) x = x.split('').map((ch) => ch + ch).join('');
+    const lin = [0, 2, 4].map((i) => parseInt(x.slice(i, i + 2), 16) / 255)
+      .map((v) => (v <= 0.03928 ? v / 12.92 : Math.pow((v + 0.055) / 1.055, 2.4)));
+    return 0.2126 * lin[0] + 0.7152 * lin[1] + 0.0722 * lin[2] > 0.36;
+  }
+  // Rounded square in the app's colour with its initials. Never a logo.
+  function appTile(am, size) {
+    const t = h('span', { class: 'app-tile app-tile-' + (size || 'md'), 'aria-hidden': 'true', 'data-app': am ? am.app : null, text: appInitials(am) });
+    const color = safeColor(am && am.color);
+    if (color) { t.style.background = color; t.style.color = isLightColor(color) ? '#17211e' : '#ffffff'; }
+    return t;
+  }
+  function maskedText(conn) {
+    const am = appMeta(conn.app);
+    const creds = conn.credentials && typeof conn.credentials === 'object' ? conn.credentials : {};
+    const fields = am && am.credentialFields.length ? am.credentialFields : Object.keys(creds).map((k) => ({ key: k, label: k }));
+    return fields.filter((f) => creds[f.key] != null && creds[f.key] !== '')
+      .map((f) => (f.label || f.key) + ' ' + String(creds[f.key])).join(' · ');
+  }
+  function connLabel(conn) {
+    const am = appMeta(conn.app);
+    return conn.name || (am ? am.label : conn.app) || 'Connection';
+  }
+  function upsertConnection(conn) {
+    const i = state.connections.findIndex((c) => c.id === conn.id);
+    if (i >= 0) state.connections[i] = conn; else state.connections.push(conn);
+  }
+  async function loadConnections() {
+    if (!hasApps()) return;
+    try { state.connections = (await api('GET', '/api/connections')) || []; } catch (e) { fail(e); }
+  }
+
+  // ----- Apps page -----
+  async function openApps(page) {
+    if (!hasApps()) return;
+    if (state.cur && state.saveState !== 'saved') await ensureSaved();
+    closePopover();
+    clearInterval(state.runsTimer);
+    state.runsTimer = null;
+    state.tab = 'editor';
+    state.view = 'apps';
+    state.appsPage = page || { mode: 'list' };
+    if (location.hash !== '#/apps') history.replaceState(null, '', '#/apps');
+    renderAll();
+    await loadConnections();
+    if (state.view === 'apps') renderAppsPage();
+  }
+  function setAppsPage(page) {
+    state.appsPage = page;
+    renderAppsPage();
+    $('content').scrollTop = 0;
+    const first = $('content').querySelector('.connect-form input, .app-opt');
+    if (first && page.mode !== 'list') first.focus();
+  }
+  function renderAppsPage() {
+    if (state.view !== 'apps') return;
+    const content = $('content');
+    clear(content);
+    content.className = 'content content-apps';
+    const pg = state.appsPage || { mode: 'list' };
+    const page = h('div', { class: 'apps-page', 'data-mode': pg.mode });
+    const am = pg.app ? appMeta(pg.app) : null;
+    if (pg.mode === 'form' && am) {
+      page.appendChild(h('div', { class: 'apps-head' },
+        h('button', { type: 'button', class: 'btn btn-small btn-ghost back-btn', onclick: () => setAppsPage(pg.conn ? { mode: 'list' } : { mode: 'grid' }) }, '‹ Back'),
+        h('div', { class: 'apps-titles' }, h('h1', { text: pg.conn ? 'Edit connection' : 'Connect ' + am.label }))));
+      page.appendChild(h('div', { class: 'apps-form-card' }, connectForm(am, pg.conn || null, {
+        onSaved: () => setAppsPage({ mode: 'list' }),
+        onCancel: () => setAppsPage(pg.conn ? { mode: 'list' } : { mode: 'grid' }),
+      })));
+    } else if (pg.mode === 'grid') {
+      page.appendChild(h('div', { class: 'apps-head' },
+        h('button', { type: 'button', class: 'btn btn-small btn-ghost back-btn', onclick: () => setAppsPage({ mode: 'list' }) }, '‹ Back'),
+        h('div', { class: 'apps-titles' }, h('h1', { text: 'Connect an app' }),
+          h('p', { class: 'muted', text: 'Pick a service. You will paste an API key or webhook URL from your own account.' }))));
+      const grid = h('div', { class: 'app-grid' });
+      for (const a of state.meta.apps) {
+        grid.appendChild(h('button', { type: 'button', class: 'app-opt', 'data-app': a.app, onclick: () => setAppsPage({ mode: 'form', app: a.app }) },
+          appTile(a, 'lg'),
+          h('span', { class: 'app-opt-text' }, h('strong', { text: a.label }), h('span', { text: a.description || '' }))));
+      }
+      page.appendChild(grid);
+    } else {
+      page.appendChild(h('div', { class: 'apps-head' },
+        h('div', { class: 'apps-titles' }, h('h1', { text: 'Apps' }),
+          h('p', { class: 'muted', text: 'Connect an account once, then use it in any workflow step.' })),
+        h('button', { type: 'button', class: 'btn btn-primary', id: 'connect-app', onclick: () => setAppsPage({ mode: 'grid' }) }, '+ Connect an app')));
+      if (!state.connections.length) {
+        page.appendChild(h('div', { class: 'apps-empty' },
+          h('p', { text: 'No apps connected yet.' }),
+          h('p', { class: 'muted', text: 'Connect an app to send messages, create records and more from your workflows.' })));
+      }
+      const order = state.meta.apps.map((a) => a.app);
+      for (const c of state.connections) if (!order.includes(c.app)) order.push(c.app);
+      for (const app of order) {
+        const conns = appConnections(app);
+        if (!conns.length) continue;
+        const a = appMeta(app) || { app, label: app, credentialFields: [] };
+        const group = h('section', { class: 'conn-group', 'data-app': app },
+          h('div', { class: 'conn-group-head' }, appTile(a, 'md'), h('strong', { text: a.label }),
+            appMeta(app) ? h('button', { type: 'button', class: 'btn btn-small btn-ghost', onclick: () => setAppsPage({ mode: 'form', app }) }, '+ Add another') : null));
+        for (const c of conns) group.appendChild(connectionRow(c, a));
+        page.appendChild(group);
+      }
+    }
+    content.appendChild(page);
+  }
+  function testMessage(r) {
+    return r.ok ? (r.message || 'Connected') : 'Test failed' + (r.message ? ': ' + r.message : '');
+  }
+  function lastTestView(c, am) {
+    const t = c.lastTest;
+    if (!t) return h('div', { class: 'conn-test muted' }, am && am.canTest === false ? 'This app has no connection test' : 'Not tested yet');
+    const at = t.at ? relTime(t.at) : '';
+    return h('div', { class: 'conn-test ' + (t.ok ? 'conn-test-ok' : 'conn-test-err') },
+      statusDot(t.ok ? 'success' : 'error', t.ok ? 'Test passed' : 'Test failed'),
+      h('span', { class: 'conn-test-msg', text: testMessage(t) }),
+      at ? h('span', { class: 'muted', title: new Date(t.at).toLocaleString(), text: '· ' + at }) : null);
+  }
+  function connectionRow(c, am) {
+    const testing = state.connTesting.has(c.id);
+    return h('div', { class: 'conn-row', 'data-conn': c.id },
+      h('div', { class: 'conn-main' },
+        h('div', { class: 'conn-name', text: connLabel(c) }),
+        h('div', { class: 'conn-cred', text: maskedText(c) || 'No credentials stored' }),
+        lastTestView(c, am)),
+      h('div', { class: 'conn-actions' },
+        am.canTest ? h('button', { type: 'button', class: 'btn btn-small', 'data-act': 'test', disabled: testing, onclick: () => testConnection(c) }, testing ? 'Testing…' : 'Test') : null,
+        appMeta(c.app) ? h('button', { type: 'button', class: 'btn btn-small', 'data-act': 'edit', onclick: () => setAppsPage({ mode: 'form', app: c.app, conn: c }) }, 'Edit') : null,
+        h('button', { type: 'button', class: 'btn btn-small btn-ghost btn-danger', 'data-act': 'delete', onclick: () => deleteConnection(c) }, 'Delete')));
+  }
+  async function runConnectionTest(conn) {
+    let r;
+    try { r = await api('POST', '/api/connections/' + enc(conn.id) + '/test', {}); } catch (e) { r = { ok: false, message: e.message }; }
+    r = { ok: !!(r && r.ok), message: r && r.message ? String(r.message) : '' };
+    conn.lastTest = { ok: r.ok, message: r.message, at: new Date().toISOString() };
+    return r;
+  }
+  async function testConnection(c) {
+    state.connTesting.add(c.id);
+    renderAppsPage();
+    const r = await runConnectionTest(c);
+    state.connTesting.delete(c.id);
+    toast(testMessage(r), r.ok ? 'info' : 'error');
+    renderAppsPage();
+  }
+  async function deleteConnection(c) {
+    if (!(await askConfirm('Delete the connection “' + connLabel(c) + '”? Steps can no longer use it.', 'Delete connection'))) return;
+    try {
+      await api('DELETE', '/api/connections/' + enc(c.id));
+      state.connections = state.connections.filter((x) => x.id !== c.id);
+      toast('Connection deleted');
+    } catch (e) { fail(e); }
+    renderAppsPage();
+  }
+
+  // ----- connect form (Apps page and inline in a step panel) -----
+  function connectForm(am, existing, opts) {
+    const values = {};
+    const form = h('form', { class: 'connect-form', 'data-app': am.app, novalidate: true });
+    form.appendChild(h('div', { class: 'connect-head' }, appTile(am, 'md'),
+      h('div', { class: 'connect-titles' },
+        h('strong', { text: existing ? connLabel(existing) : 'Connect ' + am.label }),
+        am.description ? h('span', { class: 'muted small', text: am.description }) : null)));
+    const inputs = {};
+    for (const f of am.credentialFields) {
+      const id = 'cred_' + f.key + '_' + (++pidSeq);
+      const secret = f.kind === 'secret';
+      const inp = h('input', {
+        id, type: secret ? 'password' : 'text', 'data-cred': f.key, spellcheck: 'false',
+        autocomplete: secret ? 'new-password' : 'off',
+        placeholder: existing ? 'Leave blank to keep current' : (f.placeholder || ''),
+        oninput: (e) => { values[f.key] = e.target.value; },
+      });
+      inputs[f.key] = inp;
+      let control = inp;
+      if (secret) {
+        const name = f.label || f.key;
+        const tog = h('button', { type: 'button', class: 'btn btn-small secret-toggle', 'aria-pressed': 'false', 'aria-label': 'Show ' + name, text: 'Show' });
+        tog.addEventListener('click', () => {
+          const show = inp.type === 'password';
+          inp.type = show ? 'text' : 'password';
+          tog.textContent = show ? 'Hide' : 'Show';
+          tog.setAttribute('aria-pressed', show ? 'true' : 'false');
+          tog.setAttribute('aria-label', (show ? 'Hide ' : 'Show ') + name);
+        });
+        control = h('div', { class: 'secret-row' }, inp, tog);
+      }
+      form.appendChild(h('div', { class: 'field', 'data-cred-field': f.key },
+        h('label', { class: 'field-label', for: id, text: f.label || f.key }), control,
+        f.help ? h('div', { class: 'help', text: f.help }) : null));
+    }
+    if (typeof am.helpUrl === 'string' && /^https?:\/\//i.test(am.helpUrl)) {
+      form.appendChild(h('a', { class: 'help-link', href: am.helpUrl, target: '_blank', rel: 'noopener', text: 'Where do I find this?' }));
+    }
+    const nameId = 'conn_name_' + (++pidSeq);
+    const nameIn = h('input', { id: nameId, type: 'text', 'data-conn-name': '', maxlength: 80, value: existing ? existing.name || '' : '', placeholder: 'e.g. My ' + am.label + ' account' });
+    form.appendChild(h('div', { class: 'field' }, h('label', { class: 'field-label', for: nameId, text: 'Name (optional)' }), nameIn));
+    const status = h('div', { class: 'connect-status', role: 'status' });
+    const idle = am.canTest ? 'Save & test' : 'Save';
+    const submit = h('button', { type: 'submit', class: 'btn btn-primary', 'data-act': 'save-connection', text: idle });
+    const cancel = h('button', { type: 'button', class: 'btn', text: 'Cancel', onclick: () => { if (opts.onCancel) opts.onCancel(); } });
+    form.appendChild(status);
+    form.appendChild(h('div', { class: 'connect-actions' }, submit, cancel));
+    const showError = (msg) => { clear(status); status.appendChild(h('div', { class: 'error-text', text: msg })); };
+    form.addEventListener('submit', async (e) => {
+      e.preventDefault();
+      if (submit.disabled) return;
+      const creds = {};
+      for (const f of am.credentialFields) { const v = String(values[f.key] || '').trim(); if (v) creds[f.key] = v; }
+      if (!existing) {
+        const missing = am.credentialFields.filter((f) => !creds[f.key] && f.optional !== true && f.required !== false);
+        if (missing.length) {
+          showError('Fill in ' + missing.map((f) => f.label || f.key).join(', ') + '.');
+          inputs[missing[0].key].focus();
+          return;
+        }
+      }
+      clear(status);
+      submit.disabled = true;
+      submit.textContent = 'Saving…';
+      let conn;
+      try {
+        const body = {};
+        const nm = nameIn.value.trim();
+        if (nm || existing) body.name = nm;
+        if (existing) {
+          if (Object.keys(creds).length) body.credentials = creds;
+          conn = await api('PUT', '/api/connections/' + enc(existing.id), body);
+        } else {
+          body.app = am.app;
+          body.credentials = creds;
+          conn = await api('POST', '/api/connections', body);
+        }
+      } catch (err) {
+        submit.disabled = false;
+        submit.textContent = idle;
+        showError(err.message);
+        return;
+      }
+      upsertConnection(conn);
+      let result = null;
+      if (am.canTest) {
+        submit.textContent = 'Testing…';
+        result = await runConnectionTest(conn);
+      }
+      if (!result) toast('Connection saved');
+      else if (result.ok) toast(testMessage(result));
+      else toast('Saved, but the test failed' + (result.message ? ': ' + result.message : ''), 'error');
+      if (opts.onSaved) opts.onSaved(conn, result);
+    });
+    return form;
+  }
+
+  // ----- app step settings -----
+  function renderAppStepPanel(panel, wf, st) {
+    const idx = wf.steps.indexOf(st);
+    const c = st.config;
+    const am = appMeta(c.app);
+    const act = actionMeta(am, c.action);
+    const fallback = am ? am.label + ': ' + (act ? act.label : c.action) : 'App step';
+    panel.appendChild(h('div', { class: 'panel-head' },
+      appTile(am || { app: c.app, label: c.app || '?' }, 'md'),
+      h('div', { class: 'panel-titles' },
+        h('div', { class: 'panel-eyebrow', text: 'Step ' + (idx + 1) + ' · ' + (am ? am.label : 'App') }),
+        h('div', { class: 'panel-title', text: st.name || fallback })),
+      h('button', { type: 'button', class: 'icon-btn', title: 'Close (Esc)', 'aria-label': 'Close settings', onclick: () => select(null) }, icon('close', 16))));
+    const body = h('div', { class: 'panel-body' });
+    const nameIn = h('input', { type: 'text', value: st.name || '', id: 'step-name', maxlength: 120,
+      oninput: (e) => { st.name = e.target.value; markDirty(); renderCanvas(); panel.querySelector('.panel-title').textContent = st.name || fallback; } });
+    body.appendChild(h('label', { class: 'field' }, h('span', { class: 'field-label', text: 'Step name' }), nameIn));
+    if (!am || !act) {
+      body.appendChild(h('p', { class: 'note note-warn', text: 'Unknown app action “' + (c.app || '?') + ' / ' + (c.action || '?') + '”. The server may not support it.' }));
+    } else {
+      body.appendChild(h('p', { class: 'muted small' }, h('strong', { text: act.label }), act.description ? ' — ' + act.description : ''));
+      if (actionBlocked(act)) {
+        body.appendChild(h('p', { class: 'note note-warn server-only', text: SERVER_ONLY + ': ' + am.label + ' does not accept requests from a web page, so this step cannot run in the browser edition.' }));
+      }
+      body.appendChild(connectionField(st, am));
+      body.appendChild(fieldsForm(act.fields, c, { pickers: true }));
+    }
+    body.appendChild(testSection(st, idx));
     panel.appendChild(body);
+  }
+  function connectionField(st, am) {
+    const conns = appConnections(am.app);
+    const cur = st.config.connectionId || '';
+    const id = 'conn_' + (++pidSeq);
+    const sel = h('select', { id, 'data-key': 'connectionId',
+      onchange: (e) => { st.config.connectionId = e.target.value; markDirty(); renderCanvas(); } });
+    if (!cur) sel.appendChild(h('option', { value: '', text: conns.length ? 'Choose a connection…' : 'No ' + am.label + ' connections yet' }));
+    for (const c of conns) {
+      const last4 = Object.values(c.credentials || {})[0];
+      sel.appendChild(h('option', { value: c.id, text: connLabel(c) + (last4 ? ' (' + last4 + ')' : '') }));
+    }
+    if (cur && !conns.some((c) => c.id === cur)) sel.appendChild(h('option', { value: cur, text: 'Missing connection (deleted?)' }));
+    sel.value = cur;
+    const open = state.inlineConnect === st.id;
+    const newBtn = h('button', { type: 'button', class: 'btn btn-small', id: 'new-connection', 'aria-expanded': open ? 'true' : 'false',
+      onclick: () => {
+        state.inlineConnect = open ? null : st.id;
+        renderPanel();
+        const first = $('panel').querySelector(open ? '#new-connection' : '.inline-connect input');
+        if (first) first.focus();
+      } }, '+ New connection');
+    const field = h('div', { class: 'field', 'data-field': 'connectionId' },
+      h('label', { class: 'field-label', for: id, text: am.label + ' connection' }),
+      h('div', { class: 'conn-pick' }, sel, newBtn));
+    if (!cur && !open) field.appendChild(h('div', { class: 'help', text: conns.length ? 'Pick the account this step uses.' : 'Connect your ' + am.label + ' account to use this step.' }));
+    if (open) {
+      field.appendChild(h('div', { class: 'inline-connect' }, connectForm(am, null, {
+        onSaved: (conn) => {
+          state.inlineConnect = null;
+          st.config.connectionId = conn.id;
+          markDirty();
+          renderCanvas();
+          renderPanel();
+        },
+        onCancel: () => { state.inlineConnect = null; renderPanel(); },
+      })));
+    }
+    return field;
   }
 
   // ---------- generic form ----------
@@ -1118,7 +1538,8 @@
       for (const s of run.steps || []) {
         const box = h('div', { class: 'detail-step', 'data-step': s.stepId },
           h('div', { class: 'detail-step-head' },
-            h('span', { class: 'card-icon icon-' + s.type }, icon(s.type, 16)),
+            s.type === 'app' && hasApps() ? appTile(appMeta(s.input && s.input.app) || { label: (s.input && s.input.app) || '?' }, 'sm')
+              : h('span', { class: 'card-icon icon-' + s.type }, icon(s.type, 16)),
             h('strong', { text: s.index + '. ' + (s.name || s.type) }),
             statusPill(s.status),
             h('span', { class: 'muted small', text: s.status === 'skipped' ? '' : (s.ms != null ? s.ms + ' ms' : '') })));
@@ -1141,6 +1562,8 @@
   function wire() {
     $('logo').appendChild(logoMark(28));
     $('new-wf').addEventListener('click', createWorkflow);
+    $('nav-apps').insertBefore(icon('app', 17), $('nav-apps').firstChild);
+    $('nav-apps').addEventListener('click', () => openApps());
     $('wf-name').addEventListener('input', (e) => { if (!state.cur) return; state.cur.name = e.target.value; markDirty(); renderSidebar(); });
     $('wf-name').addEventListener('keydown', (e) => { if (e.key === 'Enter') e.target.blur(); });
     $('wf-enabled').addEventListener('click', () => { if (state.cur) setEnabled(!state.cur.enabled); });
@@ -1173,8 +1596,16 @@
       state.meta = { triggers: (meta && meta.triggers) || [], steps: (meta && meta.steps) || [], filterOps: (meta && meta.filterOps) || null };
       state.meta.triggers.forEach((t) => { t.fields = t.fields || []; });
       state.meta.steps.forEach((t) => { t.fields = t.fields || []; });
-      await loadWorkflows();
+      state.meta.apps = Array.isArray(meta && meta.apps) ? meta.apps.filter((a) => a && a.app) : null;
+      (state.meta.apps || []).forEach((a) => {
+        a.label = a.label || a.app;
+        a.credentialFields = Array.isArray(a.credentialFields) ? a.credentialFields : [];
+        a.actions = (Array.isArray(a.actions) ? a.actions : []).filter((x) => x && x.action);
+        a.actions.forEach((x) => { x.fields = Array.isArray(x.fields) ? x.fields : []; });
+      });
+      await Promise.all([loadWorkflows(), loadConnections()]);
     } catch (e) { fail(e); }
+    if (/^#\/apps/.test(location.hash) && hasApps()) { await openApps(); return; }
     const m = location.hash.match(/^#\/wf\/([\w-]+)/);
     const id = m && state.workflows.some((w) => w.id === m[1]) ? m[1] : (state.workflows[0] && state.workflows[0].id);
     if (id) await openWorkflow(id);

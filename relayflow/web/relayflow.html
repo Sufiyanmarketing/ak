@@ -193,7 +193,7 @@ code, .mono, pre { font-family: var(--mono); }
 .badge-test { font-size: 10.5px; font-weight: 700; text-transform: uppercase; letter-spacing: .05em; padding: 1px 6px; border-radius: 5px; background: var(--brand-soft); color: var(--brand); }
 
 /* ---------- canvas ---------- */
-.content:not(.content-runs):not(.content-empty) {
+.content:not(.content-runs):not(.content-empty):not(.content-apps) {
   background-color: var(--bg);
   background-image: radial-gradient(var(--border) 1px, transparent 1px);
   background-size: 18px 18px;
@@ -405,6 +405,90 @@ input:focus, select:focus, textarea:focus { outline: none; border-color: var(--f
 .btn-danger-solid { background: var(--err); border-color: var(--err); }
 .btn-danger-solid:hover { background: var(--err); filter: brightness(.92); }
 
+/* ---------- apps & connections ---------- */
+input[type="password"] {
+  width: 100%; border: 1px solid var(--border-strong); background: var(--surface); border-radius: var(--radius-sm);
+  padding: 7px 9px; min-width: 0;
+}
+.side-nav {
+  display: flex; align-items: center; gap: 9px; width: 100%; background: none; border: 0; padding: 9px 8px;
+  border-radius: var(--radius-sm); cursor: pointer; text-align: left; font-weight: 550; color: var(--text-2);
+}
+.side-nav:hover { background: var(--sunken); color: var(--text); }
+.side-nav[aria-current="page"] { background: var(--brand-soft); color: var(--brand); font-weight: 650; }
+
+.app-tile {
+  display: inline-flex; align-items: center; justify-content: center; flex: none;
+  width: 36px; height: 36px; border-radius: 10px; background: var(--i-choose); color: #fff;
+  font-weight: 700; font-size: 14px; line-height: 1; letter-spacing: .01em; user-select: none;
+  box-shadow: inset 0 0 0 1px rgba(0, 0, 0, .08);
+}
+.app-tile-sm { width: 28px; height: 28px; border-radius: 8px; font-size: 12px; }
+.app-tile-lg { width: 44px; height: 44px; border-radius: 12px; font-size: 17px; }
+
+.content-apps { background: var(--bg); }
+.apps-page { max-width: 780px; margin: 0 auto; padding: 28px 20px 80px; display: flex; flex-direction: column; gap: 16px; }
+.apps-head { display: flex; align-items: center; gap: 12px; flex-wrap: wrap; }
+.apps-titles { flex: 1 1 240px; min-width: 0; }
+.apps-titles h1 { font-size: 22px; margin: 0 0 2px; letter-spacing: -.01em; }
+.back-btn { color: var(--brand); }
+.apps-empty {
+  text-align: center; padding: 32px 16px; border: 1.5px dashed var(--border-strong); border-radius: var(--radius);
+  display: flex; flex-direction: column; gap: 4px; background: var(--surface-2);
+}
+.conn-group { background: var(--surface); border: 1px solid var(--border); border-radius: var(--radius); box-shadow: var(--shadow); }
+.conn-group-head { display: flex; align-items: center; gap: 10px; padding: 12px 14px; border-bottom: 1px solid var(--border); }
+.conn-group-head strong { flex: 1; min-width: 0; font-size: 15px; }
+.conn-row { display: flex; align-items: center; gap: 10px 14px; padding: 12px 14px; flex-wrap: wrap; }
+.conn-row + .conn-row { border-top: 1px solid var(--border); }
+.conn-main { flex: 1 1 240px; min-width: 0; display: flex; flex-direction: column; gap: 3px; }
+.conn-name { font-weight: 600; overflow-wrap: anywhere; }
+.conn-cred { font-family: var(--mono); font-size: 12px; color: var(--text-2); overflow-wrap: anywhere; }
+.conn-test { display: flex; align-items: center; gap: 6px; font-size: 12.5px; flex-wrap: wrap; }
+.conn-test-ok { color: var(--ok); }
+.conn-test-err { color: var(--err); }
+.conn-test-msg { overflow-wrap: anywhere; min-width: 0; }
+.conn-actions { display: flex; gap: 4px; flex-wrap: wrap; }
+
+.app-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(210px, 1fr)); gap: 10px; }
+.app-opt {
+  display: flex; align-items: flex-start; gap: 12px; text-align: left; padding: 14px; min-width: 0;
+  border: 1.5px solid var(--border); background: var(--surface); border-radius: var(--radius); cursor: pointer; box-shadow: var(--shadow);
+}
+.app-opt:hover { border-color: var(--brand); }
+.app-opt-text { display: flex; flex-direction: column; gap: 2px; min-width: 0; }
+.app-opt-text span { font-size: 12.5px; color: var(--muted); line-height: 1.35; }
+
+.apps-form-card { background: var(--surface); border: 1px solid var(--border); border-radius: var(--radius); padding: 18px; box-shadow: var(--shadow); max-width: 540px; width: 100%; }
+.connect-form { display: flex; flex-direction: column; gap: 14px; }
+.connect-head { display: flex; align-items: center; gap: 10px; }
+.connect-titles { display: flex; flex-direction: column; min-width: 0; }
+.secret-row { display: flex; gap: 6px; }
+.secret-row input { flex: 1; min-width: 0; }
+.secret-toggle { min-width: 56px; }
+.help-link { color: var(--brand); font-size: 13px; align-self: flex-start; font-weight: 550; }
+.connect-actions { display: flex; gap: 8px; flex-wrap: wrap; }
+.connect-status:empty { display: none; }
+.inline-connect { margin-top: 6px; padding: 12px; border: 1px solid var(--border); border-radius: var(--radius-sm); background: var(--surface-2); }
+.conn-pick { display: flex; gap: 6px; align-items: center; }
+.conn-pick select { flex: 1; min-width: 0; }
+
+.popover-chooser { max-height: 460px; }
+.chooser-apps { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 2px; padding: 0 0 4px; }
+.chooser-app {
+  display: flex; flex-direction: column; align-items: center; gap: 5px; padding: 8px 2px; min-width: 0;
+  border: 0; background: transparent; border-radius: 8px; cursor: pointer;
+}
+.chooser-app:hover, .chooser-app:focus { background: var(--sunken); outline: none; }
+.chooser-app:focus-visible { outline: 2px solid var(--focus); outline-offset: -2px; }
+.chooser-app-label { font-size: 11.5px; max-width: 100%; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.chooser-app-head { display: flex; align-items: center; gap: 8px; padding: 2px 2px 6px; border-bottom: 1px solid var(--border); margin-bottom: 4px; }
+.chooser-back { color: var(--brand); margin-right: auto; }
+.chooser-item:disabled { cursor: not-allowed; }
+.chooser-item:disabled:hover { background: transparent; }
+.chooser-item:disabled strong, .chooser-item:disabled .app-tile { opacity: .5; }
+.chooser-text span.chooser-note { color: var(--warn); font-weight: 600; }
+
 
 .edition-note { position: fixed; left: 50%; bottom: 16px; transform: translateX(-50%); z-index: 90; width: min(720px, calc(100vw - 32px)); background: var(--surface); color: var(--text-2); border: 1px solid var(--border); border-radius: 10px; box-shadow: 0 10px 30px rgba(0,0,0,.12); padding: 10px 40px 10px 14px; font-size: 13px; line-height: 1.45; }
 .edition-note a { color: var(--brand); }
@@ -420,6 +504,7 @@ input:focus, select:focus, textarea:focus { outline: none; border-color: var(--f
         <span class="brand-name">Relayflow</span>
       </div>
       <button type="button" class="btn btn-primary btn-block" id="new-wf">+ New workflow</button>
+      <button type="button" class="side-nav" id="nav-apps" hidden><span>Apps</span></button>
       <div class="side-label">Workflows</div>
       <ul class="wf-list" id="wf-list"></ul>
     </aside>
@@ -450,6 +535,7 @@ input:focus, select:focus, textarea:focus { outline: none; border-color: var(--f
 
 <div class="edition-note" id="edition-note">Browser edition: your workflows are saved in this browser, and schedules run while this page is open. Webhook triggers need the <a href="https://github.com/sufiyanmarketing/ak/tree/claude/happy-planck-r6wuqg/relayflow">server version</a>. HTTP request steps can only call services that allow browser requests (CORS). <button type="button" id="edition-close" aria-label="Hide this note">×</button></div>
 <script>
+window.RELAYFLOW_EDITION = 'browser';
 (function () {
 'use strict';
 const __m = {};
@@ -1303,7 +1389,817 @@ async function runStep(type, input, ctx) {
   return runner(input, ctx);
 }
 
-return { HTTP_TIMEOUT_MS, MAX_HTTP_RESPONSE_BYTES, FILTER_OPS, TRIGGERS, STEPS, TRIGGER_TYPES, STEP_TYPES, getMeta, normalizeConfig, defaultConfig, triggerDef, stepDef, StepError, evaluateCondition, runStep };
+return { HTTP_TIMEOUT_MS, MAX_HTTP_RESPONSE_BYTES, FILTER_OPS, TRIGGERS, STEPS, TRIGGER_TYPES, STEP_TYPES, getMeta, normalizeConfig, defaultConfig, triggerDef, stepDef, StepError, evaluateCondition, readLimited, runStep };
+})();
+
+__m["apps"] = (function () {
+// App catalog (served as /api/meta `apps`), connection helpers and app action
+// runners. Apps call each service's official REST API with the user's own API key
+// or webhook URL. Credentials are looked up from the store at run time; they are
+// never put in variables, run records, API responses or error messages.
+
+const { isPlainObject, FORBIDDEN_KEYS, HttpError, randomId, nowIso } = __m["util"];
+const { normalizeConfig, StepError, readLimited, HTTP_TIMEOUT_MS, MAX_HTTP_RESPONSE_BYTES } = __m["steps"];
+
+/** Longer timeout for text generation, which often takes more than 15 s. */
+const GENERATE_TIMEOUT_MS = 60_000;
+const MAX_CREDENTIAL_LENGTH = 4096;
+const MASK = '••••';
+
+/**
+ * Service base URLs. Tests patch this object to point at a local imitation
+ * server; it is never read from user config. Webhook apps (slack, discord) keep
+ * the path of the user's webhook URL and take the origin from here.
+ */
+const APP_BASE_URLS = {
+  slack: 'https://hooks.slack.com',
+  discord: 'https://discord.com',
+  telegram: 'https://api.telegram.org',
+  airtable: 'https://api.airtable.com',
+  notion: 'https://api.notion.com',
+  github: 'https://api.github.com',
+  anthropic: 'https://api.anthropic.com',
+  resend: 'https://api.resend.com',
+};
+
+const connectionId = () => randomId('cn', 8);
+
+const opt = (value, label) => ({ value, label });
+const inBrowser = () => typeof window !== 'undefined' && typeof document !== 'undefined';
+
+// ---------------------------------------------------------------- helpers
+
+function text(v) {
+  if (v === undefined || v === null) return '';
+  if (typeof v === 'object') return JSON.stringify(v);
+  return String(v);
+}
+
+function required(input, key, label) {
+  const v = text(input[key]).trim();
+  if (!v) throw new StepError(`${label} is required`);
+  return v;
+}
+
+function kvObject(list, what) {
+  const out = {};
+  for (const item of Array.isArray(list) ? list : []) {
+    const key = text(item?.key).trim();
+    if (!key) continue;
+    if (FORBIDDEN_KEYS.has(key)) throw new StepError(`${what} name "${key}" is not allowed`);
+    out[key] = item.value === undefined || item.value === null ? '' : item.value;
+  }
+  return out;
+}
+
+/** Pull the most useful error text out of a service's error response. */
+function serviceErrorText(data) {
+  if (typeof data === 'string') return data.trim().slice(0, 500);
+  if (!isPlainObject(data)) return '';
+  const e = data.error;
+  if (isPlainObject(e)) return text(e.message || e.type || JSON.stringify(e));
+  if (typeof e === 'string' && !data.message) return e;
+  let msg = text(data.message || data.description || data.error || '');
+  // GitHub adds field-level details.
+  if (Array.isArray(data.errors) && data.errors.length) {
+    const details = data.errors
+      .map((x) => (isPlainObject(x) ? x.message || [x.resource, x.field, x.code].filter(Boolean).join(' ') : text(x)))
+      .filter(Boolean);
+    if (details.length) msg += ` (${details.join('; ')})`;
+  }
+  return msg || JSON.stringify(data).slice(0, 500);
+}
+
+/**
+ * One request to a service. Returns { status, ok, data } with `data` parsed as
+ * JSON when possible. Throws StepError on non-2xx (with the service's message),
+ * on timeouts and on network failures.
+ */
+async function callService(label, { method = 'GET', url, headers = {}, body, signal, timeoutMs = HTTP_TIMEOUT_MS, allowStatus = [] }) {
+  const h = new Headers(headers);
+  let payload;
+  if (body !== undefined) {
+    payload = JSON.stringify(body);
+    if (!h.has('content-type')) h.set('content-type', 'application/json');
+  }
+  const ac = new AbortController();
+  const timer = setTimeout(() => ac.abort(new StepError(`${label} did not answer within ${timeoutMs / 1000} s`)), timeoutMs);
+  const onAbort = () => ac.abort(new StepError('Run was cancelled'));
+  if (signal?.aborted) onAbort();
+  signal?.addEventListener('abort', onAbort, { once: true });
+  let res;
+  let raw;
+  try {
+    res = await fetch(url, { method, headers: h, body: payload, signal: ac.signal, redirect: 'follow' });
+    raw = await readLimited(res, MAX_HTTP_RESPONSE_BYTES);
+  } catch (err) {
+    if (ac.signal.aborted && ac.signal.reason instanceof Error) throw new StepError(ac.signal.reason.message);
+    if (err instanceof StepError) throw err;
+    const cause = err?.cause?.code || err?.cause?.message;
+    throw new StepError(`Could not reach ${label}: ${err.message}${cause ? ` (${cause})` : ''}`);
+  } finally {
+    clearTimeout(timer);
+    signal?.removeEventListener('abort', onAbort);
+  }
+  let data = raw;
+  if (raw !== '') {
+    try {
+      data = JSON.parse(raw);
+    } catch {
+      data = raw;
+    }
+  }
+  if (!res.ok && !allowStatus.includes(res.status)) {
+    const detail = serviceErrorText(data);
+    throw new StepError(`${label} error ${res.status}${detail ? `: ${detail}` : ''}`);
+  }
+  return { status: res.status, ok: res.ok, data };
+}
+
+/** Webhook apps: keep the path of the user's webhook URL, origin from APP_BASE_URLS. */
+function webhookTarget(app, webhookUrl) {
+  const u = new URL(webhookUrl);
+  return APP_BASE_URLS[app] + u.pathname + u.search;
+}
+
+function checkWebhookUrl(origins, pathPrefix, example) {
+  return (value) => {
+    let u;
+    try {
+      u = new URL(value);
+    } catch {
+      return `must be a URL like ${example}`;
+    }
+    if (!origins.includes(u.origin) || !u.pathname.startsWith(pathPrefix)) return `must look like ${example}`;
+    return null;
+  };
+}
+
+/** Accept a Notion database id or a link to the database; return the 32-hex id. */
+function notionId(raw) {
+  const s = text(raw).trim();
+  // The id is at the end of the last path segment (links look like
+  // https://www.notion.so/ws/My-DB-<32 hex>?v=…); the slug may contain hex letters too.
+  const segment = s.split(/[?#]/)[0].split('/').filter(Boolean).pop() || '';
+  const m = segment.replace(/-/g, '').match(/[0-9a-f]{32}$/i);
+  return m ? m[0].toLowerCase() : s;
+}
+
+function notionRichText(content) {
+  const s = text(content);
+  const parts = [];
+  for (let i = 0; i < s.length; i += 2000) parts.push({ type: 'text', text: { content: s.slice(i, i + 2000) } });
+  return parts.length ? parts : [{ type: 'text', text: { content: '' } }];
+}
+
+const bearer = (token) => ({ authorization: `Bearer ${token}` });
+const githubHeaders = (token) => ({
+  ...bearer(token),
+  accept: 'application/vnd.github+json',
+  'x-github-api-version': '2022-11-28',
+});
+const notionHeaders = (token) => ({ ...bearer(token), 'notion-version': '2022-06-28' });
+function anthropicHeaders(apiKey) {
+  const h = { 'x-api-key': apiKey, 'anthropic-version': '2023-06-01' };
+  if (inBrowser()) h['anthropic-dangerous-direct-browser-access'] = 'true';
+  return h;
+}
+
+// ---------------------------------------------------------------- catalog
+
+const APPS = [
+  {
+    app: 'slack',
+    label: 'Slack',
+    description: 'Post messages to a Slack channel with an Incoming Webhook.',
+    color: '#4A154B',
+    helpUrl: 'https://api.slack.com/messaging/webhooks',
+    canTest: false,
+    credentialFields: [
+      {
+        key: 'webhookUrl', label: 'Incoming Webhook URL', kind: 'secret',
+        placeholder: 'https://hooks.slack.com/services/T000/B000/XXXX',
+        help: 'Create an app with Incoming Webhooks turned on, then add a webhook to a channel and copy its URL.',
+        validate: checkWebhookUrl(['https://hooks.slack.com'], '/services/', 'https://hooks.slack.com/services/…'),
+      },
+    ],
+    actions: [
+      {
+        action: 'send_message', label: 'Send message', description: 'Post a message to the webhook\'s channel.',
+        browser: false,
+        fields: [
+          { key: 'text', label: 'Message', kind: 'textarea', default: '', required: true, placeholder: 'New signup: {{trigger.body.email}}', help: 'Slack mrkdwn formatting is supported.' },
+        ],
+        async run(input, creds, env) {
+          const msg = required(input, 'text', 'Message');
+          await callService('Slack', { method: 'POST', url: webhookTarget('slack', creds.webhookUrl), body: { text: msg }, signal: env.signal });
+          return { ok: true };
+        },
+      },
+    ],
+  },
+  {
+    app: 'discord',
+    label: 'Discord',
+    description: 'Post messages to a Discord channel with a webhook.',
+    color: '#5865F2',
+    helpUrl: 'https://support.discord.com/hc/en-us/articles/228383668-Intro-to-Webhooks',
+    canTest: true,
+    credentialFields: [
+      {
+        key: 'webhookUrl', label: 'Webhook URL', kind: 'secret',
+        placeholder: 'https://discord.com/api/webhooks/123/abc',
+        help: 'Channel settings → Integrations → Webhooks → New Webhook → Copy Webhook URL.',
+        validate: checkWebhookUrl(
+          ['https://discord.com', 'https://discordapp.com', 'https://canary.discord.com', 'https://ptb.discord.com'],
+          '/api/webhooks/', 'https://discord.com/api/webhooks/…',
+        ),
+      },
+    ],
+    async test(creds, env) {
+      const { data } = await callService('Discord', { url: webhookTarget('discord', creds.webhookUrl), signal: env.signal });
+      return data?.name ? `Connected to webhook "${data.name}"` : 'Connected';
+    },
+    actions: [
+      {
+        action: 'send_message', label: 'Send message', description: 'Post a message to the webhook\'s channel.',
+        browser: true,
+        fields: [
+          { key: 'content', label: 'Message', kind: 'textarea', default: '', required: true, placeholder: 'New order {{trigger.body.id}}', help: 'Up to 2000 characters.' },
+          { key: 'username', label: 'Sender name (optional)', kind: 'text', default: '', placeholder: 'Relayflow', help: 'Overrides the webhook\'s default name.' },
+        ],
+        async run(input, creds, env) {
+          const body = { content: required(input, 'content', 'Message') };
+          const username = text(input.username).trim();
+          if (username) body.username = username;
+          await callService('Discord', { method: 'POST', url: webhookTarget('discord', creds.webhookUrl), body, signal: env.signal });
+          return { ok: true };
+        },
+      },
+    ],
+  },
+  {
+    app: 'telegram',
+    label: 'Telegram',
+    description: 'Send messages with a Telegram bot.',
+    color: '#229ED9',
+    helpUrl: 'https://core.telegram.org/bots/tutorial#obtain-your-bot-token',
+    canTest: true,
+    credentialFields: [
+      {
+        key: 'botToken', label: 'Bot token', kind: 'secret',
+        placeholder: '123456789:AAE…',
+        help: 'Message @BotFather, send /newbot and copy the token it gives you.',
+        validate: (v) => (/^\d+:[\w-]+$/.test(v) ? null : 'must look like 123456789:ABC…'),
+      },
+    ],
+    async test(creds, env) {
+      const { data } = await callService('Telegram', { url: `${APP_BASE_URLS.telegram}/bot${creds.botToken}/getMe`, signal: env.signal });
+      if (data?.ok === false) throw new StepError(`Telegram error: ${data.description || 'request failed'}`);
+      return data?.result?.username ? `Connected as @${data.result.username}` : 'Connected';
+    },
+    actions: [
+      {
+        action: 'send_message', label: 'Send message', description: 'Send a text message to a chat, group or channel.',
+        browser: true,
+        fields: [
+          { key: 'chatId', label: 'Chat ID', kind: 'text', default: '', required: true, placeholder: '123456789 or @channelname', help: 'The bot must be a member of the chat. Message the bot first for private chats.' },
+          { key: 'text', label: 'Message', kind: 'textarea', default: '', required: true, placeholder: 'Hello {{trigger.body.name}}' },
+          { key: 'parseMode', label: 'Formatting', kind: 'select', options: [opt('none', 'Plain text'), opt('Markdown', 'Markdown'), opt('HTML', 'HTML')], default: 'none' },
+        ],
+        async run(input, creds, env) {
+          const body = { chat_id: required(input, 'chatId', 'Chat ID'), text: required(input, 'text', 'Message') };
+          if (input.parseMode === 'Markdown' || input.parseMode === 'HTML') body.parse_mode = input.parseMode;
+          const { data } = await callService('Telegram', {
+            method: 'POST', url: `${APP_BASE_URLS.telegram}/bot${creds.botToken}/sendMessage`, body, signal: env.signal,
+          });
+          if (data?.ok === false) throw new StepError(`Telegram error: ${data.description || 'request failed'}`);
+          return data?.result ?? data;
+        },
+      },
+    ],
+  },
+  {
+    app: 'airtable',
+    label: 'Airtable',
+    description: 'Create and find records in an Airtable base.',
+    color: '#18BFFF',
+    helpUrl: 'https://airtable.com/developers/web/guides/personal-access-tokens',
+    canTest: true,
+    credentialFields: [
+      {
+        key: 'token', label: 'Personal access token', kind: 'secret',
+        placeholder: 'pat…',
+        help: 'Create a token with the data.records:read and data.records:write scopes and access to your base.',
+      },
+    ],
+    async test(creds, env) {
+      const { data } = await callService('Airtable', { url: `${APP_BASE_URLS.airtable}/v0/meta/whoami`, headers: bearer(creds.token), signal: env.signal });
+      return data?.email ? `Connected as ${data.email}` : data?.id ? `Connected (${data.id})` : 'Connected';
+    },
+    actions: [
+      {
+        action: 'create_record', label: 'Create record', description: 'Add a row to a table.',
+        browser: true,
+        fields: [
+          { key: 'baseId', label: 'Base ID', kind: 'text', default: '', required: true, placeholder: 'appXXXXXXXXXXXXXX', help: 'The part of the base URL that starts with "app".' },
+          { key: 'table', label: 'Table', kind: 'text', default: '', required: true, placeholder: 'Leads', help: 'Table name or ID.' },
+          { key: 'fields', label: 'Fields', kind: 'keyvalue', default: [{ key: '', value: '' }], placeholder: 'Field name', valuePlaceholder: '{{trigger.body.email}}', help: 'Field names must match the table. Text is converted to the field type where possible.' },
+        ],
+        async run(input, creds, env) {
+          const baseId = required(input, 'baseId', 'Base ID');
+          const table = required(input, 'table', 'Table');
+          const { data } = await callService('Airtable', {
+            method: 'POST',
+            url: `${APP_BASE_URLS.airtable}/v0/${encodeURIComponent(baseId)}/${encodeURIComponent(table)}`,
+            headers: bearer(creds.token),
+            body: { fields: kvObject(input.fields, 'Field'), typecast: true },
+            signal: env.signal,
+          });
+          return data;
+        },
+      },
+      {
+        action: 'find_records', label: 'Find records', description: 'List records, optionally matching a formula.',
+        browser: true,
+        fields: [
+          { key: 'baseId', label: 'Base ID', kind: 'text', default: '', required: true, placeholder: 'appXXXXXXXXXXXXXX' },
+          { key: 'table', label: 'Table', kind: 'text', default: '', required: true, placeholder: 'Leads' },
+          { key: 'formula', label: 'Filter formula (optional)', kind: 'text', default: '', placeholder: "{Email} = '{{trigger.body.email}}'", help: 'An Airtable formula; records where it is true are returned.' },
+          { key: 'maxRecords', label: 'Max records', kind: 'number', min: 1, max: 100, step: 1, default: 10, placeholder: '10', help: 'Between 1 and 100.' },
+        ],
+        async run(input, creds, env) {
+          const baseId = required(input, 'baseId', 'Base ID');
+          const table = required(input, 'table', 'Table');
+          const params = new URLSearchParams();
+          const formula = text(input.formula).trim();
+          if (formula) params.set('filterByFormula', formula);
+          const max = Math.min(100, Math.max(1, Math.floor(Number(input.maxRecords) || 10)));
+          params.set('maxRecords', String(max));
+          const { data } = await callService('Airtable', {
+            url: `${APP_BASE_URLS.airtable}/v0/${encodeURIComponent(baseId)}/${encodeURIComponent(table)}?${params}`,
+            headers: bearer(creds.token),
+            signal: env.signal,
+          });
+          return { records: Array.isArray(data?.records) ? data.records : [] };
+        },
+      },
+    ],
+  },
+  {
+    app: 'notion',
+    label: 'Notion',
+    description: 'Add pages to a Notion database.',
+    color: '#191919',
+    helpUrl: 'https://developers.notion.com/docs/create-a-notion-integration',
+    canTest: true,
+    credentialFields: [
+      {
+        key: 'token', label: 'Internal integration secret', kind: 'secret',
+        placeholder: 'ntn_…',
+        help: 'Create an internal integration, copy its secret, then share the database with it (••• → Connections).',
+      },
+    ],
+    async test(creds, env) {
+      const { data } = await callService('Notion', { url: `${APP_BASE_URLS.notion}/v1/users/me`, headers: notionHeaders(creds.token), signal: env.signal });
+      return data?.name ? `Connected as ${data.name}` : 'Connected';
+    },
+    actions: [
+      {
+        action: 'create_page', label: 'Create database page', description: 'Add a page (row) to a database.',
+        browser: false,
+        fields: [
+          { key: 'databaseId', label: 'Database ID or link', kind: 'text', default: '', required: true, placeholder: 'https://www.notion.so/…?v=…', help: 'Paste the database link or its 32-character ID.' },
+          { key: 'title', label: 'Title', kind: 'text', default: '', required: true, placeholder: '{{trigger.body.name}}' },
+          { key: 'titleProperty', label: 'Title property', kind: 'text', default: 'Name', placeholder: 'Name', help: 'Name of the database\'s title column.' },
+          { key: 'properties', label: 'Other properties (text)', kind: 'keyvalue', default: [], placeholder: 'Property name', valuePlaceholder: 'Value', help: 'Each value is written as text; the property must be a Text property.' },
+          { key: 'content', label: 'Page content', kind: 'textarea', default: '', placeholder: 'Details: {{trigger.body.message}}', help: 'Added as a paragraph inside the page.' },
+        ],
+        async run(input, creds, env) {
+          const databaseId = notionId(required(input, 'databaseId', 'Database ID'));
+          const title = required(input, 'title', 'Title');
+          const titleProperty = text(input.titleProperty).trim() || 'Name';
+          const properties = {};
+          for (const [k, v] of Object.entries(kvObject(input.properties, 'Property'))) {
+            properties[k] = { rich_text: notionRichText(v) };
+          }
+          properties[titleProperty] = { title: notionRichText(title) };
+          const body = { parent: { database_id: databaseId }, properties };
+          const content = text(input.content);
+          if (content.trim()) {
+            body.children = [{ object: 'block', type: 'paragraph', paragraph: { rich_text: notionRichText(content) } }];
+          }
+          const { data } = await callService('Notion', {
+            method: 'POST', url: `${APP_BASE_URLS.notion}/v1/pages`, headers: notionHeaders(creds.token), body, signal: env.signal,
+          });
+          return data;
+        },
+      },
+    ],
+  },
+  {
+    app: 'github',
+    label: 'GitHub',
+    description: 'Open issues in a GitHub repository.',
+    color: '#24292F',
+    helpUrl: 'https://docs.github.com/en/authentication/keeping-your-account-and-data-secure/managing-your-personal-access-tokens',
+    canTest: true,
+    credentialFields: [
+      {
+        key: 'token', label: 'Personal access token', kind: 'secret',
+        placeholder: 'github_pat_…',
+        help: 'A fine-grained token with "Issues: Read and write" on the repositories you use.',
+      },
+    ],
+    async test(creds, env) {
+      const { data } = await callService('GitHub', { url: `${APP_BASE_URLS.github}/user`, headers: githubHeaders(creds.token), signal: env.signal });
+      return data?.login ? `Connected as @${data.login}` : 'Connected';
+    },
+    actions: [
+      {
+        action: 'create_issue', label: 'Create issue', description: 'Open a new issue.',
+        browser: true,
+        fields: [
+          { key: 'owner', label: 'Owner', kind: 'text', default: '', required: true, placeholder: 'octocat', help: 'User or organization that owns the repository.' },
+          { key: 'repo', label: 'Repository', kind: 'text', default: '', required: true, placeholder: 'hello-world' },
+          { key: 'title', label: 'Title', kind: 'text', default: '', required: true, placeholder: 'Bug report from {{trigger.body.email}}' },
+          { key: 'body', label: 'Description', kind: 'textarea', default: '', placeholder: '{{trigger.body.message}}', help: 'Markdown is supported.' },
+          { key: 'labels', label: 'Labels', kind: 'text', default: '', placeholder: 'bug, from-form', help: 'Comma-separated. Labels that do not exist are created only if you have push access.' },
+        ],
+        async run(input, creds, env) {
+          const owner = required(input, 'owner', 'Owner');
+          const repo = required(input, 'repo', 'Repository');
+          const body = { title: required(input, 'title', 'Title') };
+          const desc = text(input.body);
+          if (desc) body.body = desc;
+          const labels = (Array.isArray(input.labels) ? input.labels.map(text) : text(input.labels).split(','))
+            .map((l) => l.trim()).filter(Boolean);
+          if (labels.length) body.labels = labels;
+          const { data } = await callService('GitHub', {
+            method: 'POST',
+            url: `${APP_BASE_URLS.github}/repos/${encodeURIComponent(owner)}/${encodeURIComponent(repo)}/issues`,
+            headers: githubHeaders(creds.token),
+            body,
+            signal: env.signal,
+          });
+          return data;
+        },
+      },
+    ],
+  },
+  {
+    app: 'anthropic',
+    label: 'Anthropic',
+    description: 'Generate text with Claude.',
+    color: '#D97757',
+    helpUrl: 'https://docs.claude.com/en/api/overview',
+    canTest: true,
+    credentialFields: [
+      {
+        key: 'apiKey', label: 'API key', kind: 'secret',
+        placeholder: 'sk-ant-…',
+        help: 'Create a key in the Claude Console under Settings → API keys.',
+      },
+    ],
+    async test(creds, env) {
+      const { data } = await callService('Anthropic', { url: `${APP_BASE_URLS.anthropic}/v1/models`, headers: anthropicHeaders(creds.apiKey), signal: env.signal });
+      const n = Array.isArray(data?.data) ? data.data.length : 0;
+      return n ? `Connected (${n} models available)` : 'Connected';
+    },
+    actions: [
+      {
+        action: 'generate_text', label: 'Generate text', description: 'Send a prompt to Claude and use the reply.',
+        browser: true,
+        fields: [
+          {
+            key: 'model', label: 'Model', kind: 'select', default: 'claude-opus-5-5',
+            options: [opt('claude-sonnet-5-5', 'Claude Sonnet 5.5'), opt('claude-opus-5-5', 'Claude Opus 5.5'), opt('claude-haiku-5-5', 'Claude Haiku 5.5')],
+          },
+          { key: 'prompt', label: 'Prompt', kind: 'textarea', default: '', required: true, placeholder: 'Summarize this message in one sentence: {{trigger.body.message}}' },
+          { key: 'system', label: 'System prompt (optional)', kind: 'textarea', default: '', placeholder: 'You are a concise assistant.' },
+          { key: 'maxTokens', label: 'Max tokens', kind: 'number', min: 1, max: 64000, step: 1, default: 1024, placeholder: '1024', help: 'Upper limit on the length of the reply.' },
+        ],
+        async run(input, creds, env) {
+          const body = {
+            model: text(input.model) || 'claude-opus-5-5',
+            max_tokens: Math.max(1, Math.floor(Number(input.maxTokens) || 1024)),
+            messages: [{ role: 'user', content: required(input, 'prompt', 'Prompt') }],
+          };
+          const system = text(input.system);
+          if (system.trim()) body.system = system;
+          const { data } = await callService('Anthropic', {
+            method: 'POST', url: `${APP_BASE_URLS.anthropic}/v1/messages`, headers: anthropicHeaders(creds.apiKey), body,
+            signal: env.signal, timeoutMs: GENERATE_TIMEOUT_MS,
+          });
+          const blocks = Array.isArray(data?.content) ? data.content : [];
+          return {
+            text: blocks.filter((b) => b?.type === 'text').map((b) => b.text).join(''),
+            stopReason: data?.stop_reason ?? null,
+            usage: data?.usage ?? null,
+          };
+        },
+      },
+    ],
+  },
+  {
+    app: 'resend',
+    label: 'Resend',
+    description: 'Send emails with Resend.',
+    color: '#000000',
+    helpUrl: 'https://resend.com/docs/dashboard/api-keys/introduction',
+    canTest: true,
+    credentialFields: [
+      {
+        key: 'apiKey', label: 'API key', kind: 'secret',
+        placeholder: 're_…',
+        help: 'Create an API key in the Resend dashboard under API Keys.',
+      },
+      {
+        key: 'from', label: 'Sender address', kind: 'text',
+        placeholder: 'Acme <hello@acme.com>',
+        help: 'Must use a domain you verified in Resend.',
+        validate: (v) => (v.includes('@') ? null : 'must be an email address'),
+      },
+    ],
+    async test(creds, env) {
+      const res = await callService('Resend', {
+        url: `${APP_BASE_URLS.resend}/domains`, headers: bearer(creds.apiKey), signal: env.signal, allowStatus: [401],
+      });
+      if (res.status === 401) {
+        // Keys with "sending access" only cannot list domains, but are valid.
+        if (res.data?.name === 'restricted_api_key') return 'Connected (key can only send emails)';
+        throw new StepError(`Resend error 401: ${serviceErrorText(res.data) || 'Unauthorized'}`);
+      }
+      const n = Array.isArray(res.data?.data) ? res.data.data.length : 0;
+      return `Connected (${n} domain${n === 1 ? '' : 's'})`;
+    },
+    actions: [
+      {
+        action: 'send_email', label: 'Send email', description: 'Send an email from your sender address.',
+        browser: false,
+        fields: [
+          { key: 'to', label: 'To', kind: 'text', default: '', required: true, placeholder: '{{trigger.body.email}}', help: 'One address, or several separated by commas (max 50).' },
+          { key: 'subject', label: 'Subject', kind: 'text', default: '', required: true, placeholder: 'Thanks for signing up' },
+          { key: 'text', label: 'Text body', kind: 'textarea', default: '', required: true, placeholder: 'Hi {{trigger.body.name}}, …' },
+          { key: 'html', label: 'HTML body (optional)', kind: 'textarea', default: '', placeholder: '<p>Hi {{trigger.body.name}}</p>', help: 'When set, email clients that show HTML use this instead of the text body.' },
+        ],
+        async run(input, creds, env) {
+          const to = (Array.isArray(input.to) ? input.to.map(text) : required(input, 'to', 'To').split(','))
+            .map((s) => s.trim()).filter(Boolean);
+          if (!to.length) throw new StepError('To is required');
+          const body = {
+            from: creds.from,
+            to,
+            subject: required(input, 'subject', 'Subject'),
+            text: required(input, 'text', 'Text body'),
+          };
+          const html = text(input.html);
+          if (html.trim()) body.html = html;
+          const { data } = await callService('Resend', {
+            method: 'POST', url: `${APP_BASE_URLS.resend}/emails`, headers: bearer(creds.apiKey), body, signal: env.signal,
+          });
+          return { id: data?.id ?? null };
+        },
+      },
+    ],
+  },
+];
+
+const APP_NAMES = APPS.map((a) => a.app);
+const appDef = (app) => APPS.find((a) => a.app === app) || null;
+const actionDef = (app, action) => appDef(app)?.actions.find((x) => x.action === action) || null;
+
+/** JSON-safe catalog for /api/meta. */
+function getAppsMeta() {
+  return APPS.map((a) => ({
+    app: a.app,
+    label: a.label,
+    description: a.description,
+    color: a.color,
+    credentialFields: a.credentialFields.map((f) => ({
+      key: f.key, label: f.label, kind: f.kind, placeholder: f.placeholder, help: f.help,
+    })),
+    helpUrl: a.helpUrl,
+    canTest: a.canTest,
+    actions: a.actions.map((x) => ({
+      action: x.action, label: x.label, description: x.description, browser: x.browser, fields: x.fields,
+    })),
+  }));
+}
+
+// ---------------------------------------------------------------- step config
+
+/** Normalize an app step's config: { app, action, connectionId, ...action fields }. */
+function normalizeAppConfig(raw, where, connections = []) {
+  if (raw !== undefined && raw !== null && !isPlainObject(raw)) throw new HttpError(400, `${where} must be an object`);
+  const src = raw || {};
+  const def = appDef(src.app);
+  if (!def) throw new HttpError(400, `${where}.app must be one of: ${APP_NAMES.join(', ')}`);
+  const act = actionDef(src.app, src.action);
+  if (!act) {
+    throw new HttpError(400, `${where}.action must be one of: ${def.actions.map((a) => a.action).join(', ')}`);
+  }
+  let cid = src.connectionId;
+  if (cid === undefined || cid === null) cid = '';
+  if (typeof cid !== 'string') throw new HttpError(400, `${where}.connectionId must be a string`);
+  if (cid !== '' && !connections.some((c) => c.id === cid && c.app === def.app)) {
+    throw new HttpError(400, `${where}.connectionId does not match a ${def.label} connection`);
+  }
+  return { app: def.app, action: act.action, connectionId: cid, ...normalizeConfig(act, src, where) };
+}
+
+/** Default step name for an app step. */
+function appStepLabel(app, action) {
+  const a = appDef(app);
+  const x = actionDef(app, action);
+  return a && x ? `${a.label}: ${x.label}` : 'App';
+}
+
+// ---------------------------------------------------------------- secrets
+
+function secretValues(def, creds) {
+  const out = new Set();
+  for (const f of def.credentialFields) {
+    if (f.kind !== 'secret') continue;
+    const v = typeof creds?.[f.key] === 'string' ? creds[f.key] : '';
+    if (v.length < 4) continue;
+    out.add(v);
+    out.add(encodeURIComponent(v));
+    try {
+      const u = new URL(v); // webhook URLs: their path is the secret part
+      if (u.pathname.length >= 8) out.add(u.pathname);
+    } catch { /* not a URL */ }
+  }
+  // Longest first so a whole value is replaced before any part of it.
+  return [...out].sort((a, b) => b.length - a.length);
+}
+
+function scrubText(str, secrets) {
+  let s = String(str ?? '');
+  for (const secret of secrets) s = s.split(secret).join(MASK);
+  return s;
+}
+
+function scrubDeep(value, secrets) {
+  if (!secrets.length) return value;
+  if (typeof value === 'string') return scrubText(value, secrets);
+  if (Array.isArray(value)) return value.map((v) => scrubDeep(v, secrets));
+  if (isPlainObject(value)) {
+    const out = {};
+    for (const [k, v] of Object.entries(value)) out[k] = scrubDeep(v, secrets);
+    return out;
+  }
+  return value;
+}
+
+function maskValue(v) {
+  const s = typeof v === 'string' ? v : '';
+  return s.length >= 12 ? MASK + s.slice(-4) : MASK;
+}
+
+/** Connection as returned by the API: credentials replaced by masked values. */
+function maskConnection(c) {
+  const credentials = {};
+  const fields = appDef(c.app)?.credentialFields || [];
+  for (const [k, v] of Object.entries(c.credentials || {})) {
+    const f = fields.find((x) => x.key === k);
+    // Only fields marked as plain text (e.g. a sender address) are shown as typed.
+    credentials[k] = f && f.kind === 'text' && typeof v === 'string' ? v : maskValue(v);
+  }
+  return {
+    id: c.id,
+    app: c.app,
+    name: c.name,
+    credentials,
+    createdAt: c.createdAt,
+    updatedAt: c.updatedAt,
+    lastTest: c.lastTest ?? null,
+  };
+}
+
+// ---------------------------------------------------------------- connections
+
+function cleanName(raw, fallback) {
+  if (raw === undefined || raw === null) return fallback;
+  if (typeof raw !== 'string') throw new HttpError(400, 'name must be a string');
+  return raw.trim().slice(0, 200) || fallback;
+}
+
+/**
+ * Validate credential input. With `existing`, keys left out or sent as "" keep
+ * their stored value; otherwise every field is required.
+ */
+function cleanCredentials(def, raw, existing) {
+  if (raw === undefined || raw === null) {
+    if (existing) return { values: { ...existing }, changed: false };
+    raw = {};
+  }
+  if (!isPlainObject(raw)) throw new HttpError(400, 'credentials must be an object');
+  const values = {};
+  let changed = false;
+  for (const f of def.credentialFields) {
+    let v = raw[f.key];
+    if (v !== undefined && v !== null && typeof v !== 'string') throw new HttpError(400, `${f.label} must be text`);
+    v = typeof v === 'string' ? v.trim() : '';
+    if (v === '') {
+      if (existing && typeof existing[f.key] === 'string' && existing[f.key] !== '') {
+        values[f.key] = existing[f.key];
+        continue;
+      }
+      throw new HttpError(400, `${f.label} is required`);
+    }
+    if (v.length > MAX_CREDENTIAL_LENGTH) throw new HttpError(400, `${f.label} is too long`);
+    const problem = f.validate ? f.validate(v) : null;
+    if (problem) throw new HttpError(400, `${f.label} ${problem}`);
+    if (!existing || existing[f.key] !== v) changed = true;
+    values[f.key] = v;
+  }
+  return { values, changed };
+}
+
+function newConnection(body) {
+  if (!isPlainObject(body)) throw new HttpError(400, 'Request body must be a JSON object');
+  const def = appDef(body.app);
+  if (!def) throw new HttpError(400, `app must be one of: ${APP_NAMES.join(', ')}`);
+  const { values } = cleanCredentials(def, body.credentials, null);
+  const t = nowIso();
+  return {
+    id: connectionId(),
+    app: def.app,
+    name: cleanName(body.name, def.label),
+    credentials: values,
+    createdAt: t,
+    updatedAt: t,
+    lastTest: null,
+  };
+}
+
+/** Apply a PUT body. Validates first, then mutates. */
+function updateConnection(conn, body) {
+  if (!isPlainObject(body)) throw new HttpError(400, 'Request body must be a JSON object');
+  const def = appDef(conn.app);
+  if (!def) throw new HttpError(400, 'This connection\'s app is no longer available');
+  const name = cleanName(body.name, conn.name);
+  const { values, changed } = cleanCredentials(def, body.credentials, conn.credentials || {});
+  conn.name = name;
+  conn.credentials = values;
+  if (changed) conn.lastTest = null; // the old result no longer applies
+  conn.updatedAt = nowIso();
+  return conn;
+}
+
+/** Names of workflows with a step that uses this connection. */
+function workflowsUsingConnection(workflows, id) {
+  return workflows
+    .filter((wf) => (wf.steps || []).some((s) => s.type === 'app' && s.config?.connectionId === id))
+    .map((wf) => wf.name);
+}
+
+/** Test a connection; stores and returns { ok, message }. */
+async function testConnection(conn, { signal } = {}) {
+  const def = appDef(conn.app);
+  if (!def) throw new HttpError(400, 'This connection\'s app is no longer available');
+  if (!def.canTest || !def.test) {
+    throw new HttpError(400, `${def.label} connections cannot be tested without sending a message. Use "Test this step" instead.`);
+  }
+  const secrets = secretValues(def, conn.credentials);
+  let result;
+  try {
+    result = { ok: true, message: scrubText(await def.test(conn.credentials || {}, { signal }), secrets) };
+  } catch (err) {
+    result = { ok: false, message: scrubText(err?.message || String(err), secrets) };
+  }
+  conn.lastTest = { ...result, at: nowIso() };
+  return result;
+}
+
+// ---------------------------------------------------------------- running
+
+/**
+ * Run an app step. `input` is the rendered step config ({ app, action,
+ * connectionId, ...fields }); credentials come from the store and stay inside
+ * this function. Errors and outputs are scrubbed of credential values.
+ */
+async function runAppStep(input, { store, signal } = {}) {
+  const def = appDef(input?.app);
+  if (!def) throw new StepError(`Unknown app "${text(input?.app)}"`);
+  const act = actionDef(def.app, input.action);
+  if (!act) throw new StepError(`Unknown ${def.label} action "${text(input.action)}"`);
+  const cid = text(input.connectionId).trim();
+  if (!cid) throw new StepError('Choose a connection');
+  const conn = store?.getConnection ? store.getConnection(cid) : null;
+  if (!conn || conn.app !== def.app) throw new StepError(`The ${def.label} connection was not found. Choose another connection.`);
+  const creds = { ...(conn.credentials || {}) };
+  const secrets = secretValues(def, creds);
+  try {
+    const output = await act.run(input, creds, { signal });
+    return scrubDeep(output, secrets);
+  } catch (err) {
+    throw new StepError(scrubText(err?.message || String(err), secrets));
+  }
+}
+
+return { GENERATE_TIMEOUT_MS, APP_BASE_URLS, connectionId, APP_NAMES, appDef, actionDef, getAppsMeta, normalizeAppConfig, appStepLabel, scrubText, maskConnection, newConnection, updateConnection, workflowsUsingConnection, testConnection, runAppStep };
 })();
 
 __m["engine"] = (function () {
@@ -1311,6 +2207,7 @@ __m["engine"] = (function () {
 
 const { render } = __m["template"];
 const { runStep } = __m["steps"];
+const { runAppStep } = __m["apps"];
 const { runId, nowIso, clone } = __m["util"];
 
 /** Abort controller shared by all in-flight runs; aborted on shutdown. */
@@ -1393,7 +2290,11 @@ async function execute(store, run, steps) {
       ctx.now = nowIso();
       const input = render(step.config || {}, ctx);
       rec.input = input;
-      const output = await runStep(step.type, input, { store, signal: shutdown.signal });
+      // App steps look up their credentials from the store themselves; the
+      // credentials never enter `ctx`, `input` or the run record.
+      const output = step.type === 'app'
+        ? await runAppStep(input, { store, signal: shutdown.signal })
+        : await runStep(step.type, input, { store, signal: shutdown.signal });
       rec.output = output;
       ctx.steps[String(i + 1)] = output;
       if (step.type === 'filter' && output && output.passed === false) {
@@ -1426,6 +2327,7 @@ __m["workflows"] = (function () {
 const { TRIGGER_TYPES, STEP_TYPES, triggerDef, stepDef, normalizeConfig, defaultConfig } = __m["steps"];
 const { workflowId, stepId, webhookToken, nowIso, isPlainObject, HttpError } = __m["util"];
 const { startRun } = __m["engine"];
+const { normalizeAppConfig, appStepLabel } = __m["apps"];
 
 const MAX_STEPS = 100;
 const STEP_ID_RE = /^st_[a-z0-9]{1,32}$/;
@@ -1460,15 +2362,17 @@ function validateTrigger(raw) {
   return { type: raw.type, config: normalizeConfig(triggerDef(raw.type), raw.config, 'trigger.config') };
 }
 
-function validateSteps(raw) {
+const ALL_STEP_TYPES = [...STEP_TYPES, 'app'];
+
+function validateSteps(raw, connections) {
   if (!Array.isArray(raw)) throw new HttpError(400, 'steps must be a list');
   if (raw.length > MAX_STEPS) throw new HttpError(400, `a workflow can have at most ${MAX_STEPS} steps`);
   const seen = new Set();
   return raw.map((s, i) => {
     const where = `steps[${i}]`;
     if (!isPlainObject(s)) throw new HttpError(400, `${where} must be an object`);
-    if (!STEP_TYPES.includes(s.type)) {
-      throw new HttpError(400, `${where}.type must be one of: ${STEP_TYPES.join(', ')}`);
+    if (!ALL_STEP_TYPES.includes(s.type)) {
+      throw new HttpError(400, `${where}.type must be one of: ${ALL_STEP_TYPES.join(', ')}`);
     }
     let id = typeof s.id === 'string' && STEP_ID_RE.test(s.id) ? s.id : null;
     if (!id || seen.has(id)) {
@@ -1479,6 +2383,15 @@ function validateSteps(raw) {
     let name = s.name;
     if (name === undefined || name === null) name = '';
     if (typeof name !== 'string') throw new HttpError(400, `${where}.name must be a string`);
+    if (s.type === 'app') {
+      const config = normalizeAppConfig(s.config, `${where}.config`, connections);
+      return {
+        id,
+        type: 'app',
+        name: name.trim().slice(0, 200) || appStepLabel(config.app, config.action),
+        config,
+      };
+    }
     const def = stepDef(s.type);
     return {
       id,
@@ -1492,8 +2405,9 @@ function validateSteps(raw) {
 /**
  * Apply a PUT body to a workflow. Validates everything first, then mutates.
  * Missing top-level fields keep their current value; unknown fields are ignored.
+ * `store` (optional) supplies the connections that app steps may refer to.
  */
-function applyUpdate(wf, body) {
+function applyUpdate(wf, body, store) {
   if (!isPlainObject(body)) throw new HttpError(400, 'Request body must be a JSON object');
   const next = {};
   if (body.name !== undefined) next.name = validateName(body.name, wf.name);
@@ -1502,7 +2416,10 @@ function applyUpdate(wf, body) {
     next.enabled = body.enabled;
   }
   if (body.trigger !== undefined) next.trigger = validateTrigger(body.trigger);
-  if (body.steps !== undefined) next.steps = validateSteps(body.steps);
+  if (body.steps !== undefined) {
+    const connections = store && typeof store.listConnections === 'function' ? store.listConnections() : [];
+    next.steps = validateSteps(body.steps, connections);
+  }
   Object.assign(wf, next);
   wf.updatedAt = nowIso();
   return wf;
@@ -1582,7 +2499,7 @@ const MAX_RUNS_PER_WORKFLOW = 50;
 const KEY = 'relayflow:db:v1';
 
 function emptyDb() {
-  return { version: 1, workflows: [], runs: [], storage: {}, schedule: {} };
+  return { version: 1, workflows: [], runs: [], storage: {}, schedule: {}, connections: [] };
 }
 
 class Store {
@@ -1605,6 +2522,7 @@ class Store {
       if (Array.isArray(parsed.runs)) db.runs = parsed.runs.filter(isPlainObject);
       if (isPlainObject(parsed.storage)) db.storage = parsed.storage;
       if (isPlainObject(parsed.schedule)) db.schedule = parsed.schedule;
+      if (Array.isArray(parsed.connections)) db.connections = parsed.connections.filter(isPlainObject);
     }
     for (const run of db.runs) {
       if (run.status === 'running') {
@@ -1693,6 +2611,22 @@ class Store {
     return this.listRuns({ workflowId, limit: 1 })[0] || null;
   }
 
+  listConnections() {
+    return this.data.connections;
+  }
+  getConnection(id) {
+    return this.data.connections.find((c) => c.id === id) || null;
+  }
+  addConnection(conn) {
+    this.data.connections.push(conn);
+    return conn;
+  }
+  deleteConnection(id) {
+    const before = this.data.connections.length;
+    this.data.connections = this.data.connections.filter((c) => c.id !== id);
+    return this.data.connections.length !== before;
+  }
+
   storageGet(key) {
     return Object.prototype.hasOwnProperty.call(this.data.storage, key) ? this.data.storage[key] : null;
   }
@@ -1713,6 +2647,7 @@ const { getMeta } = __m["steps"];
 const { newWorkflow, validateName, applyUpdate, resolveTestPayload, scheduleTick } = __m["workflows"];
 const { runWorkflow } = __m["engine"];
 const { Store } = __m["store"];
+const { getAppsMeta, newConnection, updateConnection, maskConnection, testConnection, workflowsUsingConnection } = __m["apps"];
 const { isPlainObject, HttpError } = __m["util"];
 
 const store = new Store();
@@ -1721,6 +2656,7 @@ const ready = store.load();
 function browserMeta() {
   const meta = getMeta();
   meta.triggers = meta.triggers.filter((t) => t.type !== 'webhook');
+  meta.apps = getAppsMeta();
   return meta;
 }
 
@@ -1754,7 +2690,7 @@ async function handle(method, url, body) {
         if (isPlainObject(body) && isPlainObject(body.trigger) && body.trigger.type === 'webhook') {
           throw new HttpError(400, 'Webhook triggers need the server version of Relayflow');
         }
-        applyUpdate(wf, body);
+        applyUpdate(wf, body, store);
         await store.save();
         return [200, wf];
       }
@@ -1778,6 +2714,45 @@ async function handle(method, url, body) {
         triggerType: wf.trigger.type, payload, test: true, stopAfterStepId: step.id,
       });
       return [200, run];
+    }
+    throw new HttpError(404, 'Not found');
+  }
+
+  if (parts[1] === 'connections') {
+    if (parts.length === 2) {
+      if (method === 'GET') return [200, store.listConnections().map(maskConnection)];
+      if (method === 'POST') {
+        const conn = newConnection(body);
+        store.addConnection(conn);
+        await store.save();
+        return [201, maskConnection(conn)];
+      }
+      throw new HttpError(405, 'Method not allowed');
+    }
+    const conn = store.getConnection(parts[2]);
+    if (!conn) throw new HttpError(404, 'Connection not found');
+    if (parts.length === 3) {
+      if (method === 'GET') return [200, maskConnection(conn)];
+      if (method === 'PUT') {
+        updateConnection(conn, body);
+        await store.save();
+        return [200, maskConnection(conn)];
+      }
+      if (method === 'DELETE') {
+        const users = workflowsUsingConnection(store.listWorkflows(), conn.id);
+        if (users.length) {
+          throw new HttpError(400, `This connection is used by: ${users.join(', ')}. Remove it from those workflows first.`);
+        }
+        store.deleteConnection(conn.id);
+        await store.save();
+        return [200, { ok: true }];
+      }
+      throw new HttpError(405, 'Method not allowed');
+    }
+    if (parts.length === 4 && parts[3] === 'test' && method === 'POST') {
+      const result = await testConnection(conn);
+      await store.save();
+      return [200, result];
     }
     throw new HttpError(404, 'Not found');
   }
@@ -1891,6 +2866,7 @@ return {  };
     braces: [['path', { d: 'M8 4c-2 0-3 1-3 3v2c0 1.5-1 3-2 3 1 0 2 1.5 2 3v2c0 2 1 3 3 3M16 4c2 0 3 1 3 3v2c0 1.5 1 3 2 3-1 0-2 1.5-2 3v2c0 2-1 3-3 3' }]],
     copy: [['rect', { x: 8, y: 8, width: 12, height: 12, rx: 2 }], ['path', { d: 'M16 8V5a1 1 0 0 0-1-1H5a1 1 0 0 0-1 1v10a1 1 0 0 0 1 1h3' }]],
     refresh: [['path', { d: 'M20 11a8 8 0 1 0-2.3 5.7M20 4v7h-7' }]],
+    app: [['rect', { x: 4, y: 4, width: 7, height: 7, rx: 2 }], ['rect', { x: 13, y: 4, width: 7, height: 7, rx: 2 }], ['rect', { x: 4, y: 13, width: 7, height: 7, rx: 2 }], ['rect', { x: 13, y: 13, width: 7, height: 7, rx: 2 }]],
   };
   function icon(name, size) {
     const s = document.createElementNS(SVGNS, 'svg');
@@ -1954,6 +2930,11 @@ return {  };
     runsTimer: null,
     insertAt: null,       // index where the "add step" chooser will insert
     triggerChosen: new Set(),
+    view: 'workflows',    // 'workflows' | 'apps'
+    connections: [],      // masked connections from /api/connections
+    appsPage: { mode: 'list' }, // apps page: { mode: 'list' | 'grid' | 'form', app?, conn? }
+    connTesting: new Set(),
+    inlineConnect: null,  // stepId whose panel shows the inline connect form
   };
 
   // ---------- API ----------
@@ -2091,6 +3072,15 @@ return {  };
       }
       case 'delay': return 'Wait ' + (c.seconds || 0) + ' s';
       case 'storage': return c.key ? (c.action || 'get') + ' “' + short(c.key, 30) + '”' : 'Set a key';
+      case 'app': {
+        const am = appMeta(c.app);
+        const act = actionMeta(am, c.action);
+        const label = act ? act.label : (c.action ? humanize(String(c.action)) : 'App action');
+        if (act && actionBlocked(act)) return label + ' · ' + SERVER_ONLY;
+        if (!c.connectionId) return label + ' · Choose a connection';
+        const f = act && (act.fields || []).find((x) => x.kind !== 'select' && typeof c[x.key] === 'string' && c[x.key]);
+        return f ? label + ' · ' + short(c[f.key], 40) : label;
+      }
       default: {
         for (const k of Object.keys(c)) if (typeof c[k] === 'string' && c[k]) return short(c[k], 50);
         return '';
@@ -2299,6 +3289,8 @@ return {  };
       wf.trigger.config = wf.trigger.config || {};
       wf.steps = (wf.steps || []).map((s) => Object.assign({}, s, { config: s.config || {} }));
       state.cur = wf;
+      state.view = 'workflows';
+      state.inlineConnect = null;
       state.editVersion = state.savedVersion = 0;
       setSaveState('saved');
       state.testResults = {};
@@ -2374,13 +3366,16 @@ return {  };
   }
   function renderSidebar() {
     const ul = $('wf-list');
+    const nav = $('nav-apps');
+    nav.hidden = !hasApps();
+    if (state.view === 'apps') nav.setAttribute('aria-current', 'page'); else nav.removeAttribute('aria-current');
     clear(ul);
     if (!state.workflows.length) {
       ul.appendChild(h('li', { class: 'side-empty', text: 'No workflows yet.' }));
       return;
     }
     for (const w of state.workflows) {
-      const active = state.cur && state.cur.id === w.id;
+      const active = state.view !== 'apps' && state.cur && state.cur.id === w.id;
       const name = active ? state.cur.name : w.name;
       const enabled = active ? state.cur.enabled : w.enabled;
       const lastStatus = active && state.lastRunStatus ? state.lastRunStatus : (w.lastRun && w.lastRun.status);
@@ -2395,7 +3390,7 @@ return {  };
   // ---------- render: header ----------
   function renderHeader() {
     const wf = state.cur;
-    $('topbar').hidden = !wf;
+    $('topbar').hidden = !wf || state.view === 'apps';
     if (!wf) return;
     const name = $('wf-name');
     if (document.activeElement !== name) name.value = wf.name || '';
@@ -2410,7 +3405,8 @@ return {  };
   function renderAll() {
     renderSidebar();
     renderHeader();
-    if (state.tab === 'runs' && state.cur) renderRuns(); else renderCanvas();
+    if (state.view === 'apps') renderAppsPage();
+    else if (state.tab === 'runs' && state.cur) renderRuns(); else renderCanvas();
     renderPanel();
   }
   function renderEmpty() {
@@ -2435,6 +3431,7 @@ return {  };
   }
   function renderCanvas() {
     const content = $('content');
+    if (state.view === 'apps') return;
     if (state.tab === 'runs' && state.cur) return;
     if (!state.cur) { renderEmpty(); return; }
     clear(content);
@@ -2452,9 +3449,12 @@ return {  };
     wf.steps.forEach((st, i) => {
       chain.appendChild(addButton(i));
       const m = stepMeta(st.type);
+      const am = isAppStep(st) ? appMeta(st.config.app) : null;
+      const typeLabel = isAppStep(st) ? (am ? am.label : 'App') : (m ? m.label : st.type);
       chain.appendChild(card({
-        id: st.id, kind: st.type, badge: String(i + 1), title: st.name || (m ? m.label : st.type),
-        typeLabel: m ? m.label : st.type, summary: stepSummary(st), status: state.stepStatus[st.id], index: i,
+        id: st.id, kind: st.type, badge: String(i + 1), title: st.name || typeLabel,
+        typeLabel, summary: stepSummary(st), status: state.stepStatus[st.id], index: i,
+        iconEl: isAppStep(st) ? appTile(am || { app: st.config.app, label: st.config.app || '?' }, 'md') : null,
       }));
     });
     chain.appendChild(h('div', { class: 'connector connector-end' }));
@@ -2477,7 +3477,7 @@ return {  };
       onclick: () => select(o.id),
       onkeydown: (e) => { if ((e.key === 'Enter' || e.key === ' ') && e.target === e.currentTarget) { e.preventDefault(); select(o.id); } },
     },
-      h('div', { class: 'card-icon icon-' + o.kind }, icon(o.kind, 20)),
+      o.iconEl || h('div', { class: 'card-icon icon-' + o.kind }, icon(o.kind, 20)),
       h('div', { class: 'card-body' },
         h('div', { class: 'card-top' },
           h('span', { class: 'card-badge', text: o.isTrigger ? 'Trigger' : 'Step ' + o.badge }),
@@ -2498,30 +3498,76 @@ return {  };
   function openStepChooser(btn, index) {
     closePopover();
     const list = h('div', { class: 'pop-list chooser' });
-    for (const m of state.meta.steps) {
-      list.appendChild(h('button', { type: 'button', class: 'chooser-item', 'data-type': m.type, onclick: () => { closePopover(); addStep(index, m.type); } },
-        h('span', { class: 'card-icon icon-' + m.type }, icon(m.type, 18)),
-        h('span', { class: 'chooser-text' }, h('strong', { text: m.label }), h('span', { text: m.description || '' }))));
+    const head = h('div', { class: 'pop-head', text: 'Add a step' });
+    let appSel = null;
+    const focusFirst = () => { const f = list.querySelector('button:not(:disabled)'); if (f) f.focus(); };
+    function draw() {
+      clear(list);
+      if (hasApps() && appSel) {
+        const am = appSel;
+        list.appendChild(h('div', { class: 'chooser-app-head' },
+          h('button', { type: 'button', class: 'btn btn-small btn-ghost chooser-back', onclick: () => { appSel = null; draw(); focusFirst(); } }, '‹ All apps'),
+          appTile(am, 'sm'), h('strong', { text: am.label })));
+        const acts = am.actions || [];
+        if (!acts.length) list.appendChild(h('div', { class: 'pop-empty', text: 'No actions for this app yet.' }));
+        for (const act of acts) {
+          const blocked = actionBlocked(act);
+          list.appendChild(h('button', {
+            type: 'button', class: 'chooser-item' + (blocked ? ' is-blocked' : ''), 'data-action': act.action, disabled: blocked,
+            title: blocked ? SERVER_ONLY : null,
+            onclick: () => { if (blocked) return; closePopover(); addAppStep(index, am, act); },
+          }, appTile(am, 'sm'),
+          h('span', { class: 'chooser-text' }, h('strong', { text: act.label || act.action }),
+            h('span', { class: blocked ? 'chooser-note' : null, text: blocked ? SERVER_ONLY : (act.description || '') }))));
+        }
+        return;
+      }
+      if (hasApps()) {
+        list.appendChild(h('div', { class: 'pop-group', text: 'Apps' }));
+        const grid = h('div', { class: 'chooser-apps' });
+        for (const am of state.meta.apps) {
+          grid.appendChild(h('button', {
+            type: 'button', class: 'chooser-app', 'data-app': am.app, title: am.description || am.label,
+            onclick: () => { appSel = am; draw(); focusFirst(); },
+          }, appTile(am, 'md'), h('span', { class: 'chooser-app-label', text: am.label })));
+        }
+        list.appendChild(grid);
+        list.appendChild(h('div', { class: 'pop-group', text: 'Built-in tools' }));
+      }
+      for (const m of state.meta.steps) {
+        if (m.type === 'app') continue;
+        list.appendChild(h('button', { type: 'button', class: 'chooser-item', 'data-type': m.type, onclick: () => { closePopover(); addStep(index, m.type); } },
+          h('span', { class: 'card-icon icon-' + m.type }, icon(m.type, 18)),
+          h('span', { class: 'chooser-text' }, h('strong', { text: m.label }), h('span', { text: m.description || '' }))));
+      }
     }
-    popover = h('div', { class: 'popover', role: 'dialog', 'aria-label': 'Choose a step type', dataset: { for: 'chooser' + index } },
-      h('div', { class: 'pop-head', text: 'Add a step' }), list);
+    draw();
+    popover = h('div', { class: 'popover popover-chooser', role: 'dialog', 'aria-label': 'Choose a step type', dataset: { for: 'chooser' + index } }, head, list);
     document.body.appendChild(popover);
     const r = btn.getBoundingClientRect();
     const w = 320;
     popover.style.width = w + 'px';
     popover.style.left = Math.max(8, Math.min(window.innerWidth - w - 8, r.left + r.width / 2 - w / 2)) + 'px';
     const below = window.innerHeight - r.bottom;
-    if (below < 320 && r.top > below) popover.style.bottom = (window.innerHeight - r.top + 6) + 'px';
+    const above = below < 320 && r.top > below;
+    if (above) popover.style.bottom = (window.innerHeight - r.top + 6) + 'px';
     else popover.style.top = (r.bottom + 6) + 'px';
-    const first = list.querySelector('button');
-    if (first) first.focus();
+    popover.style.maxHeight = Math.max(200, Math.min(460, (above ? r.top : below) - 14)) + 'px';
+    focusFirst();
   }
   document.addEventListener('mousedown', (e) => {
     if (popover && !popover.contains(e.target) && !e.target.closest('.add-between,.add-final,.var-btn')) closePopover();
   });
   function addStep(index, type) {
     const m = stepMeta(type);
-    const st = { id: uid('st_'), type, name: m ? m.label : type, config: defaultConfig(m) };
+    insertStep(index, { id: uid('st_'), type, name: m ? m.label : type, config: defaultConfig(m) });
+  }
+  function addAppStep(index, am, act) {
+    const first = appConnections(am.app)[0];
+    const config = Object.assign(defaultConfig({ fields: act.fields || [] }), { app: am.app, action: act.action, connectionId: first ? first.id : '' });
+    insertStep(index, { id: uid('st_'), type: 'app', name: am.label + ': ' + (act.label || act.action), config });
+  }
+  function insertStep(index, st) {
     state.cur.steps.splice(index, 0, st);
     state.triggerChosen.add(state.cur.id);
     state.selected = st.id;
@@ -2557,7 +3603,7 @@ return {  };
     closePopover();
     clear(panel);
     const wf = state.cur;
-    const show = wf && state.tab === 'editor' && state.selected &&
+    const show = wf && state.view !== 'apps' && state.tab === 'editor' && state.selected &&
       (state.selected === 'trigger' || wf.steps.some((s) => s.id === state.selected));
     app.classList.toggle('panel-closed', !show);
     if (!show) { panel.hidden = true; return; }
@@ -2636,6 +3682,7 @@ return {  };
   }
 
   function renderStepPanel(panel, wf, st) {
+    if (isAppStep(st)) { renderAppStepPanel(panel, wf, st); return; }
     const idx = wf.steps.indexOf(st);
     const m = stepMeta(st.type);
     panel.appendChild(panelHead(st.type, 'Step ' + (idx + 1) + ' · ' + (m ? m.label : st.type), st.name || (m ? m.label : st.type)));
@@ -2646,8 +3693,10 @@ return {  };
     if (m && m.description) body.appendChild(h('p', { class: 'muted small', text: m.description }));
     if (!m) body.appendChild(h('p', { class: 'note note-warn', text: 'Unknown step type “' + st.type + '”.' }));
     else body.appendChild(fieldsForm(m.fields, st.config, { pickers: true }));
-
-    // test section
+    body.appendChild(testSection(st, idx));
+    panel.appendChild(body);
+  }
+  function testSection(st, idx) {
     const res = state.testResults[st.id];
     const testBtn = h('button', { type: 'button', class: 'btn btn-primary', id: 'test-step', disabled: state.testing === st.id, onclick: () => testStep(st) },
       state.testing === st.id ? 'Testing…' : 'Test this step');
@@ -2655,8 +3704,354 @@ return {  };
       h('div', { class: 'section-title' }, 'Test', h('span', { class: 'muted small', text: ' — runs the trigger sample through ' + (idx === 0 ? 'step 1' : 'steps 1–' + (idx + 1)) })),
       testBtn);
     if (res) section.appendChild(stepResultView(res.step, res.run, true));
-    body.appendChild(section);
+    return section;
+  }
+
+  // ---------- apps & connections ----------
+  const SERVER_ONLY = 'Needs the server version';
+  const isBrowserEdition = () => window.RELAYFLOW_EDITION === 'browser';
+  const hasApps = () => Array.isArray(state.meta.apps) && state.meta.apps.length > 0;
+  const appMeta = (app) => (state.meta.apps || []).find((a) => a.app === app) || null;
+  const actionMeta = (am, action) => (am && (am.actions || []).find((x) => x.action === action)) || null;
+  const appConnections = (app) => state.connections.filter((c) => c.app === app);
+  const actionBlocked = (act) => isBrowserEdition() && !!act && act.browser === false;
+  const isAppStep = (st) => st && st.type === 'app' && hasApps();
+  const enc = encodeURIComponent;
+
+  function appInitials(am) {
+    if (am && am.initials) return String(am.initials).slice(0, 2);
+    const label = String((am && (am.label || am.app)) || '?').trim();
+    const words = label.split(/[\s_.-]+/).filter(Boolean);
+    if (words.length >= 2) return (words[0][0] + words[1][0]).toUpperCase();
+    const caps = label.match(/[A-Z]/g);
+    if (caps && caps.length === 2 && label[0] === caps[0]) return caps.join('');
+    return label.charAt(0).toUpperCase() || '?';
+  }
+  function safeColor(c) { return typeof c === 'string' && /^#([0-9a-f]{3}|[0-9a-f]{6})$/i.test(c) ? c : null; }
+  function isLightColor(hex) {
+    let x = hex.slice(1);
+    if (x.length === 3) x = x.split('').map((ch) => ch + ch).join('');
+    const lin = [0, 2, 4].map((i) => parseInt(x.slice(i, i + 2), 16) / 255)
+      .map((v) => (v <= 0.03928 ? v / 12.92 : Math.pow((v + 0.055) / 1.055, 2.4)));
+    return 0.2126 * lin[0] + 0.7152 * lin[1] + 0.0722 * lin[2] > 0.36;
+  }
+  // Rounded square in the app's colour with its initials. Never a logo.
+  function appTile(am, size) {
+    const t = h('span', { class: 'app-tile app-tile-' + (size || 'md'), 'aria-hidden': 'true', 'data-app': am ? am.app : null, text: appInitials(am) });
+    const color = safeColor(am && am.color);
+    if (color) { t.style.background = color; t.style.color = isLightColor(color) ? '#17211e' : '#ffffff'; }
+    return t;
+  }
+  function maskedText(conn) {
+    const am = appMeta(conn.app);
+    const creds = conn.credentials && typeof conn.credentials === 'object' ? conn.credentials : {};
+    const fields = am && am.credentialFields.length ? am.credentialFields : Object.keys(creds).map((k) => ({ key: k, label: k }));
+    return fields.filter((f) => creds[f.key] != null && creds[f.key] !== '')
+      .map((f) => (f.label || f.key) + ' ' + String(creds[f.key])).join(' · ');
+  }
+  function connLabel(conn) {
+    const am = appMeta(conn.app);
+    return conn.name || (am ? am.label : conn.app) || 'Connection';
+  }
+  function upsertConnection(conn) {
+    const i = state.connections.findIndex((c) => c.id === conn.id);
+    if (i >= 0) state.connections[i] = conn; else state.connections.push(conn);
+  }
+  async function loadConnections() {
+    if (!hasApps()) return;
+    try { state.connections = (await api('GET', '/api/connections')) || []; } catch (e) { fail(e); }
+  }
+
+  // ----- Apps page -----
+  async function openApps(page) {
+    if (!hasApps()) return;
+    if (state.cur && state.saveState !== 'saved') await ensureSaved();
+    closePopover();
+    clearInterval(state.runsTimer);
+    state.runsTimer = null;
+    state.tab = 'editor';
+    state.view = 'apps';
+    state.appsPage = page || { mode: 'list' };
+    if (location.hash !== '#/apps') history.replaceState(null, '', '#/apps');
+    renderAll();
+    await loadConnections();
+    if (state.view === 'apps') renderAppsPage();
+  }
+  function setAppsPage(page) {
+    state.appsPage = page;
+    renderAppsPage();
+    $('content').scrollTop = 0;
+    const first = $('content').querySelector('.connect-form input, .app-opt');
+    if (first && page.mode !== 'list') first.focus();
+  }
+  function renderAppsPage() {
+    if (state.view !== 'apps') return;
+    const content = $('content');
+    clear(content);
+    content.className = 'content content-apps';
+    const pg = state.appsPage || { mode: 'list' };
+    const page = h('div', { class: 'apps-page', 'data-mode': pg.mode });
+    const am = pg.app ? appMeta(pg.app) : null;
+    if (pg.mode === 'form' && am) {
+      page.appendChild(h('div', { class: 'apps-head' },
+        h('button', { type: 'button', class: 'btn btn-small btn-ghost back-btn', onclick: () => setAppsPage(pg.conn ? { mode: 'list' } : { mode: 'grid' }) }, '‹ Back'),
+        h('div', { class: 'apps-titles' }, h('h1', { text: pg.conn ? 'Edit connection' : 'Connect ' + am.label }))));
+      page.appendChild(h('div', { class: 'apps-form-card' }, connectForm(am, pg.conn || null, {
+        onSaved: () => setAppsPage({ mode: 'list' }),
+        onCancel: () => setAppsPage(pg.conn ? { mode: 'list' } : { mode: 'grid' }),
+      })));
+    } else if (pg.mode === 'grid') {
+      page.appendChild(h('div', { class: 'apps-head' },
+        h('button', { type: 'button', class: 'btn btn-small btn-ghost back-btn', onclick: () => setAppsPage({ mode: 'list' }) }, '‹ Back'),
+        h('div', { class: 'apps-titles' }, h('h1', { text: 'Connect an app' }),
+          h('p', { class: 'muted', text: 'Pick a service. You will paste an API key or webhook URL from your own account.' }))));
+      const grid = h('div', { class: 'app-grid' });
+      for (const a of state.meta.apps) {
+        grid.appendChild(h('button', { type: 'button', class: 'app-opt', 'data-app': a.app, onclick: () => setAppsPage({ mode: 'form', app: a.app }) },
+          appTile(a, 'lg'),
+          h('span', { class: 'app-opt-text' }, h('strong', { text: a.label }), h('span', { text: a.description || '' }))));
+      }
+      page.appendChild(grid);
+    } else {
+      page.appendChild(h('div', { class: 'apps-head' },
+        h('div', { class: 'apps-titles' }, h('h1', { text: 'Apps' }),
+          h('p', { class: 'muted', text: 'Connect an account once, then use it in any workflow step.' })),
+        h('button', { type: 'button', class: 'btn btn-primary', id: 'connect-app', onclick: () => setAppsPage({ mode: 'grid' }) }, '+ Connect an app')));
+      if (!state.connections.length) {
+        page.appendChild(h('div', { class: 'apps-empty' },
+          h('p', { text: 'No apps connected yet.' }),
+          h('p', { class: 'muted', text: 'Connect an app to send messages, create records and more from your workflows.' })));
+      }
+      const order = state.meta.apps.map((a) => a.app);
+      for (const c of state.connections) if (!order.includes(c.app)) order.push(c.app);
+      for (const app of order) {
+        const conns = appConnections(app);
+        if (!conns.length) continue;
+        const a = appMeta(app) || { app, label: app, credentialFields: [] };
+        const group = h('section', { class: 'conn-group', 'data-app': app },
+          h('div', { class: 'conn-group-head' }, appTile(a, 'md'), h('strong', { text: a.label }),
+            appMeta(app) ? h('button', { type: 'button', class: 'btn btn-small btn-ghost', onclick: () => setAppsPage({ mode: 'form', app }) }, '+ Add another') : null));
+        for (const c of conns) group.appendChild(connectionRow(c, a));
+        page.appendChild(group);
+      }
+    }
+    content.appendChild(page);
+  }
+  function testMessage(r) {
+    return r.ok ? (r.message || 'Connected') : 'Test failed' + (r.message ? ': ' + r.message : '');
+  }
+  function lastTestView(c, am) {
+    const t = c.lastTest;
+    if (!t) return h('div', { class: 'conn-test muted' }, am && am.canTest === false ? 'This app has no connection test' : 'Not tested yet');
+    const at = t.at ? relTime(t.at) : '';
+    return h('div', { class: 'conn-test ' + (t.ok ? 'conn-test-ok' : 'conn-test-err') },
+      statusDot(t.ok ? 'success' : 'error', t.ok ? 'Test passed' : 'Test failed'),
+      h('span', { class: 'conn-test-msg', text: testMessage(t) }),
+      at ? h('span', { class: 'muted', title: new Date(t.at).toLocaleString(), text: '· ' + at }) : null);
+  }
+  function connectionRow(c, am) {
+    const testing = state.connTesting.has(c.id);
+    return h('div', { class: 'conn-row', 'data-conn': c.id },
+      h('div', { class: 'conn-main' },
+        h('div', { class: 'conn-name', text: connLabel(c) }),
+        h('div', { class: 'conn-cred', text: maskedText(c) || 'No credentials stored' }),
+        lastTestView(c, am)),
+      h('div', { class: 'conn-actions' },
+        am.canTest ? h('button', { type: 'button', class: 'btn btn-small', 'data-act': 'test', disabled: testing, onclick: () => testConnection(c) }, testing ? 'Testing…' : 'Test') : null,
+        appMeta(c.app) ? h('button', { type: 'button', class: 'btn btn-small', 'data-act': 'edit', onclick: () => setAppsPage({ mode: 'form', app: c.app, conn: c }) }, 'Edit') : null,
+        h('button', { type: 'button', class: 'btn btn-small btn-ghost btn-danger', 'data-act': 'delete', onclick: () => deleteConnection(c) }, 'Delete')));
+  }
+  async function runConnectionTest(conn) {
+    let r;
+    try { r = await api('POST', '/api/connections/' + enc(conn.id) + '/test', {}); } catch (e) { r = { ok: false, message: e.message }; }
+    r = { ok: !!(r && r.ok), message: r && r.message ? String(r.message) : '' };
+    conn.lastTest = { ok: r.ok, message: r.message, at: new Date().toISOString() };
+    return r;
+  }
+  async function testConnection(c) {
+    state.connTesting.add(c.id);
+    renderAppsPage();
+    const r = await runConnectionTest(c);
+    state.connTesting.delete(c.id);
+    toast(testMessage(r), r.ok ? 'info' : 'error');
+    renderAppsPage();
+  }
+  async function deleteConnection(c) {
+    if (!(await askConfirm('Delete the connection “' + connLabel(c) + '”? Steps can no longer use it.', 'Delete connection'))) return;
+    try {
+      await api('DELETE', '/api/connections/' + enc(c.id));
+      state.connections = state.connections.filter((x) => x.id !== c.id);
+      toast('Connection deleted');
+    } catch (e) { fail(e); }
+    renderAppsPage();
+  }
+
+  // ----- connect form (Apps page and inline in a step panel) -----
+  function connectForm(am, existing, opts) {
+    const values = {};
+    const form = h('form', { class: 'connect-form', 'data-app': am.app, novalidate: true });
+    form.appendChild(h('div', { class: 'connect-head' }, appTile(am, 'md'),
+      h('div', { class: 'connect-titles' },
+        h('strong', { text: existing ? connLabel(existing) : 'Connect ' + am.label }),
+        am.description ? h('span', { class: 'muted small', text: am.description }) : null)));
+    const inputs = {};
+    for (const f of am.credentialFields) {
+      const id = 'cred_' + f.key + '_' + (++pidSeq);
+      const secret = f.kind === 'secret';
+      const inp = h('input', {
+        id, type: secret ? 'password' : 'text', 'data-cred': f.key, spellcheck: 'false',
+        autocomplete: secret ? 'new-password' : 'off',
+        placeholder: existing ? 'Leave blank to keep current' : (f.placeholder || ''),
+        oninput: (e) => { values[f.key] = e.target.value; },
+      });
+      inputs[f.key] = inp;
+      let control = inp;
+      if (secret) {
+        const name = f.label || f.key;
+        const tog = h('button', { type: 'button', class: 'btn btn-small secret-toggle', 'aria-pressed': 'false', 'aria-label': 'Show ' + name, text: 'Show' });
+        tog.addEventListener('click', () => {
+          const show = inp.type === 'password';
+          inp.type = show ? 'text' : 'password';
+          tog.textContent = show ? 'Hide' : 'Show';
+          tog.setAttribute('aria-pressed', show ? 'true' : 'false');
+          tog.setAttribute('aria-label', (show ? 'Hide ' : 'Show ') + name);
+        });
+        control = h('div', { class: 'secret-row' }, inp, tog);
+      }
+      form.appendChild(h('div', { class: 'field', 'data-cred-field': f.key },
+        h('label', { class: 'field-label', for: id, text: f.label || f.key }), control,
+        f.help ? h('div', { class: 'help', text: f.help }) : null));
+    }
+    if (typeof am.helpUrl === 'string' && /^https?:\/\//i.test(am.helpUrl)) {
+      form.appendChild(h('a', { class: 'help-link', href: am.helpUrl, target: '_blank', rel: 'noopener', text: 'Where do I find this?' }));
+    }
+    const nameId = 'conn_name_' + (++pidSeq);
+    const nameIn = h('input', { id: nameId, type: 'text', 'data-conn-name': '', maxlength: 80, value: existing ? existing.name || '' : '', placeholder: 'e.g. My ' + am.label + ' account' });
+    form.appendChild(h('div', { class: 'field' }, h('label', { class: 'field-label', for: nameId, text: 'Name (optional)' }), nameIn));
+    const status = h('div', { class: 'connect-status', role: 'status' });
+    const idle = am.canTest ? 'Save & test' : 'Save';
+    const submit = h('button', { type: 'submit', class: 'btn btn-primary', 'data-act': 'save-connection', text: idle });
+    const cancel = h('button', { type: 'button', class: 'btn', text: 'Cancel', onclick: () => { if (opts.onCancel) opts.onCancel(); } });
+    form.appendChild(status);
+    form.appendChild(h('div', { class: 'connect-actions' }, submit, cancel));
+    const showError = (msg) => { clear(status); status.appendChild(h('div', { class: 'error-text', text: msg })); };
+    form.addEventListener('submit', async (e) => {
+      e.preventDefault();
+      if (submit.disabled) return;
+      const creds = {};
+      for (const f of am.credentialFields) { const v = String(values[f.key] || '').trim(); if (v) creds[f.key] = v; }
+      if (!existing) {
+        const missing = am.credentialFields.filter((f) => !creds[f.key] && f.optional !== true && f.required !== false);
+        if (missing.length) {
+          showError('Fill in ' + missing.map((f) => f.label || f.key).join(', ') + '.');
+          inputs[missing[0].key].focus();
+          return;
+        }
+      }
+      clear(status);
+      submit.disabled = true;
+      submit.textContent = 'Saving…';
+      let conn;
+      try {
+        const body = {};
+        const nm = nameIn.value.trim();
+        if (nm || existing) body.name = nm;
+        if (existing) {
+          if (Object.keys(creds).length) body.credentials = creds;
+          conn = await api('PUT', '/api/connections/' + enc(existing.id), body);
+        } else {
+          body.app = am.app;
+          body.credentials = creds;
+          conn = await api('POST', '/api/connections', body);
+        }
+      } catch (err) {
+        submit.disabled = false;
+        submit.textContent = idle;
+        showError(err.message);
+        return;
+      }
+      upsertConnection(conn);
+      let result = null;
+      if (am.canTest) {
+        submit.textContent = 'Testing…';
+        result = await runConnectionTest(conn);
+      }
+      if (!result) toast('Connection saved');
+      else if (result.ok) toast(testMessage(result));
+      else toast('Saved, but the test failed' + (result.message ? ': ' + result.message : ''), 'error');
+      if (opts.onSaved) opts.onSaved(conn, result);
+    });
+    return form;
+  }
+
+  // ----- app step settings -----
+  function renderAppStepPanel(panel, wf, st) {
+    const idx = wf.steps.indexOf(st);
+    const c = st.config;
+    const am = appMeta(c.app);
+    const act = actionMeta(am, c.action);
+    const fallback = am ? am.label + ': ' + (act ? act.label : c.action) : 'App step';
+    panel.appendChild(h('div', { class: 'panel-head' },
+      appTile(am || { app: c.app, label: c.app || '?' }, 'md'),
+      h('div', { class: 'panel-titles' },
+        h('div', { class: 'panel-eyebrow', text: 'Step ' + (idx + 1) + ' · ' + (am ? am.label : 'App') }),
+        h('div', { class: 'panel-title', text: st.name || fallback })),
+      h('button', { type: 'button', class: 'icon-btn', title: 'Close (Esc)', 'aria-label': 'Close settings', onclick: () => select(null) }, icon('close', 16))));
+    const body = h('div', { class: 'panel-body' });
+    const nameIn = h('input', { type: 'text', value: st.name || '', id: 'step-name', maxlength: 120,
+      oninput: (e) => { st.name = e.target.value; markDirty(); renderCanvas(); panel.querySelector('.panel-title').textContent = st.name || fallback; } });
+    body.appendChild(h('label', { class: 'field' }, h('span', { class: 'field-label', text: 'Step name' }), nameIn));
+    if (!am || !act) {
+      body.appendChild(h('p', { class: 'note note-warn', text: 'Unknown app action “' + (c.app || '?') + ' / ' + (c.action || '?') + '”. The server may not support it.' }));
+    } else {
+      body.appendChild(h('p', { class: 'muted small' }, h('strong', { text: act.label }), act.description ? ' — ' + act.description : ''));
+      if (actionBlocked(act)) {
+        body.appendChild(h('p', { class: 'note note-warn server-only', text: SERVER_ONLY + ': ' + am.label + ' does not accept requests from a web page, so this step cannot run in the browser edition.' }));
+      }
+      body.appendChild(connectionField(st, am));
+      body.appendChild(fieldsForm(act.fields, c, { pickers: true }));
+    }
+    body.appendChild(testSection(st, idx));
     panel.appendChild(body);
+  }
+  function connectionField(st, am) {
+    const conns = appConnections(am.app);
+    const cur = st.config.connectionId || '';
+    const id = 'conn_' + (++pidSeq);
+    const sel = h('select', { id, 'data-key': 'connectionId',
+      onchange: (e) => { st.config.connectionId = e.target.value; markDirty(); renderCanvas(); } });
+    if (!cur) sel.appendChild(h('option', { value: '', text: conns.length ? 'Choose a connection…' : 'No ' + am.label + ' connections yet' }));
+    for (const c of conns) {
+      const last4 = Object.values(c.credentials || {})[0];
+      sel.appendChild(h('option', { value: c.id, text: connLabel(c) + (last4 ? ' (' + last4 + ')' : '') }));
+    }
+    if (cur && !conns.some((c) => c.id === cur)) sel.appendChild(h('option', { value: cur, text: 'Missing connection (deleted?)' }));
+    sel.value = cur;
+    const open = state.inlineConnect === st.id;
+    const newBtn = h('button', { type: 'button', class: 'btn btn-small', id: 'new-connection', 'aria-expanded': open ? 'true' : 'false',
+      onclick: () => {
+        state.inlineConnect = open ? null : st.id;
+        renderPanel();
+        const first = $('panel').querySelector(open ? '#new-connection' : '.inline-connect input');
+        if (first) first.focus();
+      } }, '+ New connection');
+    const field = h('div', { class: 'field', 'data-field': 'connectionId' },
+      h('label', { class: 'field-label', for: id, text: am.label + ' connection' }),
+      h('div', { class: 'conn-pick' }, sel, newBtn));
+    if (!cur && !open) field.appendChild(h('div', { class: 'help', text: conns.length ? 'Pick the account this step uses.' : 'Connect your ' + am.label + ' account to use this step.' }));
+    if (open) {
+      field.appendChild(h('div', { class: 'inline-connect' }, connectForm(am, null, {
+        onSaved: (conn) => {
+          state.inlineConnect = null;
+          st.config.connectionId = conn.id;
+          markDirty();
+          renderCanvas();
+          renderPanel();
+        },
+        onCancel: () => { state.inlineConnect = null; renderPanel(); },
+      })));
+    }
+    return field;
   }
 
   // ---------- generic form ----------
@@ -2957,7 +4352,8 @@ return {  };
       for (const s of run.steps || []) {
         const box = h('div', { class: 'detail-step', 'data-step': s.stepId },
           h('div', { class: 'detail-step-head' },
-            h('span', { class: 'card-icon icon-' + s.type }, icon(s.type, 16)),
+            s.type === 'app' && hasApps() ? appTile(appMeta(s.input && s.input.app) || { label: (s.input && s.input.app) || '?' }, 'sm')
+              : h('span', { class: 'card-icon icon-' + s.type }, icon(s.type, 16)),
             h('strong', { text: s.index + '. ' + (s.name || s.type) }),
             statusPill(s.status),
             h('span', { class: 'muted small', text: s.status === 'skipped' ? '' : (s.ms != null ? s.ms + ' ms' : '') })));
@@ -2980,6 +4376,8 @@ return {  };
   function wire() {
     $('logo').appendChild(logoMark(28));
     $('new-wf').addEventListener('click', createWorkflow);
+    $('nav-apps').insertBefore(icon('app', 17), $('nav-apps').firstChild);
+    $('nav-apps').addEventListener('click', () => openApps());
     $('wf-name').addEventListener('input', (e) => { if (!state.cur) return; state.cur.name = e.target.value; markDirty(); renderSidebar(); });
     $('wf-name').addEventListener('keydown', (e) => { if (e.key === 'Enter') e.target.blur(); });
     $('wf-enabled').addEventListener('click', () => { if (state.cur) setEnabled(!state.cur.enabled); });
@@ -3012,8 +4410,16 @@ return {  };
       state.meta = { triggers: (meta && meta.triggers) || [], steps: (meta && meta.steps) || [], filterOps: (meta && meta.filterOps) || null };
       state.meta.triggers.forEach((t) => { t.fields = t.fields || []; });
       state.meta.steps.forEach((t) => { t.fields = t.fields || []; });
-      await loadWorkflows();
+      state.meta.apps = Array.isArray(meta && meta.apps) ? meta.apps.filter((a) => a && a.app) : null;
+      (state.meta.apps || []).forEach((a) => {
+        a.label = a.label || a.app;
+        a.credentialFields = Array.isArray(a.credentialFields) ? a.credentialFields : [];
+        a.actions = (Array.isArray(a.actions) ? a.actions : []).filter((x) => x && x.action);
+        a.actions.forEach((x) => { x.fields = Array.isArray(x.fields) ? x.fields : []; });
+      });
+      await Promise.all([loadWorkflows(), loadConnections()]);
     } catch (e) { fail(e); }
+    if (/^#\/apps/.test(location.hash) && hasApps()) { await openApps(); return; }
     const m = location.hash.match(/^#\/wf\/([\w-]+)/);
     const id = m && state.workflows.some((w) => w.id === m[1]) ? m[1] : (state.workflows[0] && state.workflows[0].id);
     if (id) await openWorkflow(id);

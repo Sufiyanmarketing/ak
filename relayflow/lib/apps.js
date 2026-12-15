@@ -665,7 +665,12 @@ function maskValue(v) {
 /** Connection as returned by the API: credentials replaced by masked values. */
 export function maskConnection(c) {
   const credentials = {};
-  for (const [k, v] of Object.entries(c.credentials || {})) credentials[k] = maskValue(v);
+  const fields = appDef(c.app)?.credentialFields || [];
+  for (const [k, v] of Object.entries(c.credentials || {})) {
+    const f = fields.find((x) => x.key === k);
+    // Only fields marked as plain text (e.g. a sender address) are shown as typed.
+    credentials[k] = f && f.kind === 'text' && typeof v === 'string' ? v : maskValue(v);
+  }
   return {
     id: c.id,
     app: c.app,
