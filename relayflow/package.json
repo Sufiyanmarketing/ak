@@ -1,0 +1,13 @@
+{
+  "name": "relayflow",
+  "version": "0.1.0",
+  "private": true,
+  "description": "A small self-hosted workflow automation tool.",
+  "type": "module",
+  "main": "server.js",
+  "engines": { "node": ">=22" },
+  "scripts": {
+    "start": "node server.js",
+    "test": "node --test test/"
+  }
+}
