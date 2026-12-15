@@ -1,0 +1,3026 @@
+<title>Relayflow</title>
+<meta name="claude:search" content="Relayflow is a workflow automation builder that runs in the browser. You pick a trigger (manual or on a schedule), chain steps such as filters, HTTP requests, text formatting, set fields, delays and a small key-value store, test each step and review every run step by step. It works like an automation tool or integration platform, laid out as a vertical chain of step cards with a settings panel.">
+<meta name="claude:viewport-fit-sides" content="cover">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='8' fill='%23126b5f'/%3E%3Ccircle cx='10' cy='10' r='3.5' fill='%23fff'/%3E%3Ccircle cx='22' cy='22' r='3.5' fill='%23c9f27a'/%3E%3Cpath d='M10 13.5v3a5.5 5.5 0 0 0 5.5 5.5h3' stroke='%23fff' stroke-width='2.4' fill='none' stroke-linecap='round'/%3E%3C/svg%3E">
+<style>
+/* Relayflow editor styles. System fonts only. */
+:root {
+  --bg: #f4f6f5;
+  --surface: #ffffff;
+  --surface-2: #f8faf9;
+  --sunken: #eef2f0;
+  --border: #dde4e1;
+  --border-strong: #c3cec9;
+  --text: #17211e;
+  --text-2: #4b5b56;
+  --muted: #74847e;
+  --brand: #126b5f;
+  --brand-hover: #0e594f;
+  --brand-soft: #e2f2ee;
+  --brand-ink: #ffffff;
+  --accent: #c9f27a;
+  --focus: #2f8f80;
+  --line: #bfcbc6;
+  --ok: #1f9d55;
+  --err: #d23c3c;
+  --warn: #c88a0b;
+  --run: #2f6fd6;
+  --skip: #a3aeaa;
+  --err-soft: #fdecec;
+  --warn-soft: #fdf4e0;
+  --ok-soft: #e5f6ec;
+  --shadow: 0 1px 2px rgba(16, 32, 28, .06), 0 2px 8px rgba(16, 32, 28, .05);
+  --shadow-lg: 0 10px 30px rgba(16, 32, 28, .16), 0 2px 6px rgba(16, 32, 28, .08);
+  --radius: 12px;
+  --radius-sm: 8px;
+  --mono: ui-monospace, SFMono-Regular, Menlo, Consolas, "Liberation Mono", monospace;
+  --i-webhook: #7a4fd0; --i-schedule: #2f6fd6; --i-manual: #126b5f; --i-filter: #c46a14;
+  --i-http: #1d8bb0; --i-formatter: #b0457a; --i-set: #4d7a1d; --i-delay: #6a6f7a; --i-storage: #8a5a2b; --i-choose: #74847e;
+  color-scheme: light;
+}
+@media (prefers-color-scheme: dark) {
+  :root {
+    --bg: #0f1513;
+    --surface: #161e1b;
+    --surface-2: #1b2421;
+    --sunken: #111916;
+    --border: #2a3632;
+    --border-strong: #3a4944;
+    --text: #e6eeea;
+    --text-2: #b4c2bc;
+    --muted: #84948e;
+    --brand: #3fb59f;
+    --brand-hover: #56c7b1;
+    --brand-soft: #18342e;
+    --brand-ink: #06231d;
+    --focus: #56c7b1;
+    --line: #3a4944;
+    --err-soft: #3a1c1c;
+    --warn-soft: #3a2f14;
+    --ok-soft: #173325;
+    --shadow: 0 1px 2px rgba(0, 0, 0, .4);
+    --shadow-lg: 0 12px 32px rgba(0, 0, 0, .55);
+    --i-webhook: #a98af0; --i-schedule: #77a6f2; --i-manual: #3fb59f; --i-filter: #e39a4f;
+    --i-http: #5cc0e0; --i-formatter: #e283b2; --i-set: #9acd5e; --i-delay: #a3a9b4; --i-storage: #d29e6c; --i-choose: #84948e;
+    color-scheme: dark;
+  }
+}
+
+* { box-sizing: border-box; }
+html, body { height: 100%; }
+body {
+  margin: 0;
+  background: var(--bg);
+  color: var(--text);
+  font: 14px/1.45 system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+  -webkit-font-smoothing: antialiased;
+}
+button, input, select, textarea { font: inherit; color: inherit; }
+[hidden] { display: none !important; }
+:focus-visible { outline: 2px solid var(--focus); outline-offset: 2px; }
+code, .mono, pre { font-family: var(--mono); }
+
+/* ---------- layout ---------- */
+.app {
+  display: grid;
+  grid-template-columns: 248px minmax(0, 1fr) 400px;
+  height: 100vh;
+}
+.app.panel-closed { grid-template-columns: 248px minmax(0, 1fr); }
+.app.panel-closed .panel { display: none; }
+
+.sidebar {
+  background: var(--surface);
+  border-right: 1px solid var(--border);
+  padding: 16px 12px;
+  display: flex; flex-direction: column; gap: 12px;
+  overflow: auto;
+}
+.brand { display: flex; align-items: center; gap: 10px; padding: 2px 6px 6px; }
+.logo { display: inline-flex; }
+.logo-bg { fill: var(--brand); }
+.logo-accent { fill: var(--accent); }
+.brand-name { font-weight: 700; font-size: 17px; letter-spacing: -.01em; }
+.side-label { font-size: 11px; font-weight: 600; text-transform: uppercase; letter-spacing: .06em; color: var(--muted); padding: 6px 8px 0; }
+.wf-list { list-style: none; margin: 0; padding: 0; display: flex; flex-direction: column; gap: 2px; }
+.wf-item { display: flex; align-items: center; gap: 6px; border-radius: var(--radius-sm); padding-right: 6px; }
+.wf-item:hover { background: var(--sunken); }
+.wf-item.active { background: var(--brand-soft); }
+.wf-link {
+  flex: 1; min-width: 0; display: flex; align-items: center; gap: 9px;
+  background: none; border: 0; padding: 9px 8px; text-align: left; cursor: pointer; border-radius: var(--radius-sm);
+}
+.wf-link-name { white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.wf-item.active .wf-link-name { font-weight: 600; }
+.side-empty { color: var(--muted); padding: 8px; font-size: 13px; }
+
+.main { display: flex; flex-direction: column; min-width: 0; min-height: 0; }
+.topbar { background: var(--surface); border-bottom: 1px solid var(--border); padding: 12px 20px 0; }
+.topbar-row { display: flex; align-items: center; gap: 10px; flex-wrap: wrap; }
+.spacer { flex: 0 1 auto; margin-left: auto; }
+.topbar .wf-name {
+  flex: 1 1 220px; box-shadow: none;
+  font-size: 18px; font-weight: 650; border: 1px solid transparent; background: transparent;
+  border-radius: var(--radius-sm); padding: 4px 8px; margin-left: -8px; min-width: 120px; width: auto; max-width: 420px;
+}
+.topbar .wf-name:hover { border-color: var(--border); }
+.topbar .wf-name:focus { border-color: var(--focus); background: var(--surface); outline: none; }
+.switch-wrap { display: inline-flex; align-items: center; gap: 8px; }
+.switch-label { font-size: 12px; font-weight: 600; color: var(--muted); min-width: 22px; text-align: right; }
+.save-state { font-size: 12px; color: var(--muted); display: inline-flex; align-items: center; gap: 6px; }
+.save-state::before { content: ""; width: 7px; height: 7px; border-radius: 50%; background: var(--ok); }
+.save-state[data-state="unsaved"]::before { background: var(--warn); }
+.save-state[data-state="saving"]::before { background: var(--run); }
+.save-state[data-state="error"] { color: var(--err); font-weight: 600; }
+.save-state[data-state="error"]::before { background: var(--err); }
+.tabs { display: flex; gap: 4px; margin-top: 10px; }
+.tab {
+  background: none; border: 0; border-bottom: 2px solid transparent; padding: 8px 12px; cursor: pointer; color: var(--text-2); font-weight: 550;
+}
+.tab[aria-selected="true"] { color: var(--brand); border-bottom-color: var(--brand); }
+.content { flex: 1; overflow: auto; min-height: 0; }
+
+/* ---------- buttons ---------- */
+.btn {
+  display: inline-flex; align-items: center; justify-content: center; gap: 6px;
+  border: 1px solid var(--border-strong); background: var(--surface); border-radius: var(--radius-sm);
+  padding: 7px 13px; cursor: pointer; font-weight: 550; white-space: nowrap;
+}
+.btn:hover { background: var(--sunken); }
+.btn:disabled { opacity: .55; cursor: default; }
+.btn-primary { background: var(--brand); border-color: var(--brand); color: var(--brand-ink); }
+.btn-primary:hover { background: var(--brand-hover); }
+.btn-ghost { border-color: transparent; background: transparent; }
+.btn-danger { color: var(--err); }
+.btn-danger:hover { background: var(--err-soft); }
+.btn-block { width: 100%; }
+.btn-lg { padding: 10px 18px; font-size: 15px; }
+.btn-small { padding: 4px 9px; font-size: 12.5px; }
+.icon-btn {
+  display: inline-flex; align-items: center; justify-content: center; width: 28px; height: 28px;
+  border: 0; background: transparent; border-radius: 7px; cursor: pointer; color: var(--text-2); flex: none;
+}
+.icon-btn:hover { background: var(--sunken); color: var(--text); }
+.icon-btn:disabled { opacity: .3; cursor: default; background: none; }
+.icon-danger:hover { color: var(--err); background: var(--err-soft); }
+
+.switch {
+  position: relative; width: 38px; height: 22px; border-radius: 22px; border: 0; padding: 0; cursor: pointer;
+  background: var(--border-strong); transition: background .15s; flex: none;
+}
+.switch span {
+  position: absolute; top: 3px; left: 3px; width: 16px; height: 16px; border-radius: 50%; background: #fff;
+  box-shadow: 0 1px 2px rgba(0,0,0,.25); transition: transform .15s;
+}
+.switch[aria-checked="true"] { background: var(--brand); }
+.switch[aria-checked="true"] span { transform: translateX(16px); }
+.switch-sm { width: 30px; height: 18px; }
+.switch-sm span { width: 12px; height: 12px; }
+.switch-sm[aria-checked="true"] span { transform: translateX(12px); }
+
+/* ---------- status ---------- */
+.dot { width: 9px; height: 9px; border-radius: 50%; flex: none; background: transparent; border: 1.5px solid var(--border-strong); }
+.dot-success { background: var(--ok); border-color: var(--ok); }
+.dot-error { background: var(--err); border-color: var(--err); }
+.dot-filtered { background: var(--warn); border-color: var(--warn); }
+.dot-running { background: var(--run); border-color: var(--run); }
+.dot-skipped { background: var(--skip); border-color: var(--skip); }
+.pill { font-size: 11.5px; font-weight: 650; padding: 2px 8px; border-radius: 20px; background: var(--sunken); color: var(--text-2); text-transform: capitalize; }
+.pill-success { background: var(--ok-soft); color: var(--ok); }
+.pill-error { background: var(--err-soft); color: var(--err); }
+.pill-filtered { background: var(--warn-soft); color: var(--warn); }
+.pill-running { color: var(--run); }
+.badge-test { font-size: 10.5px; font-weight: 700; text-transform: uppercase; letter-spacing: .05em; padding: 1px 6px; border-radius: 5px; background: var(--brand-soft); color: var(--brand); }
+
+/* ---------- canvas ---------- */
+.content:not(.content-runs):not(.content-empty) {
+  background-color: var(--bg);
+  background-image: radial-gradient(var(--border) 1px, transparent 1px);
+  background-size: 18px 18px;
+}
+.chain { display: flex; flex-direction: column; align-items: center; padding: 36px 20px 80px; }
+.card {
+  position: relative; width: 100%; max-width: 440px; display: flex; align-items: flex-start; gap: 12px;
+  background: var(--surface); border: 1.5px solid var(--border); border-radius: var(--radius); padding: 14px 14px 14px 14px;
+  box-shadow: var(--shadow); cursor: pointer; transition: border-color .12s, box-shadow .12s;
+}
+.card:hover { border-color: var(--border-strong); }
+.card.selected { border-color: var(--brand); box-shadow: 0 0 0 3px var(--brand-soft), var(--shadow); }
+.card-unset { border-style: dashed; background: var(--surface-2); }
+.card-icon {
+  width: 36px; height: 36px; border-radius: 10px; display: inline-flex; align-items: center; justify-content: center; flex: none;
+  color: var(--ic, var(--brand)); background: color-mix(in srgb, var(--ic, var(--brand)) 13%, transparent);
+}
+.icon-webhook { --ic: var(--i-webhook); } .icon-schedule { --ic: var(--i-schedule); } .icon-manual { --ic: var(--i-manual); }
+.icon-filter { --ic: var(--i-filter); } .icon-http { --ic: var(--i-http); } .icon-formatter { --ic: var(--i-formatter); }
+.icon-set { --ic: var(--i-set); } .icon-delay { --ic: var(--i-delay); } .icon-storage { --ic: var(--i-storage); } .icon-choose { --ic: var(--i-choose); }
+.card-body { flex: 1; min-width: 0; }
+.card-top { display: flex; align-items: center; gap: 8px; }
+.card-badge { font-size: 11px; font-weight: 700; color: var(--muted); text-transform: uppercase; letter-spacing: .05em; }
+.card-type { font-size: 11px; color: var(--muted); }
+.card-type::before { content: "· "; }
+.card-title { font-weight: 650; font-size: 15px; margin-top: 1px; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.card-summary { color: var(--text-2); font-size: 13px; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; margin-top: 2px; }
+.card > .dot { position: absolute; top: 12px; right: 12px; }
+.card-actions {
+  position: absolute; right: 8px; bottom: 8px; display: flex; gap: 2px; opacity: 0; transition: opacity .12s;
+  background: var(--surface); border-radius: 8px;
+}
+.card:hover .card-actions, .card:focus-within .card-actions, .card.selected .card-actions { opacity: 1; }
+.connector { position: relative; width: 2px; height: 46px; background: var(--line); display: flex; align-items: center; justify-content: center; }
+.connector-end { height: 22px; }
+.add-between {
+  position: absolute; width: 24px; height: 24px; border-radius: 50%; border: 1.5px solid var(--border-strong); background: var(--surface);
+  display: inline-flex; align-items: center; justify-content: center; cursor: pointer; color: var(--text-2); padding: 0;
+}
+.add-between:hover { border-color: var(--brand); color: var(--brand); }
+.add-final {
+  display: inline-flex; align-items: center; gap: 6px; padding: 9px 16px; border-radius: 22px; cursor: pointer; font-weight: 600;
+  border: 1.5px dashed var(--border-strong); background: var(--surface); color: var(--text-2);
+}
+.add-final:hover { border-color: var(--brand); color: var(--brand); border-style: solid; }
+
+/* ---------- empty ---------- */
+.content-empty { display: flex; align-items: center; justify-content: center; }
+.empty { text-align: center; max-width: 420px; padding: 40px 24px; }
+.empty h1 { font-size: 22px; margin: 16px 0 6px; letter-spacing: -.01em; }
+.empty p { color: var(--text-2); margin: 0 0 20px; }
+.empty-mark { display: inline-flex; }
+
+/* ---------- panel ---------- */
+.panel { background: var(--surface); border-left: 1px solid var(--border); overflow: auto; min-height: 0; }
+.panel-head {
+  position: sticky; top: 0; z-index: 2; background: var(--surface); display: flex; align-items: center; gap: 10px;
+  padding: 14px 14px 12px 18px; border-bottom: 1px solid var(--border);
+}
+.panel-titles { flex: 1; min-width: 0; }
+.panel-eyebrow { font-size: 11px; font-weight: 700; color: var(--muted); text-transform: uppercase; letter-spacing: .05em; }
+.panel-title { font-weight: 650; font-size: 15px; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.panel-body { padding: 16px 18px 40px; display: flex; flex-direction: column; gap: 14px; }
+.form { display: flex; flex-direction: column; gap: 14px; }
+.field { display: flex; flex-direction: column; gap: 5px; }
+.field-label { font-size: 12.5px; font-weight: 600; color: var(--text-2); }
+.help { font-size: 12px; color: var(--muted); }
+.muted { color: var(--muted); }
+.small { font-size: 12px; }
+p { margin: 0; }
+input[type="text"], input[type="number"], input[type="search"], input:not([type]), select, textarea, .mono {
+  width: 100%; border: 1px solid var(--border-strong); background: var(--surface); border-radius: var(--radius-sm);
+  padding: 7px 9px; min-width: 0;
+}
+textarea { resize: vertical; min-height: 70px; font-family: var(--mono); font-size: 12.5px; }
+input:focus, select:focus, textarea:focus { outline: none; border-color: var(--focus); box-shadow: 0 0 0 3px var(--brand-soft); }
+.field-check .check { display: inline-flex; align-items: center; gap: 8px; cursor: pointer; }
+.field-check input { width: 16px; height: 16px; accent-color: var(--brand); }
+
+.with-picker { position: relative; display: flex; }
+.with-picker > input { padding-right: 34px; }
+.with-picker > textarea { padding-right: 34px; }
+.var-btn {
+  position: absolute; right: 4px; top: 4px; width: 26px; height: 26px; border-radius: 6px; border: 0; cursor: pointer;
+  background: transparent; color: var(--muted); display: inline-flex; align-items: center; justify-content: center; padding: 0;
+}
+.var-btn:hover { background: var(--brand-soft); color: var(--brand); }
+
+.rows, .conds { display: flex; flex-direction: column; gap: 8px; }
+.row { display: flex; gap: 6px; align-items: center; }
+.kv-row .kv-key { flex: 0 0 38%; }
+.kv-row .with-picker { flex: 1; min-width: 0; }
+.add-row { align-self: flex-start; color: var(--brand); }
+.cond-box { display: flex; flex-direction: column; gap: 6px; padding: 10px; border: 1px solid var(--border); border-radius: var(--radius-sm); background: var(--surface-2); }
+.cond-box .row select { flex: 1; }
+.cond-join { font-size: 11px; font-weight: 700; color: var(--muted); text-transform: uppercase; letter-spacing: .06em; padding: 0 0 6px 10px; }
+.seg { display: flex; align-items: center; gap: 4px; flex-wrap: wrap; }
+.seg-label { font-size: 12.5px; color: var(--text-2); margin-right: 4px; }
+.seg-btn { border: 1px solid var(--border-strong); background: var(--surface); padding: 4px 10px; border-radius: 16px; cursor: pointer; font-size: 12.5px; }
+.seg-btn.on { background: var(--brand); border-color: var(--brand); color: var(--brand-ink); }
+
+.type-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(110px, 1fr)); gap: 8px; }
+.type-opt {
+  display: flex; flex-direction: column; align-items: flex-start; gap: 6px; text-align: left; padding: 10px;
+  border: 1.5px solid var(--border); background: var(--surface); border-radius: var(--radius-sm); cursor: pointer;
+}
+.type-opt:hover { border-color: var(--border-strong); }
+.type-opt.on { border-color: var(--brand); background: var(--brand-soft); }
+.type-opt .card-icon { width: 30px; height: 30px; border-radius: 8px; }
+.type-desc { font-size: 11.5px; color: var(--muted); line-height: 1.3; }
+
+.webhook-box { display: flex; flex-direction: column; gap: 6px; padding: 12px; border-radius: var(--radius-sm); background: var(--surface-2); border: 1px solid var(--border); }
+.copy-row { display: flex; gap: 6px; }
+.copy-row .mono { font-size: 12px; }
+.note { font-size: 12.5px; color: var(--text-2); }
+.note-warn { color: var(--warn); background: var(--warn-soft); padding: 7px 9px; border-radius: 7px; }
+
+.section { border-top: 1px solid var(--border); padding-top: 14px; display: flex; flex-direction: column; gap: 10px; }
+.section-title { font-weight: 650; font-size: 13px; }
+.test-section > .btn { align-self: flex-start; }
+.result { display: flex; flex-direction: column; gap: 8px; border-radius: var(--radius-sm); padding: 10px; background: var(--surface-2); border: 1px solid var(--border); }
+.result-error { border-color: color-mix(in srgb, var(--err) 40%, var(--border)); }
+.result-head { display: flex; align-items: center; gap: 8px; }
+.error-text { color: var(--err); background: var(--err-soft); padding: 7px 9px; border-radius: 7px; font-size: 13px; word-break: break-word; }
+.json-block summary { cursor: pointer; font-size: 12px; font-weight: 600; color: var(--text-2); padding: 2px 0; }
+.json {
+  margin: 6px 0 0; padding: 10px; background: var(--sunken); border-radius: 7px; font-size: 12px; line-height: 1.5;
+  max-height: 320px; overflow: auto; white-space: pre-wrap; word-break: break-word;
+}
+
+/* ---------- popover ---------- */
+.popover {
+  position: fixed; z-index: 50; background: var(--surface); border: 1px solid var(--border); border-radius: var(--radius);
+  box-shadow: var(--shadow-lg); padding: 8px; display: flex; flex-direction: column; gap: 6px; max-height: 360px;
+}
+.pop-head { font-size: 11px; font-weight: 700; text-transform: uppercase; letter-spacing: .06em; color: var(--muted); padding: 2px 4px; }
+.pop-list { overflow: auto; display: flex; flex-direction: column; gap: 1px; min-height: 0; }
+.pop-group { display: flex; align-items: center; gap: 6px; font-size: 12px; font-weight: 650; color: var(--text-2); padding: 8px 6px 4px; }
+.pop-empty { font-size: 12px; color: var(--muted); padding: 2px 8px 6px; }
+.pop-item {
+  display: flex; align-items: baseline; justify-content: space-between; gap: 10px; text-align: left; border: 0; background: transparent;
+  border-radius: 6px; padding: 5px 8px; cursor: pointer;
+}
+.pop-item:hover, .pop-item:focus { background: var(--brand-soft); outline: none; }
+.pop-item code { font-size: 12px; color: var(--brand); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.pop-val { font-size: 12px; color: var(--muted); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; max-width: 45%; }
+.chooser { gap: 2px; }
+.chooser-item { display: flex; align-items: center; gap: 10px; border: 0; background: transparent; padding: 7px; border-radius: 8px; cursor: pointer; text-align: left; }
+.chooser-item:hover, .chooser-item:focus { background: var(--sunken); outline: none; }
+.chooser-item .card-icon { width: 32px; height: 32px; border-radius: 8px; }
+.chooser-text { display: flex; flex-direction: column; }
+.chooser-text span { font-size: 12px; color: var(--muted); }
+
+/* ---------- runs ---------- */
+.runs { display: grid; grid-template-columns: minmax(260px, 340px) minmax(0, 1fr); height: 100%; min-height: 0; }
+.runs-list { border-right: 1px solid var(--border); overflow: auto; background: var(--surface); }
+.runs-head { position: sticky; top: 0; background: var(--surface); display: flex; align-items: center; gap: 8px; padding: 12px 14px; border-bottom: 1px solid var(--border); }
+.runs-head .muted { flex: 1; }
+.run-items { list-style: none; margin: 0; padding: 6px; }
+.run-item {
+  width: 100%; display: flex; align-items: center; gap: 8px; border: 0; background: none; padding: 9px 10px; border-radius: 8px; cursor: pointer; text-align: left;
+}
+.run-item:hover { background: var(--sunken); }
+.run-item.active { background: var(--brand-soft); }
+.run-status { font-weight: 600; text-transform: capitalize; }
+.run-time { flex: 1; color: var(--text-2); font-size: 12.5px; text-align: right; }
+.run-dur { color: var(--muted); font-size: 12px; min-width: 48px; text-align: right; }
+.runs-empty { padding: 24px 16px; text-align: center; display: flex; flex-direction: column; gap: 4px; }
+.run-detail { overflow: auto; padding: 18px 22px 40px; display: flex; flex-direction: column; gap: 12px; }
+.detail-head { display: flex; align-items: center; gap: 10px; flex-wrap: wrap; }
+.run-id { margin-left: auto; }
+.detail-step { background: var(--surface); border: 1px solid var(--border); border-radius: var(--radius); padding: 12px 14px; display: flex; flex-direction: column; gap: 8px; }
+.detail-step-head { display: flex; align-items: center; gap: 10px; }
+.detail-step-head .card-icon { width: 28px; height: 28px; border-radius: 8px; }
+
+/* ---------- toasts ---------- */
+.toasts { position: fixed; bottom: 18px; right: 18px; display: flex; flex-direction: column; gap: 8px; z-index: 100; max-width: min(380px, calc(100vw - 36px)); }
+.toast {
+  background: var(--text); color: var(--bg); padding: 10px 14px; border-radius: 10px; box-shadow: var(--shadow-lg); font-size: 13.5px;
+  animation: toast-in .18s ease-out; transition: opacity .25s, transform .25s;
+}
+.toast-error { background: var(--err); color: #fff; }
+.toast-warn { background: var(--warn); color: #fff; }
+.toast-out { opacity: 0; transform: translateY(6px); }
+@keyframes toast-in { from { opacity: 0; transform: translateY(8px); } }
+
+/* ---------- narrow screens ---------- */
+@media (max-width: 1180px) {
+  .app { grid-template-columns: 220px minmax(0, 1fr) 360px; }
+  .app.panel-closed { grid-template-columns: 220px minmax(0, 1fr); }
+}
+@media (max-width: 1023px) {
+  .app, .app.panel-closed { display: flex; flex-direction: column; height: auto; min-height: 100vh; }
+  .sidebar { border-right: 0; border-bottom: 1px solid var(--border); max-height: 240px; }
+  .content { overflow: visible; }
+  .panel { border-left: 0; border-top: 1px solid var(--border); overflow: visible; }
+  .panel-head { position: static; }
+  .runs { grid-template-columns: 1fr; height: auto; }
+  .runs-list { border-right: 0; border-bottom: 1px solid var(--border); max-height: 320px; }
+  .topbar .wf-name { max-width: none; }
+}
+@media (prefers-reduced-motion: reduce) { * { transition: none !important; animation: none !important; } }
+
+/* confirmation dialog */
+.modal-back { position: fixed; inset: 0; background: rgba(10, 20, 18, .45); display: flex; align-items: center; justify-content: center; padding: 16px; z-index: 200; }
+.modal { background: var(--surface); color: var(--text); border: 1px solid var(--border); border-radius: 12px; box-shadow: 0 18px 50px rgba(0,0,0,.25); padding: 20px; width: min(420px, 100%); }
+.modal-text { margin: 0 0 18px; font-size: 15px; line-height: 1.5; }
+.modal-actions { display: flex; justify-content: flex-end; gap: 8px; }
+.btn-danger-solid { background: var(--err); border-color: var(--err); }
+.btn-danger-solid:hover { background: var(--err); filter: brightness(.92); }
+
+
+.edition-note { position: fixed; left: 50%; bottom: 16px; transform: translateX(-50%); z-index: 90; width: min(720px, calc(100vw - 32px)); background: var(--surface); color: var(--text-2); border: 1px solid var(--border); border-radius: 10px; box-shadow: 0 10px 30px rgba(0,0,0,.12); padding: 10px 40px 10px 14px; font-size: 13px; line-height: 1.45; }
+.edition-note a { color: var(--brand); }
+.edition-note button { position: absolute; top: 6px; right: 6px; width: 28px; height: 28px; border: 0; background: none; color: var(--muted); font-size: 18px; cursor: pointer; border-radius: 6px; }
+.edition-note button:hover { background: var(--sunken); }
+
+</style>
+
+  <div class="app panel-closed" id="app">
+    <aside class="sidebar" aria-label="Workflows">
+      <div class="brand">
+        <span class="logo" id="logo"></span>
+        <span class="brand-name">Relayflow</span>
+      </div>
+      <button type="button" class="btn btn-primary btn-block" id="new-wf">+ New workflow</button>
+      <div class="side-label">Workflows</div>
+      <ul class="wf-list" id="wf-list"></ul>
+    </aside>
+
+    <main class="main" id="main">
+      <header class="topbar" id="topbar" hidden>
+        <div class="topbar-row">
+          <input class="wf-name" id="wf-name" aria-label="Workflow name" maxlength="120" spellcheck="false">
+          <label class="switch-wrap"><span class="switch-label" id="wf-enabled-label">Off</span><button type="button" role="switch" class="switch" id="wf-enabled" aria-checked="false" aria-label="Workflow on/off"><span></span></button></label>
+          <span class="spacer"></span>
+          <span class="save-state" id="save-state" data-state="saved">Saved</span>
+          <button type="button" class="btn" id="save-btn" title="Save (Ctrl/Cmd+S)">Save</button>
+          <button type="button" class="btn btn-primary" id="run-btn">Run now</button>
+          <button type="button" class="btn btn-ghost btn-danger" id="delete-wf" title="Delete workflow">Delete</button>
+        </div>
+        <nav class="tabs" role="tablist">
+          <button type="button" role="tab" class="tab" id="tab-editor" aria-selected="true">Editor</button>
+          <button type="button" role="tab" class="tab" id="tab-runs" aria-selected="false">Runs</button>
+        </nav>
+      </header>
+      <section class="content" id="content"></section>
+    </main>
+
+    <aside class="panel" id="panel" aria-label="Step settings"></aside>
+  </div>
+  <div class="toasts" id="toasts" aria-live="polite"></div>
+  
+
+<div class="edition-note" id="edition-note">Browser edition: your workflows are saved in this browser, and schedules run while this page is open. Webhook triggers need the <a href="https://github.com/sufiyanmarketing/ak/tree/claude/happy-planck-r6wuqg/relayflow">server version</a>. HTTP request steps can only call services that allow browser requests (CORS). <button type="button" id="edition-close" aria-label="Hide this note">×</button></div>
+<script>
+(function () {
+'use strict';
+const __m = {};
+__m["util"] = (function () {
+// Browser replacement for lib/util.js (same exports, Web Crypto instead of node:crypto).
+
+const ALPHABET = 'abcdefghijklmnopqrstuvwxyz0123456789';
+
+function randomBytes(n) {
+  const b = new Uint8Array(n);
+  crypto.getRandomValues(b);
+  return b;
+}
+
+function randomId(prefix, length) {
+  const bytes = randomBytes(length);
+  let out = '';
+  for (let i = 0; i < length; i++) out += ALPHABET[bytes[i] % ALPHABET.length];
+  return `${prefix}_${out}`;
+}
+
+const workflowId = () => randomId('wf', 8);
+const stepId = () => randomId('st', 6);
+const runId = () => randomId('run', 8);
+const webhookToken = () => Array.from(randomBytes(12), (b) => b.toString(16).padStart(2, '0')).join('');
+
+const nowIso = () => new Date().toISOString();
+
+function isPlainObject(v) {
+  return v !== null && typeof v === 'object' && !Array.isArray(v);
+}
+
+const FORBIDDEN_KEYS = new Set(['__proto__', 'constructor', 'prototype']);
+
+function clone(v) {
+  return v === undefined ? undefined : structuredClone(v);
+}
+
+class HttpError extends Error {
+  constructor(status, message) {
+    super(message);
+    this.status = status;
+  }
+}
+
+return { randomId, workflowId, stepId, runId, webhookToken, nowIso, isPlainObject, FORBIDDEN_KEYS, clone, HttpError };
+})();
+
+__m["template"] = (function () {
+// Variable rules for `{{ path }}` placeholders (see SPEC.md "Variables").
+//
+//   {{trigger.body.email}}  -> value from the trigger payload
+//   {{steps.2.body.id}}     -> value from the output of step 2 (1-based)
+//   {{now}}                 -> current ISO time
+//
+// Missing paths become "". If a string is exactly one placeholder and the value
+// is an object/array/number/boolean, the raw value is kept. Otherwise objects
+// are JSON-stringified when inserted into text.
+
+const PLACEHOLDER = /\{\{\s*([^{}]*?)\s*\}\}/g;
+const WHOLE = /^\{\{\s*([^{}]*?)\s*\}\}$/;
+
+/** Split "a.b[0].c" into ["a","b","0","c"]. */
+function splitPath(path) {
+  return String(path)
+    .replace(/\[(\d+)\]/g, '.$1')
+    .split('.')
+    .map((p) => p.trim())
+    .filter((p) => p !== '');
+}
+
+/**
+ * Resolve a path against the variable context.
+ * ctx = { trigger: payload, steps: { "1": output, ... }, now?: ISO }
+ * Returns undefined when any part of the path is missing.
+ */
+function resolvePath(ctx, path) {
+  const parts = splitPath(path);
+  if (parts.length === 0) return undefined;
+  const [root, ...rest] = parts;
+  let cur;
+  if (root === 'now') {
+    if (rest.length) return undefined;
+    return ctx?.now ?? new Date().toISOString();
+  } else if (root === 'trigger') {
+    cur = ctx?.trigger;
+  } else if (root === 'steps') {
+    cur = ctx?.steps;
+  } else {
+    return undefined;
+  }
+  for (const key of rest) {
+    if (cur === null || cur === undefined) return undefined;
+    if (typeof cur !== 'object') return undefined;
+    // Own properties only: never walk into prototypes (__proto__, constructor...).
+    if (!Object.prototype.hasOwnProperty.call(cur, key)) return undefined;
+    cur = cur[key];
+  }
+  return cur;
+}
+
+function toText(value) {
+  if (value === undefined || value === null) return '';
+  if (typeof value === 'object') {
+    try {
+      return JSON.stringify(value);
+    } catch {
+      return '';
+    }
+  }
+  return String(value);
+}
+
+/** Render one string. May return a non-string when the whole string is one placeholder. */
+function renderString(str, ctx) {
+  if (typeof str !== 'string' || !str.includes('{{')) return str;
+  const whole = WHOLE.exec(str);
+  if (whole) {
+    const value = resolvePath(ctx, whole[1]);
+    if (value === undefined || value === null) return '';
+    if (typeof value === 'object' || typeof value === 'number' || typeof value === 'boolean') {
+      return value;
+    }
+    return String(value);
+  }
+  return str.replace(PLACEHOLDER, (_, path) => toText(resolvePath(ctx, path)));
+}
+
+/** Render every string inside a config value (objects and arrays are walked). */
+function render(value, ctx) {
+  if (typeof value === 'string') return renderString(value, ctx);
+  if (Array.isArray(value)) return value.map((v) => render(v, ctx));
+  if (value !== null && typeof value === 'object') {
+    const out = {};
+    for (const [k, v] of Object.entries(value)) out[k] = render(v, ctx);
+    return out;
+  }
+  return value;
+}
+
+/** Render a value but always return text (used where a field must be a string, e.g. a URL). */
+function renderText(value, ctx) {
+  return toText(render(value, ctx));
+}
+
+return { splitPath, resolvePath, renderString, render, renderText };
+})();
+
+__m["steps"] = (function () {
+// Trigger + step catalog (served at /api/meta), config normalization, and
+// step implementations. No step executes user-supplied code.
+
+const { isPlainObject, FORBIDDEN_KEYS, HttpError } = __m["util"];
+
+const HTTP_TIMEOUT_MS = 15_000;
+const MAX_HTTP_RESPONSE_BYTES = 1024 * 1024;
+
+const opt = (value, label) => ({ value, label });
+
+const FILTER_OPS = [
+  opt('equals', 'equals'),
+  opt('not_equals', 'does not equal'),
+  opt('contains', 'contains'),
+  opt('not_contains', 'does not contain'),
+  opt('starts_with', 'starts with'),
+  opt('gt', 'is greater than'),
+  opt('lt', 'is less than'),
+  opt('exists', 'exists'),
+  opt('not_exists', 'does not exist'),
+];
+const FILTER_OP_VALUES = FILTER_OPS.map((o) => o.value);
+/** Operators that ignore `right`. */
+const UNARY_OPS = ['exists', 'not_exists'];
+
+const FORMATTER_OPS = [
+  opt('uppercase', 'Uppercase'),
+  opt('lowercase', 'Lowercase'),
+  opt('trim', 'Trim whitespace'),
+  opt('titlecase', 'Title Case'),
+  opt('replace', 'Replace text'),
+  opt('split', 'Split into list'),
+  opt('number', 'Parse number'),
+  opt('length', 'Length'),
+  opt('default', 'Default value if empty'),
+];
+
+// ---------------------------------------------------------------- catalog
+
+const TRIGGERS = [
+  {
+    type: 'webhook',
+    label: 'Webhook',
+    icon: 'webhook',
+    description:
+      'Starts when any HTTP request reaches this workflow\'s unique URL. The payload is { method, query, headers, body }.',
+    fields: [],
+  },
+  {
+    type: 'schedule',
+    label: 'Schedule',
+    icon: 'clock',
+    description: 'Starts every N minutes while the workflow is on. The payload is { firedAt }.',
+    fields: [
+      {
+        key: 'everyMinutes',
+        label: 'Run every (minutes)',
+        kind: 'number',
+        min: 1,
+        max: 1440,
+        step: 1,
+        default: 60,
+        required: true,
+        placeholder: '60',
+        help: 'Between 1 and 1440 (one day). Checked every 15 seconds.',
+      },
+    ],
+  },
+  {
+    type: 'manual',
+    label: 'Manual',
+    icon: 'play',
+    description: 'Starts only when you press "Run now". Use a sample payload to test with.',
+    fields: [
+      {
+        key: 'samplePayload',
+        label: 'Sample payload (JSON)',
+        kind: 'textarea',
+        default: '{}',
+        placeholder: '{ "name": "Ada", "email": "ada@example.com" }',
+        help: 'JSON given to the steps as {{trigger...}} when you run the workflow.',
+      },
+    ],
+  },
+];
+
+const STEPS = [
+  {
+    type: 'filter',
+    label: 'Filter',
+    icon: 'filter',
+    description: 'Only continue when conditions match. Otherwise the run stops as "filtered".',
+    fields: [
+      {
+        key: 'match',
+        label: 'Continue when',
+        kind: 'select',
+        options: [opt('all', 'All conditions match'), opt('any', 'Any condition matches')],
+        default: 'all',
+      },
+      {
+        key: 'conditions',
+        label: 'Conditions',
+        kind: 'conditions',
+        ops: FILTER_OPS,
+        unaryOps: UNARY_OPS,
+        default: [{ left: '', op: 'equals', right: '' }],
+        placeholder: '{{trigger.body.status}}',
+        help: 'Left and right may use variables. gt/lt compare as numbers; contains works on text and lists.',
+      },
+    ],
+  },
+  {
+    type: 'http',
+    label: 'HTTP request',
+    icon: 'globe',
+    description: 'Send an HTTP request and use the response in later steps.',
+    fields: [
+      {
+        key: 'method',
+        label: 'Method',
+        kind: 'select',
+        options: ['GET', 'POST', 'PUT', 'PATCH', 'DELETE'].map((m) => opt(m, m)),
+        default: 'POST',
+      },
+      {
+        key: 'url',
+        label: 'URL',
+        kind: 'text',
+        default: '',
+        required: true,
+        placeholder: 'https://example.com/api/items',
+        help: 'Must start with http:// or https://. Variables are allowed.',
+      },
+      {
+        key: 'headers',
+        label: 'Headers',
+        kind: 'keyvalue',
+        default: [],
+        placeholder: 'Header name',
+        valuePlaceholder: 'Value',
+        help: 'Extra request headers. Content-Type is set from the body type unless you set it here.',
+      },
+      {
+        key: 'bodyType',
+        label: 'Body type',
+        kind: 'select',
+        options: [opt('json', 'JSON'), opt('text', 'Plain text'), opt('none', 'No body')],
+        default: 'json',
+      },
+      {
+        key: 'body',
+        label: 'Body',
+        kind: 'textarea',
+        default: '',
+        placeholder: '{ "text": "New signup: {{trigger.body.email}}" }',
+        help: 'For JSON, write JSON text (variables allowed) or a single variable holding an object.',
+        showIf: { field: 'bodyType', in: ['json', 'text'] },
+      },
+      {
+        key: 'allowErrors',
+        label: 'Continue on non-2xx responses',
+        kind: 'checkbox',
+        default: false,
+        help: 'When off, a response status outside 200-299 fails the step.',
+      },
+    ],
+  },
+  {
+    type: 'formatter',
+    label: 'Formatter',
+    icon: 'type',
+    description: 'Transform text or numbers.',
+    fields: [
+      {
+        key: 'operation',
+        label: 'Operation',
+        kind: 'select',
+        options: FORMATTER_OPS,
+        default: 'uppercase',
+      },
+      {
+        key: 'input',
+        label: 'Input',
+        kind: 'text',
+        default: '',
+        placeholder: '{{trigger.body.name}}',
+        help: 'The value to transform.',
+      },
+      {
+        key: 'arg1',
+        label: 'Argument 1',
+        kind: 'text',
+        default: '',
+        placeholder: 'Find / separator / default',
+        help: 'replace: text to find. split: separator (default ","). default: value used when input is empty.',
+        showIf: { field: 'operation', in: ['replace', 'split', 'default'] },
+      },
+      {
+        key: 'arg2',
+        label: 'Argument 2',
+        kind: 'text',
+        default: '',
+        placeholder: 'Replace with',
+        help: 'replace: replacement text.',
+        showIf: { field: 'operation', in: ['replace'] },
+      },
+    ],
+  },
+  {
+    type: 'set',
+    label: 'Set fields',
+    icon: 'list',
+    description: 'Build an object from fixed values and variables. Dotted keys (a.b) create nested objects.',
+    fields: [
+      {
+        key: 'fields',
+        label: 'Fields',
+        kind: 'keyvalue',
+        default: [{ key: '', value: '' }],
+        placeholder: 'customer.email',
+        valuePlaceholder: '{{trigger.body.email}}',
+        help: 'Each key becomes a property of this step\'s output.',
+      },
+    ],
+  },
+  {
+    type: 'delay',
+    label: 'Delay',
+    icon: 'hourglass',
+    description: 'Wait before running the next step.',
+    fields: [
+      {
+        key: 'seconds',
+        label: 'Seconds',
+        kind: 'number',
+        min: 0,
+        max: 60,
+        step: 1,
+        default: 5,
+        placeholder: '5',
+        help: 'Between 0 and 60.',
+      },
+    ],
+  },
+  {
+    type: 'storage',
+    label: 'Storage',
+    icon: 'database',
+    description: 'Read or write a small key/value store shared by all workflows.',
+    fields: [
+      {
+        key: 'action',
+        label: 'Action',
+        kind: 'select',
+        options: [opt('set', 'Set value'), opt('get', 'Get value'), opt('increment', 'Increment number')],
+        default: 'get',
+      },
+      {
+        key: 'key',
+        label: 'Key',
+        kind: 'text',
+        default: '',
+        required: true,
+        placeholder: 'signups-count',
+        help: 'Name of the stored value. Variables are allowed.',
+      },
+      {
+        key: 'value',
+        label: 'Value',
+        kind: 'text',
+        default: '',
+        placeholder: '1',
+        help: 'set: value to store. increment: amount to add (default 1).',
+        showIf: { field: 'action', in: ['set', 'increment'] },
+      },
+    ],
+  },
+];
+
+const TRIGGER_TYPES = TRIGGERS.map((t) => t.type);
+const STEP_TYPES = STEPS.map((s) => s.type);
+
+function getMeta() {
+  return { triggers: TRIGGERS, steps: STEPS, filterOps: FILTER_OPS };
+}
+
+// ---------------------------------------------------------------- normalization
+
+const MAX_TEXT = 100_000;
+const MAX_LIST = 200;
+
+function coerceText(v, where) {
+  if (v === undefined || v === null) return undefined;
+  if (typeof v === 'string') {
+    if (v.length > MAX_TEXT) throw new HttpError(400, `${where} is too long`);
+    return v;
+  }
+  if (typeof v === 'number' || typeof v === 'boolean') return String(v);
+  throw new HttpError(400, `${where} must be a string`);
+}
+
+function normalizeField(field, raw, where) {
+  const w = `${where}.${field.key}`;
+  const dflt = structuredClone(field.default);
+  switch (field.kind) {
+    case 'text':
+    case 'textarea': {
+      const v = coerceText(raw, w);
+      return v === undefined ? dflt : v;
+    }
+    case 'number': {
+      if (raw === undefined || raw === null || raw === '') return dflt;
+      const n = typeof raw === 'number' ? raw : typeof raw === 'string' ? Number(raw.trim()) : NaN;
+      if (!Number.isFinite(n)) throw new HttpError(400, `${w} must be a number`);
+      if (field.min !== undefined && n < field.min) throw new HttpError(400, `${w} must be at least ${field.min}`);
+      if (field.max !== undefined && n > field.max) throw new HttpError(400, `${w} must be at most ${field.max}`);
+      return n;
+    }
+    case 'select': {
+      if (raw === undefined || raw === null || raw === '') return dflt;
+      if (!field.options.some((o) => o.value === raw)) {
+        throw new HttpError(400, `${w} must be one of: ${field.options.map((o) => o.value).join(', ')}`);
+      }
+      return raw;
+    }
+    case 'checkbox': {
+      if (raw === undefined || raw === null) return dflt;
+      if (typeof raw !== 'boolean') throw new HttpError(400, `${w} must be true or false`);
+      return raw;
+    }
+    case 'keyvalue': {
+      if (raw === undefined || raw === null) return dflt;
+      if (!Array.isArray(raw)) throw new HttpError(400, `${w} must be a list of {key, value}`);
+      if (raw.length > MAX_LIST) throw new HttpError(400, `${w} has too many entries`);
+      return raw.map((item, i) => {
+        if (!isPlainObject(item)) throw new HttpError(400, `${w}[${i}] must be {key, value}`);
+        return {
+          key: coerceText(item.key, `${w}[${i}].key`) ?? '',
+          value: coerceText(item.value, `${w}[${i}].value`) ?? '',
+        };
+      });
+    }
+    case 'conditions': {
+      if (raw === undefined || raw === null) return dflt;
+      if (!Array.isArray(raw)) throw new HttpError(400, `${w} must be a list of {left, op, right}`);
+      if (raw.length > MAX_LIST) throw new HttpError(400, `${w} has too many entries`);
+      return raw.map((item, i) => {
+        if (!isPlainObject(item)) throw new HttpError(400, `${w}[${i}] must be {left, op, right}`);
+        const op = item.op === undefined || item.op === null || item.op === '' ? 'equals' : item.op;
+        if (!FILTER_OP_VALUES.includes(op)) {
+          throw new HttpError(400, `${w}[${i}].op must be one of: ${FILTER_OP_VALUES.join(', ')}`);
+        }
+        return {
+          left: coerceText(item.left, `${w}[${i}].left`) ?? '',
+          op,
+          right: coerceText(item.right, `${w}[${i}].right`) ?? '',
+        };
+      });
+    }
+    default:
+      return dflt;
+  }
+}
+
+/** Build a clean config from catalog fields; unknown keys are dropped. */
+function normalizeConfig(def, rawConfig, where) {
+  if (rawConfig !== undefined && rawConfig !== null && !isPlainObject(rawConfig)) {
+    throw new HttpError(400, `${where} must be an object`);
+  }
+  const src = rawConfig || {};
+  const out = {};
+  for (const field of def.fields) out[field.key] = normalizeField(field, src[field.key], where);
+  return out;
+}
+
+function defaultConfig(def) {
+  return normalizeConfig(def, {}, 'config');
+}
+
+const triggerDef = (type) => TRIGGERS.find((t) => t.type === type) || null;
+const stepDef = (type) => STEPS.find((s) => s.type === type) || null;
+
+// ---------------------------------------------------------------- helpers
+
+class StepError extends Error {}
+
+function isEmpty(v) {
+  return v === undefined || v === null || v === '';
+}
+
+function asText(v) {
+  if (v === undefined || v === null) return '';
+  if (typeof v === 'object') return JSON.stringify(v);
+  return String(v);
+}
+
+function toNumber(v) {
+  if (typeof v === 'number') return v;
+  if (typeof v === 'boolean') return v ? 1 : 0;
+  if (typeof v !== 'string') return NaN;
+  const s = v.trim().replace(/,/g, '');
+  if (s === '') return NaN;
+  return Number(s);
+}
+
+function looseEquals(a, b) {
+  if (typeof a === 'object' && a !== null) a = JSON.stringify(a);
+  if (typeof b === 'object' && b !== null) b = JSON.stringify(b);
+  const na = toNumber(a);
+  const nb = toNumber(b);
+  if (!Number.isNaN(na) && !Number.isNaN(nb) && typeof a !== 'boolean' && typeof b !== 'boolean') {
+    return na === nb;
+  }
+  return asText(a) === asText(b);
+}
+
+function evaluateCondition({ left, op, right }) {
+  switch (op) {
+    case 'equals':
+      return looseEquals(left, right);
+    case 'not_equals':
+      return !looseEquals(left, right);
+    case 'contains':
+    case 'not_contains': {
+      let has;
+      if (Array.isArray(left)) has = left.some((item) => looseEquals(item, right));
+      else has = asText(left).includes(asText(right));
+      return op === 'contains' ? has : !has;
+    }
+    case 'starts_with':
+      return asText(left).startsWith(asText(right));
+    case 'gt':
+    case 'lt': {
+      const a = toNumber(left);
+      const b = toNumber(right);
+      if (Number.isNaN(a) || Number.isNaN(b)) return false;
+      return op === 'gt' ? a > b : a < b;
+    }
+    case 'exists':
+      return !isEmpty(left);
+    case 'not_exists':
+      return isEmpty(left);
+    default:
+      return false;
+  }
+}
+
+function setDeep(target, dottedKey, value) {
+  const parts = dottedKey.split('.').map((p) => p.trim());
+  if (parts.some((p) => p === '')) throw new StepError(`Invalid field name "${dottedKey}"`);
+  if (parts.some((p) => FORBIDDEN_KEYS.has(p))) throw new StepError(`Field name "${dottedKey}" is not allowed`);
+  let cur = target;
+  for (let i = 0; i < parts.length - 1; i++) {
+    const p = parts[i];
+    if (!isPlainObject(cur[p])) cur[p] = {};
+    cur = cur[p];
+  }
+  cur[parts[parts.length - 1]] = value;
+}
+
+function titleCase(s) {
+  return s.toLowerCase().replace(/(^|[\s\-_/])(\p{L})/gu, (_, sep, ch) => sep + ch.toUpperCase());
+}
+
+// ---------------------------------------------------------------- implementations
+//
+// Each runner gets the step config *after* variables were filled in, and a
+// context { store, signal }. It returns the step output, or throws.
+// The filter runner returns { passed } and the engine handles stopping.
+
+const runners = {
+  async filter(input) {
+    const conditions = Array.isArray(input.conditions) ? input.conditions : [];
+    if (conditions.length === 0) return { passed: true };
+    const results = conditions.map(evaluateCondition);
+    const passed = input.match === 'any' ? results.some(Boolean) : results.every(Boolean);
+    return { passed };
+  },
+
+  async http(input, { signal } = {}) {
+    const method = String(input.method || 'GET').toUpperCase();
+    if (!['GET', 'POST', 'PUT', 'PATCH', 'DELETE'].includes(method)) {
+      throw new StepError(`Unsupported method ${method}`);
+    }
+    const url = asText(input.url).trim();
+    let parsed;
+    try {
+      parsed = new URL(url);
+    } catch {
+      throw new StepError(url ? `Invalid URL: ${url}` : 'URL is required');
+    }
+    if (parsed.protocol !== 'http:' && parsed.protocol !== 'https:') {
+      throw new StepError('URL must start with http:// or https://');
+    }
+
+    const headers = new Headers();
+    for (const h of Array.isArray(input.headers) ? input.headers : []) {
+      const key = asText(h?.key).trim();
+      if (!key) continue;
+      try {
+        headers.append(key, asText(h.value));
+      } catch {
+        throw new StepError(`Invalid header "${key}"`);
+      }
+    }
+
+    let body;
+    const bodyType = input.bodyType || 'json';
+    if (method !== 'GET' && bodyType !== 'none') {
+      if (bodyType === 'json') {
+        const b = input.body;
+        if (typeof b === 'string') {
+          const trimmed = b.trim();
+          if (trimmed === '') body = undefined;
+          else {
+            try {
+              body = JSON.stringify(JSON.parse(trimmed));
+            } catch {
+              throw new StepError('Body is not valid JSON (after filling in variables)');
+            }
+          }
+        } else if (b !== undefined && b !== null) {
+          body = JSON.stringify(b);
+        }
+        if (body !== undefined && !headers.has('content-type')) headers.set('content-type', 'application/json');
+      } else {
+        body = asText(input.body);
+        if (!headers.has('content-type')) headers.set('content-type', 'text/plain; charset=utf-8');
+      }
+    }
+
+    const ac = new AbortController();
+    const timer = setTimeout(() => ac.abort(new StepError(`Request timed out after ${HTTP_TIMEOUT_MS / 1000} s`)), HTTP_TIMEOUT_MS);
+    const onAbort = () => ac.abort(new StepError('Run was cancelled'));
+    signal?.addEventListener('abort', onAbort, { once: true });
+    let res;
+    let text;
+    try {
+      res = await fetch(parsed, { method, headers, body, signal: ac.signal, redirect: 'follow' });
+      text = await readLimited(res, MAX_HTTP_RESPONSE_BYTES);
+    } catch (err) {
+      if (ac.signal.aborted && ac.signal.reason instanceof Error) throw new StepError(ac.signal.reason.message);
+      const cause = err?.cause?.code || err?.cause?.message;
+      throw new StepError(`Request failed: ${err.message}${cause ? ` (${cause})` : ''}`);
+    } finally {
+      clearTimeout(timer);
+      signal?.removeEventListener('abort', onAbort);
+    }
+
+    let resBody = text;
+    if (text !== '') {
+      try {
+        resBody = JSON.parse(text);
+      } catch {
+        resBody = text;
+      }
+    }
+    const output = {
+      status: res.status,
+      ok: res.ok,
+      headers: Object.fromEntries(res.headers.entries()),
+      body: resBody,
+    };
+    if (!res.ok && input.allowErrors !== true) {
+      const err = new StepError(`HTTP ${res.status} ${res.statusText || ''}`.trim());
+      err.output = output;
+      throw err;
+    }
+    return output;
+  },
+
+  async formatter(input) {
+    const op = input.operation;
+    const v = input.input;
+    const s = asText(v);
+    switch (op) {
+      case 'uppercase':
+        return { value: s.toUpperCase() };
+      case 'lowercase':
+        return { value: s.toLowerCase() };
+      case 'trim':
+        return { value: s.trim() };
+      case 'titlecase':
+        return { value: titleCase(s) };
+      case 'replace': {
+        const find = asText(input.arg1);
+        if (find === '') return { value: s };
+        return { value: s.split(find).join(asText(input.arg2)) };
+      }
+      case 'split': {
+        if (Array.isArray(v)) return { value: v };
+        const sep = asText(input.arg1) === '' ? ',' : asText(input.arg1);
+        if (s === '') return { value: [] };
+        return { value: s.split(sep).map((p) => p.trim()) };
+      }
+      case 'number': {
+        const n = toNumber(v);
+        if (Number.isNaN(n)) throw new StepError(`Cannot parse "${s}" as a number`);
+        return { value: n };
+      }
+      case 'length': {
+        if (Array.isArray(v)) return { value: v.length };
+        if (isPlainObject(v)) return { value: Object.keys(v).length };
+        return { value: [...s].length };
+      }
+      case 'default':
+        return { value: isEmpty(v) ? input.arg1 ?? '' : v };
+      default:
+        throw new StepError(`Unknown operation "${op}"`);
+    }
+  },
+
+  async set(input) {
+    const out = {};
+    for (const f of Array.isArray(input.fields) ? input.fields : []) {
+      const key = asText(f?.key).trim();
+      if (!key) continue;
+      setDeep(out, key, f.value === undefined ? '' : f.value);
+    }
+    return out;
+  },
+
+  async delay(input, { signal } = {}) {
+    const seconds = toNumber(input.seconds);
+    if (Number.isNaN(seconds) || seconds < 0 || seconds > 60) {
+      throw new StepError('Delay must be between 0 and 60 seconds');
+    }
+    await new Promise((resolve, reject) => {
+      if (signal?.aborted) return reject(new StepError('Run was cancelled'));
+      const onAbort = () => {
+        clearTimeout(t);
+        reject(new StepError('Run was cancelled'));
+      };
+      const t = setTimeout(() => {
+        signal?.removeEventListener('abort', onAbort);
+        resolve();
+      }, seconds * 1000);
+      signal?.addEventListener('abort', onAbort, { once: true });
+    });
+    return { waited: seconds };
+  },
+
+  async storage(input, { store } = {}) {
+    if (!store) throw new StepError('Storage is not available');
+    const key = asText(input.key).trim();
+    if (!key) throw new StepError('Key is required');
+    if (key.length > 200) throw new StepError('Key is too long (max 200 characters)');
+    switch (input.action) {
+      case 'get':
+        return { key, value: store.storageGet(key) };
+      case 'set': {
+        const value = input.value === undefined ? '' : input.value;
+        store.storageSet(key, value);
+        await store.save();
+        return { key, value };
+      }
+      case 'increment': {
+        const by = isEmpty(input.value) ? 1 : toNumber(input.value);
+        if (Number.isNaN(by)) throw new StepError(`Cannot increment by "${asText(input.value)}"`);
+        const current = store.storageGet(key);
+        const base = isEmpty(current) ? 0 : toNumber(current);
+        if (Number.isNaN(base)) throw new StepError(`Stored value for "${key}" is not a number`);
+        const value = base + by;
+        store.storageSet(key, value);
+        await store.save();
+        return { key, value };
+      }
+      default:
+        throw new StepError(`Unknown action "${input.action}"`);
+    }
+  },
+};
+
+async function readLimited(res, limit) {
+  if (!res.body) return '';
+  const reader = res.body.getReader();
+  const chunks = [];
+  let total = 0;
+  for (;;) {
+    const { done, value } = await reader.read();
+    if (done) break;
+    total += value.byteLength;
+    if (total > limit) {
+      await reader.cancel().catch(() => {});
+      throw new StepError(`Response body is larger than ${limit / 1024 / 1024} MB`);
+    }
+    chunks.push(value);
+  }
+  const all = new Uint8Array(total);
+  let offset = 0;
+  for (const c of chunks) {
+    all.set(c, offset);
+    offset += c.byteLength;
+  }
+  return new TextDecoder('utf-8').decode(all);
+}
+
+async function runStep(type, input, ctx) {
+  const runner = runners[type];
+  if (!runner) throw new StepError(`Unknown step type "${type}"`);
+  return runner(input, ctx);
+}
+
+return { HTTP_TIMEOUT_MS, MAX_HTTP_RESPONSE_BYTES, FILTER_OPS, TRIGGERS, STEPS, TRIGGER_TYPES, STEP_TYPES, getMeta, normalizeConfig, defaultConfig, triggerDef, stepDef, StepError, evaluateCondition, runStep };
+})();
+
+__m["engine"] = (function () {
+// Runs workflows: fills in variables, executes steps in order, records the run.
+
+const { render } = __m["template"];
+const { runStep } = __m["steps"];
+const { runId, nowIso, clone } = __m["util"];
+
+/** Abort controller shared by all in-flight runs; aborted on shutdown. */
+const shutdown = new AbortController();
+function cancelAllRuns() {
+  shutdown.abort();
+}
+
+/**
+ * Start a run. Returns { run, done } right away: `run` is already stored (status
+ * "running") so its id can be returned to webhook callers; `done` resolves with
+ * the finished run.
+ *
+ * options: { triggerType, payload, test, stopAfterStepId }
+ */
+function startRun(store, workflow, { triggerType, payload, test = false, stopAfterStepId = null } = {}) {
+  const wf = clone(workflow); // edits made while the run is in flight do not affect it
+  const payloadCopy = payload === undefined ? {} : clone(payload);
+
+  // Every trigger firing stores its payload as workflow.sample.
+  workflow.sample = clone(payloadCopy);
+
+  let steps = Array.isArray(wf.steps) ? wf.steps : [];
+  if (stopAfterStepId) {
+    const idx = steps.findIndex((s) => s.id === stopAfterStepId);
+    if (idx >= 0) steps = steps.slice(0, idx + 1);
+  }
+
+  const run = {
+    id: runId(),
+    workflowId: wf.id,
+    test: Boolean(test),
+    status: 'running',
+    trigger: { type: triggerType || wf.trigger?.type || 'manual', payload: payloadCopy },
+    startedAt: nowIso(),
+    finishedAt: null,
+    steps: steps.map((s, i) => ({
+      stepId: s.id,
+      index: i + 1,
+      type: s.type,
+      name: s.name || '',
+      status: 'skipped',
+      input: null,
+      output: null,
+      error: null,
+      ms: 0,
+    })),
+  };
+  store.addRun(run);
+  store.save().catch(() => {});
+
+  const done = execute(store, run, steps).catch((err) => {
+    // Should not happen (execute catches step errors), but never leave a run hanging.
+    console.error('[relayflow] run failed unexpectedly:', err);
+    run.status = 'error';
+    run.finishedAt = nowIso();
+    return run;
+  });
+  return { run, done: done.then(() => run) };
+}
+
+/** Convenience: start a run and wait for it to finish. */
+async function runWorkflow(store, workflow, options) {
+  const { done } = startRun(store, workflow, options);
+  return done;
+}
+
+async function execute(store, run, steps) {
+  const ctx = { trigger: run.trigger.payload, steps: {} };
+  let status = 'success';
+
+  for (let i = 0; i < steps.length; i++) {
+    const step = steps[i];
+    const rec = run.steps[i];
+    if (status !== 'success') break; // remaining steps stay "skipped"
+
+    rec.status = 'running';
+    const t0 = performance.now();
+    try {
+      ctx.now = nowIso();
+      const input = render(step.config || {}, ctx);
+      rec.input = input;
+      const output = await runStep(step.type, input, { store, signal: shutdown.signal });
+      rec.output = output;
+      ctx.steps[String(i + 1)] = output;
+      if (step.type === 'filter' && output && output.passed === false) {
+        rec.status = 'filtered';
+        status = 'filtered';
+      } else {
+        rec.status = 'success';
+      }
+    } catch (err) {
+      rec.status = 'error';
+      rec.error = err?.message || String(err);
+      if (err && err.output !== undefined) rec.output = err.output;
+      status = 'error';
+    }
+    rec.ms = Math.round(performance.now() - t0);
+  }
+
+  run.status = status;
+  run.finishedAt = nowIso();
+  await store.save().catch(() => {});
+  return run;
+}
+
+return { cancelAllRuns, startRun, runWorkflow };
+})();
+
+__m["workflows"] = (function () {
+// Workflow creation/validation and the schedule loop.
+
+const { TRIGGER_TYPES, STEP_TYPES, triggerDef, stepDef, normalizeConfig, defaultConfig } = __m["steps"];
+const { workflowId, stepId, webhookToken, nowIso, isPlainObject, HttpError } = __m["util"];
+const { startRun } = __m["engine"];
+
+const MAX_STEPS = 100;
+const STEP_ID_RE = /^st_[a-z0-9]{1,32}$/;
+
+function newWorkflow(name) {
+  const t = nowIso();
+  return {
+    id: workflowId(),
+    name: name || 'Untitled workflow',
+    enabled: false,
+    webhookToken: webhookToken(),
+    trigger: { type: 'manual', config: defaultConfig(triggerDef('manual')) },
+    steps: [],
+    sample: {},
+    createdAt: t,
+    updatedAt: t,
+  };
+}
+
+function validateName(raw, fallback) {
+  if (raw === undefined || raw === null) return fallback;
+  if (typeof raw !== 'string') throw new HttpError(400, 'name must be a string');
+  const name = raw.trim().slice(0, 200);
+  return name || 'Untitled workflow';
+}
+
+function validateTrigger(raw) {
+  if (!isPlainObject(raw)) throw new HttpError(400, 'trigger must be an object');
+  if (!TRIGGER_TYPES.includes(raw.type)) {
+    throw new HttpError(400, `trigger.type must be one of: ${TRIGGER_TYPES.join(', ')}`);
+  }
+  return { type: raw.type, config: normalizeConfig(triggerDef(raw.type), raw.config, 'trigger.config') };
+}
+
+function validateSteps(raw) {
+  if (!Array.isArray(raw)) throw new HttpError(400, 'steps must be a list');
+  if (raw.length > MAX_STEPS) throw new HttpError(400, `a workflow can have at most ${MAX_STEPS} steps`);
+  const seen = new Set();
+  return raw.map((s, i) => {
+    const where = `steps[${i}]`;
+    if (!isPlainObject(s)) throw new HttpError(400, `${where} must be an object`);
+    if (!STEP_TYPES.includes(s.type)) {
+      throw new HttpError(400, `${where}.type must be one of: ${STEP_TYPES.join(', ')}`);
+    }
+    let id = typeof s.id === 'string' && STEP_ID_RE.test(s.id) ? s.id : null;
+    if (!id || seen.has(id)) {
+      do id = stepId();
+      while (seen.has(id));
+    }
+    seen.add(id);
+    let name = s.name;
+    if (name === undefined || name === null) name = '';
+    if (typeof name !== 'string') throw new HttpError(400, `${where}.name must be a string`);
+    const def = stepDef(s.type);
+    return {
+      id,
+      type: s.type,
+      name: name.trim().slice(0, 200) || def.label,
+      config: normalizeConfig(def, s.config, `${where}.config`),
+    };
+  });
+}
+
+/**
+ * Apply a PUT body to a workflow. Validates everything first, then mutates.
+ * Missing top-level fields keep their current value; unknown fields are ignored.
+ */
+function applyUpdate(wf, body) {
+  if (!isPlainObject(body)) throw new HttpError(400, 'Request body must be a JSON object');
+  const next = {};
+  if (body.name !== undefined) next.name = validateName(body.name, wf.name);
+  if (body.enabled !== undefined) {
+    if (typeof body.enabled !== 'boolean') throw new HttpError(400, 'enabled must be true or false');
+    next.enabled = body.enabled;
+  }
+  if (body.trigger !== undefined) next.trigger = validateTrigger(body.trigger);
+  if (body.steps !== undefined) next.steps = validateSteps(body.steps);
+  Object.assign(wf, next);
+  wf.updatedAt = nowIso();
+  return wf;
+}
+
+/** Payload for "Run now" / "Test step": body.payload, else sample, else samplePayload, else {}. */
+function resolveTestPayload(wf, body) {
+  if (isPlainObject(body) && body.payload !== undefined) return body.payload;
+  if (wf.sample !== undefined && wf.sample !== null && !(isPlainObject(wf.sample) && Object.keys(wf.sample).length === 0)) {
+    return wf.sample;
+  }
+  if (wf.trigger?.type === 'manual') return parseSamplePayload(wf.trigger.config?.samplePayload);
+  return {};
+}
+
+function parseSamplePayload(text) {
+  if (typeof text !== 'string' || text.trim() === '') return {};
+  try {
+    return JSON.parse(text);
+  } catch {
+    throw new HttpError(400, 'The manual trigger\'s sample payload is not valid JSON');
+  }
+}
+
+// ---------------------------------------------------------------- schedule
+
+/**
+ * One schedule tick: fire every enabled schedule workflow whose interval has
+ * passed since its last fire. The first time a workflow is seen, the clock
+ * starts (it fires after the first full interval).
+ * Returns the runs started (for tests).
+ */
+function scheduleTick(store, now = Date.now()) {
+  const state = store.data.schedule;
+  const started = [];
+  const active = new Set();
+  let changed = false;
+  for (const wf of store.listWorkflows()) {
+    if (!wf.enabled || wf.trigger?.type !== 'schedule') continue;
+    const minutes = Number(wf.trigger.config?.everyMinutes);
+    if (!Number.isFinite(minutes) || minutes < 1 || minutes > 1440) continue;
+    active.add(wf.id);
+    const last = state[wf.id] ? Date.parse(state[wf.id].lastFiredAt) : NaN;
+    if (!state[wf.id] || Number.isNaN(last) || state[wf.id].everyMinutes !== minutes) {
+      state[wf.id] = { lastFiredAt: new Date(now).toISOString(), everyMinutes: minutes };
+      changed = true;
+      continue;
+    }
+    if (now - last >= minutes * 60_000) {
+      const firedAt = new Date(now).toISOString();
+      state[wf.id] = { lastFiredAt: firedAt, everyMinutes: minutes };
+      changed = true;
+      const { run } = startRun(store, wf, { triggerType: 'schedule', payload: { firedAt }, test: false });
+      started.push(run);
+    }
+  }
+  // Forget workflows that were turned off, so turning on again restarts the clock.
+  for (const id of Object.keys(state)) {
+    if (!active.has(id)) {
+      delete state[id];
+      changed = true;
+    }
+  }
+  if (changed) store.save().catch(() => {});
+  return started;
+}
+
+return { MAX_STEPS, newWorkflow, validateName, applyUpdate, resolveTestPayload, parseSamplePayload, scheduleTick };
+})();
+
+__m["store"] = (function () {
+// Browser replacement for lib/store.js: same methods, kept in localStorage.
+
+const { isPlainObject, nowIso } = __m["util"];
+
+const MAX_RUNS_PER_WORKFLOW = 50;
+const KEY = 'relayflow:db:v1';
+
+function emptyDb() {
+  return { version: 1, workflows: [], runs: [], storage: {}, schedule: {} };
+}
+
+class Store {
+  constructor() {
+    this.data = emptyDb();
+    this.persistent = true;
+  }
+
+  async load() {
+    let parsed = null;
+    try {
+      const raw = localStorage.getItem(KEY);
+      parsed = raw ? JSON.parse(raw) : null;
+    } catch {
+      parsed = null;
+    }
+    const db = emptyDb();
+    if (isPlainObject(parsed)) {
+      if (Array.isArray(parsed.workflows)) db.workflows = parsed.workflows.filter(isPlainObject);
+      if (Array.isArray(parsed.runs)) db.runs = parsed.runs.filter(isPlainObject);
+      if (isPlainObject(parsed.storage)) db.storage = parsed.storage;
+      if (isPlainObject(parsed.schedule)) db.schedule = parsed.schedule;
+    }
+    for (const run of db.runs) {
+      if (run.status === 'running') {
+        run.status = 'error';
+        run.finishedAt = run.finishedAt || nowIso();
+        for (const s of run.steps || []) {
+          if (s.status === 'running') {
+            s.status = 'error';
+            s.error = s.error || 'The page was closed before this step finished';
+          }
+        }
+      }
+    }
+    this.data = db;
+    return this;
+  }
+
+  async save() {
+    const write = () => localStorage.setItem(KEY, JSON.stringify(this.data));
+    try {
+      write();
+      this.persistent = true;
+    } catch {
+      // Storage full or blocked: drop the oldest half of the runs and try once more.
+      try {
+        this.data.runs = this.data.runs.slice(Math.floor(this.data.runs.length / 2));
+        write();
+        this.persistent = true;
+      } catch {
+        this.persistent = false;
+      }
+    }
+  }
+
+  async flush() {}
+
+  listWorkflows() {
+    return this.data.workflows;
+  }
+  getWorkflow(id) {
+    return this.data.workflows.find((w) => w.id === id) || null;
+  }
+  findByToken(token) {
+    return this.data.workflows.find((w) => w.webhookToken === token) || null;
+  }
+  addWorkflow(wf) {
+    this.data.workflows.push(wf);
+    return wf;
+  }
+  deleteWorkflow(id) {
+    const before = this.data.workflows.length;
+    this.data.workflows = this.data.workflows.filter((w) => w.id !== id);
+    this.data.runs = this.data.runs.filter((r) => r.workflowId !== id);
+    delete this.data.schedule[id];
+    return this.data.workflows.length !== before;
+  }
+
+  addRun(run) {
+    this.data.runs.push(run);
+    let count = 0;
+    for (const r of this.data.runs) if (r.workflowId === run.workflowId) count++;
+    if (count > MAX_RUNS_PER_WORKFLOW) {
+      let drop = count - MAX_RUNS_PER_WORKFLOW;
+      this.data.runs = this.data.runs.filter((r) => {
+        if (drop > 0 && r.workflowId === run.workflowId) {
+          drop--;
+          return false;
+        }
+        return true;
+      });
+    }
+    return run;
+  }
+  getRun(id) {
+    return this.data.runs.find((r) => r.id === id) || null;
+  }
+  listRuns({ workflowId, limit = 50 } = {}) {
+    const out = [];
+    for (let i = this.data.runs.length - 1; i >= 0 && out.length < limit; i--) {
+      const r = this.data.runs[i];
+      if (!workflowId || r.workflowId === workflowId) out.push(r);
+    }
+    return out;
+  }
+  lastRun(workflowId) {
+    return this.listRuns({ workflowId, limit: 1 })[0] || null;
+  }
+
+  storageGet(key) {
+    return Object.prototype.hasOwnProperty.call(this.data.storage, key) ? this.data.storage[key] : null;
+  }
+  storageSet(key, value) {
+    this.data.storage[key] = value;
+  }
+}
+
+return { MAX_RUNS_PER_WORKFLOW, Store };
+})();
+
+__m["api"] = (function () {
+// Browser edition: answers the editor's /api/* requests inside the page, using the
+// same engine and validation as the server. Webhook triggers need a server, so
+// they are left out of the catalog here.
+
+const { getMeta } = __m["steps"];
+const { newWorkflow, validateName, applyUpdate, resolveTestPayload, scheduleTick } = __m["workflows"];
+const { runWorkflow } = __m["engine"];
+const { Store } = __m["store"];
+const { isPlainObject, HttpError } = __m["util"];
+
+const store = new Store();
+const ready = store.load();
+
+function browserMeta() {
+  const meta = getMeta();
+  meta.triggers = meta.triggers.filter((t) => t.type !== 'webhook');
+  return meta;
+}
+
+function withLastRun(wf) {
+  const r = store.lastRun(wf.id);
+  return { ...wf, lastRun: r ? { id: r.id, status: r.status, startedAt: r.startedAt } : null };
+}
+
+async function handle(method, url, body) {
+  await ready;
+  const parts = url.pathname.split('/').filter(Boolean).map(decodeURIComponent);
+  if (parts[1] === 'meta' && parts.length === 2 && method === 'GET') return [200, browserMeta()];
+
+  if (parts[1] === 'workflows') {
+    if (parts.length === 2) {
+      if (method === 'GET') return [200, store.listWorkflows().map(withLastRun)];
+      if (method === 'POST') {
+        if (!isPlainObject(body)) throw new HttpError(400, 'Request body must be a JSON object');
+        const wf = newWorkflow(validateName(body.name, 'Untitled workflow'));
+        store.addWorkflow(wf);
+        await store.save();
+        return [201, wf];
+      }
+      throw new HttpError(405, 'Method not allowed');
+    }
+    const wf = store.getWorkflow(parts[2]);
+    if (!wf) throw new HttpError(404, 'Workflow not found');
+    if (parts.length === 3) {
+      if (method === 'GET') return [200, wf];
+      if (method === 'PUT') {
+        if (isPlainObject(body) && isPlainObject(body.trigger) && body.trigger.type === 'webhook') {
+          throw new HttpError(400, 'Webhook triggers need the server version of Relayflow');
+        }
+        applyUpdate(wf, body);
+        await store.save();
+        return [200, wf];
+      }
+      if (method === 'DELETE') {
+        store.deleteWorkflow(wf.id);
+        await store.save();
+        return [200, { ok: true }];
+      }
+      throw new HttpError(405, 'Method not allowed');
+    }
+    if (parts.length === 4 && parts[3] === 'run' && method === 'POST') {
+      const payload = resolveTestPayload(wf, body);
+      const run = await runWorkflow(store, wf, { triggerType: wf.trigger.type, payload, test: true });
+      return [200, run];
+    }
+    if (parts.length === 5 && parts[3] === 'test-step' && method === 'POST') {
+      const step = wf.steps.find((s) => s.id === parts[4]);
+      if (!step) throw new HttpError(404, 'Step not found');
+      const payload = resolveTestPayload(wf, body);
+      const run = await runWorkflow(store, wf, {
+        triggerType: wf.trigger.type, payload, test: true, stopAfterStepId: step.id,
+      });
+      return [200, run];
+    }
+    throw new HttpError(404, 'Not found');
+  }
+
+  if (parts[1] === 'runs' && method === 'GET') {
+    if (parts.length === 2) {
+      const workflowId = url.searchParams.get('workflowId') || undefined;
+      const limit = Math.min(1000, Math.max(1, Number(url.searchParams.get('limit')) || 50));
+      return [200, store.listRuns({ workflowId, limit })];
+    }
+    if (parts.length === 3) {
+      const run = store.getRun(parts[2]);
+      if (!run) throw new HttpError(404, 'Run not found');
+      return [200, run];
+    }
+  }
+  throw new HttpError(404, 'Not found');
+}
+
+// Route same-page /api/ requests to the handler; everything else (the HTTP
+// request step) goes to the network as usual.
+const realFetch = window.fetch.bind(window);
+window.fetch = async function (input, init) {
+  const raw = typeof input === 'string' ? input : input && input.url;
+  if (typeof raw === 'string' && raw.startsWith('/api/')) {
+    const url = new URL(raw, 'https://relayflow.local');
+    const method = ((init && init.method) || 'GET').toUpperCase();
+    let body;
+    if (init && typeof init.body === 'string' && init.body !== '') {
+      try {
+        body = JSON.parse(init.body);
+      } catch {
+        return new Response(JSON.stringify({ error: 'Request body is not valid JSON' }), { status: 400 });
+      }
+    }
+    try {
+      const [status, data] = await handle(method, url, body);
+      return new Response(JSON.stringify(data), { status, headers: { 'content-type': 'application/json' } });
+    } catch (err) {
+      const status = err instanceof HttpError ? err.status : 500;
+      const message = err instanceof HttpError ? err.message : (err && err.message) || 'Something went wrong';
+      return new Response(JSON.stringify({ error: message }), { status, headers: { 'content-type': 'application/json' } });
+    }
+  }
+  return realFetch(input, init);
+};
+
+// Schedules run while the page is open.
+ready.then(() => {
+  setInterval(() => {
+    try { scheduleTick(store); } catch { /* keep ticking */ }
+  }, 15_000);
+});
+
+return {  };
+})();
+})();
+</script>
+<script>
+/* Relayflow editor — vanilla JS, no dependencies.
+ * All DOM is built with createElement/textContent; never innerHTML with data. */
+(function () {
+  'use strict';
+
+  // ---------- tiny DOM helpers ----------
+  function h(tag, attrs) {
+    const el = document.createElement(tag);
+    if (attrs) {
+      for (const k of Object.keys(attrs)) {
+        const v = attrs[k];
+        if (v == null || v === false) continue;
+        if (k === 'class') el.className = v;
+        else if (k === 'text') el.textContent = v;
+        else if (k === 'dataset') Object.assign(el.dataset, v);
+        else if (k.startsWith('on') && typeof v === 'function') el.addEventListener(k.slice(2), v);
+        else if (k === 'value') el.value = v;
+        else if (k === 'checked' || k === 'disabled' || k === 'hidden') el[k] = !!v;
+        else el.setAttribute(k, v === true ? '' : String(v));
+      }
+    }
+    for (let i = 2; i < arguments.length; i++) append(el, arguments[i]);
+    return el;
+  }
+  function append(el, c) {
+    if (c == null || c === false) return;
+    if (Array.isArray(c)) { c.forEach((x) => append(el, x)); return; }
+    el.appendChild(typeof c === 'string' || typeof c === 'number' ? document.createTextNode(String(c)) : c);
+  }
+  function clear(el) { while (el.firstChild) el.removeChild(el.firstChild); }
+  const $ = (id) => document.getElementById(id);
+
+  const SVGNS = 'http://www.w3.org/2000/svg';
+  // Icons: lists of [tag, attrs] on a 24x24 stroke grid (static, trusted).
+  const ICONS = {
+    webhook: [['path', { d: 'M13 2 4.5 13.5H11L10 22l8.5-11.5H12z' }]],
+    schedule: [['circle', { cx: 12, cy: 12, r: 9 }], ['path', { d: 'M12 7v5l3.5 2' }]],
+    manual: [['path', { d: 'M7 4.5v15L19 12z' }]],
+    filter: [['path', { d: 'M3.5 5h17l-6.5 8v6l-4 1.5V13z' }]],
+    http: [['circle', { cx: 12, cy: 12, r: 9 }], ['path', { d: 'M3 12h18M12 3c3.2 3.4 3.2 14.6 0 18M12 3c-3.2 3.4-3.2 14.6 0 18' }]],
+    formatter: [['path', { d: 'M5 7V5h14v2M12 5v14M9 19h6' }]],
+    set: [['path', { d: 'M9 6h11M9 12h11M9 18h11' }], ['circle', { cx: 4.5, cy: 6, r: 1 }], ['circle', { cx: 4.5, cy: 12, r: 1 }], ['circle', { cx: 4.5, cy: 18, r: 1 }]],
+    delay: [['path', { d: 'M6 3h12M6 21h12M7 3c0 6 10 5 10 9s-10 3-10 9M17 3c0 6-10 5-10 9s10 3 10 9' }]],
+    storage: [['ellipse', { cx: 12, cy: 6, rx: 7.5, ry: 3 }], ['path', { d: 'M4.5 6v12c0 1.7 3.4 3 7.5 3s7.5-1.3 7.5-3V6M4.5 12c0 1.7 3.4 3 7.5 3s7.5-1.3 7.5-3' }]],
+    choose: [['circle', { cx: 12, cy: 12, r: 9 }], ['path', { d: 'M12 8v8M8 12h8' }]],
+    step: [['rect', { x: 4, y: 4, width: 16, height: 16, rx: 3 }]],
+    up: [['path', { d: 'M6 15l6-6 6 6' }]],
+    down: [['path', { d: 'M6 9l6 6 6-6' }]],
+    trash: [['path', { d: 'M4 7h16M10 11v6M14 11v6M6 7l1 13h10l1-13M9 7V4h6v3' }]],
+    close: [['path', { d: 'M6 6l12 12M18 6 6 18' }]],
+    plus: [['path', { d: 'M12 5v14M5 12h14' }]],
+    braces: [['path', { d: 'M8 4c-2 0-3 1-3 3v2c0 1.5-1 3-2 3 1 0 2 1.5 2 3v2c0 2 1 3 3 3M16 4c2 0 3 1 3 3v2c0 1.5 1 3 2 3-1 0-2 1.5-2 3v2c0 2-1 3-3 3' }]],
+    copy: [['rect', { x: 8, y: 8, width: 12, height: 12, rx: 2 }], ['path', { d: 'M16 8V5a1 1 0 0 0-1-1H5a1 1 0 0 0-1 1v10a1 1 0 0 0 1 1h3' }]],
+    refresh: [['path', { d: 'M20 11a8 8 0 1 0-2.3 5.7M20 4v7h-7' }]],
+  };
+  function icon(name, size) {
+    const s = document.createElementNS(SVGNS, 'svg');
+    s.setAttribute('viewBox', '0 0 24 24');
+    s.setAttribute('width', size || 18);
+    s.setAttribute('height', size || 18);
+    s.setAttribute('fill', 'none');
+    s.setAttribute('stroke', 'currentColor');
+    s.setAttribute('stroke-width', '1.8');
+    s.setAttribute('stroke-linecap', 'round');
+    s.setAttribute('stroke-linejoin', 'round');
+    s.setAttribute('aria-hidden', 'true');
+    for (const [tag, attrs] of ICONS[name] || ICONS.step) {
+      const e = document.createElementNS(SVGNS, tag);
+      for (const k of Object.keys(attrs)) e.setAttribute(k, attrs[k]);
+      s.appendChild(e);
+    }
+    return s;
+  }
+  function logoMark(size) {
+    // Relayflow mark: two nodes joined by a relay curve.
+    const s = document.createElementNS(SVGNS, 'svg');
+    s.setAttribute('viewBox', '0 0 32 32');
+    s.setAttribute('width', size);
+    s.setAttribute('height', size);
+    s.setAttribute('aria-hidden', 'true');
+    const parts = [
+      ['rect', { width: 32, height: 32, rx: 9, class: 'logo-bg' }],
+      ['path', { d: 'M10 13.5v3a5.5 5.5 0 0 0 5.5 5.5h3', fill: 'none', stroke: '#fff', 'stroke-width': 2.4, 'stroke-linecap': 'round' }],
+      ['circle', { cx: 10, cy: 10, r: 3.5, fill: '#fff' }],
+      ['circle', { cx: 22, cy: 22, r: 3.5, class: 'logo-accent' }],
+    ];
+    for (const [tag, attrs] of parts) {
+      const e = document.createElementNS(SVGNS, tag);
+      for (const k of Object.keys(attrs)) e.setAttribute(k, attrs[k]);
+      s.appendChild(e);
+    }
+    return s;
+  }
+
+  // ---------- state ----------
+  const state = {
+    meta: { triggers: [], steps: [] },
+    workflows: [],
+    cur: null,            // workflow being edited (local copy)
+    selected: null,       // 'trigger' | stepId | null
+    tab: 'editor',
+    saveState: 'saved',
+    editVersion: 0,
+    savedVersion: 0,
+    saveTimer: null,
+    saveChain: Promise.resolve(),
+    stepOutputs: {},      // stepId -> output from most recent run that produced it
+    stepStatus: {},       // stepId -> status in most recent run that reached it
+    lastRunStatus: null,
+    testResults: {},      // stepId -> { run, step } for inline display
+    testing: null,
+    runs: [],
+    runDetail: null,
+    selectedRunId: null,
+    runsTimer: null,
+    insertAt: null,       // index where the "add step" chooser will insert
+    triggerChosen: new Set(),
+  };
+
+  // ---------- API ----------
+  async function api(method, url, body) {
+    let res;
+    try {
+      res = await fetch(url, {
+        method,
+        headers: body !== undefined ? { 'content-type': 'application/json' } : undefined,
+        body: body !== undefined ? JSON.stringify(body) : undefined,
+      });
+    } catch (e) {
+      throw new Error('Cannot reach the Relayflow server');
+    }
+    let data = null;
+    const text = await res.text();
+    if (text) { try { data = JSON.parse(text); } catch (e) { data = null; } }
+    if (!res.ok) {
+      const msg = data && data.error ? data.error : 'Request failed (' + res.status + ')';
+      const err = new Error(msg);
+      err.status = res.status;
+      throw err;
+    }
+    return data;
+  }
+
+  // ---------- toasts ----------
+  function toast(msg, kind) {
+    const t = h('div', { class: 'toast toast-' + (kind || 'info'), role: kind === 'error' ? 'alert' : 'status' }, msg);
+    $('toasts').appendChild(t);
+    setTimeout(() => { t.classList.add('toast-out'); setTimeout(() => t.remove(), 300); }, kind === 'error' ? 6000 : 2800);
+  }
+  function fail(e) { toast(e && e.message ? e.message : String(e), 'error'); }
+
+  // In-page confirmation (native confirm() is blocked in some embeds).
+  function askConfirm(message, okLabel) {
+    return new Promise((resolve) => {
+      const prev = document.activeElement;
+      let done = false;
+      const finish = (v) => {
+        if (done) return;
+        done = true;
+        document.removeEventListener('keydown', onKey, true);
+        back.remove();
+        if (prev && prev.focus) prev.focus();
+        resolve(v);
+      };
+      const onKey = (e) => {
+        if (e.key === 'Escape') { e.preventDefault(); e.stopPropagation(); finish(false); }
+      };
+      const cancel = h('button', { type: 'button', class: 'btn', text: 'Cancel' });
+      const ok = h('button', { type: 'button', class: 'btn btn-primary btn-danger-solid', text: okLabel || 'OK' });
+      cancel.addEventListener('click', () => finish(false));
+      ok.addEventListener('click', () => finish(true));
+      const box = h('div', { class: 'modal', role: 'alertdialog', 'aria-modal': 'true' },
+        h('p', { class: 'modal-text', text: message }),
+        h('div', { class: 'modal-actions' }, cancel, ok));
+      const back = h('div', { class: 'modal-back' }, box);
+      back.addEventListener('click', (e) => { if (e.target === back) finish(false); });
+      document.addEventListener('keydown', onKey, true);
+      document.body.appendChild(back);
+      ok.focus();
+    });
+  }
+
+  // ---------- meta helpers ----------
+  const triggerMeta = (type) => state.meta.triggers.find((t) => t.type === type);
+  const stepMeta = (type) => state.meta.steps.find((t) => t.type === type);
+  function optList(options) {
+    return (options || []).map((o) => (o && typeof o === 'object')
+      ? { value: String(o.value), label: o.label != null ? String(o.label) : String(o.value) }
+      : { value: String(o), label: humanize(String(o)) });
+  }
+  function humanize(s) { return s.replace(/_/g, ' '); }
+  function clone(v) { return v === undefined ? undefined : JSON.parse(JSON.stringify(v)); }
+  function emptyFor(field) {
+    switch (field.kind) {
+      case 'keyvalue': return [];
+      case 'conditions': return [{ left: '', op: 'equals', right: '' }];
+      case 'checkbox': return false;
+      case 'select': { const o = optList(field.options); return o.length ? o[0].value : ''; }
+      case 'number': return '';
+      default: return '';
+    }
+  }
+  function defaultConfig(m) {
+    const cfg = {};
+    if (!m) return cfg;
+    const keys = new Set(m.fields.map((f) => f.key));
+    for (const f of m.fields) {
+      cfg[f.key] = f.default !== undefined ? clone(f.default) : emptyFor(f);
+      if (f.kind === 'conditions' && !keys.has('match')) cfg.match = 'all';
+    }
+    return cfg;
+  }
+  function uid(prefix) {
+    const a = new Uint8Array(4);
+    crypto.getRandomValues(a);
+    return prefix + Array.from(a, (b) => b.toString(16).padStart(2, '0')).join('').slice(0, 6);
+  }
+  function triggerUnset(wf) {
+    const sp = wf.trigger.config && wf.trigger.config.samplePayload;
+    const emptySample = !sp || /^\s*(\{\s*\})?\s*$/.test(String(sp));
+    return wf.trigger.type === 'manual' && emptySample &&
+      wf.steps.length === 0 && !state.triggerChosen.has(wf.id);
+  }
+
+  // ---------- summaries ----------
+  function short(s, n) { s = String(s == null ? '' : s); return s.length > (n || 60) ? s.slice(0, (n || 60) - 1) + '…' : s; }
+  function triggerSummary(wf) {
+    const c = wf.trigger.config || {};
+    if (triggerUnset(wf)) return 'Pick what starts this workflow';
+    switch (wf.trigger.type) {
+      case 'webhook': return 'When a request hits /hooks/' + short(wf.webhookToken, 10);
+      case 'schedule': return c.everyMinutes ? 'Every ' + c.everyMinutes + ' minute' + (Number(c.everyMinutes) === 1 ? '' : 's') : 'Set an interval';
+      case 'manual': return 'Started with Run now';
+      default: { const m = triggerMeta(wf.trigger.type); return m ? m.description || '' : ''; }
+    }
+  }
+  function stepSummary(st) {
+    const c = st.config || {};
+    switch (st.type) {
+      case 'filter': {
+        const conds = (c.conditions || []).filter((x) => x && (x.left || x.right));
+        if (!conds.length) return 'No conditions yet';
+        const f = conds[0];
+        const first = short(f.left, 22) + ' ' + humanize(f.op || '') + (/exists$/.test(f.op || '') ? '' : ' ' + short(f.right, 16));
+        return conds.length > 1 ? 'Match ' + (c.match || 'all') + ': ' + first + ' +' + (conds.length - 1) : 'Only if ' + first;
+      }
+      case 'http': return c.url ? (c.method || 'GET') + ' ' + short(c.url, 48) : 'Set a URL';
+      case 'formatter': return c.operation ? humanize(c.operation) + (c.input ? ' · ' + short(c.input, 40) : '') : 'Pick an operation';
+      case 'set': {
+        const keys = (c.fields || []).map((f) => f.key).filter(Boolean);
+        return keys.length ? keys.length + ' field' + (keys.length === 1 ? '' : 's') + ': ' + short(keys.join(', '), 44) : 'No fields yet';
+      }
+      case 'delay': return 'Wait ' + (c.seconds || 0) + ' s';
+      case 'storage': return c.key ? (c.action || 'get') + ' “' + short(c.key, 30) + '”' : 'Set a key';
+      default: {
+        for (const k of Object.keys(c)) if (typeof c[k] === 'string' && c[k]) return short(c[k], 50);
+        return '';
+      }
+    }
+  }
+
+  // ---------- run outputs (for variable picker & status dots) ----------
+  function absorbRun(run) {
+    if (!run || !run.steps) return;
+    for (const s of run.steps) {
+      if (s.status === 'skipped') continue;
+      state.stepStatus[s.stepId] = s.status;
+      if (s.output != null && (s.status === 'success' || s.status === 'filtered')) state.stepOutputs[s.stepId] = s.output;
+    }
+    state.lastRunStatus = run.status;
+  }
+  function absorbRuns(runsNewestFirst) {
+    state.stepOutputs = {};
+    state.stepStatus = {};
+    state.lastRunStatus = null;
+    runsNewestFirst.slice().reverse().forEach(absorbRun);
+  }
+
+  function flatten(value, prefix, out, depth) {
+    out = out || [];
+    depth = depth || 0;
+    if (out.length > 300) return out;
+    if (value !== null && typeof value === 'object' && depth < 8) {
+      const keys = Array.isArray(value) ? value.map((_, i) => String(i)) : Object.keys(value);
+      if (!keys.length) { out.push({ path: prefix, value }); return out; }
+      for (const k of keys.slice(0, 60)) flatten(value[k], prefix + '.' + k, out, depth + 1);
+    } else {
+      out.push({ path: prefix, value });
+    }
+    return out;
+  }
+  function preview(v) {
+    if (v === undefined) return '';
+    if (typeof v === 'string') return short(v, 40);
+    return short(JSON.stringify(v), 40);
+  }
+  function variableGroups() {
+    const wf = state.cur;
+    const groups = [];
+    const sample = wf.sample && typeof wf.sample === 'object' ? wf.sample : {};
+    groups.push({ title: 'Trigger', icon: wf.trigger.type, items: Object.keys(sample).length ? flatten(sample, 'trigger') : [] , empty: 'No sample yet — send a test request or Run now.' });
+    const selIdx = wf.steps.findIndex((s) => s.id === state.selected);
+    const upto = state.selected === 'trigger' ? 0 : (selIdx < 0 ? wf.steps.length : selIdx);
+    for (let i = 0; i < upto; i++) {
+      const st = wf.steps[i];
+      const out = state.stepOutputs[st.id];
+      groups.push({ title: (i + 1) + '. ' + (st.name || st.type), icon: st.type, items: out !== undefined ? flatten(out, 'steps.' + (i + 1)) : [], empty: 'No output yet — test this step.' });
+    }
+    groups.push({ title: 'Other', icon: 'schedule', items: [{ path: 'now', value: 'current time (ISO)' }] });
+    return groups;
+  }
+
+  // ---------- variable picker popover ----------
+  let popover = null;
+  function closePopover() { if (popover) { popover.remove(); popover = null; } }
+  function openVarPicker(btn, target) {
+    if (popover && popover.dataset.for === btn.dataset.pid) { closePopover(); return; }
+    closePopover();
+    const search = h('input', { class: 'pop-search', type: 'search', placeholder: 'Search variables…', 'aria-label': 'Search variables' });
+    const list = h('div', { class: 'pop-list' });
+    const groups = variableGroups();
+    function draw() {
+      clear(list);
+      const q = search.value.trim().toLowerCase();
+      for (const g of groups) {
+        const items = g.items.filter((it) => !q || it.path.toLowerCase().includes(q) || preview(it.value).toLowerCase().includes(q));
+        if (q && !items.length) continue;
+        list.appendChild(h('div', { class: 'pop-group' }, icon(g.icon, 14), h('span', { text: g.title })));
+        if (!items.length) list.appendChild(h('div', { class: 'pop-empty', text: g.empty || 'Nothing here' }));
+        for (const it of items) {
+          list.appendChild(h('button', {
+            type: 'button', class: 'pop-item', 'data-path': it.path,
+            onmousedown: (e) => e.preventDefault(),
+            onclick: () => { insertAtCursor(target, '{{' + it.path + '}}'); closePopover(); },
+          }, h('code', { text: it.path }), h('span', { class: 'pop-val', text: preview(it.value) })));
+        }
+      }
+    }
+    search.addEventListener('input', draw);
+    refreshSample().then((changed) => {
+      if (changed && popover && popover.contains(list)) { groups.splice(0, groups.length, ...variableGroups()); draw(); }
+    });
+    search.addEventListener('keydown', (e) => { if (e.key === 'Escape') { e.stopPropagation(); closePopover(); target.focus(); } });
+    draw();
+    popover = h('div', { class: 'popover', role: 'dialog', 'aria-label': 'Insert variable', dataset: { for: btn.dataset.pid } },
+      h('div', { class: 'pop-head', text: 'Insert variable' }), search, list);
+    document.body.appendChild(popover);
+    const r = btn.getBoundingClientRect();
+    const w = 320;
+    const left = Math.max(8, Math.min(window.innerWidth - w - 8, r.right - w));
+    const below = window.innerHeight - r.bottom;
+    popover.style.left = left + 'px';
+    popover.style.width = w + 'px';
+    if (below < 280 && r.top > below) popover.style.bottom = (window.innerHeight - r.top + 6) + 'px';
+    else popover.style.top = (r.bottom + 6) + 'px';
+    search.focus();
+  }
+  // Pull the latest trigger sample (webhooks may have fired since we loaded).
+  async function refreshSample() {
+    const wf = state.cur;
+    if (!wf) return false;
+    try {
+      const fresh = await api('GET', '/api/workflows/' + encodeURIComponent(wf.id));
+      if (state.cur !== wf || !fresh) return false;
+      const before = JSON.stringify(wf.sample || {});
+      wf.sample = fresh.sample || {};
+      return JSON.stringify(wf.sample) !== before;
+    } catch (e) { return false; }
+  }
+  function insertAtCursor(el, text) {
+    const start = el.selectionStart != null ? el.selectionStart : el.value.length;
+    const end = el.selectionEnd != null ? el.selectionEnd : el.value.length;
+    el.focus();
+    el.setRangeText(text, start, end, 'end');
+    el.dispatchEvent(new Event('input', { bubbles: true }));
+  }
+  let pidSeq = 0;
+  function withPicker(input) {
+    const pid = 'p' + (++pidSeq);
+    const btn = h('button', {
+      type: 'button', class: 'var-btn', title: 'Insert variable', 'aria-label': 'Insert variable', dataset: { pid },
+      onmousedown: (e) => e.preventDefault(),
+      onclick: (e) => { e.stopPropagation(); openVarPicker(btn, input); },
+    }, icon('braces', 15));
+    return h('div', { class: 'with-picker' + (input.tagName === 'TEXTAREA' ? ' is-area' : '') }, input, btn);
+  }
+
+  // ---------- saving ----------
+  function setSaveState(s) {
+    state.saveState = s;
+    const el = $('save-state');
+    el.dataset.state = s;
+    el.textContent = s === 'saved' ? 'Saved' : s === 'saving' ? 'Saving…' : s === 'error' ? 'Save failed' : 'Unsaved';
+  }
+  function markDirty() {
+    state.editVersion++;
+    setSaveState('unsaved');
+    clearTimeout(state.saveTimer);
+    state.saveTimer = setTimeout(() => { save(); }, 1000);
+  }
+  function save() {
+    clearTimeout(state.saveTimer);
+    const wf = state.cur;
+    if (!wf) return state.saveChain;
+    state.saveChain = state.saveChain.then(() => doSave(wf), () => doSave(wf));
+    return state.saveChain;
+  }
+  async function doSave(wf) {
+    if (wf !== state.cur) return;
+    const ver = state.editVersion;
+    if (ver === state.savedVersion && state.saveState === 'saved') return;
+    setSaveState('saving');
+    try {
+      const body = {
+        name: wf.name, enabled: !!wf.enabled,
+        trigger: clone(wf.trigger),
+        steps: wf.steps.map((s) => ({ id: s.id, type: s.type, name: s.name, config: clone(s.config) })),
+      };
+      const res = await api('PUT', '/api/workflows/' + encodeURIComponent(wf.id), body);
+      if (res) {
+        if (res.webhookToken) wf.webhookToken = res.webhookToken;
+        if (res.sample !== undefined) wf.sample = res.sample;
+        wf.updatedAt = res.updatedAt;
+        if (Array.isArray(res.steps) && res.steps.length === wf.steps.length) {
+          res.steps.forEach((rs, i) => {
+            const ls = wf.steps[i];
+            if (rs.id && ls.id !== rs.id) { if (state.selected === ls.id) state.selected = rs.id; ls.id = rs.id; }
+          });
+        }
+      }
+      state.savedVersion = ver;
+      const entry = state.workflows.find((w) => w.id === wf.id);
+      if (entry) { entry.name = wf.name; entry.enabled = wf.enabled; }
+      if (wf === state.cur) {
+        if (state.editVersion === ver) setSaveState('saved');
+        else { setSaveState('unsaved'); clearTimeout(state.saveTimer); state.saveTimer = setTimeout(save, 1000); }
+        renderSidebar();
+      }
+    } catch (e) {
+      if (wf === state.cur) setSaveState('error');
+      fail(new Error('Could not save: ' + e.message));
+      throw e;
+    }
+  }
+  async function ensureSaved() {
+    if (state.saveState === 'saved') { await state.saveChain.catch(() => {}); return true; }
+    try { await save(); return state.saveState === 'saved'; } catch (e) { return false; }
+  }
+
+  // ---------- loading ----------
+  async function loadWorkflows() {
+    state.workflows = await api('GET', '/api/workflows') || [];
+    renderSidebar();
+  }
+  async function openWorkflow(id, opts) {
+    if (state.cur && state.cur.id !== id && state.saveState !== 'saved') await ensureSaved();
+    try {
+      const wf = await api('GET', '/api/workflows/' + encodeURIComponent(id));
+      wf.trigger = wf.trigger || { type: 'manual', config: {} };
+      wf.trigger.config = wf.trigger.config || {};
+      wf.steps = (wf.steps || []).map((s) => Object.assign({}, s, { config: s.config || {} }));
+      state.cur = wf;
+      state.editVersion = state.savedVersion = 0;
+      setSaveState('saved');
+      state.testResults = {};
+      state.runDetail = null;
+      state.selectedRunId = null;
+      state.selected = (opts && opts.select) || (triggerUnset(wf) ? 'trigger' : null);
+      if (location.hash !== '#/wf/' + wf.id) history.replaceState(null, '', '#/wf/' + wf.id);
+      absorbRuns([]);
+      renderAll();
+      const runs = await api('GET', '/api/runs?workflowId=' + encodeURIComponent(wf.id) + '&limit=25').catch(() => []);
+      if (state.cur === wf) { state.runs = runs || []; absorbRuns(state.runs); renderCanvas(); if (state.tab === 'runs') renderRuns(); }
+    } catch (e) {
+      fail(e);
+      if (e.status === 404) { history.replaceState(null, '', '#'); state.cur = null; renderAll(); }
+    }
+  }
+  async function createWorkflow() {
+    try {
+      if (state.cur && state.saveState !== 'saved') await ensureSaved();
+      const wf = await api('POST', '/api/workflows', { name: 'Untitled workflow' });
+      await loadWorkflows();
+      state.tab = 'editor';
+      await openWorkflow(wf.id, { select: 'trigger' });
+      const name = $('wf-name');
+      name.focus();
+      name.select();
+    } catch (e) { fail(e); }
+  }
+  async function deleteWorkflow() {
+    const wf = state.cur;
+    if (!wf) return;
+    if (!(await askConfirm('Delete “' + (wf.name || 'Untitled') + '” and all of its runs? This cannot be undone.', 'Delete workflow'))) return;
+    try {
+      clearTimeout(state.saveTimer);
+      await api('DELETE', '/api/workflows/' + encodeURIComponent(wf.id));
+      state.cur = null;
+      state.selected = null;
+      setSaveState('saved');
+      history.replaceState(null, '', '#');
+      toast('Workflow deleted');
+      await loadWorkflows();
+      if (state.workflows.length) await openWorkflow(state.workflows[0].id);
+      else renderAll();
+    } catch (e) { fail(e); }
+  }
+  async function toggleListEnabled(w) {
+    if (state.cur && state.cur.id === w.id) { setEnabled(!state.cur.enabled); return; }
+    try {
+      const full = await api('GET', '/api/workflows/' + encodeURIComponent(w.id));
+      const saved = await api('PUT', '/api/workflows/' + encodeURIComponent(w.id),
+        { name: full.name, enabled: !full.enabled, trigger: full.trigger, steps: full.steps });
+      w.enabled = saved ? saved.enabled : !full.enabled;
+      renderSidebar();
+    } catch (e) { fail(e); }
+  }
+  function setEnabled(on) {
+    state.cur.enabled = on;
+    renderHeader();
+    renderSidebar();
+    markDirty();
+    save();
+  }
+
+  // ---------- render: sidebar ----------
+  function statusDot(status, title) {
+    return h('span', { class: 'dot dot-' + (status || 'none'), title: title || (status ? 'Last run: ' + status : 'No runs yet') });
+  }
+  function switchEl(on, label, onToggle) {
+    return h('button', {
+      type: 'button', role: 'switch', class: 'switch switch-sm', 'aria-checked': on ? 'true' : 'false', 'aria-label': label,
+      onclick: (e) => { e.stopPropagation(); onToggle(); },
+    }, h('span'));
+  }
+  function renderSidebar() {
+    const ul = $('wf-list');
+    clear(ul);
+    if (!state.workflows.length) {
+      ul.appendChild(h('li', { class: 'side-empty', text: 'No workflows yet.' }));
+      return;
+    }
+    for (const w of state.workflows) {
+      const active = state.cur && state.cur.id === w.id;
+      const name = active ? state.cur.name : w.name;
+      const enabled = active ? state.cur.enabled : w.enabled;
+      const lastStatus = active && state.lastRunStatus ? state.lastRunStatus : (w.lastRun && w.lastRun.status);
+      ul.appendChild(h('li', { class: 'wf-item' + (active ? ' active' : '') },
+        h('button', { type: 'button', class: 'wf-link', 'aria-current': active ? 'page' : null, onclick: () => { if (!active) { state.tab = 'editor'; openWorkflow(w.id); } } },
+          statusDot(lastStatus),
+          h('span', { class: 'wf-link-name', text: name || 'Untitled workflow' })),
+        switchEl(enabled, 'Turn ' + (name || 'workflow') + (enabled ? ' off' : ' on'), () => toggleListEnabled(w))));
+    }
+  }
+
+  // ---------- render: header ----------
+  function renderHeader() {
+    const wf = state.cur;
+    $('topbar').hidden = !wf;
+    if (!wf) return;
+    const name = $('wf-name');
+    if (document.activeElement !== name) name.value = wf.name || '';
+    const sw = $('wf-enabled');
+    sw.setAttribute('aria-checked', wf.enabled ? 'true' : 'false');
+    $('wf-enabled-label').textContent = wf.enabled ? 'On' : 'Off';
+    $('tab-editor').setAttribute('aria-selected', state.tab === 'editor' ? 'true' : 'false');
+    $('tab-runs').setAttribute('aria-selected', state.tab === 'runs' ? 'true' : 'false');
+  }
+
+  // ---------- render: canvas ----------
+  function renderAll() {
+    renderSidebar();
+    renderHeader();
+    if (state.tab === 'runs' && state.cur) renderRuns(); else renderCanvas();
+    renderPanel();
+  }
+  function renderEmpty() {
+    const content = $('content');
+    clear(content);
+    content.className = 'content content-empty';
+    const has = state.workflows.length > 0;
+    content.appendChild(h('div', { class: 'empty' },
+      h('div', { class: 'empty-mark' }, logoMark(56)),
+      h('h1', { text: has ? 'Pick a workflow' : 'Automate your first relay' }),
+      h('p', { text: has ? 'Choose a workflow on the left, or start a new one.' : 'A workflow starts with a trigger — a webhook, a schedule or a button — and then runs your steps in order.' }),
+      h('button', { type: 'button', class: 'btn btn-primary btn-lg', onclick: createWorkflow, text: '+ New workflow' })));
+  }
+  function addButton(index, final) {
+    if (final) {
+      return h('button', { type: 'button', class: 'add-final', 'data-insert': index, onclick: (e) => openStepChooser(e.currentTarget, index) },
+        icon('plus', 16), h('span', { text: 'Add step' }));
+    }
+    return h('div', { class: 'connector' },
+      h('button', { type: 'button', class: 'add-between', title: 'Insert a step here', 'aria-label': 'Insert step at position ' + (index + 1), 'data-insert': index,
+        onclick: (e) => openStepChooser(e.currentTarget, index) }, icon('plus', 14)));
+  }
+  function renderCanvas() {
+    const content = $('content');
+    if (state.tab === 'runs' && state.cur) return;
+    if (!state.cur) { renderEmpty(); return; }
+    clear(content);
+    content.className = 'content';
+    const wf = state.cur;
+    const chain = h('div', { class: 'chain' });
+    // trigger card
+    const unset = triggerUnset(wf);
+    const tm = triggerMeta(wf.trigger.type);
+    chain.appendChild(card({
+      id: 'trigger', kind: unset ? 'choose' : wf.trigger.type, badge: 'Trigger',
+      title: unset ? 'Choose a trigger' : (tm ? tm.label : wf.trigger.type),
+      summary: triggerSummary(wf), status: unset ? null : state.lastRunStatus, isTrigger: true, unset,
+    }));
+    wf.steps.forEach((st, i) => {
+      chain.appendChild(addButton(i));
+      const m = stepMeta(st.type);
+      chain.appendChild(card({
+        id: st.id, kind: st.type, badge: String(i + 1), title: st.name || (m ? m.label : st.type),
+        typeLabel: m ? m.label : st.type, summary: stepSummary(st), status: state.stepStatus[st.id], index: i,
+      }));
+    });
+    chain.appendChild(h('div', { class: 'connector connector-end' }));
+    chain.appendChild(addButton(wf.steps.length, true));
+    content.appendChild(chain);
+  }
+  function card(o) {
+    const wf = state.cur;
+    const sel = state.selected === o.id;
+    const actions = [];
+    if (!o.isTrigger) {
+      actions.push(h('div', { class: 'card-actions' },
+        h('button', { type: 'button', class: 'icon-btn', title: 'Move up', 'aria-label': 'Move step up', disabled: o.index === 0, onclick: (e) => { e.stopPropagation(); moveStep(o.index, -1); } }, icon('up', 16)),
+        h('button', { type: 'button', class: 'icon-btn', title: 'Move down', 'aria-label': 'Move step down', disabled: o.index === wf.steps.length - 1, onclick: (e) => { e.stopPropagation(); moveStep(o.index, 1); } }, icon('down', 16)),
+        h('button', { type: 'button', class: 'icon-btn icon-danger', title: 'Delete step', 'aria-label': 'Delete step', onclick: (e) => { e.stopPropagation(); deleteStep(o.index); } }, icon('trash', 16))));
+    }
+    return h('div', {
+      class: 'card' + (sel ? ' selected' : '') + (o.unset ? ' card-unset' : '') + (o.isTrigger ? ' card-trigger' : ''),
+      role: 'button', tabindex: 0, 'data-card': o.id, 'aria-pressed': sel ? 'true' : 'false',
+      onclick: () => select(o.id),
+      onkeydown: (e) => { if ((e.key === 'Enter' || e.key === ' ') && e.target === e.currentTarget) { e.preventDefault(); select(o.id); } },
+    },
+      h('div', { class: 'card-icon icon-' + o.kind }, icon(o.kind, 20)),
+      h('div', { class: 'card-body' },
+        h('div', { class: 'card-top' },
+          h('span', { class: 'card-badge', text: o.isTrigger ? 'Trigger' : 'Step ' + o.badge }),
+          o.typeLabel && o.typeLabel !== o.title ? h('span', { class: 'card-type', text: o.typeLabel }) : null),
+        h('div', { class: 'card-title', text: o.title }),
+        h('div', { class: 'card-summary', text: o.summary || ' ' })),
+      o.unset ? null : statusDot(o.status, o.status ? 'Last run: ' + o.status : 'Not run yet'),
+      actions);
+  }
+  function select(id) {
+    state.selected = id;
+    closePopover();
+    renderCanvas();
+    renderPanel();
+  }
+
+  // ---------- step chooser ----------
+  function openStepChooser(btn, index) {
+    closePopover();
+    const list = h('div', { class: 'pop-list chooser' });
+    for (const m of state.meta.steps) {
+      list.appendChild(h('button', { type: 'button', class: 'chooser-item', 'data-type': m.type, onclick: () => { closePopover(); addStep(index, m.type); } },
+        h('span', { class: 'card-icon icon-' + m.type }, icon(m.type, 18)),
+        h('span', { class: 'chooser-text' }, h('strong', { text: m.label }), h('span', { text: m.description || '' }))));
+    }
+    popover = h('div', { class: 'popover', role: 'dialog', 'aria-label': 'Choose a step type', dataset: { for: 'chooser' + index } },
+      h('div', { class: 'pop-head', text: 'Add a step' }), list);
+    document.body.appendChild(popover);
+    const r = btn.getBoundingClientRect();
+    const w = 320;
+    popover.style.width = w + 'px';
+    popover.style.left = Math.max(8, Math.min(window.innerWidth - w - 8, r.left + r.width / 2 - w / 2)) + 'px';
+    const below = window.innerHeight - r.bottom;
+    if (below < 320 && r.top > below) popover.style.bottom = (window.innerHeight - r.top + 6) + 'px';
+    else popover.style.top = (r.bottom + 6) + 'px';
+    const first = list.querySelector('button');
+    if (first) first.focus();
+  }
+  document.addEventListener('mousedown', (e) => {
+    if (popover && !popover.contains(e.target) && !e.target.closest('.add-between,.add-final,.var-btn')) closePopover();
+  });
+  function addStep(index, type) {
+    const m = stepMeta(type);
+    const st = { id: uid('st_'), type, name: m ? m.label : type, config: defaultConfig(m) };
+    state.cur.steps.splice(index, 0, st);
+    state.triggerChosen.add(state.cur.id);
+    state.selected = st.id;
+    markDirty();
+    renderCanvas();
+    renderPanel();
+  }
+  function moveStep(i, d) {
+    const steps = state.cur.steps;
+    const j = i + d;
+    if (j < 0 || j >= steps.length) return;
+    const t = steps[i]; steps[i] = steps[j]; steps[j] = t;
+    markDirty();
+    renderCanvas();
+    renderPanel();
+  }
+  async function deleteStep(i) {
+    const st = state.cur.steps[i];
+    if (!(await askConfirm('Delete step ' + (i + 1) + ' “' + (st.name || st.type) + '”?', 'Delete step'))) return;
+    if (state.cur.steps[i] !== st) return;
+    state.cur.steps.splice(i, 1);
+    if (state.selected === st.id) state.selected = null;
+    delete state.testResults[st.id];
+    markDirty();
+    renderCanvas();
+    renderPanel();
+  }
+
+  // ---------- render: settings panel ----------
+  function renderPanel() {
+    const panel = $('panel');
+    const app = $('app');
+    closePopover();
+    clear(panel);
+    const wf = state.cur;
+    const show = wf && state.tab === 'editor' && state.selected &&
+      (state.selected === 'trigger' || wf.steps.some((s) => s.id === state.selected));
+    app.classList.toggle('panel-closed', !show);
+    if (!show) { panel.hidden = true; return; }
+    panel.hidden = false;
+    if (state.selected === 'trigger') {
+      renderTriggerPanel(panel, wf);
+      if (!panel.dataset.sampleFor || panel.dataset.sampleFor !== wf.id) {
+        panel.dataset.sampleFor = wf.id;
+        refreshSample().then((changed) => { if (changed && state.selected === 'trigger') renderPanel(); });
+      }
+    } else {
+      panel.dataset.sampleFor = '';
+      renderStepPanel(panel, wf, wf.steps.find((s) => s.id === state.selected));
+    }
+  }
+  function panelHead(kind, eyebrow, title) {
+    return h('div', { class: 'panel-head' },
+      h('div', { class: 'card-icon icon-' + kind }, icon(kind, 18)),
+      h('div', { class: 'panel-titles' }, h('div', { class: 'panel-eyebrow', text: eyebrow }), h('div', { class: 'panel-title', text: title })),
+      h('button', { type: 'button', class: 'icon-btn', title: 'Close (Esc)', 'aria-label': 'Close settings', onclick: () => select(null) }, icon('close', 16)));
+  }
+  function renderTriggerPanel(panel, wf) {
+    const unset = triggerUnset(wf);
+    const tm = triggerMeta(wf.trigger.type);
+    panel.appendChild(panelHead(unset ? 'choose' : wf.trigger.type, 'Trigger', unset ? 'Choose a trigger' : (tm ? tm.label : wf.trigger.type)));
+    const body = h('div', { class: 'panel-body' });
+    body.appendChild(h('div', { class: 'field-label', text: 'What starts this workflow?' }));
+    const grid = h('div', { class: 'type-grid', role: 'radiogroup', 'aria-label': 'Trigger type' });
+    for (const t of state.meta.triggers) {
+      const on = !unset && wf.trigger.type === t.type;
+      grid.appendChild(h('button', {
+        type: 'button', role: 'radio', 'aria-checked': on ? 'true' : 'false', class: 'type-opt' + (on ? ' on' : ''), 'data-trigger': t.type,
+        onclick: () => {
+          state.triggerChosen.add(wf.id);
+          if (wf.trigger.type !== t.type) wf.trigger = { type: t.type, config: defaultConfig(t) };
+          markDirty();
+          renderCanvas();
+          renderPanel();
+        },
+      }, h('span', { class: 'card-icon icon-' + t.type }, icon(t.type, 18)), h('strong', { text: t.label }), h('span', { class: 'type-desc', text: t.description || '' })));
+    }
+    body.appendChild(grid);
+    if (!unset) {
+      if (wf.trigger.type === 'webhook') body.appendChild(webhookBox(wf));
+      if (tm && tm.fields.length) body.appendChild(fieldsForm(tm.fields, wf.trigger.config, { pickers: false }));
+      const sample = wf.sample && typeof wf.sample === 'object' && Object.keys(wf.sample).length ? wf.sample : null;
+      body.appendChild(h('div', { class: 'section' },
+        h('div', { class: 'section-title', text: 'Latest trigger data' }),
+        sample ? jsonBlock('Sample payload', sample, false)
+          : h('p', { class: 'muted', text: wf.trigger.type === 'webhook' ? 'Nothing received yet. Send a request to the URL above (with the workflow switched on) or use Run now.' : 'No data yet. Use Run now to fire the trigger once.' })));
+    }
+    panel.appendChild(body);
+  }
+  function webhookBox(wf) {
+    const url = location.origin + '/hooks/' + (wf.webhookToken || '');
+    const input = h('input', { class: 'mono', readonly: true, value: url, id: 'webhook-url', 'aria-label': 'Webhook URL', onfocus: (e) => e.target.select() });
+    return h('div', { class: 'webhook-box' },
+      h('div', { class: 'field-label', text: 'Webhook URL' }),
+      h('div', { class: 'copy-row' }, input,
+        h('button', { type: 'button', class: 'btn', id: 'copy-webhook', onclick: () => copyText(url, input) }, icon('copy', 15), ' Copy')),
+      h('p', { class: wf.enabled ? 'note' : 'note note-warn', text: wf.enabled
+        ? 'Send any HTTP request (GET, POST, …) with JSON or form data to this URL to start the workflow.'
+        : 'The workflow must be switched on before this URL accepts requests. Use the On/Off switch at the top.' }));
+  }
+  async function copyText(text, input) {
+    try {
+      await navigator.clipboard.writeText(text);
+      toast('Webhook URL copied');
+    } catch (e) {
+      input.focus();
+      input.select();
+      let ok = false;
+      try { ok = document.execCommand('copy'); } catch (e2) { ok = false; }
+      toast(ok ? 'Webhook URL copied' : 'Press Ctrl+C to copy the selected URL', ok ? 'info' : 'warn');
+    }
+  }
+
+  function renderStepPanel(panel, wf, st) {
+    const idx = wf.steps.indexOf(st);
+    const m = stepMeta(st.type);
+    panel.appendChild(panelHead(st.type, 'Step ' + (idx + 1) + ' · ' + (m ? m.label : st.type), st.name || (m ? m.label : st.type)));
+    const body = h('div', { class: 'panel-body' });
+    const nameIn = h('input', { type: 'text', value: st.name || '', id: 'step-name', maxlength: 120,
+      oninput: (e) => { st.name = e.target.value; markDirty(); renderCanvas(); panel.querySelector('.panel-title').textContent = st.name || (m ? m.label : st.type); } });
+    body.appendChild(h('label', { class: 'field' }, h('span', { class: 'field-label', text: 'Step name' }), nameIn));
+    if (m && m.description) body.appendChild(h('p', { class: 'muted small', text: m.description }));
+    if (!m) body.appendChild(h('p', { class: 'note note-warn', text: 'Unknown step type “' + st.type + '”.' }));
+    else body.appendChild(fieldsForm(m.fields, st.config, { pickers: true }));
+
+    // test section
+    const res = state.testResults[st.id];
+    const testBtn = h('button', { type: 'button', class: 'btn btn-primary', id: 'test-step', disabled: state.testing === st.id, onclick: () => testStep(st) },
+      state.testing === st.id ? 'Testing…' : 'Test this step');
+    const section = h('div', { class: 'section test-section' },
+      h('div', { class: 'section-title' }, 'Test', h('span', { class: 'muted small', text: ' — runs the trigger sample through ' + (idx === 0 ? 'step 1' : 'steps 1–' + (idx + 1)) })),
+      testBtn);
+    if (res) section.appendChild(stepResultView(res.step, res.run, true));
+    body.appendChild(section);
+    panel.appendChild(body);
+  }
+
+  // ---------- generic form ----------
+  // showIf: { field, in: [...] } | { field, equals } | { field, value } | { field, notIn: [...] }
+  function fieldVisible(f, cfg) {
+    const c = f.showIf;
+    if (!c || typeof c !== 'object' || !c.field) return true;
+    const v = cfg[c.field];
+    const sv = v == null ? '' : String(v);
+    if (Array.isArray(c.in)) return c.in.map(String).includes(sv);
+    if (Array.isArray(c.notIn)) return !c.notIn.map(String).includes(sv);
+    if ('equals' in c) return sv === String(c.equals);
+    if ('value' in c) return sv === String(c.value);
+    return true;
+  }
+  function fieldsForm(fields, cfg, opts) {
+    const form = h('div', { class: 'form' });
+    const keys = new Set(fields.map((f) => f.key));
+    const applyShowIf = () => {
+      for (const f of fields) {
+        const el = form.querySelector('[data-field="' + CSS.escape(f.key) + '"]');
+        if (el) el.hidden = !fieldVisible(f, cfg);
+      }
+    };
+    for (const f of fields) {
+      const id = 'f_' + f.key + '_' + (++pidSeq);
+      let label = h('label', { class: 'field-label', for: id, text: f.label || f.key });
+      const help = f.help ? h('div', { class: 'help', text: f.help }) : null;
+      const update = (v) => { cfg[f.key] = v; markDirty(); renderCanvas(); applyShowIf(); };
+      let control;
+      switch (f.kind) {
+        case 'textarea': {
+          const ta = h('textarea', { id, rows: 4, placeholder: f.placeholder || '', value: cfg[f.key] == null ? '' : String(cfg[f.key]), 'data-key': f.key,
+            oninput: (e) => update(e.target.value) });
+          control = opts.pickers ? withPicker(ta) : ta;
+          break;
+        }
+        case 'number': {
+          control = h('input', { id, type: 'number', placeholder: f.placeholder || '', value: cfg[f.key] == null ? '' : String(cfg[f.key]), 'data-key': f.key,
+            min: f.min, max: f.max, step: f.step,
+            oninput: (e) => { const v = e.target.value; update(v === '' ? '' : (isNaN(Number(v)) ? v : Number(v))); } });
+          break;
+        }
+        case 'select': {
+          const options = optList(f.options);
+          const curV = cfg[f.key] == null ? '' : String(cfg[f.key]);
+          const sel = h('select', { id, 'data-key': f.key, onchange: (e) => update(e.target.value) },
+            options.map((o) => h('option', { value: o.value, text: o.label })));
+          if (curV && !options.some((o) => o.value === curV)) sel.appendChild(h('option', { value: curV, text: curV }));
+          sel.value = curV || (options[0] ? options[0].value : '');
+          control = sel;
+          break;
+        }
+        case 'checkbox': {
+          const cb = h('input', { id, type: 'checkbox', checked: !!cfg[f.key], 'data-key': f.key, onchange: (e) => update(e.target.checked) });
+          form.appendChild(h('div', { class: 'field field-check', 'data-field': f.key }, h('label', { class: 'check' }, cb, h('span', { text: f.label || f.key })), help));
+          continue;
+        }
+        case 'keyvalue': {
+          if (!Array.isArray(cfg[f.key])) cfg[f.key] = [];
+          control = keyValueEditor(cfg[f.key], f, opts);
+          label = h('div', { class: 'field-label', text: f.label || f.key });
+          break;
+        }
+        case 'conditions': {
+          if (!Array.isArray(cfg[f.key])) cfg[f.key] = [];
+          control = conditionsEditor(cfg, f, opts, !keys.has('match'));
+          label = h('div', { class: 'field-label', text: f.label || f.key });
+          break;
+        }
+        default: {
+          const inp = h('input', { id, type: 'text', placeholder: f.placeholder || '', value: cfg[f.key] == null ? '' : String(cfg[f.key]), 'data-key': f.key,
+            oninput: (e) => update(e.target.value) });
+          control = opts.pickers ? withPicker(inp) : inp;
+        }
+      }
+      form.appendChild(h('div', { class: 'field', 'data-field': f.key }, label, control, help));
+    }
+    applyShowIf();
+    return form;
+  }
+  function keyValueEditor(rows, f, opts) {
+    const wrap = h('div', { class: 'rows', 'data-key': f.key });
+    function draw() {
+      clear(wrap);
+      rows.forEach((row, i) => {
+        const k = h('input', { type: 'text', class: 'kv-key', placeholder: f.placeholder || 'key', value: row.key || '', 'aria-label': 'Key ' + (i + 1),
+          oninput: (e) => { row.key = e.target.value; markDirty(); renderCanvas(); } });
+        const v = h('input', { type: 'text', class: 'kv-value', placeholder: f.valuePlaceholder || 'value', value: row.value == null ? '' : String(row.value), 'aria-label': 'Value ' + (i + 1),
+          oninput: (e) => { row.value = e.target.value; markDirty(); renderCanvas(); } });
+        wrap.appendChild(h('div', { class: 'row kv-row' }, k, opts.pickers ? withPicker(v) : v,
+          h('button', { type: 'button', class: 'icon-btn icon-danger', title: 'Remove row', 'aria-label': 'Remove row ' + (i + 1),
+            onclick: () => { rows.splice(i, 1); markDirty(); renderCanvas(); draw(); } }, icon('close', 14))));
+      });
+      wrap.appendChild(h('button', { type: 'button', class: 'btn btn-small btn-ghost add-row', onclick: () => { rows.push({ key: '', value: '' }); markDirty(); draw(); const ins = wrap.querySelectorAll('.kv-key'); if (ins.length) ins[ins.length - 1].focus(); } },
+        icon('plus', 14), ' Add row'));
+    }
+    draw();
+    return wrap;
+  }
+  const DEFAULT_OPS = ['equals', 'not_equals', 'contains', 'not_contains', 'starts_with', 'gt', 'lt', 'exists', 'not_exists'];
+  const OP_LABELS = { equals: 'equals', not_equals: 'does not equal', contains: 'contains', not_contains: 'does not contain', starts_with: 'starts with', gt: 'is greater than', lt: 'is less than', exists: 'exists', not_exists: 'does not exist' };
+  function conditionsEditor(cfg, f, opts, ownMatch) {
+    const rows = cfg[f.key];
+    const src = (f.ops && f.ops.length) ? f.ops : (f.options && f.options.length) ? f.options
+      : (state.meta.filterOps && state.meta.filterOps.length) ? state.meta.filterOps : DEFAULT_OPS;
+    const ops = optList(src).map((o) => ({ value: o.value, label: o.label && o.label !== humanize(o.value) ? o.label : (OP_LABELS[o.value] || o.label) }));
+    const unary = Array.isArray(f.unaryOps) ? f.unaryOps.map(String) : ['exists', 'not_exists'];
+    const wrap = h('div', { class: 'conds', 'data-key': f.key });
+    function draw() {
+      clear(wrap);
+      if (ownMatch) {
+        if (cfg.match !== 'any') cfg.match = 'all';
+        wrap.appendChild(h('div', { class: 'seg', role: 'radiogroup', 'aria-label': 'Match' },
+          h('span', { class: 'seg-label', text: 'Continue if' }),
+          ['all', 'any'].map((mv) => h('button', { type: 'button', role: 'radio', class: 'seg-btn' + (cfg.match === mv ? ' on' : ''), 'aria-checked': cfg.match === mv ? 'true' : 'false', 'data-match': mv,
+            onclick: () => { cfg.match = mv; markDirty(); renderCanvas(); draw(); } }, mv === 'all' ? 'all match' : 'any matches'))));
+      }
+      rows.forEach((row, i) => {
+        const left = h('input', { type: 'text', class: 'cond-left', placeholder: f.placeholder || 'value or {{variable}}', value: row.left == null ? '' : String(row.left), 'aria-label': 'Condition ' + (i + 1) + ' left',
+          oninput: (e) => { row.left = e.target.value; markDirty(); renderCanvas(); } });
+        const noRight = unary.includes(row.op);
+        const right = h('input', { type: 'text', class: 'cond-right', placeholder: 'compare to', value: row.right == null ? '' : String(row.right), 'aria-label': 'Condition ' + (i + 1) + ' right',
+          oninput: (e) => { row.right = e.target.value; markDirty(); renderCanvas(); } });
+        const op = h('select', { class: 'cond-op', 'aria-label': 'Condition ' + (i + 1) + ' operator',
+          onchange: (e) => { row.op = e.target.value; markDirty(); renderCanvas(); draw(); } }, ops.map((o) => h('option', { value: o.value, text: o.label })));
+        op.value = row.op || ops[0].value;
+        if (!row.op) row.op = op.value;
+        wrap.appendChild(h('div', { class: 'cond' },
+          i > 0 ? h('div', { class: 'cond-join', text: cfg.match === 'any' ? 'or' : 'and' }) : null,
+          h('div', { class: 'cond-box' },
+            opts.pickers ? withPicker(left) : left,
+            h('div', { class: 'row' }, op,
+              h('button', { type: 'button', class: 'icon-btn icon-danger', title: 'Remove condition', 'aria-label': 'Remove condition ' + (i + 1),
+                onclick: () => { rows.splice(i, 1); markDirty(); renderCanvas(); draw(); } }, icon('close', 14))),
+            noRight ? null : (opts.pickers ? withPicker(right) : right))));
+      });
+      wrap.appendChild(h('button', { type: 'button', class: 'btn btn-small btn-ghost add-row', onclick: () => { rows.push({ left: '', op: ops[0].value, right: '' }); markDirty(); renderCanvas(); draw(); } },
+        icon('plus', 14), ' Add condition'));
+    }
+    draw();
+    return wrap;
+  }
+
+  // ---------- JSON views ----------
+  function jsonBlock(title, value, open) {
+    const pre = h('pre', { class: 'json', text: value === undefined ? 'undefined' : JSON.stringify(value, null, 2) });
+    return h('details', { class: 'json-block', open: open !== false }, h('summary', { text: title }), pre);
+  }
+  function statusPill(status) { return h('span', { class: 'pill pill-' + (status || 'none'), text: status || 'unknown' }); }
+  function stepResultView(step, run, inline) {
+    const box = h('div', { class: 'result result-' + (step ? step.status : 'none') });
+    if (!step) {
+      box.appendChild(h('p', { class: 'muted', text: 'The step did not run' + (run ? ' (run ' + run.status + ').' : '.') }));
+      return box;
+    }
+    box.appendChild(h('div', { class: 'result-head' }, statusPill(step.status), h('span', { class: 'muted small', text: (step.ms != null ? step.ms + ' ms' : '') })));
+    if (step.error) box.appendChild(h('div', { class: 'error-text', text: step.error }));
+    if (step.output !== undefined && step.output !== null) box.appendChild(jsonBlock('Output', step.output, true));
+    if (step.input !== undefined && step.input !== null) box.appendChild(jsonBlock('Input (variables filled in)', step.input, !inline));
+    return box;
+  }
+
+  // ---------- test / run ----------
+  async function testStep(st) {
+    const wf = state.cur;
+    if (!(await ensureSaved())) return;
+    state.testing = st.id;
+    renderPanel();
+    try {
+      const run = await api('POST', '/api/workflows/' + encodeURIComponent(wf.id) + '/test-step/' + encodeURIComponent(st.id), {});
+      if (state.cur !== wf) return;
+      const step = (run.steps || []).find((s) => s.stepId === st.id) || null;
+      state.testResults[st.id] = { run, step };
+      if (run.trigger && run.trigger.payload !== undefined) wf.sample = run.trigger.payload;
+      absorbRun(run);
+      state.runs.unshift(run);
+      if (step && step.status === 'error') toast('Step ' + (wf.steps.indexOf(st) + 1) + ' failed: ' + (step.error || 'error'), 'error');
+    } catch (e) { fail(e); }
+    finally {
+      state.testing = null;
+      if (state.cur === wf) { renderCanvas(); renderPanel(); renderSidebar(); }
+    }
+  }
+  async function runNow() {
+    const wf = state.cur;
+    if (!wf) return;
+    if (!(await ensureSaved())) return;
+    const btn = $('run-btn');
+    btn.disabled = true;
+    btn.textContent = 'Running…';
+    try {
+      const run = await api('POST', '/api/workflows/' + encodeURIComponent(wf.id) + '/run', {});
+      if (state.cur !== wf) return;
+      if (run.trigger && run.trigger.payload !== undefined) wf.sample = run.trigger.payload;
+      absorbRun(run);
+      toast('Run finished: ' + run.status, run.status === 'error' ? 'error' : 'info');
+      state.selectedRunId = run.id;
+      state.runDetail = run;
+      const entry = state.workflows.find((w) => w.id === wf.id);
+      if (entry) entry.lastRun = { id: run.id, status: run.status, startedAt: run.startedAt };
+      setTab('runs');
+    } catch (e) { fail(e); }
+    finally { btn.disabled = false; btn.textContent = 'Run now'; }
+  }
+
+  // ---------- runs tab ----------
+  function setTab(tab) {
+    state.tab = tab;
+    clearInterval(state.runsTimer);
+    state.runsTimer = null;
+    if (tab === 'runs') {
+      state.runsTimer = setInterval(() => { if (!document.hidden) refreshRuns(true); }, 5000);
+      renderRuns();
+      refreshRuns();
+    } else {
+      renderCanvas();
+    }
+    renderHeader();
+    renderSidebar();
+    renderPanel();
+  }
+  async function refreshRuns(quiet) {
+    const wf = state.cur;
+    if (!wf) return;
+    try {
+      const runs = await api('GET', '/api/runs?workflowId=' + encodeURIComponent(wf.id) + '&limit=50');
+      if (state.cur !== wf) return;
+      state.runs = runs || [];
+      absorbRuns(state.runs);
+      if (state.selectedRunId) {
+        const listed = state.runs.find((r) => r.id === state.selectedRunId);
+        if (listed && listed.steps) state.runDetail = listed;
+        else if (!state.runDetail || state.runDetail.id !== state.selectedRunId || state.runDetail.status === 'running') {
+          state.runDetail = await api('GET', '/api/runs/' + encodeURIComponent(state.selectedRunId));
+        }
+      }
+      const entry = state.workflows.find((w) => w.id === wf.id);
+      if (entry && state.runs[0]) entry.lastRun = { id: state.runs[0].id, status: state.runs[0].status, startedAt: state.runs[0].startedAt };
+      if (state.tab === 'runs') { renderRuns(); renderSidebar(); }
+    } catch (e) { if (!quiet) fail(e); }
+  }
+  function relTime(iso) {
+    const t = Date.parse(iso);
+    if (!t) return '';
+    const s = Math.round((Date.now() - t) / 1000);
+    if (s < 10) return 'just now';
+    if (s < 60) return s + ' s ago';
+    const m = Math.round(s / 60);
+    if (m < 60) return m + ' min ago';
+    const hr = Math.round(m / 60);
+    if (hr < 24) return hr + ' h ago';
+    const d = Math.round(hr / 24);
+    return d < 30 ? d + ' d ago' : new Date(t).toLocaleDateString();
+  }
+  function duration(run) {
+    const a = Date.parse(run.startedAt), b = Date.parse(run.finishedAt);
+    if (!a || !b) return run.status === 'running' ? '…' : '';
+    const ms = b - a;
+    return ms < 1000 ? ms + ' ms' : (ms / 1000).toFixed(1) + ' s';
+  }
+  function renderRuns() {
+    const content = $('content');
+    clear(content);
+    content.className = 'content content-runs';
+    const listCol = h('div', { class: 'runs-list' },
+      h('div', { class: 'runs-head' }, h('strong', { text: 'Runs' }),
+        h('span', { class: 'muted small', text: 'auto-refresh 5 s' }),
+        h('button', { type: 'button', class: 'btn btn-small', id: 'runs-refresh', onclick: () => refreshRuns() }, icon('refresh', 14), ' Refresh')));
+    if (!state.runs.length) {
+      listCol.appendChild(h('div', { class: 'runs-empty' }, h('p', { text: 'No runs yet.' }), h('p', { class: 'muted', text: 'Use Run now, test a step, or fire the trigger.' })));
+    }
+    const ul = h('ul', { class: 'run-items' });
+    for (const r of state.runs) {
+      const on = r.id === state.selectedRunId;
+      ul.appendChild(h('li', null, h('button', { type: 'button', class: 'run-item' + (on ? ' active' : ''), 'data-run': r.id,
+        onclick: () => openRun(r.id) },
+        statusDot(r.status, r.status),
+        h('span', { class: 'run-status', text: r.status }),
+        r.test ? h('span', { class: 'badge-test', text: 'test' }) : null,
+        h('span', { class: 'run-time', title: new Date(r.startedAt).toLocaleString(), text: relTime(r.startedAt) }),
+        h('span', { class: 'run-dur', text: duration(r) }))));
+    }
+    listCol.appendChild(ul);
+    const detail = h('div', { class: 'run-detail' });
+    const run = state.runDetail && state.runDetail.id === state.selectedRunId ? state.runDetail : null;
+    if (!run) {
+      detail.appendChild(h('div', { class: 'runs-empty' }, h('p', { class: 'muted', text: state.runs.length ? 'Select a run to see what each step did.' : '' })));
+    } else {
+      detail.appendChild(h('div', { class: 'detail-head' },
+        statusPill(run.status), run.test ? h('span', { class: 'badge-test', text: 'test' }) : null,
+        h('span', { class: 'muted small', text: new Date(run.startedAt).toLocaleString() + ' · ' + duration(run) }),
+        h('code', { class: 'muted small run-id', text: run.id })));
+      detail.appendChild(h('div', { class: 'detail-step' },
+        h('div', { class: 'detail-step-head' }, h('span', { class: 'card-icon icon-' + (run.trigger && run.trigger.type) }, icon(run.trigger && run.trigger.type, 16)),
+          h('strong', { text: 'Trigger' }), h('span', { class: 'muted small', text: run.trigger ? run.trigger.type : '' })),
+        jsonBlock('Payload', run.trigger ? run.trigger.payload : null, false)));
+      for (const s of run.steps || []) {
+        const box = h('div', { class: 'detail-step', 'data-step': s.stepId },
+          h('div', { class: 'detail-step-head' },
+            h('span', { class: 'card-icon icon-' + s.type }, icon(s.type, 16)),
+            h('strong', { text: s.index + '. ' + (s.name || s.type) }),
+            statusPill(s.status),
+            h('span', { class: 'muted small', text: s.status === 'skipped' ? '' : (s.ms != null ? s.ms + ' ms' : '') })));
+        if (s.error) box.appendChild(h('div', { class: 'error-text', text: s.error }));
+        if (s.input != null) box.appendChild(jsonBlock('Input', s.input, false));
+        if (s.output != null) box.appendChild(jsonBlock('Output', s.output, true));
+        detail.appendChild(box);
+      }
+    }
+    content.appendChild(h('div', { class: 'runs' }, listCol, detail));
+  }
+  async function openRun(id) {
+    state.selectedRunId = id;
+    const listed = state.runs.find((r) => r.id === id);
+    if (listed && listed.steps) { state.runDetail = listed; renderRuns(); return; }
+    try { state.runDetail = await api('GET', '/api/runs/' + encodeURIComponent(id)); renderRuns(); } catch (e) { fail(e); }
+  }
+
+  // ---------- global events ----------
+  function wire() {
+    $('logo').appendChild(logoMark(28));
+    $('new-wf').addEventListener('click', createWorkflow);
+    $('wf-name').addEventListener('input', (e) => { if (!state.cur) return; state.cur.name = e.target.value; markDirty(); renderSidebar(); });
+    $('wf-name').addEventListener('keydown', (e) => { if (e.key === 'Enter') e.target.blur(); });
+    $('wf-enabled').addEventListener('click', () => { if (state.cur) setEnabled(!state.cur.enabled); });
+    $('save-btn').addEventListener('click', () => { if (state.cur) { state.editVersion++; save().then(() => toast('Saved'), () => {}); } });
+    $('run-btn').addEventListener('click', runNow);
+    $('delete-wf').addEventListener('click', deleteWorkflow);
+    $('tab-editor').addEventListener('click', () => setTab('editor'));
+    $('tab-runs').addEventListener('click', () => setTab('runs'));
+    document.addEventListener('keydown', (e) => {
+      if ((e.ctrlKey || e.metaKey) && (e.key === 's' || e.key === 'S')) {
+        e.preventDefault();
+        if (state.cur) { if (state.saveState !== 'saved') save().catch(() => {}); else toast('Already saved'); }
+      } else if (e.key === 'Escape') {
+        if (popover) { closePopover(); return; }
+        if (state.selected) select(null);
+      }
+    });
+    window.addEventListener('beforeunload', (e) => {
+      if (state.saveState === 'unsaved' || state.saveState === 'saving' || state.saveState === 'error') { e.preventDefault(); e.returnValue = ''; }
+    });
+    window.addEventListener('resize', closePopover);
+    $('content').addEventListener('scroll', closePopover, true);
+    $('panel').addEventListener('scroll', closePopover);
+  }
+
+  async function init() {
+    wire();
+    try {
+      const meta = await api('GET', '/api/meta');
+      state.meta = { triggers: (meta && meta.triggers) || [], steps: (meta && meta.steps) || [], filterOps: (meta && meta.filterOps) || null };
+      state.meta.triggers.forEach((t) => { t.fields = t.fields || []; });
+      state.meta.steps.forEach((t) => { t.fields = t.fields || []; });
+      await loadWorkflows();
+    } catch (e) { fail(e); }
+    const m = location.hash.match(/^#\/wf\/([\w-]+)/);
+    const id = m && state.workflows.some((w) => w.id === m[1]) ? m[1] : (state.workflows[0] && state.workflows[0].id);
+    if (id) await openWorkflow(id);
+    else renderAll();
+  }
+  init();
+})();
+
+document.getElementById('edition-close').addEventListener('click', function () { document.getElementById('edition-note').hidden = true; });
+</script>

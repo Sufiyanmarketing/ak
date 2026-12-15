@@ -149,6 +149,37 @@
   }
   function fail(e) { toast(e && e.message ? e.message : String(e), 'error'); }
 
+  // In-page confirmation (native confirm() is blocked in some embeds).
+  function askConfirm(message, okLabel) {
+    return new Promise((resolve) => {
+      const prev = document.activeElement;
+      let done = false;
+      const finish = (v) => {
+        if (done) return;
+        done = true;
+        document.removeEventListener('keydown', onKey, true);
+        back.remove();
+        if (prev && prev.focus) prev.focus();
+        resolve(v);
+      };
+      const onKey = (e) => {
+        if (e.key === 'Escape') { e.preventDefault(); e.stopPropagation(); finish(false); }
+      };
+      const cancel = h('button', { type: 'button', class: 'btn', text: 'Cancel' });
+      const ok = h('button', { type: 'button', class: 'btn btn-primary btn-danger-solid', text: okLabel || 'OK' });
+      cancel.addEventListener('click', () => finish(false));
+      ok.addEventListener('click', () => finish(true));
+      const box = h('div', { class: 'modal', role: 'alertdialog', 'aria-modal': 'true' },
+        h('p', { class: 'modal-text', text: message }),
+        h('div', { class: 'modal-actions' }, cancel, ok));
+      const back = h('div', { class: 'modal-back' }, box);
+      back.addEventListener('click', (e) => { if (e.target === back) finish(false); });
+      document.addEventListener('keydown', onKey, true);
+      document.body.appendChild(back);
+      ok.focus();
+    });
+  }
+
   // ---------- meta helpers ----------
   const triggerMeta = (type) => state.meta.triggers.find((t) => t.type === type);
   const stepMeta = (type) => state.meta.steps.find((t) => t.type === type);
@@ -460,7 +491,7 @@
   async function deleteWorkflow() {
     const wf = state.cur;
     if (!wf) return;
-    if (!confirm('Delete “' + (wf.name || 'Untitled') + '” and all of its runs? This cannot be undone.')) return;
+    if (!(await askConfirm('Delete “' + (wf.name || 'Untitled') + '” and all of its runs? This cannot be undone.', 'Delete workflow'))) return;
     try {
       clearTimeout(state.saveTimer);
       await api('DELETE', '/api/workflows/' + encodeURIComponent(wf.id));
@@ -668,9 +699,10 @@
     renderCanvas();
     renderPanel();
   }
-  function deleteStep(i) {
+  async function deleteStep(i) {
     const st = state.cur.steps[i];
-    if (!confirm('Delete step ' + (i + 1) + ' “' + (st.name || st.type) + '”?')) return;
+    if (!(await askConfirm('Delete step ' + (i + 1) + ' “' + (st.name || st.type) + '”?', 'Delete step'))) return;
+    if (state.cur.steps[i] !== st) return;
     state.cur.steps.splice(i, 1);
     if (state.selected === st.id) state.selected = null;
     delete state.testResults[st.id];
