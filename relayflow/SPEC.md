@@ -130,3 +130,100 @@ not modelled on any other product's branding.
 - **Runs tab:** list of runs (status, time, test badge); clicking one shows each
   step's status, time, input and output as formatted JSON.
 - "Run now" button for the whole workflow.
+
+## App connections (v2)
+
+Apps are ready-made actions for common services. A **connection** holds the
+credential for one app account; an **app step** uses a connection plus a few
+simple fields. Apps reach services over HTTPS with the user's own API key or
+webhook URL (no OAuth).
+
+### Data
+
+```jsonc
+// db.connections[]
+{
+  "id": "cn_xxxxxxxx",
+  "app": "telegram",
+  "name": "My bot",                 // user label
+  "credentials": { "botToken": "…" },// secret values, never sent back to the editor
+  "createdAt": "ISO", "updatedAt": "ISO",
+  "lastTest": { "ok": true, "message": "Connected as @mybot", "at": "ISO" } | null
+}
+```
+
+Steps of an app action have `type: "app"` and
+`config: { app, action, connectionId, ...action fields }`.
+
+### Catalog: `GET /api/meta` gains `apps`
+
+```jsonc
+apps: [ {
+  "app": "telegram", "label": "Telegram",
+  "description": "Send messages with a Telegram bot.",
+  "color": "#hex",                 // tile colour; the editor shows the initials on it, no logos
+  "credentialFields": [ { key, label, kind: "secret"|"text", placeholder, help } ],
+  "helpUrl": "https://…",          // official page explaining where to find the key
+  "canTest": true,
+  "actions": [ {
+    "action": "send_message", "label": "Send message", "description": "…",
+    "browser": true,               // false when the service blocks browser requests (CORS)
+    "fields": [ /* same field format as steps; variables allowed */ ]
+  } ]
+} ]
+```
+
+Starter apps and actions (follow each service's official REST API):
+
+| app | credentials | actions → output |
+|---|---|---|
+| `slack` | `webhookUrl` (Incoming Webhook) | `send_message {text}` → `{ok}` · browser: false · no test |
+| `discord` | `webhookUrl` | `send_message {content, username?}` → `{ok}` · test: GET the webhook URL |
+| `telegram` | `botToken` | `send_message {chatId, text, parseMode: none\|Markdown\|HTML}` → message object · test: getMe |
+| `airtable` | `token` (personal access token) | `create_record {baseId, table, fields: keyvalue}` → record · `find_records {baseId, table, formula?, maxRecords}` → `{records}` · test: whoami |
+| `notion` | `token` (internal integration) | `create_page {databaseId, title, titleProperty (default "Name"), properties: keyvalue (text values), content (paragraph text)}` → page · browser: false · test: users/me |
+| `github` | `token` | `create_issue {owner, repo, title, body, labels (comma list)}` → issue · test: GET /user |
+| `anthropic` | `apiKey` | `generate_text {model: claude-sonnet-5-5\|claude-opus-5-5\|claude-haiku-5-5, prompt, system, maxTokens (default 1024)}` → `{text, stopReason, usage}` · test: GET /v1/models. In a browser send `anthropic-dangerous-direct-browser-access: true`. |
+| `resend` | `apiKey`, `from` (sender address) | `send_email {to, subject, text, html?}` → `{id}` · browser: false · test: GET /domains |
+
+Outputs are the service's JSON (trimmed where noted). A non-2xx response is a
+step error whose message includes the service's own error text. 15 s timeout,
+1 MB response cap, same as the http step.
+
+### Secrets
+
+- Credentials are never returned by any API: connections come back with
+  `credentials` replaced by `{ key: "••••" + last 4 chars }`.
+- Credentials are never available as `{{ }}` variables and never written into
+  run records (run step `input` shows the config, which only holds `connectionId`).
+- Error messages must not echo a credential.
+- `db.json` stores them in plain text; the README says so.
+
+### API additions
+
+| method & path | body | returns |
+|---|---|---|
+| `GET /api/connections` | | masked connections |
+| `POST /api/connections` | `{ app, name?, credentials }` | masked connection (201) |
+| `PUT /api/connections/:id` | `{ name?, credentials? }` — credential keys left out or sent as `""` keep their stored value | masked connection |
+| `DELETE /api/connections/:id` | | `{ ok }` (400 if a workflow step still uses it, listing the workflow names) |
+| `POST /api/connections/:id/test` | | `{ ok, message }` and stores `lastTest` |
+
+`PUT /api/workflows/:id` validates app steps: known app + action, fields per
+the action, and `connectionId` that exists for that app (an empty
+`connectionId` is allowed while editing; running such a step is a step error
+"Choose a connection").
+
+### Editor
+
+- Sidebar gains an **Apps** item opening a Connections page: connected
+  accounts grouped by app (tile, name, masked credential, last test result,
+  Test / Edit / Delete), and **Connect an app**: app grid → credential form with
+  the help link → Save & test.
+- The add-step chooser shows **Apps** (app tiles, then that app's actions) above
+  the built-in tools. An app step's settings show a connection picker
+  ("+ New connection" opens the connect form inline) followed by the action's
+  fields with the usual variable picker.
+- App tiles: rounded square in the app's `color` with its initials, never a logo.
+- Browser edition: actions with `browser: false` show "Needs the server
+  version" and are disabled.
