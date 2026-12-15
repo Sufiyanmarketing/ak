@@ -1,0 +1,348 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Hiring Project Meta plan</title>
+<meta name="claude:search" content="A 90-day Meta ads growth plan for a career coaching programme that helps professionals get hired in Australia. It opens with a live revenue calculator that works backward from a ₹3 crore target to sales, leads, booked calls and ad spend, then covers offers, Australian competitors seen in the Meta Ad Library, campaign structure, ad angles, a week-by-week calendar, KPIs and risks. Navy and indigo, dashboard-meets-strategy-brief.">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter+Tight:wght@600;700;800&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light dark;--bg:light-dark(#f6f6f4,#0b1020);--card:light-dark(#fff,#141a2e);--ink:light-dark(#111426,#eef0fa);--mut:light-dark(#5a6076,#a3a9c2);--line:light-dark(#e3e4ea,#262d47);--navy:#0f1b3f;--ind:#5b5bf6;--lav:light-dark(#e6e7fd,#232a55);--hot:#ff6a3d;--ok:light-dark(#0f7b55,#4fd39a)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 Inter,system-ui,sans-serif;overflow-x:clip}
+h1,h2,h3{font-family:"Inter Tight",Inter,sans-serif;line-height:1.05;margin:0 0 .4em;letter-spacing:-.02em}
+h1{font-size:clamp(32px,5vw,52px)}h2{font-size:clamp(26px,3.4vw,38px)}h3{font-size:19px;line-height:1.2}
+p{margin:0 0 1em;max-width:70ch}
+.band{padding-block:clamp(28px,4vw,64px);padding-left:max(5vw,16px,env(safe-area-inset-left,0px));padding-right:max(5vw,16px,env(safe-area-inset-right,0px))}
+.in{max-width:1240px;margin:0 auto}
+.hero{background:var(--navy);color:#eef0fa}
+.hero .mut{color:#aab3d6}
+.mut{color:var(--mut)}
+.small{font-size:13.5px}
+nav.scroll{display:flex;gap:6px;overflow-x:auto;padding:10px max(5vw,16px);background:var(--card);border-bottom:1px solid var(--line);position:sticky;top:0;z-index:5}
+nav.scroll a{flex:none;color:var(--ink);text-decoration:none;font-size:14px;padding:8px 12px;border-radius:999px;background:var(--lav)}
+nav.scroll a:hover,nav.scroll a:focus-visible{background:var(--ind);color:#fff}
+.grid{display:grid;gap:16px}
+.g2{grid-template-columns:repeat(auto-fit,minmax(min(100%,420px),1fr))}
+.g3{grid-template-columns:repeat(auto-fit,minmax(min(100%,300px),1fr))}
+.g4{grid-template-columns:repeat(auto-fit,minmax(min(100%,220px),1fr))}
+.card{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:20px}
+.hero .card{background:#16234f;border-color:#2a3a75;color:#eef0fa}
+.big{font:800 clamp(30px,4vw,44px)/1 "Inter Tight",sans-serif;letter-spacing:-.02em}
+.kpi .lab{font-size:14px;color:#aab3d6;margin-top:6px}
+.kpi.acc .big{color:#9d9dff}
+.calc{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,170px),1fr));gap:12px}
+label{display:block;font-size:13.5px;color:#c7cdea}
+input{width:100%;font:16px Inter,sans-serif;padding:10px 12px;border-radius:10px;border:1px solid #33468a;background:#0c1535;color:#fff;min-height:44px;margin-top:4px}
+input:focus-visible,button:focus-visible,a:focus-visible{outline:3px solid #9d9dff;outline-offset:2px}
+button{font:600 15px Inter,sans-serif;min-height:44px;padding:0 16px;border-radius:10px;border:0;cursor:pointer;background:var(--ind);color:#fff}
+button.ghost{background:transparent;border:1px solid #4a5aa0;color:#dfe3ff}
+.funnel{display:grid;gap:8px;margin-top:8px}
+.fr{display:grid;grid-template-columns:minmax(0,9em) minmax(0,1fr) minmax(0,6.5em);gap:10px;align-items:center;font-size:14.5px}
+.fr .bar{height:28px;border-radius:7px;background:#2a3a75;position:relative;overflow:hidden}
+.fr .bar i{position:absolute;inset:0 auto 0 0;background:linear-gradient(90deg,#5b5bf6,#8e8eff);border-radius:7px}
+.fr b{text-align:right;font-family:"Inter Tight";font-size:17px}
+table{width:100%;border-collapse:collapse;font-size:15px}
+th,td{text-align:left;padding:10px 12px;border-bottom:1px solid var(--line);vertical-align:top}
+th{font-weight:600;color:var(--mut);font-size:13.5px}
+.scroll{overflow-x:auto}
+.tag{display:inline-block;font-size:12.5px;padding:2px 9px;border-radius:999px;background:var(--lav);color:var(--ink);margin:2px 4px 2px 0}
+.tag.hot{background:#ffe2d8;color:#8a2a0b}
+.price{font:800 30px/1 "Inter Tight";margin:6px 0 10px}
+.offer.feat{background:var(--navy);color:#eef0fa;border-color:var(--navy)}
+.offer.feat .mut{color:#aab3d6}
+ul{padding-left:1.1em;margin:.4em 0}li{margin:.25em 0}
+.steps{display:grid;gap:10px}
+.wk{display:grid;grid-template-columns:minmax(0,7.5em) minmax(0,1fr);gap:14px;padding:14px 0;border-bottom:1px solid var(--line)}
+.wk:last-child{border:0}
+.wk .d{font-weight:600}
+.ph{font:700 13.5px Inter;color:var(--ind);margin-top:22px}
+.split{display:flex;height:34px;border-radius:9px;overflow:hidden;margin:10px 0 6px}
+.split span{display:flex;align-items:center;justify-content:center;color:#fff;font-size:13px;font-weight:600;white-space:nowrap;overflow:hidden}
+.copy{white-space:pre-wrap;background:var(--bg);border:1px solid var(--line);border-radius:12px;padding:14px;font-size:14.5px}
+.cbtn{float:right;min-height:36px;padding:0 12px;font-size:13.5px}
+.verdict{border-left:4px solid var(--hot);padding:4px 0 4px 16px;margin:16px 0}
+.hero .verdict{border-color:var(--hot)}
+details summary{cursor:pointer;font-weight:600;min-height:44px;display:flex;align-items:center}
+@media(max-width:600px){table{font-size:13px}.stack thead{display:none}.stack tr{display:grid;padding-block:10px;border-bottom:1px solid var(--line)}.stack td{display:flow-root;border:0;padding:3px 0;padding-inline-start:8em;text-align:start}.stack td::before{content:attr(data-l);float:inline-start;width:7.5em;margin-inline-start:-8em;white-space:normal;color:var(--mut);font-size:12.5px}.stack td:empty{display:none}.fr{grid-template-columns:minmax(0,6.5em) minmax(0,1fr) minmax(0,5.5em)}}
+@media(prefers-reduced-motion:no-preference){.fr .bar i{transition:width .4s}}
+</style><script>new MutationObserver(()=>{for(const c of document.querySelectorAll('.stack td:not([data-l])')){let i=0,p=c;while(p=p.previousElementSibling)i+=p.colSpan;c.dataset.l=c.closest('table').rows[0].cells[i]?.textContent||''}}).observe(document,{childList:true,subtree:true})</script>
+</head>
+<body>
+
+<header class="band hero">
+<div class="in">
+<p class="mut small">The Hiring Project · Meta ads growth plan · 90 days, 5 Jan to 4 Apr 2027 · prepared 15 Dec 2026</p>
+<h1>₹3 crore in 90 days means about 450 enrolments, or 5 every day</h1>
+<p class="mut">At today's prices ($600 and $1,200 AUD) the target needs <b style="color:#fff" id="hSalesOld">~650</b> sales. If we add a premium tier and steer the mix, it drops to <b style="color:#fff" id="hSales">~450</b>. That's possible on Meta, but only if the sales team can take about 20 consultation calls a day. Change any number below and the whole plan updates.</p>
+
+<div class="grid g4" style="margin:22px 0">
+<div class="card kpi acc"><div class="big" id="kRev">—</div><div class="lab">Revenue target (AUD)</div></div>
+<div class="card kpi"><div class="big" id="kSpend">—</div><div class="lab">Meta ad spend needed</div></div>
+<div class="card kpi"><div class="big" id="kRoas">—</div><div class="lab">Return on ad spend</div></div>
+<div class="card kpi"><div class="big" id="kCalls">—</div><div class="lab">Calls held per weekday</div></div>
+</div>
+
+<div class="grid g2">
+<div class="card">
+<h3>Funnel: from ads to enrolments</h3>
+<div class="funnel" id="funnel"></div>
+<p class="small mut" style="margin-top:12px" id="fNote"></p>
+</div>
+<div class="card">
+<h3>Change the assumptions</h3>
+<div class="calc">
+<div><label for="iTarget">Target (₹ crore)</label><input id="iTarget" type="number" step="0.1" value="3"></div>
+<div><label for="iFx">₹ per 1 AUD</label><input id="iFx" type="number" step="0.5" value="57"></div>
+<div><label for="iCpl">Cost per lead (AUD)</label><input id="iCpl" type="number" step="1" value="15"></div>
+<div><label for="iBook">Lead → call booked %</label><input id="iBook" type="number" value="40"></div>
+<div><label for="iShow">Show-up %</label><input id="iShow" type="number" value="65"></div>
+<div><label for="iClose">Call → sale %</label><input id="iClose" type="number" value="25"></div>
+<div><label for="m1">Mix: 6-week $600 %</label><input id="m1" type="number" value="45"></div>
+<div><label for="m2">Mix: 12-week $1,200 %</label><input id="m2" type="number" value="35"></div>
+<div><label for="m3">Mix: Elite $2,400 %</label><input id="m3" type="number" value="20"></div>
+</div>
+<div style="display:flex;gap:8px;flex-wrap:wrap;margin-top:14px">
+<button class="ghost" data-p="c">Conservative</button><button class="ghost" data-p="t">Target</button><button class="ghost" data-p="s">Stretch</button>
+</div>
+<p class="small mut" style="margin-top:10px">These are planning assumptions for Australian Meta lead generation in coaching and education, not figures from your ad account. Replace them with real numbers after week 2.</p>
+</div>
+</div>
+</div>
+</header>
+
+<nav class="scroll" aria-label="Sections">
+<a href="#reality">Reality check</a><a href="#offers">Offers</a><a href="#competitors">Competitors</a><a href="#audience">Audience</a><a href="#structure">Campaigns</a><a href="#creative">Ad angles</a><a href="#calendar">90-day calendar</a><a href="#budget">Budget</a><a href="#kpis">KPIs</a><a href="#risks">Risks</a><a href="#next">Next steps</a>
+</nav>
+
+<section class="band" id="reality"><div class="in">
+<h2>Reaching ₹3 Cr depends on three changes, not on bigger ad budgets</h2>
+<p class="mut">You asked for the actual numbers. Here is what the client has to hit. We don't have their past sales or ad results yet. Once they share those, the starting assumptions above should be replaced with their real numbers.</p>
+<div class="grid g3">
+<div class="card"><h3>1. Raise the average order value</h3><p>With only $600 and $1,200 tiers, the average order is about $840 and the target needs ~630 sales. A $2,400 Elite tier taking 1 sale in 5 raises the average to about $1,170. That's ~200 fewer sales for the same revenue.</p></div>
+<div class="card"><h3>2. Sell on a call, not a checkout</h3><p>Every serious competitor on Meta in Australia sells through a "free consultation". The brochure already offers a free call. Build the whole funnel around booking that call, then follow up quickly on WhatsApp in AEST hours.</p></div>
+<div class="card"><h3>3. Staff for 20+ calls a day</h3><p>The bottleneck is people, not ads. About 1,800 calls in 13 weeks needs 4–5 trained closers working Australian hours (7am–3pm IST covers 12:30–8:30pm AEDT). Hire and train them in December.</p></div>
+</div>
+<div class="card" style="margin-top:16px">
+<h3>Revenue by month (ramps as ads learn and hiring season peaks in Feb–Mar)</h3>
+<div class="split" id="mSplit"></div>
+<div class="scroll"><table class="stack" id="mTable"><thead><tr><th>Month</th><th>Revenue ₹</th><th>Revenue AUD</th><th>Enrolments</th><th>Ad spend AUD</th><th>Daily budget AUD</th></tr></thead><tbody></tbody></table></div>
+</div>
+</div></section>
+
+<section class="band" id="offers" style="background:var(--card)"><div class="in">
+<h2>Five offers that lift the average order without discounting the core programmes</h2>
+<p class="mut">Free and low-cost offers bring people in. The two existing programmes stay at full price. A new Elite tier and bonuses for enrolling quickly raise the average order. Anything marked "proposed" needs the client's approval before it goes into ads.</p>
+<div class="grid g3">
+<div class="card offer"><span class="tag">Lead magnet · free</span><h3>Australian Resume Scorecard</h3><div class="price">Free</div><p class="small">A 2-minute online check of the resume against the 4 failure points in the brochure (wrong resume, invisible online, no strategy, weak interviews). Gives a score out of 100 and invites them to book a call. Collects name, WhatsApp and target role.</p><span class="tag">Feeds retargeting</span></div>
+<div class="card offer"><span class="tag">Front door · free</span><h3>20-minute Career Gap Call</h3><div class="price">Free</div><p class="small">The free call from the brochure, renamed so it promises something specific: "Leave with your top 3 positioning gaps". This is the main call to action in every ad.</p><span class="tag">Main conversion</span></div>
+<div class="card offer"><span class="tag hot">Proposed · low-cost</span><h3>Resume Rescue Session</h3><div class="price">$49</div><p class="small">A 45-minute live resume teardown with a coach. The $49 is credited to any programme bought within 7 days. Good for people who won't book a free call yet, and it helps cover ad costs.</p><span class="tag">Covers ad costs</span></div>
+<div class="card offer"><span class="tag">Core</span><h3>Job Ready Program (6 weeks)</h3><div class="price">$600 <span class="small mut">or 3 × $210</span></div><p class="small">Unchanged. Show the instalment price in ads ("from $210 a fortnight"), because hidden prices are the main complaint about internship programmes.</p></div>
+<div class="card offer"><span class="tag">Core · most complete</span><h3>Job Ready Program + (12 weeks)</h3><div class="price">$1,200 <span class="small mut">or 4 × $320</span></div><p class="small">Unchanged. Position it as "6 weeks + a mentor already working in your field in Australia".</p></div>
+<div class="card offer feat"><span class="tag hot">Proposed · premium</span><h3>Job Ready Elite (12 weeks)</h3><div class="price">$2,400 <span class="small mut">or 6 × $420</span></div><p class="small">Everything in Job Ready+, plus 4 mentor sessions instead of 2, a weekly small-group "hot seat", a done-for-you LinkedIn content kit (6 posts), an application tracker reviewed every week, and 30 days of WhatsApp support afterwards. Limited to 30 places a month so coaches aren't overloaded.</p></div>
+</div>
+<h3 style="margin-top:28px">Promotions to rotate through the 90 days</h3>
+<div class="scroll"><table class="stack"><thead><tr><th>Offer</th><th>Mechanic</th><th>When</th><th>Why it works</th></tr></thead><tbody>
+<tr><td><b>Ready by February cohort</b></td><td>Enrol by 25 Jan, start the first session in week 1 of hiring season</td><td>Weeks 1–3</td><td>Hiring in Australia picks up from late January after the holidays. The deadline is real.</td></tr>
+<tr><td><b>72-hour fast-start bonus</b></td><td>Enrol within 72 h of the call and get 1 extra mock interview plus a LinkedIn headline and About rewrite</td><td>Always on</td><td>Adds value instead of cutting price, and shortens the time to decide</td></tr>
+<tr><td><b>Graduate 485 starter</b></td><td>Fixed $100 off the 6-week programme for graduates who finished in Nov–Dec 2026</td><td>Weeks 1–6</td><td>Competitors (Ark Abroad) are already targeting this group of recent graduates</td></tr>
+<tr><td><b>Bring a friend</b></td><td>Both get $100 off when a referred friend enrols</td><td>Weeks 5–13</td><td>Indian, Nepali and Filipino communities in Australia refer people heavily, so referrals cost almost nothing</td></tr>
+<tr><td><b>Upgrade window</b></td><td>6-week clients can upgrade to Job Ready+ or Elite in week 4 for the price difference</td><td>Weeks 5–13</td><td>Upsells raise revenue without extra ad spend. Expect 15–20% to take it.</td></tr>
+<tr><td><b>Interview-ready promise</b> <span class="tag hot">proposed</span></td><td>Finish all 6 steps and if you don't feel interview-ready, we coach you for 4 more weeks free</td><td>Always on</td><td>A guarantee they can honestly keep, unlike "job guaranteed". Fits "Honesty first".</td></tr>
+</tbody></table></div>
+</div></section>
+
+<section class="band" id="competitors"><div class="in">
+<h2>Competitors on Meta sell guarantees and hide their prices. The Hiring Project can win on honesty and a clear price.</h2>
+<p class="mut">These are pulled from the Meta Ad Library, filtered to Australia, on 15 Dec 2026, and all were active. "Running since" is when the ad started. An ad that has run for months usually means it's profitable.</p>
+<div class="scroll"><table class="stack"><thead><tr><th>Advertiser</th><th>What they sell</th><th>Hook in their ads</th><th>Running since</th><th>Where THP wins</th></tr></thead><tbody id="comp"></tbody></table></div>
+<div class="grid g3" style="margin-top:18px">
+<div class="card"><h3>What they all do</h3><ul class="small"><li>A "free consultation" as the call to action</li><li>Visa urgency ("your 485 has an expiry date")</li><li>Big proof numbers (100+, 72%, 90%, 15,000)</li><li>Ads with "comment CV and we'll DM you" to collect leads</li></ul></div>
+<div class="card"><h3>What they leave open</h3><ul class="small"><li>Most hide their price ("program investment")</li><li>Most target data/IT only, not every profession</li><li>"Guaranteed" claims put off careful buyers</li><li>Few show a real coach's face and track record</li></ul></div>
+<div class="card"><h3>THP's position</h3><p class="small"><b>"Australian recruiters screen out good people for 4 fixable reasons. Six weeks, $600, a coach who has hired people. No fake guarantees."</b> It works for any profession, the price is clear, and it's honest. That matches the brochure.</p></div>
+</div>
+</div></section>
+
+<section class="band" id="audience" style="background:var(--card)"><div class="in">
+<h2>Who to target: skilled migrants already in Australia whose visa clock is running</h2>
+<div class="grid g3">
+<div class="card"><span class="tag hot">Primary · 60% of budget</span><h3>Onshore 485 / TR graduates</h3><p class="small">Aged 23–34, finished a Master's in Australia, working in hospitality, Uber or warehouses. Visa expiry is 1–3 years away. They care about getting the first professional job and getting sponsored. Mostly from India, Nepal, Sri Lanka, Pakistan, the Philippines and Vietnam. They are on Instagram Reels, Facebook community groups and YouTube.</p></div>
+<div class="card"><span class="tag">Secondary · 30%</span><h3>Experienced skilled migrants (PR, 189/190, partner visas)</h3><p class="small">Aged 28–45, with 5–15 years' experience overseas, often underemployed in Australia. Their pain is "my experience doesn't count here". They earn more, so they're the best fit for Job Ready+ and Elite. They're on Facebook and LinkedIn.</p></div>
+<div class="card"><span class="tag">Test · 10%</span><h3>Offshore, moving in 2027</h3><p class="small">In India's metro cities, holding a visa grant or applying. Leads are cheap but intent is lower, so only run the lead magnet here and send them into a nurture sequence. Run this only if leads become sales in the first 4 weeks.</p></div>
+</div>
+<p class="small mut" style="margin-top:14px">Meta does not allow targeting by ethnicity or visa status. Reach these groups through language targeting (Hindi, Punjabi, Nepali, Sinhala, Urdu, Tamil, Telugu, Malayalam, Tagalog, Vietnamese), interests (SEEK, LinkedIn, Indeed, international student, Master's degree), and Advantage+ audience with these as suggestions. The creative does the rest of the targeting.</p>
+</div></section>
+
+<section class="band" id="structure"><div class="in">
+<h2>Four campaigns: three Meta ad campaigns plus WhatsApp follow-up for every lead, with booked calls as the goal</h2>
+<div class="grid g2">
+<div class="card"><h3>C1 · Prospecting: book a call <span class="tag">55%</span></h3><p class="small">Objective: Sales, optimised to a custom "CallBooked" event sent through the Conversions API (Meta's server-side tracking) from the booking tool. Until it reaches 50 bookings a week, optimise for Lead.</p><ul class="small"><li>Ad set A: Advantage+ audience, Australia, aged 22–45, suggestions as above</li><li>Ad set B: language targeting (South Asian and South-East Asian languages)</li><li>Ad set C: interests (SEEK + LinkedIn + international student)</li><li>4–6 creatives per ad set. Placements: Reels, Stories and Feed</li></ul></div>
+<div class="card"><h3>C2 · Lead magnet: Resume Scorecard <span class="tag">15%</span></h3><p class="small">Objective: Leads. Use an Instant Form plus a "comment SCORE" automation on Instagram and Messenger. These leads cost the least and fill retargeting and WhatsApp follow-up. Run the offshore India test here.</p></div>
+<div class="card"><h3>C3 · Retargeting <span class="tag">20%</span></h3><p class="small">Audiences: watched 50% of a video (30 days), visited the landing page but didn't book (14 days), started a form but didn't submit, engaged on Instagram (60 days). Ads: coach Q&A videos, price and instalment ads, "Ready by February" deadline, $49 Resume Rescue.</p></div>
+<div class="card"><h3>C4 · Testing <span class="tag">10%</span></h3><p class="small">Test 3 new hooks a week with a dynamic creative or flexible ad. Move winners into C1 every Monday. Pause any ad whose cost per booked call is more than 1.5 times the target after spending $150.</p></div>
+</div>
+<div class="card" style="margin-top:16px"><h3>After the click: speed wins</h3><div class="grid g4 small">
+<div><b>0–5 min</b><br>Automated WhatsApp from the Australian number with the booking link and a 60-second coach video</div>
+<div><b>Within 2 h</b><br>A setter calls or sends a WhatsApp voice note during AEST hours</div>
+<div><b>Day 1, 3, 7</b><br>Email and WhatsApp follow-up: a resume tip, a SEEK tip, a "Ready by Feb" reminder</div>
+<div><b>No-show</b><br>Rebook within 15 minutes. Two attempts, then move them to a lower-cost offer ($49 Resume Rescue)</div>
+</div></div>
+</div></section>
+
+<section class="band" id="creative" style="background:var(--card)"><div class="in">
+<h2>Twelve ad angles to test, and three ads ready to run</h2>
+<div class="grid g3" id="angles"></div>
+<h3 style="margin-top:28px">Ad copy ready to run</h3>
+<div class="grid g3" id="ads"></div>
+<p class="small mut" style="margin-top:10px">Video format: 9:16, 20–40 seconds, a coach talking to camera with captions, a clear hook in the first 2 seconds, and the price on screen. Make 8 videos and 6 static or carousel ads before launch, then add 3–4 new ones every week.</p>
+</div></section>
+
+<section class="band" id="calendar"><div class="in">
+<h2>90-day calendar: setup now, launch 5 January, scale into the February–March hiring peak</h2>
+<div id="cal"></div>
+</div></section>
+
+<section class="band" id="budget" style="background:var(--card)"><div class="in">
+<h2>Ad budget follows the calculator. Roughly 70% goes to ads, 30% to the people and tools that turn leads into sales.</h2>
+<div class="scroll"><table class="stack" id="bTable"><thead><tr><th>Line</th><th>Share</th><th>AUD</th><th>₹</th></tr></thead><tbody></tbody></table></div>
+<p class="small mut">Keep a 10% contingency and only release it when the cost per enrolment (CAC) is below target for 7 days in a row. Move budget every Monday based on cost per booked call, not cost per lead.</p>
+</div></section>
+
+<section class="band" id="kpis"><div class="in">
+<h2>Judge the campaign each week on cost per booked call and close rate</h2>
+<div class="scroll"><table class="stack" id="kTable"><thead><tr><th>Metric</th><th>Target</th><th>Red flag</th><th>Tracked in</th></tr></thead><tbody></tbody></table></div>
+<p class="small mut">Daily check: spend, cost per lead and calls booked. Weekly review on Monday: the full funnel, which creatives win, and closer performance. Monthly report: revenue against the ₹ target and AUD ROAS.</p>
+</div></section>
+
+<section class="band" id="risks" style="background:var(--card)"><div class="in">
+<h2>Risks that would sink the target, and how to prevent each one</h2>
+<div class="grid g2" id="riskG"></div>
+</div></section>
+
+<section class="band hero" id="next"><div class="in">
+<h2>Next steps this week (15–21 Dec)</h2>
+<div class="grid g3" id="nextG"></div>
+</div></section>
+
+<script>
+{
+const $=id=>document.getElementById(id);
+const fmt=n=>Math.round(n).toLocaleString('en-IN');
+const aud=n=>'$'+(n>=1e5?(n/1e3).toFixed(0)+'k':Math.round(n).toLocaleString('en-AU'));
+const inr=n=>n>=1e7?'₹'+(n/1e7).toFixed(2)+' Cr':'₹'+(n/1e5).toFixed(1)+' L';
+const P={c:{iCpl:22,iBook:35,iShow:60,iClose:18,m1:55,m2:35,m3:10},t:{iCpl:15,iBook:40,iShow:65,iClose:25,m1:45,m2:35,m3:20},s:{iCpl:11,iBook:45,iShow:70,iClose:30,m1:40,m2:35,m3:25}};
+const ids=['iTarget','iFx','iCpl','iBook','iShow','iClose','m1','m2','m3'];
+try{const s=JSON.parse(localStorage.getItem('thpPlan')||'{}');ids.forEach(k=>{if(s[k]!=null)$(k).value=s[k]})}catch(e){}
+function v(k){return +$(k).value||0}
+function calc(){
+ const fx=v('iFx')||57, revInr=v('iTarget')*1e7, rev=revInr/fx;
+ let a=v('m1'),b=v('m2'),c=v('m3'),t=a+b+c||1;
+ const aov=(a*600+b*1200+c*2400)/t, sales=rev/aov;
+ const rate=v('iBook')/100*v('iShow')/100*v('iClose')/100||0.0001;
+ const leads=sales/rate, booked=leads*v('iBook')/100, held=booked*v('iShow')/100, spend=leads*v('iCpl');
+ const old=rev/840;
+ $('hSales').textContent='~'+fmt(sales); $('hSalesOld').textContent='~'+fmt(old);
+ $('kRev').textContent=aud(rev); $('kSpend').textContent=aud(spend);
+ $('kRoas').textContent=(rev/spend).toFixed(1)+'×'; $('kCalls').textContent=fmt(held/65);
+ const rows=[['Leads',leads],['Calls booked',booked],['Calls held',held],['Enrolments',sales]];
+ $('funnel').innerHTML=rows.map(r=>`<div class="fr"><span>${r[0]}</span><span class="bar"><i style="width:${Math.max(3,r[1]/leads*100)}%"></i></span><b>${fmt(r[1])}</b></div>`).join('');
+ $('fNote').textContent=`Average order $${Math.round(aov)} AUD · cost per enrolment $${Math.round(spend/sales)} · ${aud(spend)} ad spend ≈ ${inr(spend*fx)} · about ${Math.ceil(held/390)} closers at 6 calls a day`;
+ const M=[['Jan (5 Jan–1 Feb)',.2],['Feb',.35],['Mar–4 Apr',.45]];
+ const col=['#8e8eff','#5b5bf6','#0f1b3f'];
+ $('mSplit').innerHTML=M.map((m,i)=>`<span style="width:${m[1]*100}%;background:${col[i]}">${m[0].split(' ')[0]} ${Math.round(m[1]*100)}%</span>`).join('');
+ $('mTable').tBodies[0].innerHTML=M.map(m=>`<tr><td>${m[0]}</td><td>${inr(revInr*m[1])}</td><td>${aud(rev*m[1])}</td><td>${fmt(sales*m[1])}</td><td>${aud(spend*m[1])}</td><td>$${fmt(spend*m[1]/(m[0].startsWith('Jan')?28:m[0].startsWith('Feb')?28:35))}</td></tr>`).join('');
+ const B=[['Meta ads: Prospecting (C1)',.55*.7],['Meta ads: Lead magnet (C2)',.15*.7],['Meta ads: Retargeting (C3)',.2*.7],['Meta ads: Testing (C4)',.1*.7],['Creative production (video, UGC, design)',.12],['Sales team commissions & setters',.12],['Tools: booking, WhatsApp API, CRM, CAPI',.03],['Contingency',.03]];
+ const tot=spend/.7;
+ $('bTable').tBodies[0].innerHTML=B.map(r=>`<tr><td>${r[0]}</td><td>${Math.round(r[1]*100)}%</td><td>${aud(tot*r[1])}</td><td>${inr(tot*r[1]*fx)}</td></tr>`).join('')+`<tr><td><b>Total growth budget</b></td><td>100%</td><td><b>${aud(tot)}</b></td><td><b>${inr(tot*fx)}</b></td></tr>`;
+ const K=[['Cost per lead (landing page)','≤ $'+v('iCpl'),'> $'+Math.round(v('iCpl')*1.5),'Meta Ads Manager'],['Landing page → booking','≥ 15%','< 8%','Booking tool + pixel'],['Cost per booked call','≤ $'+Math.round(v('iCpl')/(v('iBook')/100)),'> $'+Math.round(v('iCpl')/(v('iBook')/100)*1.5),'CAPI "CallBooked" event'],['Show-up rate','≥ '+v('iShow')+'%','< 50%','CRM'],['Close rate','≥ '+v('iClose')+'%','< 15%','CRM, per closer'],['Cost per enrolment (CAC)','≤ $'+Math.round(spend/sales),'> $'+Math.round(spend/sales*1.4),'CRM ÷ Ads Manager'],['Elite share of sales','≥ '+v('m3')+'%','< 10%','CRM'],['Link click-through rate','≥ 1.2%','< 0.7%','Ads Manager'],['Hook rate (3-second views ÷ impressions)','≥ 30%','< 20%','Ads Manager']];
+ $('kTable').tBodies[0].innerHTML=K.map(r=>`<tr><td>${r[0]}</td><td><b>${r[1]}</b></td><td>${r[2]}</td><td>${r[3]}</td></tr>`).join('');
+ try{const s={};ids.forEach(k=>s[k]=$(k).value);localStorage.setItem('thpPlan',JSON.stringify(s))}catch(e){}
+}
+ids.forEach(k=>$(k).addEventListener('input',calc));
+document.querySelectorAll('[data-p]').forEach(b=>b.addEventListener('click',()=>{const p=P[b.dataset.p];for(const k in p)$(k).value=p[k];calc()}));
+
+const C=[
+['Ark Abroad','Placement coaching for Indian 485/TR graduates','"Your 485 has an expiry date." 100+ placed, $95K average salary, "8 spots this month"','29 Oct 2026','Every profession, not just IT, MBA and finance. A clear $600 price compared with an unknown fee.'],
+['MY Australian Career','Recruitment + migration agents (OMARA), sponsorship','"Turn your 485 into a career and PR." Claims 15,000 placed','16 Jun 2026 · 6 months, so likely profitable','Coaching, not visa selling. Never promise PR or sponsorship. The brochure rules out visa advice.'],
+['The Data & AI Institute','Data and AI job-ready programs + internship','"90% land interviews in 3 months", "100% guaranteed internship", 10+ ads running','22 Jul 2026','For non-tech professionals and anyone who doesn\'t want a new degree-length course'],
+['DATAcademy','10-week data bootcamp + 6 months of career support','"Interviews across banking and government"','31 Oct 2026','Cheaper and faster: 6 weeks for $600'],
+['PGP Australia','6-week internship placement','"72% of our interns get offered full-time jobs"','1 Sep 2026','Fixes the resume and positioning before an internship. Clear price.'],
+['Career Success Australia','12-week internship + resume coaching','"Need industry experience?" The price is only revealed on the call','8 Dec 2026 (UTM: internships_dec2026)','Shows the price openly, so there\'s no surprise at checkout'],
+['atpjob.com','Free CV and cover letter ebook (lead magnet)','"Comment CV" and they DM the ebook','25 Nov 2026','Copy the method: run the Resume Scorecard with a "comment SCORE" automation'],
+['DreamShift','IT job application toolkit','"Land IT job interviews in 60 days", comment to DM','Active Dec 2026','Coaches with 10–15 years in recruitment, and any industry'],
+['Onshore Talent Hub','Applies to jobs on your behalf','"We apply for jobs on your behalf daily"','Active Dec 2026','Quality over quantity. "200 applications isn\'t a strategy."'],
+['LumenLift Consulting','Resume writing','Long story-style post: "50 applications, nothing back…"','13 Dec 2026','Coaching plus the interview stage, not just a document'],
+['AMES Australia (SPMP)','Free government-funded 7-week program for skilled migrants','Organic posts and community reach','Ongoing','The free alternative. THP wins with 1-to-1 coaching, speed, and no eligibility rules.'],
+['Jobspeak Academy','Resume consultation from A$470, with Afterpay','Organic content (no paid ads seen in this pull)','—','Same price range, but THP offers a full 6-step programme. Offer instalments as well.']];
+$('comp').innerHTML=C.map(r=>`<tr><td><b>${r[0]}</b></td><td>${r[1]}</td><td>${r[2]}</td><td>${r[3]}</td><td>${r[4]}</td></tr>`).join('');
+
+const A=[['Visa clock','"Your 485 has an end date. Your resume doesn\'t know that yet."','485 grads'],['Positioning, not talent','"It\'s rarely a talent problem. It\'s a positioning problem." (from the brochure)','All'],['Recruiter\'s 6 seconds','A coach reacts on camera to a resume the way a recruiter reads it','All'],['Before and after','Carousel: an Indian-style CV next to the same CV rewritten for Australia','All'],['Invisible on SEEK','"Recruiters search SEEK every day. Here\'s why they never find you."','All'],['200 applications, 0 interviews','A pattern interrupt plus the 4 failure points','485 grads'],['Honesty first','"We won\'t promise you a job. Here\'s what we will promise."','Experienced'],['Price you can see','"$600. 6 weeks. No sales call surprises." Instalments from $210','All'],['Mentor in your field','"Talk to someone already doing your job in Australia." (12-week programme)','Experienced'],['Ready by February','"Australia\'s hiring season starts in February. Be ready by then."','All · weeks 1–4'],['Graduated in December?','"Your degree is done. Your 485 clock just started."','Nov–Dec grads'],['Experience that doesn\'t translate','"10 years in Bangalore and they still want local experience?"','Experienced']];
+$('angles').innerHTML=A.map(a=>`<div class="card"><span class="tag">${a[2]}</span><h3>${a[0]}</h3><p class="small" style="margin:0">${a[1]}</p></div>`).join('');
+const AD=[['Visa clock · Reels',`Your 485 visa has an end date. Your resume doesn't know that yet.
+
+Most skilled graduates we meet aren't short on talent. They're filtered out because of:
+• A resume written for another job market
+• LinkedIn and SEEK profiles recruiters never find
+• Applying everywhere, connecting with no one
+• Interviews that undersell what they can do
+
+The Job Ready Program fixes all four in 6 weeks, 1-to-1, with coaches who've spent 10–15 years hiring.
+
+$600 or 3 × $210. No fake job guarantees.
+👉 Book a free 20-minute Career Gap Call.`],['Honesty first · Feed',`We won't promise you a job in Australia.
+
+Anyone who does is selling something else.
+
+Here's what we do promise:
+✔ Your resume rewritten for Australian recruiters and ATS (applicant tracking systems)
+✔ LinkedIn and SEEK profiles that get found
+✔ A list of the companies and people who actually hire for your role
+✔ Mock interviews until you walk in confident
+
+6 weeks · $600 · online, in Australian hours.
+Book a free call. We'll tell you honestly if it's a fit.`],['Ready by Feb · Retargeting',`Australia's hiring season starts in February.
+
+Most job ads go up from late January. The people who get shortlisted are the ones who were ready before the ads appeared.
+
+Join the Ready by February cohort by 25 Jan:
+→ Resume and LinkedIn repositioned in your first 2 weeks
+→ Plus a free extra mock interview if you enrol within 72 hours of your call
+
+Places are limited by coach availability.
+👉 Book your free Career Gap Call.`]];
+$('ads').innerHTML=AD.map((a,i)=>`<div class="card"><button class="cbtn ghost" style="color:var(--ink);border-color:var(--line)" data-c="${i}">Copy</button><h3>${a[0]}</h3><div class="copy" id="ad${i}">${a[1].replace(/</g,'&lt;')}</div></div>`).join('');
+document.querySelectorAll('[data-c]').forEach(b=>b.addEventListener('click',async()=>{try{await navigator.clipboard.writeText($('ad'+b.dataset.c).textContent);b.textContent='Copied'}catch(e){b.textContent='Select text'}setTimeout(()=>b.textContent='Copy',1600)}));
+
+const W=[['Setup · 15 Dec – 4 Jan',[
+['15–21 Dec','Client approves the offers (Elite, $49 Rescue, promise). Collect 10 real client results and permission to use them. Hire 3 closers and 2 setters.'],
+['15–21 Dec','Install the pixel, Conversions API and a custom "CallBooked" event. Connect the WhatsApp Business API to the Australian number. Set up the CRM pipeline.'],
+['22–28 Dec','Landing page and Resume Scorecard go live (they must be live before any ads). Film 8 coach videos and make 6 static/carousel ads.'],
+['29 Dec – 4 Jan','Warm-up spend of $100/day on video views and engagement to build retargeting audiences. Train closers on a call script built on the 6 steps.']]],
+['Month 1 · Launch and learn · Jan',[
+['Wk 1 · 5 Jan','Launch C1–C4 at about $750/day. Lead with the "Ready by February" and "Graduated in December?" angles.'],
+['Wk 2','First creative review: kill ads with a hook rate under 20%. Start the 7-day WhatsApp and email follow-up sequence.'],
+['Wk 3','Move winners into C1. Raise budget 20% every 3 days while cost per booked call stays on target.'],
+['Wk 4 · 25 Jan','"Ready by February" deadline push in retargeting. Month 1 review against target (₹60 L).']]],
+['Month 2 · Scale into hiring season · Feb',[
+['Wk 5','Budget about $1,100/day. Launch "Bring a friend" and the upgrade window for January clients.'],
+['Wk 6','Add 4 new videos: early client results (real ones only) and a mentor interview.'],
+['Wk 7','Add a lookalike of enrolled clients. Test the offshore India lead magnet if January leads turned into sales.'],
+['Wk 8','Run a live webinar, "How Australian recruiters read your resume", for retargeting and email lists. Month 2 review (₹1.05 Cr).']]],
+['Month 3 · Peak and close · Mar – 4 Apr',[
+['Wk 9','Budget about $1,400/day. Elite push to experienced migrants. Collect case studies from January clients.'],
+['Wk 10','Refresh all creatives and rotate in testimonial videos.'],
+['Wk 11','Upgrade push to all 6-week clients still in progress. Re-contact everyone who booked a call but didn\'t buy.'],
+['Wk 12–13','Last-chance cohort deadline (31 Mar). Final review and plan for Q2 2027.']]]];
+$('cal').innerHTML=W.map(p=>`<div class="ph">${p[0]}</div><div class="card" style="padding:4px 20px">${p[1].map(w=>`<div class="wk"><div class="d">${w[0]}</div><div>${w[1]}</div></div>`).join('')}</div>`).join('');
+
+const R=[['Sales capacity runs out','Leads go cold, show rate drops and cost per enrolment rises.','Hire before launch. Cap ad spend at (closers × 6 calls a day). Use setters to qualify leads.'],['Meta flags ads under the "Employment" special ad category','Targeting gets limited, with no age targeting.','Talk about coaching, never "jobs available" or job listings. Keep the language and interest audiences broad so performance holds if limits apply.'],['Misleading claims under Australian Consumer Law','ACCC complaints and ads rejected by Meta.','No job or visa guarantees, and no invented results. Use only proof the client can document. The brochure\'s "Honesty first" line goes on every page.'],['Giving migration advice','Only OMARA-registered agents can give migration advice.','Mention visas only as context ("your 485 has an end date"). Never advise on visa pathways or PR.'],['Holiday slump (late Dec – mid Jan)','Expensive leads in January.','Lean on the warm-up and "Ready by February". Keep January budget at 20% of the total.'],['Low-quality Instant Form leads','Booked calls that don\'t show up.','Add qualifying questions (visa status, years of experience, target role). Optimise C1 for CallBooked, not for leads.']];
+$('riskG').innerHTML=R.map(r=>`<div class="card"><h3>${r[0]}</h3><p class="small mut" style="margin-bottom:6px">${r[1]}</p><p class="small" style="margin:0"><b>Prevention:</b> ${r[2]}</p></div>`).join('');
+const N=[['Client approvals','Elite tier, $49 Resume Rescue, interview-ready promise, promotion calendar, total budget.'],['Proof pack','10 real client stories with written permission, coach bios and photos, number of clients coached to date.'],['Tracking','Pixel, Conversions API, CallBooked event, UTMs, CRM stages, WhatsApp API.'],['Landing page','Review the draft, connect the booking calendar and form, check speed on mobile.'],['Creative sprint','8 coach videos, 6 static ads, 2 carousels. Brief from the 12 angles above.'],['Sales team','3 closers and 2 setters, working 7am–3pm IST (Australian evening hours). Script, objection handling, follow-up.']];
+$('nextG').innerHTML=N.map(n=>`<div class="card"><h3>${n[0]}</h3><p class="small" style="margin:0">${n[1]}</p></div>`).join('');
+calc();
+}
+</script>
+</body>
+</html>

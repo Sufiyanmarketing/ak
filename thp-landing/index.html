@@ -1,0 +1,268 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Job ready landing page</title>
+<meta name="claude:search" content="A landing page for an online career coaching programme that helps professionals get shortlisted by Australian recruiters. Visitors see a resume being repositioned, the four reasons people get filtered out, a six-step process, three priced programmes and a form to book a free career gap call. Deep navy and indigo with white sections, like a modern course or coaching sales page.">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter+Tight:wght@600;700;800&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light dark;--bg:light-dark(#f6f6f4,#0a0f1f);--card:light-dark(#fff,#131a30);--ink:light-dark(#10142a,#eef0fa);--mut:light-dark(#596078,#a6acc6);--line:light-dark(#e2e3ea,#262e4b);--navy:#0d1838;--ind:#5b5bf6;--ind2:#8d8dff;--lav:light-dark(#e7e8fd,#222a55);--hot:#ff6a3d}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html{scroll-behavior:smooth;scroll-padding-top:72px}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}*{animation:none!important;transition:none!important}}
+body{margin:0;background:var(--bg);color:var(--ink);font:16.5px/1.6 Inter,system-ui,sans-serif;overflow-x:clip}
+h1,h2,h3{font-family:"Inter Tight",Inter,sans-serif;line-height:1.05;letter-spacing:-.025em;margin:0 0 .45em}
+h1{font-size:clamp(36px,5.6vw,58px)}h2{font-size:clamp(28px,3.8vw,42px)}h3{font-size:20px;line-height:1.2}
+p{margin:0 0 1em;max-width:62ch}
+a{color:inherit}
+.band{padding-block:clamp(40px,6vw,88px);padding-left:max(5vw,16px);padding-right:max(5vw,16px)}
+.in{max-width:1180px;margin:0 auto}
+.dark{background:var(--navy);color:#eef0fa}.dark .mut{color:#aeb6da}
+.mut{color:var(--mut)}.small{font-size:14px}
+header.top{position:sticky;top:0;z-index:9;background:rgba(13,24,56,.94);backdrop-filter:blur(8px);color:#fff;display:flex;align-items:center;gap:16px;justify-content:space-between;padding:10px max(5vw,16px)}
+.logo{display:flex;align-items:center;gap:10px;font:700 15px/1.05 "Inter Tight";text-decoration:none}
+.logo span{border:2px solid #fff;padding:4px 7px;display:block}
+.top nav{display:flex;gap:18px;font-size:15px}.top nav a{text-decoration:none;color:#cfd5f2}
+@media(max-width:760px){.top nav{display:none}}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;min-height:48px;padding:0 22px;border-radius:12px;background:var(--ind);color:#fff;font:600 16px Inter;text-decoration:none;border:0;cursor:pointer}
+.btn:hover{background:#4949e6}.btn.alt{background:transparent;border:1.5px solid #5a6aa8;color:#fff}
+.btn.sm{min-height:44px;padding:0 16px;font-size:15px}
+a:focus-visible,button:focus-visible,input:focus-visible,select:focus-visible{outline:3px solid var(--ind2);outline-offset:2px}
+.hero{display:grid;grid-template-columns:minmax(0,1.05fr) minmax(0,1fr);gap:clamp(24px,4vw,56px);align-items:center}
+@media(max-width:880px){.hero{grid-template-columns:minmax(0,1fr)}}
+.eyebrow{font-size:15px;color:#b8bff0;margin-bottom:14px}
+.ticks{display:flex;flex-wrap:wrap;gap:10px 18px;margin:20px 0 26px;font-size:15px;color:#cfd5f2}
+.ticks span::before{content:"✓";color:var(--ind2);font-weight:700;margin-right:6px}
+/* resume illustration */
+.stage{position:relative;aspect-ratio:1/1.02;max-width:520px;width:100%;margin-inline:auto}
+.glow{position:absolute;inset:6% 4% 0;background:radial-gradient(closest-side,#3a3ac9 0%,transparent 75%);opacity:.55}
+.doc{position:absolute;background:#fff;color:#1b1f33;border-radius:14px;box-shadow:0 30px 60px -20px rgba(0,0,0,.55);padding:22px}
+.old{left:0;top:10%;width:56%;transform:rotate(-6deg);opacity:.75;filter:saturate(.3)}
+.new{right:0;top:4%;width:66%}
+.doc .nm{font:700 16px "Inter Tight";margin-bottom:2px}.doc .rl{font-size:11.5px;color:#666b80;margin-bottom:12px}
+.ln{height:7px;border-radius:4px;background:#e3e5ee;margin:7px 0}
+.ln.k{background:#cfd0ff;position:relative}
+.hl{display:inline-block;font-size:11px;background:#e8e8ff;color:#3b3bd0;border-radius:6px;padding:2px 7px;margin:3px 4px 0 0;font-weight:600}
+.sec{font-size:10.5px;font-weight:700;color:#3b3bd0;margin-top:12px}
+.oldtag{font-size:11px;color:#a33;font-weight:600;margin-top:10px}
+.score{position:absolute;left:4%;bottom:6%;background:#fff;color:#1b1f33;border-radius:16px;padding:14px 16px;display:flex;gap:12px;align-items:center;box-shadow:0 20px 40px -14px rgba(0,0,0,.55)}
+.score svg{width:64px;height:64px}
+.score b{font:800 22px "Inter Tight"}
+.ping{position:absolute;right:2%;bottom:0;background:#16234f;border:1px solid #33468a;color:#fff;border-radius:14px;padding:12px 14px;font-size:13.5px;max-width:60%;box-shadow:0 20px 40px -14px rgba(0,0,0,.6)}
+.ping b{display:block;font-size:14.5px}
+.note{font-size:12.5px;color:#8d95bd;margin-top:10px;text-align:center}
+.g4{display:grid;gap:16px;grid-template-columns:repeat(auto-fit,minmax(min(100%,240px),1fr))}
+.g3{display:grid;gap:18px;grid-template-columns:repeat(auto-fit,minmax(min(100%,300px),1fr))}
+.card{background:var(--card);border:1px solid var(--line);border-radius:18px;padding:24px}
+.num{font:italic 500 28px Georgia,serif;color:var(--ind);margin-bottom:6px}
+.steps{display:grid;gap:12px;counter-reset:s}
+.step{display:grid;grid-template-columns:44px minmax(0,1fr);gap:16px;align-items:start;background:var(--card);border:1px solid var(--line);border-radius:16px;padding:18px 20px}
+.step i{counter-increment:s;width:44px;height:44px;border-radius:12px;background:var(--navy);color:#fff;display:grid;place-items:center;font:700 17px "Inter Tight";font-style:normal}
+.step i::before{content:counter(s)}
+.step p{margin:0;color:var(--mut)}
+.plan{display:flex;flex-direction:column}
+.plan .pr{font:800 46px/1 "Inter Tight";letter-spacing:-.03em;margin:8px 0 4px}
+.plan ul{list-style:none;padding:0;margin:16px 0 22px;flex:1}
+.plan li{padding:7px 0 7px 28px;position:relative;font-size:15.5px}
+.plan li::before{content:"";position:absolute;left:0;top:11px;width:16px;height:16px;border-radius:50%;background:var(--lav);box-shadow:inset 0 0 0 5px var(--ind)}
+.plan.feat{background:var(--navy);color:#eef0fa;border-color:var(--navy);box-shadow:0 30px 60px -30px rgba(13,24,56,.8)}
+.plan.feat .mut{color:#aeb6da}
+.pill{display:inline-block;font-size:13px;font-weight:600;padding:4px 11px;border-radius:999px;background:var(--ind);color:#fff}
+.pill.soft{background:var(--lav);color:var(--ink)}
+.bonus{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,260px),1fr));gap:14px;margin-top:22px}
+.bonus div{background:var(--lav);border-radius:14px;padding:16px 18px;font-size:15px}
+.honest{border:1.5px solid var(--line);border-radius:18px;padding:22px 24px;background:var(--card);margin-top:22px}
+.mentor{display:grid;grid-template-columns:minmax(0,.9fr) minmax(0,1.1fr);gap:24px;align-items:stretch}
+@media(max-width:800px){.mentor{grid-template-columns:minmax(0,1fr)}}
+.chips{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}
+.chips span{background:var(--lav);border-radius:12px;padding:12px 14px;font-size:15px}
+.big2{font:800 72px/1 "Inter Tight"}
+form{display:grid;gap:12px}
+label{font-size:14px;font-weight:500;display:block;margin-bottom:4px}
+input,select{width:100%;font:16px Inter;padding:12px 14px;min-height:48px;border-radius:12px;border:1px solid var(--line);background:var(--bg);color:var(--ink)}
+.dark input,.dark select{background:#0a1330;border-color:#33468a;color:#fff}
+.formcard{background:#121e48;border:1px solid #2c3c7a;border-radius:20px;padding:clamp(20px,3vw,32px)}
+.row2{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,200px),1fr));gap:12px}
+.ok{display:none;background:#16306b;border-radius:14px;padding:18px;font-size:15.5px}
+details{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:4px 20px;margin-bottom:10px}
+summary{cursor:pointer;font-weight:600;min-height:52px;display:flex;align-items:center;list-style:none}
+summary::after{content:"+";margin-left:auto;font-size:22px;color:var(--ind)}
+details[open] summary::after{content:"–"}
+details p{color:var(--mut)}
+footer{background:#070c1c;color:#aeb6da;font-size:14.5px}
+footer .in{display:flex;flex-wrap:wrap;gap:16px 40px;justify-content:space-between}
+.mobilecta{position:fixed;left:12px;right:12px;bottom:12px;z-index:8;display:none}
+@media(max-width:760px){.mobilecta{display:flex}body{padding-bottom:76px}}
+</style>
+</head>
+<body>
+
+<header class="top">
+<a class="logo" href="#top" aria-label="The Hiring Project home"><span>the<br>hiring<br>project</span></a>
+<nav aria-label="Main"><a href="#why">Why you're missed</a><a href="#how">How it works</a><a href="#pricing">Programmes</a><a href="#faq">FAQ</a></nav>
+<a class="btn sm" href="#book">Book a free call</a>
+</header>
+
+<section class="band dark" id="top">
+<div class="in hero">
+<div>
+<div class="eyebrow">Career coaching for professionals building a career in Australia</div>
+<h1>Get job-ready for Australian recruiters in 6 weeks</h1>
+<p class="mut" style="font-size:18px">Talent is everywhere. Positioning is the difference. Our coaches have 10–15 years in recruitment and hiring. Together we rebuild your resume, LinkedIn, SEEK profile and interview answers for the Australian market, one step at a time.</p>
+<div class="ticks"><span>1-to-1 online coaching</span><span>From $210 a fortnight</span><span>Australian business hours</span></div>
+<div style="display:flex;gap:12px;flex-wrap:wrap">
+<a class="btn" href="#book">Book my free Career Gap Call</a>
+<a class="btn alt" href="#pricing">See programmes and prices</a>
+</div>
+<p class="small mut" style="margin-top:14px">Free 20-minute call. You'll leave knowing your top 3 positioning gaps, even if you don't join.</p>
+</div>
+
+<div>
+<div class="stage" aria-hidden="true">
+<div class="glow"></div>
+<div class="doc old">
+<div class="nm">CURRICULUM VITAE</div><div class="rl">Photo · DOB · Marital status · Father's name</div>
+<div class="ln"></div><div class="ln" style="width:80%"></div><div class="ln"></div><div class="ln" style="width:70%"></div>
+<div class="sec" style="color:#888">Duties</div>
+<div class="ln"></div><div class="ln" style="width:90%"></div><div class="ln" style="width:60%"></div>
+<div class="oldtag">4 pages · duties, not results</div>
+</div>
+<div class="doc new">
+<div class="nm">Priya Sharma</div><div class="rl">Senior Business Analyst · Melbourne VIC · LinkedIn</div>
+<div class="sec">Profile</div>
+<div class="ln k"></div><div class="ln" style="width:85%"></div>
+<div class="sec">Key achievements</div>
+<div class="ln"></div><div class="ln" style="width:75%"></div>
+<div><span class="hl">Cut reporting time 40%</span><span class="hl">Stakeholder management</span><span class="hl">SQL · Power BI</span><span class="hl">Agile</span></div>
+<div class="sec">Experience</div>
+<div class="ln"></div><div class="ln" style="width:65%"></div><div class="ln" style="width:88%"></div>
+</div>
+<div class="score">
+<svg viewBox="0 0 64 64"><circle cx="32" cy="32" r="26" fill="none" stroke="#e5e6f2" stroke-width="8"/><circle cx="32" cy="32" r="26" fill="none" stroke="#5b5bf6" stroke-width="8" stroke-linecap="round" stroke-dasharray="142 164" transform="rotate(-90 32 32)"/></svg>
+<div><b>87</b><span style="font-size:13px;color:#666b80"> /100</span><div style="font-size:12.5px;color:#666b80">Australian resume score<br>was 42 before</div></div>
+</div>
+<div class="ping"><b>A recruiter viewed your profile</b>Business Analyst roles · Melbourne</div>
+</div>
+<p class="note">Illustration of a resume before and after repositioning. The name and scores are examples.</p>
+</div>
+</div>
+</section>
+
+<section class="band" id="why">
+<div class="in">
+<h2>It's rarely a talent problem. It's a positioning problem.</h2>
+<p class="mut">After thousands of conversations with job seekers, we keep seeing skilled professionals filtered out for the same four reasons.</p>
+<div class="g4" id="why4"></div>
+</div>
+</section>
+
+<section class="band" id="how" style="background:var(--card)">
+<div class="in">
+<h2>Six steps from where you are to job-ready</h2>
+<p class="mut">Each step builds on the one before. Your coach stays with you through all six.</p>
+<div class="steps" id="steps"></div>
+</div>
+</section>
+
+<section class="band" id="pricing">
+<div class="in">
+<h2>Choose your programme</h2>
+<p class="mut">Prices are in AUD, shown up front. Pay in full or in instalments across the programme.</p>
+<div class="g3" id="plans"></div>
+<div class="bonus">
+<div><b>Enrol within 72 hours of your call</b><br>Get an extra mock interview and a LinkedIn headline and About section rewrite.</div>
+<div><b>Ready by February cohort</b><br>Enrol by 25 January and your resume and LinkedIn are rebuilt before hiring season peaks.</div>
+<div><b>Bring a friend</b><br>You both get $100 off when a friend you refer enrols.</div>
+</div>
+<div class="honest"><b>Honesty first.</b> We don't promise jobs, and we don't give visa advice. What we promise is a clear plan, real feedback and a coach in your corner the whole way.</div>
+</div>
+</section>
+
+<section class="band" style="background:var(--card)">
+<div class="in mentor">
+<div class="card" style="background:var(--navy);color:#eef0fa;border:0">
+<div class="big2">2</div>
+<h3 style="margin-top:8px">One-to-one sessions with an industry mentor</h3>
+<p style="color:#aeb6da">45–60 minutes each, online by video call (Job Ready Program +). You're matched with a professional already working in your field in Australia. Mentors give guidance, not promises: no mentor can guarantee an interview or a job.</p>
+</div>
+<div>
+<h2>Learn from someone already doing the job</h2>
+<div class="chips"><span>Career paths in your field</span><span>Industry insights</span><span>Resume and LinkedIn feedback</span><span>Your job-search approach</span><span>Networking in your industry</span><span>Interview practice</span></div>
+<p class="mut" style="margin-top:18px">Our coaches bring 10 to 15+ years in recruitment, hiring and career coaching, with advanced degrees up to PhD level. They know what a recruiter notices in the first few seconds, and what makes a candidate easy to say yes to.</p>
+</div>
+</div>
+</section>
+
+<section class="band dark" id="book">
+<div class="in hero">
+<div>
+<h2>Book your free Career Gap Call</h2>
+<p class="mut">20 minutes, online. Tell us where you are and where you want to be. We'll show you the gaps holding you back and recommend the programme that fits. If you don't need us, we'll say so.</p>
+<div class="steps" style="margin-top:24px">
+<div class="step" style="background:#121e48;border-color:#2c3c7a"><i></i><div><b>Book a free call</b><p style="color:#aeb6da">Pick a time in Australian business hours.</p></div></div>
+<div class="step" style="background:#121e48;border-color:#2c3c7a"><i></i><div><b>Get your plan</b><p style="color:#aeb6da">We recommend the programme that fits.</p></div></div>
+<div class="step" style="background:#121e48;border-color:#2c3c7a"><i></i><div><b>Start step 1</b><p style="color:#aeb6da">Your profile assessment begins straight away.</p></div></div>
+</div>
+</div>
+<div class="formcard">
+<form id="f" novalidate>
+<div class="row2">
+<div><label for="fn">Full name</label><input id="fn" name="name" autocomplete="name" required></div>
+<div><label for="fe">Email</label><input id="fe" name="email" type="email" autocomplete="email" required></div>
+</div>
+<div class="row2">
+<div><label for="fp">WhatsApp number</label><input id="fp" name="phone" type="tel" autocomplete="tel" placeholder="+61 4…" required></div>
+<div><label for="fr">Target role</label><input id="fr" name="role" placeholder="e.g. Business Analyst" required></div>
+</div>
+<div class="row2">
+<div><label for="fv">Where are you now?</label><select id="fv" name="stage"><option>In Australia, recently graduated</option><option>In Australia, experienced professional</option><option>Overseas, moving in 2027</option></select></div>
+<div><label for="fx">Years of experience</label><select id="fx" name="exp"><option>0–2</option><option>3–5</option><option>6–10</option><option>10+</option></select></div>
+</div>
+<button class="btn" type="submit" style="width:100%;margin-top:6px">Book my free call</button>
+<p class="small" style="color:#8d95bd;margin:0">We'll message you on WhatsApp within 2 business hours to confirm a time. No spam.</p>
+<div class="ok" id="ok" role="status"></div>
+</form>
+</div>
+</div>
+</section>
+
+<section class="band" id="faq">
+<div class="in" style="max-width:820px">
+<h2>Questions people ask before they book</h2>
+<div id="faqs"></div>
+</div>
+</section>
+
+<footer class="band">
+<div class="in">
+<div><b style="color:#fff;font-family:'Inter Tight'">The Hiring Project</b><br>Your next career starts here.</div>
+<div>Website<br><a href="https://thehiringproject.co">thehiringproject.co</a></div>
+<div>Call or WhatsApp<br><a href="tel:+61347084182">+61 3 4708 4182</a></div>
+<div>Email<br><a href="mailto:support@thehiringproject.co">support@thehiringproject.co</a></div>
+</div>
+</footer>
+
+<a class="btn mobilecta" href="#book">Book a free Career Gap Call</a>
+
+<script>
+{
+const $=id=>document.getElementById(id);
+const W=[['The wrong resume','Written for another job market. Duties, not results.'],['Invisible online','LinkedIn and SEEK profiles recruiters never find.'],['No strategy','Applying everywhere, connecting with no one.'],['Interviews that undersell','Real ability, explained in a way interviewers don\'t hear.']];
+$('why4').innerHTML=W.map((w,i)=>`<div class="card"><div class="num">${i+1}</div><h3>${w[0]}</h3><p class="mut" style="margin:0">${w[1]}</p></div>`).join('');
+const S=[['Profile assessment','Where you stand today: experience, goals and target roles.'],['Gap analysis','Your target role and industry, visibility, credibility and how to reach decision makers.'],['Resume repositioning','ATS-friendly formatting, quantified achievements and keywords matched to the roles you want.'],['LinkedIn and SEEK optimisation','Profiles that recruiters can find, telling the same story as your resume.'],['Networking and recruiter strategy','Targeting the right companies and the people who make hiring decisions.'],['Interview preparation','Mock interviews with honest feedback, until you walk in confident.']];
+$('steps').innerHTML=S.map(s=>`<div class="step"><i></i><div><b>${s[0]}</b><p>${s[1]}</p></div></div>`).join('');
+const P=[
+{t:'6 weeks',n:'Job Ready Program',p:'$600',i:'or 3 × $210',d:'For professionals who need to be seen and shortlisted by Australian recruiters, fast.',f:['Profile assessment and gap analysis','Resume repositioned for Australian recruiters','LinkedIn and SEEK optimisation','Networking and targeting companies and decision makers','Mock interviews with honest feedback','One-to-one coaching throughout']},
+{t:'12 weeks',n:'Job Ready Program +',p:'$1,200',i:'or 4 × $320',d:'For those who want insider guidance from their industry, and skills that build income beyond one job.',f:['Everything in the 6-week programme','2 one-to-one sessions with an industry mentor in your field','Entrepreneurship and freelancing','Website development','Blogging and personal brand','Real projects and assignments'],feat:1,tag:'Most complete'},
+{t:'12 weeks · 30 places a month',n:'Job Ready Elite',p:'$2,400',i:'or 6 × $420',d:'For experienced professionals who want the most support while they search.',f:['Everything in Job Ready Program +','4 industry mentor sessions instead of 2','Weekly small-group hot seat with a senior coach','LinkedIn content kit: 6 posts written with you','Application tracker reviewed every week','30 days of WhatsApp support after you finish']}];
+$('plans').innerHTML=P.map(p=>`<div class="card plan${p.feat?' feat':''}"><div style="display:flex;justify-content:space-between;gap:8px;flex-wrap:wrap"><span class="small ${p.feat?'':'mut'}" style="${p.feat?'color:#b8bff0':''}">${p.t}</span>${p.tag?`<span class="pill">${p.tag}</span>`:''}</div><h3 style="margin-top:6px">${p.n}</h3><div class="pr">${p.p}</div><div class="small mut">${p.i}</div><p class="small mut" style="margin-top:12px">${p.d}</p><ul>${p.f.map(x=>`<li>${x}</li>`).join('')}</ul><a class="btn" href="#book" style="${p.feat?'':'background:var(--navy)'}">Start with a free call</a></div>`).join('');
+const F=[['Do you guarantee a job?','No. Nobody honest can. We promise a clear plan, real feedback and a coach in your corner the whole way. What you get: a resume, LinkedIn and SEEK profile built for Australian recruiters, a target list of companies and decision makers, and interview practice until you feel confident.'],['Can you help with my visa?','We don\'t give visa or migration advice. For that, speak to a registered migration agent. We focus on how you show up to Australian recruiters.'],['I\'m not in IT. Is this for me?','Yes. The programme works for any profession: finance, engineering, healthcare admin, marketing, operations, project management and more. The 12-week programme matches you with a mentor working in your field.'],['I\'m still overseas. Can I join?','Yes. Sessions are online by video. Many people start before they arrive so they can apply from day one.'],['How do instalments work?','You can spread the cost across the programme. We\'ll go through the options on your free call.'],['What happens on the free call?','A 20-minute video call with a coach. We look at where you are, the roles you want and the biggest gaps. You leave with your top 3 fixes, and we recommend a programme only if it fits.']];
+$('faqs').innerHTML=F.map(f=>`<details><summary>${f[0]}</summary><p>${f[1]}</p></details>`).join('');
+$('f').addEventListener('submit',e=>{e.preventDefault();const f=e.target;const bad=[...f.querySelectorAll('[required]')].find(x=>!x.value.trim());if(bad){bad.focus();bad.style.borderColor='#ff6a3d';return}const ok=$('ok');ok.style.display='block';ok.textContent='Thanks, '+f.name.value.trim().split(' ')[0]+'. This preview doesn\'t send anything yet. On the live page, this form will connect to the booking calendar and WhatsApp follow-up.'});
+}
+</script>
+</body>
+</html>
