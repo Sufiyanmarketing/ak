@@ -1,0 +1,47 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="color-scheme" content="light dark">
+  <title>Relayflow</title>
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='8' fill='%23126b5f'/%3E%3Ccircle cx='10' cy='10' r='3.5' fill='%23fff'/%3E%3Ccircle cx='22' cy='22' r='3.5' fill='%23c9f27a'/%3E%3Cpath d='M10 13.5v3a5.5 5.5 0 0 0 5.5 5.5h3' stroke='%23fff' stroke-width='2.4' fill='none' stroke-linecap='round'/%3E%3C/svg%3E">
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <div class="app panel-closed" id="app">
+    <aside class="sidebar" aria-label="Workflows">
+      <div class="brand">
+        <span class="logo" id="logo"></span>
+        <span class="brand-name">Relayflow</span>
+      </div>
+      <button type="button" class="btn btn-primary btn-block" id="new-wf">+ New workflow</button>
+      <div class="side-label">Workflows</div>
+      <ul class="wf-list" id="wf-list"></ul>
+    </aside>
+
+    <main class="main" id="main">
+      <header class="topbar" id="topbar" hidden>
+        <div class="topbar-row">
+          <input class="wf-name" id="wf-name" aria-label="Workflow name" maxlength="120" spellcheck="false">
+          <label class="switch-wrap"><span class="switch-label" id="wf-enabled-label">Off</span><button type="button" role="switch" class="switch" id="wf-enabled" aria-checked="false" aria-label="Workflow on/off"><span></span></button></label>
+          <span class="spacer"></span>
+          <span class="save-state" id="save-state" data-state="saved">Saved</span>
+          <button type="button" class="btn" id="save-btn" title="Save (Ctrl/Cmd+S)">Save</button>
+          <button type="button" class="btn btn-primary" id="run-btn">Run now</button>
+          <button type="button" class="btn btn-ghost btn-danger" id="delete-wf" title="Delete workflow">Delete</button>
+        </div>
+        <nav class="tabs" role="tablist">
+          <button type="button" role="tab" class="tab" id="tab-editor" aria-selected="true">Editor</button>
+          <button type="button" role="tab" class="tab" id="tab-runs" aria-selected="false">Runs</button>
+        </nav>
+      </header>
+      <section class="content" id="content"></section>
+    </main>
+
+    <aside class="panel" id="panel" aria-label="Step settings"></aside>
+  </div>
+  <div class="toasts" id="toasts" aria-live="polite"></div>
+  <script src="app.js"></script>
+</body>
+</html>
