@@ -9,7 +9,7 @@ import { isPlainObject, nowIso } from './util.js';
 export const MAX_RUNS_PER_WORKFLOW = 200;
 
 function emptyDb() {
-  return { version: 1, workflows: [], runs: [], storage: {}, schedule: {} };
+  return { version: 1, workflows: [], runs: [], storage: {}, schedule: {}, connections: [] };
 }
 
 export class Store {
@@ -50,6 +50,7 @@ export class Store {
       if (Array.isArray(parsed.runs)) db.runs = parsed.runs.filter(isPlainObject);
       if (isPlainObject(parsed.storage)) db.storage = parsed.storage;
       if (isPlainObject(parsed.schedule)) db.schedule = parsed.schedule;
+      if (Array.isArray(parsed.connections)) db.connections = parsed.connections.filter(isPlainObject);
     }
     // Runs that were in flight when the server stopped can never finish.
     let changed = false;
@@ -158,6 +159,23 @@ export class Store {
   }
   lastRun(workflowId) {
     return this.listRuns({ workflowId, limit: 1 })[0] || null;
+  }
+
+  // ---- app connections (credentials are stored in plain text) ----
+  listConnections() {
+    return this.data.connections;
+  }
+  getConnection(id) {
+    return this.data.connections.find((c) => c.id === id) || null;
+  }
+  addConnection(conn) {
+    this.data.connections.push(conn);
+    return conn;
+  }
+  deleteConnection(id) {
+    const before = this.data.connections.length;
+    this.data.connections = this.data.connections.filter((c) => c.id !== id);
+    return this.data.connections.length !== before;
   }
 
   // ---- key/value storage shared by all workflows ----

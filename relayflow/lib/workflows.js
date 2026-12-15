@@ -5,6 +5,7 @@ import {
 } from './steps.js';
 import { workflowId, stepId, webhookToken, nowIso, isPlainObject, HttpError } from './util.js';
 import { startRun } from './engine.js';
+import { normalizeAppConfig, appStepLabel } from './apps.js';
 
 export const MAX_STEPS = 100;
 const STEP_ID_RE = /^st_[a-z0-9]{1,32}$/;
@@ -39,15 +40,17 @@ function validateTrigger(raw) {
   return { type: raw.type, config: normalizeConfig(triggerDef(raw.type), raw.config, 'trigger.config') };
 }
 
-function validateSteps(raw) {
+const ALL_STEP_TYPES = [...STEP_TYPES, 'app'];
+
+function validateSteps(raw, connections) {
   if (!Array.isArray(raw)) throw new HttpError(400, 'steps must be a list');
   if (raw.length > MAX_STEPS) throw new HttpError(400, `a workflow can have at most ${MAX_STEPS} steps`);
   const seen = new Set();
   return raw.map((s, i) => {
     const where = `steps[${i}]`;
     if (!isPlainObject(s)) throw new HttpError(400, `${where} must be an object`);
-    if (!STEP_TYPES.includes(s.type)) {
-      throw new HttpError(400, `${where}.type must be one of: ${STEP_TYPES.join(', ')}`);
+    if (!ALL_STEP_TYPES.includes(s.type)) {
+      throw new HttpError(400, `${where}.type must be one of: ${ALL_STEP_TYPES.join(', ')}`);
     }
     let id = typeof s.id === 'string' && STEP_ID_RE.test(s.id) ? s.id : null;
     if (!id || seen.has(id)) {
@@ -58,6 +61,15 @@ function validateSteps(raw) {
     let name = s.name;
     if (name === undefined || name === null) name = '';
     if (typeof name !== 'string') throw new HttpError(400, `${where}.name must be a string`);
+    if (s.type === 'app') {
+      const config = normalizeAppConfig(s.config, `${where}.config`, connections);
+      return {
+        id,
+        type: 'app',
+        name: name.trim().slice(0, 200) || appStepLabel(config.app, config.action),
+        config,
+      };
+    }
     const def = stepDef(s.type);
     return {
       id,
@@ -71,8 +83,9 @@ function validateSteps(raw) {
 /**
  * Apply a PUT body to a workflow. Validates everything first, then mutates.
  * Missing top-level fields keep their current value; unknown fields are ignored.
+ * `store` (optional) supplies the connections that app steps may refer to.
  */
-export function applyUpdate(wf, body) {
+export function applyUpdate(wf, body, store) {
   if (!isPlainObject(body)) throw new HttpError(400, 'Request body must be a JSON object');
   const next = {};
   if (body.name !== undefined) next.name = validateName(body.name, wf.name);
@@ -81,7 +94,10 @@ export function applyUpdate(wf, body) {
     next.enabled = body.enabled;
   }
   if (body.trigger !== undefined) next.trigger = validateTrigger(body.trigger);
-  if (body.steps !== undefined) next.steps = validateSteps(body.steps);
+  if (body.steps !== undefined) {
+    const connections = store && typeof store.listConnections === 'function' ? store.listConnections() : [];
+    next.steps = validateSteps(body.steps, connections);
+  }
   Object.assign(wf, next);
   wf.updatedAt = nowIso();
   return wf;

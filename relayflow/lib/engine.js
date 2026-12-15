@@ -2,6 +2,7 @@
 
 import { render } from './template.js';
 import { runStep } from './steps.js';
+import { runAppStep } from './apps.js';
 import { runId, nowIso, clone } from './util.js';
 
 /** Abort controller shared by all in-flight runs; aborted on shutdown. */
@@ -84,7 +85,11 @@ async function execute(store, run, steps) {
       ctx.now = nowIso();
       const input = render(step.config || {}, ctx);
       rec.input = input;
-      const output = await runStep(step.type, input, { store, signal: shutdown.signal });
+      // App steps look up their credentials from the store themselves; the
+      // credentials never enter `ctx`, `input` or the run record.
+      const output = step.type === 'app'
+        ? await runAppStep(input, { store, signal: shutdown.signal })
+        : await runStep(step.type, input, { store, signal: shutdown.signal });
       rec.output = output;
       ctx.steps[String(i + 1)] = output;
       if (step.type === 'filter' && output && output.passed === false) {

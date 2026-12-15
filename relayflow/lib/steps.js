@@ -672,7 +672,7 @@ const runners = {
   },
 };
 
-async function readLimited(res, limit) {
+export async function readLimited(res, limit) {
   if (!res.body) return '';
   const reader = res.body.getReader();
   const chunks = [];

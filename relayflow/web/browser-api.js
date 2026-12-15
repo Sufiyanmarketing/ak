@@ -6,6 +6,9 @@ import { getMeta } from './steps.js';
 import { newWorkflow, validateName, applyUpdate, resolveTestPayload, scheduleTick } from './workflows.js';
 import { runWorkflow } from './engine.js';
 import { Store } from './store.js';
+import {
+  getAppsMeta, newConnection, updateConnection, maskConnection, testConnection, workflowsUsingConnection,
+} from './apps.js';
 import { isPlainObject, HttpError } from './util.js';
 
 const store = new Store();
@@ -14,6 +17,7 @@ const ready = store.load();
 function browserMeta() {
   const meta = getMeta();
   meta.triggers = meta.triggers.filter((t) => t.type !== 'webhook');
+  meta.apps = getAppsMeta();
   return meta;
 }
 
@@ -47,7 +51,7 @@ async function handle(method, url, body) {
         if (isPlainObject(body) && isPlainObject(body.trigger) && body.trigger.type === 'webhook') {
           throw new HttpError(400, 'Webhook triggers need the server version of Relayflow');
         }
-        applyUpdate(wf, body);
+        applyUpdate(wf, body, store);
         await store.save();
         return [200, wf];
       }
@@ -71,6 +75,45 @@ async function handle(method, url, body) {
         triggerType: wf.trigger.type, payload, test: true, stopAfterStepId: step.id,
       });
       return [200, run];
+    }
+    throw new HttpError(404, 'Not found');
+  }
+
+  if (parts[1] === 'connections') {
+    if (parts.length === 2) {
+      if (method === 'GET') return [200, store.listConnections().map(maskConnection)];
+      if (method === 'POST') {
+        const conn = newConnection(body);
+        store.addConnection(conn);
+        await store.save();
+        return [201, maskConnection(conn)];
+      }
+      throw new HttpError(405, 'Method not allowed');
+    }
+    const conn = store.getConnection(parts[2]);
+    if (!conn) throw new HttpError(404, 'Connection not found');
+    if (parts.length === 3) {
+      if (method === 'GET') return [200, maskConnection(conn)];
+      if (method === 'PUT') {
+        updateConnection(conn, body);
+        await store.save();
+        return [200, maskConnection(conn)];
+      }
+      if (method === 'DELETE') {
+        const users = workflowsUsingConnection(store.listWorkflows(), conn.id);
+        if (users.length) {
+          throw new HttpError(400, `This connection is used by: ${users.join(', ')}. Remove it from those workflows first.`);
+        }
+        store.deleteConnection(conn.id);
+        await store.save();
+        return [200, { ok: true }];
+      }
+      throw new HttpError(405, 'Method not allowed');
+    }
+    if (parts.length === 4 && parts[3] === 'test' && method === 'POST') {
+      const result = await testConnection(conn);
+      await store.save();
+      return [200, result];
     }
     throw new HttpError(404, 'Not found');
   }

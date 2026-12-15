@@ -13,6 +13,9 @@ import {
   newWorkflow, validateName, applyUpdate, resolveTestPayload, scheduleTick,
 } from './lib/workflows.js';
 import { HttpError, isPlainObject } from './lib/util.js';
+import {
+  getAppsMeta, newConnection, updateConnection, maskConnection, testConnection, workflowsUsingConnection,
+} from './lib/apps.js';
 
 const HERE = dirname(fileURLToPath(import.meta.url));
 export const MAX_BODY_BYTES = 1024 * 1024;
@@ -161,7 +164,7 @@ export async function createApp({
     // parts: ['api', ...]
     if (parts[1] === 'meta' && parts.length === 2) {
       if (method !== 'GET') return sendError(res, 405, 'Method not allowed');
-      return sendJson(res, 200, getMeta());
+      return sendJson(res, 200, { ...getMeta(), apps: getAppsMeta() });
     }
 
     if (parts[1] === 'workflows') {
@@ -184,7 +187,7 @@ export async function createApp({
         if (method === 'GET') return sendJson(res, 200, wf);
         if (method === 'PUT') {
           const body = await readJson(req);
-          applyUpdate(wf, body);
+          applyUpdate(wf, body, store);
           await store.save();
           return sendJson(res, 200, wf);
         }
@@ -214,6 +217,46 @@ export async function createApp({
           triggerType: wf.trigger.type, payload, test: true, stopAfterStepId: step.id,
         });
         return sendJson(res, 200, run);
+      }
+      return sendError(res, 404, 'Not found');
+    }
+
+    if (parts[1] === 'connections') {
+      if (parts.length === 2) {
+        if (method === 'GET') return sendJson(res, 200, store.listConnections().map(maskConnection));
+        if (method === 'POST') {
+          const conn = newConnection(await readJson(req));
+          store.addConnection(conn);
+          await store.save();
+          return sendJson(res, 201, maskConnection(conn));
+        }
+        return sendError(res, 405, 'Method not allowed');
+      }
+      const conn = store.getConnection(parts[2]);
+      if (!conn) return sendError(res, 404, 'Connection not found');
+      if (parts.length === 3) {
+        if (method === 'GET') return sendJson(res, 200, maskConnection(conn));
+        if (method === 'PUT') {
+          updateConnection(conn, await readJson(req));
+          await store.save();
+          return sendJson(res, 200, maskConnection(conn));
+        }
+        if (method === 'DELETE') {
+          const users = workflowsUsingConnection(store.listWorkflows(), conn.id);
+          if (users.length) {
+            throw new HttpError(400, `This connection is used by: ${users.join(', ')}. Remove it from those workflows first.`);
+          }
+          store.deleteConnection(conn.id);
+          await store.save();
+          return sendJson(res, 200, { ok: true });
+        }
+        return sendError(res, 405, 'Method not allowed');
+      }
+      if (parts.length === 4 && parts[3] === 'test') {
+        if (method !== 'POST') return sendError(res, 405, 'Method not allowed');
+        const result = await testConnection(conn);
+        await store.save();
+        return sendJson(res, 200, result);
       }
       return sendError(res, 404, 'Not found');
     }

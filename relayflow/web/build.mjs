@@ -15,6 +15,7 @@ const MODULES = [
   ['util', join(HERE, 'browser-util.js')],
   ['template', join(ROOT, 'lib/template.js')],
   ['steps', join(ROOT, 'lib/steps.js')],
+  ['apps', join(ROOT, 'lib/apps.js')],
   ['engine', join(ROOT, 'lib/engine.js')],
   ['workflows', join(ROOT, 'lib/workflows.js')],
   ['store', join(HERE, 'browser-store.js')],
@@ -73,6 +74,7 @@ ${extraCss}
 ${body}
 ${banner}
 <script>
+window.RELAYFLOW_EDITION = 'browser';
 ${escScript(engine)}
 </script>
 <script>

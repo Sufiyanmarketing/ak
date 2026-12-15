@@ -14,6 +14,8 @@ npm start            # or: node server.js
 ```
 
 Open http://127.0.0.1:3210. Data is saved in `relayflow/data/db.json`.
+App connections (API keys, bot tokens, webhook URLs) are stored there in plain
+text: the editor never shows them again, but anyone who can read `db.json` can.
 Use `PORT=4000 npm start` for another port.
 
 ## Triggers
