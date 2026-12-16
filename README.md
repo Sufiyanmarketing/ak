@@ -23,3 +23,10 @@ Free 1:1 audit VSL landing page for getgrowthvault.com. Open `growthvault/index.
 - `AUDIT.md`: what's wrong with the current page and what changed
 - `VSL-SCRIPT.md`: 6-minute VSL script for the hero video
 - Set the video URL (`data-video` in `index.html`) plus the webhook and calendar URLs (`CONFIG` in `main.js`) before launch.
+
+---
+
+## The Hiring Project (`thp-landing/`)
+Single-file landing page (`thp-landing/index.html`). Layout inspired by zuppo.webflow.io, colours from thehiringproject.co (`#F7F7F5` paper, `#0B0B12` ink, `#0F1E45` navy, `#5B5BFF` indigo).
+- Hero chips and the testimonial carousel use small spring physics (drag 1:1, momentum projection, rubber-band edges); all motion falls back to static under `prefers-reduced-motion`.
+- The booking form is a preview: connect it to the calendar/WhatsApp flow before launch.

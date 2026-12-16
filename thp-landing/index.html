@@ -3,266 +3,840 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<title>Job ready landing page</title>
-<meta name="claude:search" content="A landing page for an online career coaching programme that helps professionals get shortlisted by Australian recruiters. Visitors see a resume being repositioned, the four reasons people get filtered out, a six-step process, three priced programmes and a form to book a free career gap call. Deep navy and indigo with white sections, like a modern course or coaching sales page.">
+<title>The Hiring Project: career coaching to get shortlisted in Australia</title>
+<meta name="description" content="1-to-1 career coaching for professionals building a career in Australia. We rebuild your resume, LinkedIn, SEEK profile and interview answers so Australian recruiters shortlist you.">
+<meta name="theme-color" content="#0F1E45">
+<meta name="claude:search" content="A landing page for an online career coaching programme that helps professionals get shortlisted by Australian recruiters. Huge condensed uppercase headlines, draggable chips in the hero, a dome-shaped transition, a coloured six-step accordion, stacked pricing cards, a swipeable testimonial carousel, chat-bubble FAQ and a booking form. Navy, indigo and off-white palette.">
+<link rel="icon" href="data:image/svg+xml,%3Csvg viewBox='0 0 160 160' xmlns='http://www.w3.org/2000/svg'%3E%3Crect width='160' height='160' fill='%23F7F7F5'/%3E%3Cpath d='M127 20H24V140H141V34' stroke='%230F1E45' stroke-width='12' fill='none'/%3E%3Cpath d='M118 42L152 10M152 10V28M152 10H134' stroke='%235B5BFF' stroke-width='12' stroke-linecap='round' fill='none'/%3E%3C/svg%3E">
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Inter+Tight:wght@600;700;800&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@700;800&family=Inter+Tight:wght@400;500;600;700&family=Instrument+Serif:ital@1&display=swap" rel="stylesheet">
 <style>
-:root{color-scheme:light dark;--bg:light-dark(#f6f6f4,#0a0f1f);--card:light-dark(#fff,#131a30);--ink:light-dark(#10142a,#eef0fa);--mut:light-dark(#596078,#a6acc6);--line:light-dark(#e2e3ea,#262e4b);--navy:#0d1838;--ind:#5b5bf6;--ind2:#8d8dff;--lav:light-dark(#e7e8fd,#222a55);--hot:#ff6a3d}
-:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+/* ---------- Tokens: The Hiring Project palette ---------- */
+:root{
+  --paper:#F7F7F5; --paper2:#EEEEF0; --white:#fff;
+  --ink:#0B0B12; --mut:#5A5D70; --line:#DEDEE6;
+  --navy:#0F1E45; --navy2:#16295C; --navy3:#1E3470;
+  --ind:#5B5BFF; --ind-d:#4646E8; --ind-deep:#2E2EA8; --lav:#E4E4FF; --lav2:#C9C9FF;
+  --fade:#A3A6C2;
+  --disp:"Barlow Condensed","Arial Narrow",Impact,sans-serif;
+  --serif:"Instrument Serif",Georgia,serif;
+  --ease:cubic-bezier(.32,.72,0,1);
+  --r:14px;
+}
 *{box-sizing:border-box;min-width:0}
-html{scroll-behavior:smooth;scroll-padding-top:72px}
-@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}*{animation:none!important;transition:none!important}}
-body{margin:0;background:var(--bg);color:var(--ink);font:16.5px/1.6 Inter,system-ui,sans-serif;overflow-x:clip}
-h1,h2,h3{font-family:"Inter Tight",Inter,sans-serif;line-height:1.05;letter-spacing:-.025em;margin:0 0 .45em}
-h1{font-size:clamp(36px,5.6vw,58px)}h2{font-size:clamp(28px,3.8vw,42px)}h3{font-size:20px;line-height:1.2}
-p{margin:0 0 1em;max-width:62ch}
+html{scroll-behavior:smooth;scroll-padding-top:84px;-webkit-text-size-adjust:100%}
+body{margin:0;background:var(--paper);color:var(--ink);font:1.0625rem/1.55 "Inter Tight",system-ui,sans-serif;overflow-x:clip;-webkit-font-smoothing:antialiased}
+img,svg{display:block;max-width:100%}
 a{color:inherit}
-.band{padding-block:clamp(40px,6vw,88px);padding-left:max(5vw,16px);padding-right:max(5vw,16px)}
-.in{max-width:1180px;margin:0 auto}
-.dark{background:var(--navy);color:#eef0fa}.dark .mut{color:#aeb6da}
-.mut{color:var(--mut)}.small{font-size:14px}
-header.top{position:sticky;top:0;z-index:9;background:rgba(13,24,56,.94);backdrop-filter:blur(8px);color:#fff;display:flex;align-items:center;gap:16px;justify-content:space-between;padding:10px max(5vw,16px)}
-.logo{display:flex;align-items:center;gap:10px;font:700 15px/1.05 "Inter Tight";text-decoration:none}
-.logo span{border:2px solid #fff;padding:4px 7px;display:block}
-.top nav{display:flex;gap:18px;font-size:15px}.top nav a{text-decoration:none;color:#cfd5f2}
-@media(max-width:760px){.top nav{display:none}}
-.btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;min-height:48px;padding:0 22px;border-radius:12px;background:var(--ind);color:#fff;font:600 16px Inter;text-decoration:none;border:0;cursor:pointer}
-.btn:hover{background:#4949e6}.btn.alt{background:transparent;border:1.5px solid #5a6aa8;color:#fff}
-.btn.sm{min-height:44px;padding:0 16px;font-size:15px}
-a:focus-visible,button:focus-visible,input:focus-visible,select:focus-visible{outline:3px solid var(--ind2);outline-offset:2px}
-.hero{display:grid;grid-template-columns:minmax(0,1.05fr) minmax(0,1fr);gap:clamp(24px,4vw,56px);align-items:center}
-@media(max-width:880px){.hero{grid-template-columns:minmax(0,1fr)}}
-.eyebrow{font-size:15px;color:#b8bff0;margin-bottom:14px}
-.ticks{display:flex;flex-wrap:wrap;gap:10px 18px;margin:20px 0 26px;font-size:15px;color:#cfd5f2}
-.ticks span::before{content:"✓";color:var(--ind2);font-weight:700;margin-right:6px}
-/* resume illustration */
-.stage{position:relative;aspect-ratio:1/1.02;max-width:520px;width:100%;margin-inline:auto}
-.glow{position:absolute;inset:6% 4% 0;background:radial-gradient(closest-side,#3a3ac9 0%,transparent 75%);opacity:.55}
-.doc{position:absolute;background:#fff;color:#1b1f33;border-radius:14px;box-shadow:0 30px 60px -20px rgba(0,0,0,.55);padding:22px}
-.old{left:0;top:10%;width:56%;transform:rotate(-6deg);opacity:.75;filter:saturate(.3)}
-.new{right:0;top:4%;width:66%}
-.doc .nm{font:700 16px "Inter Tight";margin-bottom:2px}.doc .rl{font-size:11.5px;color:#666b80;margin-bottom:12px}
-.ln{height:7px;border-radius:4px;background:#e3e5ee;margin:7px 0}
-.ln.k{background:#cfd0ff;position:relative}
-.hl{display:inline-block;font-size:11px;background:#e8e8ff;color:#3b3bd0;border-radius:6px;padding:2px 7px;margin:3px 4px 0 0;font-weight:600}
-.sec{font-size:10.5px;font-weight:700;color:#3b3bd0;margin-top:12px}
-.oldtag{font-size:11px;color:#a33;font-weight:600;margin-top:10px}
-.score{position:absolute;left:4%;bottom:6%;background:#fff;color:#1b1f33;border-radius:16px;padding:14px 16px;display:flex;gap:12px;align-items:center;box-shadow:0 20px 40px -14px rgba(0,0,0,.55)}
-.score svg{width:64px;height:64px}
-.score b{font:800 22px "Inter Tight"}
-.ping{position:absolute;right:2%;bottom:0;background:#16234f;border:1px solid #33468a;color:#fff;border-radius:14px;padding:12px 14px;font-size:13.5px;max-width:60%;box-shadow:0 20px 40px -14px rgba(0,0,0,.6)}
-.ping b{display:block;font-size:14.5px}
-.note{font-size:12.5px;color:#8d95bd;margin-top:10px;text-align:center}
-.g4{display:grid;gap:16px;grid-template-columns:repeat(auto-fit,minmax(min(100%,240px),1fr))}
-.g3{display:grid;gap:18px;grid-template-columns:repeat(auto-fit,minmax(min(100%,300px),1fr))}
-.card{background:var(--card);border:1px solid var(--line);border-radius:18px;padding:24px}
-.num{font:italic 500 28px Georgia,serif;color:var(--ind);margin-bottom:6px}
-.steps{display:grid;gap:12px;counter-reset:s}
-.step{display:grid;grid-template-columns:44px minmax(0,1fr);gap:16px;align-items:start;background:var(--card);border:1px solid var(--line);border-radius:16px;padding:18px 20px}
-.step i{counter-increment:s;width:44px;height:44px;border-radius:12px;background:var(--navy);color:#fff;display:grid;place-items:center;font:700 17px "Inter Tight";font-style:normal}
-.step i::before{content:counter(s)}
-.step p{margin:0;color:var(--mut)}
-.plan{display:flex;flex-direction:column}
-.plan .pr{font:800 46px/1 "Inter Tight";letter-spacing:-.03em;margin:8px 0 4px}
-.plan ul{list-style:none;padding:0;margin:16px 0 22px;flex:1}
-.plan li{padding:7px 0 7px 28px;position:relative;font-size:15.5px}
-.plan li::before{content:"";position:absolute;left:0;top:11px;width:16px;height:16px;border-radius:50%;background:var(--lav);box-shadow:inset 0 0 0 5px var(--ind)}
-.plan.feat{background:var(--navy);color:#eef0fa;border-color:var(--navy);box-shadow:0 30px 60px -30px rgba(13,24,56,.8)}
-.plan.feat .mut{color:#aeb6da}
-.pill{display:inline-block;font-size:13px;font-weight:600;padding:4px 11px;border-radius:999px;background:var(--ind);color:#fff}
-.pill.soft{background:var(--lav);color:var(--ink)}
-.bonus{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,260px),1fr));gap:14px;margin-top:22px}
-.bonus div{background:var(--lav);border-radius:14px;padding:16px 18px;font-size:15px}
-.honest{border:1.5px solid var(--line);border-radius:18px;padding:22px 24px;background:var(--card);margin-top:22px}
-.mentor{display:grid;grid-template-columns:minmax(0,.9fr) minmax(0,1.1fr);gap:24px;align-items:stretch}
-@media(max-width:800px){.mentor{grid-template-columns:minmax(0,1fr)}}
-.chips{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}
-.chips span{background:var(--lav);border-radius:12px;padding:12px 14px;font-size:15px}
-.big2{font:800 72px/1 "Inter Tight"}
-form{display:grid;gap:12px}
-label{font-size:14px;font-weight:500;display:block;margin-bottom:4px}
-input,select{width:100%;font:16px Inter;padding:12px 14px;min-height:48px;border-radius:12px;border:1px solid var(--line);background:var(--bg);color:var(--ink)}
-.dark input,.dark select{background:#0a1330;border-color:#33468a;color:#fff}
-.formcard{background:#121e48;border:1px solid #2c3c7a;border-radius:20px;padding:clamp(20px,3vw,32px)}
-.row2{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,200px),1fr));gap:12px}
-.ok{display:none;background:#16306b;border-radius:14px;padding:18px;font-size:15.5px}
-details{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:4px 20px;margin-bottom:10px}
-summary{cursor:pointer;font-weight:600;min-height:52px;display:flex;align-items:center;list-style:none}
-summary::after{content:"+";margin-left:auto;font-size:22px;color:var(--ind)}
-details[open] summary::after{content:"–"}
-details p{color:var(--mut)}
-footer{background:#070c1c;color:#aeb6da;font-size:14.5px}
-footer .in{display:flex;flex-wrap:wrap;gap:16px 40px;justify-content:space-between}
-.mobilecta{position:fixed;left:12px;right:12px;bottom:12px;z-index:8;display:none}
-@media(max-width:760px){.mobilecta{display:flex}body{padding-bottom:76px}}
+p{margin:0 0 1em}
+button{font:inherit;color:inherit}
+.wrap{max-width:1180px;margin-inline:auto;padding-inline:max(5vw,18px)}
+.sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
+:focus-visible{outline:3px solid var(--ind);outline-offset:3px;border-radius:6px}
+
+/* Display type: tight leading + tracking for large sizes, body stays near 0 */
+.disp{font-family:var(--disp);font-weight:800;text-transform:uppercase;line-height:.9;letter-spacing:-.005em;margin:0}
+.h2{font-size:clamp(2.6rem,6.4vw,4.6rem)}
+.fd{background:linear-gradient(90deg,var(--ink) 25%,var(--fade) 85%);-webkit-background-clip:text;background-clip:text;color:transparent;-webkit-box-decoration-break:clone;box-decoration-break:clone}
+.fd.l{background-image:linear-gradient(90deg,#fff 25%,#7F8BC0 85%)}
+.it{font-family:var(--serif);font-style:italic;font-weight:400;text-transform:none;letter-spacing:0}
+.label{display:inline-flex;align-items:center;gap:8px;font-size:.78rem;font-weight:600;letter-spacing:.08em;text-transform:uppercase;margin-bottom:18px}
+.label::before{content:"";width:6px;height:6px;border-radius:50%;background:var(--ind)}
+.mut{color:var(--mut)}
+.center{text-align:center}.center .label{justify-content:center}
+
+/* ---------- Buttons: split label + arrow block, feedback on press ---------- */
+.cta{display:inline-flex;align-items:stretch;min-height:50px;border:1.5px solid var(--ink);border-radius:10px;overflow:hidden;text-decoration:none;font-weight:600;font-size:1rem;background:var(--paper);color:var(--ink);cursor:pointer;transition:transform .1s ease-out;-webkit-tap-highlight-color:transparent;padding:0}
+.cta span{display:flex;align-items:center;padding:0 20px}
+.cta i{display:grid;place-items:center;width:50px;background:var(--ind);color:#fff;clip-path:polygon(18% 0,100% 0,100% 100%,0 100%);margin-left:-10px;padding-left:8px;font-style:normal}
+.cta i svg{width:18px;height:18px;transition:transform .35s var(--ease)}
+.cta:hover i svg{transform:translateX(3px)}
+.cta:active{transform:scale(.97)}
+.cta.dark{background:var(--navy);color:#fff;border-color:var(--navy)}
+.cta.light{border-color:#fff}
+.cta.sm{min-height:42px;font-size:.92rem}.cta.sm span{padding:0 14px}.cta.sm i{width:42px}
+.cta.full{width:100%}.cta.full span{flex:1;justify-content:center}
+.tlink{font-weight:600;text-decoration:underline;text-underline-offset:4px;text-decoration-thickness:1.5px}
+
+/* ---------- Nav: translucent material, content scrolls beneath ---------- */
+.nav{position:fixed;inset:0 0 auto;z-index:50;transition:background .3s,color .3s}
+.nav::before{content:"";position:absolute;inset:0;background:rgba(15,30,69,.55);-webkit-backdrop-filter:blur(18px) saturate(170%);backdrop-filter:blur(18px) saturate(170%);transition:background .3s}
+.nav .wrap{position:relative;display:grid;grid-template-columns:1fr auto 1fr;align-items:center;height:70px;color:#fff;transition:color .3s}
+.nav.light .wrap{color:var(--ink)}
+.nav.light::before{background:rgba(247,247,245,.72)}
+.nav.light::after{content:"";position:absolute;left:0;right:0;top:100%;height:14px;background:linear-gradient(rgba(11,11,18,.06),transparent);pointer-events:none}
+.nav ul{display:flex;gap:26px;list-style:none;margin:0;padding:0;font-size:.85rem;font-weight:500;text-transform:uppercase;letter-spacing:.04em}
+.nav ul a{text-decoration:none;opacity:.85}.nav ul a:hover{opacity:1}
+.nav ul li:first-child a::before{content:"";display:inline-block;width:5px;height:5px;border-radius:50%;background:var(--ind);margin-right:8px;vertical-align:middle}
+.logo{display:flex;align-items:center;gap:10px;text-decoration:none;font:800 1.05rem/1 var(--disp);text-transform:uppercase;letter-spacing:.02em}
+.logo svg{width:38px;height:38px}
+.nav .right{justify-self:end}
+.nav .cta{border-color:currentColor}
+@media(max-width:900px){.nav nav{display:none}.nav .wrap{grid-template-columns:auto 1fr}.nav .logo{order:-1}}
+@media(prefers-reduced-transparency:reduce){.nav::before{background:var(--navy);backdrop-filter:none}.nav.light::before{background:var(--paper)}}
+@media(prefers-contrast:more){.nav.light::before{background:var(--paper);border-bottom:1.5px solid var(--ink)}}
+
+/* ---------- Hero ---------- */
+.hero{background:var(--navy);color:#fff;padding:150px 0 40px;position:relative;overflow:hidden}
+.hero::before{content:"";position:absolute;inset:-20% -10% auto;height:120%;background:radial-gradient(40% 45% at 50% 40%,rgba(91,91,255,.28),transparent 70%);pointer-events:none}
+.eyebrow{text-align:center;font-size:.9rem;color:#C5CBEA;margin-bottom:22px;position:relative}
+.eyebrow b{color:var(--lav2);font-weight:600}
+.hero h1{position:relative;text-align:center;font-size:clamp(3.2rem,10.4vw,8.4rem);line-height:.86;max-width:11.5ch;margin:0 auto}
+.hero h1 .ol{color:transparent;-webkit-text-stroke:2px var(--lav2)}
+.chip{position:absolute;z-index:3;display:inline-flex;align-items:center;gap:8px;padding:10px 18px;border-radius:999px;font:600 .9rem/1 "Inter Tight";white-space:nowrap;cursor:grab;touch-action:none;user-select:none;-webkit-user-select:none;box-shadow:0 10px 30px -10px rgba(0,0,0,.5);will-change:transform}
+.chip:active{cursor:grabbing}
+.chip .cur{position:absolute;width:22px;height:22px}
+.chip.c1{background:var(--ind);color:#fff;left:3%;top:52%}.chip.c1 .cur{right:-14px;top:-16px;color:var(--ind)}
+.chip.c2{background:#fff;color:var(--navy);right:1%;top:14%}.chip.c2 .cur{left:-14px;top:-14px;transform:scaleX(-1);color:#fff}
+.chip.c3{background:var(--lav);color:var(--navy);right:6%;top:74%}.chip.c3 .cur{left:-14px;bottom:-14px;transform:scale(-1,-1);color:var(--lav)}
+.chip.c4{background:var(--navy3);color:#fff;border:1px solid #3A4E8E;left:2%;top:10%}.chip.c4 .cur{right:-14px;bottom:-14px;transform:scaleY(-1);color:#3A4E8E}
+.hstage{position:relative;max-width:1000px;margin:0 auto;padding:10px 0}
+.hrow{position:relative;display:grid;grid-template-columns:1fr auto 1fr;gap:28px;align-items:center;margin-top:44px}
+.hrow p{font-size:.98rem;color:#C5CBEA;max-width:34ch;margin:0}
+.callcard{display:flex;align-items:center;gap:14px;background:var(--lav);color:var(--navy);padding:10px 10px 10px 16px;border-radius:12px;text-decoration:none;transition:transform .1s ease-out}
+.callcard:active{transform:scale(.97)}
+.callcard small{display:block;font-size:.75rem;opacity:.75}
+.callcard b{display:block;font-size:.98rem}
+.callcard .av{width:44px;height:44px;border-radius:9px;background:var(--ind);display:grid;place-items:center;color:#fff}
+.callcard .av svg{width:22px;height:22px}
+.seal{justify-self:end;width:118px;height:118px;border-radius:50%;background:#fff;color:var(--navy);display:grid;place-items:center;text-align:center;transform:rotate(-10deg);box-shadow:0 18px 40px -16px rgba(0,0,0,.6);position:relative}
+.seal::before{content:"";position:absolute;inset:6px;border:1.5px dashed var(--lav2);border-radius:50%}
+.seal b{font:800 2.3rem/1 var(--disp);display:block;color:var(--ind)}
+.seal small{font-size:.66rem;font-weight:600;letter-spacing:.06em;text-transform:uppercase;line-height:1.25;display:block}
+.hnote{text-align:center;font-size:.82rem;color:#8E98C8;margin:26px 0 0}
+@media(max-width:820px){.hrow{grid-template-columns:1fr;justify-items:center;text-align:center}.seal{justify-self:center}.chip.c1,.chip.c4{display:none}.chip.c2{top:-7%;right:0}.chip.c3{top:auto;bottom:-6%;right:auto;left:2%}.chip{font-size:.8rem;padding:8px 14px}}
+
+/* ---------- Dome: navy hero rises into paper ---------- */
+.dome{position:relative;height:clamp(200px,30vw,400px);background:var(--navy);overflow:hidden}
+.dome .b{position:absolute;background:var(--paper);border-radius:50%}
+.dome .b1{width:min(1000px,78vw);aspect-ratio:1;left:50%;top:18%;transform:translateX(-50%)}
+.dome .b2,.dome .b3{width:46vw;aspect-ratio:1;top:62%}
+.dome .b2{left:-26vw}.dome .b3{right:-26vw}
+.mark{position:absolute;left:50%;bottom:-4%;transform:translateX(-50%);width:clamp(120px,17vw,210px);color:var(--navy)}
+.mark .arr{transform-origin:121px 39px;transition:transform .6s var(--ease)}
+.dome:hover .mark .arr{transform:translate(6px,-6px)}
+
+/* ---------- Statement: words light up with scroll ---------- */
+.statement{padding:10px 0 80px}
+.statement h2{font-size:clamp(2.1rem,4.6vw,3.7rem);max-width:24ch;margin:0 auto;text-align:center;line-height:.95}
+.statement .w{color:#BFC1D3;transition:color .15s linear}
+.statement .w.on{color:var(--ink)}
+.statement .w.on.hl{color:var(--ind)}
+
+/* ---------- Marquees ---------- */
+.trusted{text-align:center;font-size:.95rem;margin-bottom:18px}
+.trusted b{color:var(--ind)}
+.mq{overflow:hidden;border-block:1px solid var(--line);mask:linear-gradient(90deg,transparent,#000 8%,#000 92%,transparent)}
+.mq .t{display:flex;width:max-content;animation:mq 38s linear infinite}
+.mq:hover .t{animation-play-state:paused}
+@keyframes mq{to{transform:translateX(-50%)}}
+.logos .t span{padding:22px 34px;font:700 1.45rem/1 "Inter Tight";letter-spacing:-.02em;color:#3B3E52;white-space:nowrap;display:flex;align-items:center;gap:34px}
+.logos .t span::after{content:"✦";font-size:.8rem;color:var(--ind)}
+.tiles{margin-top:60px;overflow:hidden}
+.tiles .t{display:flex;gap:16px;width:max-content;animation:mq 50s linear infinite reverse;padding-left:16px}
+.tile{width:230px;height:260px;border-radius:6px;padding:20px;display:flex;flex-direction:column;justify-content:space-between;color:#fff;flex:none}
+.tile b{font:800 2.1rem/.9 var(--disp);text-transform:uppercase}
+.tile small{font-size:.82rem;opacity:.8}
+.tile .ic{width:40px;height:40px;border-radius:10px;background:rgba(255,255,255,.14);display:grid;place-items:center}
+.tile .ic svg{width:22px;height:22px}
+.tile.t1{background:var(--navy)}.tile.t2{background:var(--ind)}.tile.t3{background:var(--lav);color:var(--navy)}.tile.t3 .ic{background:rgba(15,30,69,.08)}
+.tile.t4{background:var(--ink)}.tile.t5{background:var(--ind-deep)}.tile.t6{background:#fff;color:var(--navy);border:1px solid var(--line)}.tile.t6 .ic{background:var(--lav)}
+
+/* ---------- Sections ---------- */
+.sec{padding:clamp(70px,9vw,130px) 0}
+.head{display:flex;justify-content:space-between;align-items:flex-end;gap:24px;flex-wrap:wrap;margin-bottom:44px}
+
+/* Who it's for: 2x2 feature grid */
+.grid2{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:26px 22px}
+@media(max-width:760px){.grid2{grid-template-columns:1fr}}
+.feat .pic{aspect-ratio:4/3.1;border-radius:6px;position:relative;overflow:hidden;display:grid;place-items:center;transition:transform .5s var(--ease)}
+.feat:hover .pic{transform:scale(.985)}
+.feat .meta{display:flex;align-items:center;gap:12px;margin-top:14px}
+.feat .meta .dot{width:30px;height:30px;border-radius:50%;display:grid;place-items:center;color:#fff;flex:none}
+.feat .meta .dot svg{width:16px;height:16px}
+.feat h3{font:800 1.45rem/1 var(--disp);text-transform:uppercase;margin:0}
+.feat .meta em{margin-left:auto;font-style:normal;font-size:.82rem;color:var(--mut);white-space:nowrap}
+.feat .meta em::before{content:"•";margin-right:6px;color:var(--ind)}
+.feat p{margin:8px 0 0;color:var(--mut);font-size:.98rem;max-width:46ch}
+.p1{background:var(--navy)}.p2{background:var(--ind)}.p3{background:var(--lav)}.p4{background:var(--ink)}
+.mock{background:#fff;color:var(--ink);border-radius:12px;padding:18px;width:min(70%,330px);box-shadow:0 30px 60px -24px rgba(0,0,0,.55);font-size:.82rem}
+.mock .r{display:flex;justify-content:space-between;align-items:center;gap:10px}
+.mock .ln{height:7px;border-radius:4px;background:#E6E7EF;margin:8px 0}
+.mock .k{background:var(--lav2)}
+.mock .tag{display:inline-block;background:var(--lav);color:var(--ind-deep);font-weight:600;font-size:.72rem;border-radius:6px;padding:3px 8px;margin:6px 4px 0 0}
+.mock .big{font:800 2.2rem/1 var(--disp);color:var(--ind)}
+.mock .sub{color:var(--mut);font-size:.74rem}
+.mock.tilt{transform:rotate(-4deg)}
+.mock.tilt2{transform:rotate(3deg)}
+
+/* Program accordion: stacked coloured panels */
+.acc{display:grid;gap:10px;max-width:960px;margin:0 auto}
+.ai{border-radius:6px;overflow:hidden}
+.ai>h3{margin:0}
+.ai button.hd{all:unset;box-sizing:border-box;width:100%;display:grid;grid-template-columns:70px 1fr 70px;align-items:center;padding:20px 22px;cursor:pointer;-webkit-tap-highlight-color:transparent}
+.ai button.hd:focus-visible{outline:3px solid #fff;outline-offset:-6px}
+.ai .n{font-size:.82rem;opacity:.8}
+.ai .tt{font:800 clamp(1.3rem,2.4vw,1.7rem)/1 var(--disp);text-transform:uppercase;text-align:center}
+.ai .pm{justify-self:end;width:26px;height:26px;border-radius:50%;background:currentColor;position:relative}
+.ai .pm::before,.ai .pm::after{content:"";position:absolute;left:7px;right:7px;top:12px;height:2px;background:var(--bgc);transition:transform .45s var(--ease)}
+.ai .pm::after{transform:rotate(90deg)}
+.ai.open .pm::after{transform:rotate(0)}
+.ai .bd{display:grid;grid-template-rows:0fr;transition:grid-template-rows .5s var(--ease)}
+.ai.open .bd{grid-template-rows:1fr}
+.ai .bd>div{overflow:hidden}
+.ai .in{display:grid;grid-template-columns:1fr 1fr;gap:28px;padding:6px 22px 26px;border-top:1px solid color-mix(in srgb,currentColor 18%,transparent);margin:0 0 0}
+.ai .in .l{display:flex;flex-direction:column;justify-content:space-between;gap:20px;padding-top:18px;font-size:.86rem}
+.ai .bignum{font:italic 400 clamp(6rem,14vw,10rem)/.8 var(--serif);opacity:.9}
+.ai .in .r{padding-top:18px}
+.ai .in h4{font:800 clamp(2rem,4vw,2.8rem)/.9 var(--disp);text-transform:uppercase;margin:0 0 14px}
+.ai .in ul{list-style:none;padding:0;margin:16px 0 22px;font-size:.92rem}
+.ai .in li{padding:4px 0}.ai .in li::before{content:"+ ";font-weight:700}
+.ai .in a{font-weight:600;font-size:.9rem;display:inline-flex;align-items:center;gap:8px}
+.ai .in a svg{width:16px;height:16px}
+@media(max-width:700px){.ai .in{grid-template-columns:1fr}.ai .bignum{font-size:5rem}.ai button.hd{grid-template-columns:50px 1fr 40px}}
+.a1{--bgc:var(--ind);background:var(--ind);color:#fff}
+.a2{--bgc:var(--navy);background:var(--navy);color:#fff}
+.a3{--bgc:var(--lav);background:var(--lav);color:var(--navy)}
+.a4{--bgc:var(--ink);background:var(--ink);color:#fff}
+.a5{--bgc:var(--ind-deep);background:var(--ind-deep);color:#fff}
+.a6{--bgc:#fff;background:#fff;color:var(--navy);box-shadow:inset 0 0 0 1px var(--line)}
+
+/* Big marquee */
+.bigmq{padding:30px 0;overflow:hidden}
+.bigmq .t{display:flex;align-items:center;gap:34px;width:max-content;animation:mq 30s linear infinite}
+.bigmq .t>span:not(.stk){font:800 clamp(4rem,10vw,8.5rem)/1 var(--disp);text-transform:uppercase;color:var(--ind);white-space:nowrap}
+.bigmq .t>span.o:not(.stk){color:transparent;-webkit-text-stroke:2px var(--navy)}
+.stk{display:inline-grid;place-items:center;padding:12px 18px;border-radius:14px;font:800 1.1rem/1 var(--disp);text-transform:uppercase;transform:rotate(-8deg);white-space:nowrap;box-shadow:0 10px 24px -10px rgba(15,30,69,.5)}
+.stk.a{background:var(--navy);color:#fff}.stk.b{background:var(--lav);color:var(--ind-deep);transform:rotate(7deg)}
+
+/* Pricing: stacked cards with tabs */
+.plans{display:grid;gap:56px;max-width:860px;margin:60px auto 0}
+.plan{position:relative}
+.plan .tab{position:absolute;left:50%;top:-34px;transform:translateX(-50%);height:34px;padding:0 34px;display:flex;align-items:center;gap:8px;font-size:.82rem;font-weight:600;clip-path:polygon(14% 0,86% 0,100% 100%,0 100%)}
+.plan .tab svg{width:14px;height:14px}
+.plan .top,.plan .bot>div{border-radius:6px;padding:26px}
+.plan .top .r1{display:flex;justify-content:space-between;align-items:center;padding-bottom:18px;border-bottom:1px solid color-mix(in srgb,currentColor 18%,transparent)}
+.plan h3{font:800 1.6rem/1 var(--disp);text-transform:uppercase;margin:0}
+.plan .per{font-size:.82rem}.plan .per::before{content:"•";margin-right:6px;color:var(--ind)}
+.plan .r2{display:grid;grid-template-columns:1fr 1fr;gap:24px;margin-top:22px;align-items:end}
+.plan .k{font-size:.82rem;opacity:.75}
+.plan .price{font:800 clamp(3rem,7vw,4.4rem)/1 var(--disp);letter-spacing:-.01em;margin:6px 0 16px}
+.plan .price small{font:500 .9rem "Inter Tight";opacity:.75;margin-left:4px;letter-spacing:0}
+.plan .mini{display:flex;gap:40px;font-size:.92rem}
+.plan .desc{font-size:.95rem;opacity:.9;margin-bottom:20px}
+.plan .bot{display:grid;grid-template-columns:1.25fr 1fr;gap:4px;margin-top:4px}
+.plan .bot h4{margin:0 0 12px;font-size:.85rem;font-weight:500;opacity:.8}
+.plan .bot ul{list-style:none;padding:0;margin:0;font-size:.93rem}
+.plan .bot li{display:flex;gap:10px;padding:6px 0;align-items:flex-start}
+.plan .bot li svg{width:17px;height:17px;flex:none;margin-top:2px}
+.plan .bot .kv li{justify-content:space-between}
+@media(max-width:700px){.plan .r2,.plan .bot{grid-template-columns:1fr}}
+.pl1 .tab,.pl1 .top,.pl1 .bot>div{background:var(--lav);color:var(--navy)}
+.pl2 .tab,.pl2 .top,.pl2 .bot>div{background:var(--ind);color:#fff}.pl2 .per::before{color:#fff}
+.pl3 .tab,.pl3 .top,.pl3 .bot>div{background:var(--navy);color:#fff}
+.honest{max-width:860px;margin:30px auto 0;display:flex;gap:16px;align-items:flex-start;border:1.5px dashed var(--lav2);border-radius:12px;padding:20px 22px;background:#fff}
+.honest svg{width:26px;height:26px;color:var(--ind);flex:none}
+.honest p{margin:0;font-size:.97rem}
+.perks{max-width:860px;margin:16px auto 0;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px}
+.perks div{background:var(--paper2);border-radius:10px;padding:16px;font-size:.9rem}
+@media(max-width:760px){.perks{grid-template-columns:1fr}}
+
+/* Mentors */
+.mentors{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:16px}
+@media(max-width:960px){.mentors{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:520px){.mentors{grid-template-columns:1fr}}
+.mt{background:#fff;border:1px solid var(--line);border-radius:8px;padding:20px;display:flex;flex-direction:column}
+.mt .mono{width:56px;height:56px;border-radius:12px;display:grid;place-items:center;font:800 1.5rem/1 var(--disp);color:#fff;margin-bottom:16px}
+.mt h3{font:800 1.3rem/1 var(--disp);text-transform:uppercase;margin:0 0 4px}
+.mt .role{font-size:.86rem;color:var(--ind);font-weight:600;margin-bottom:10px}
+.mt p{font-size:.9rem;color:var(--mut);flex:1}
+.mt .tags{display:flex;flex-wrap:wrap;gap:6px}
+.mt .tags span{font-size:.72rem;background:var(--paper2);border-radius:999px;padding:4px 9px}
+
+/* Testimonials: draggable carousel */
+.car{overflow:hidden;padding:6px 0 10px;cursor:grab;touch-action:pan-y;user-select:none;-webkit-user-select:none}
+.car.drag{cursor:grabbing}
+.car .track{display:flex;gap:18px;padding-inline:max(5vw,18px);will-change:transform}
+.tq{flex:none;width:min(400px,82vw);background:#fff;border:1px solid var(--line);border-radius:6px;padding:26px;display:flex;flex-direction:column}
+.tq h3{font:800 1.45rem/1 var(--disp);text-transform:uppercase;color:var(--ind);margin:0 0 16px}
+.tq blockquote{margin:0 0 22px;font-size:.98rem;flex:1}
+.tq .who{display:flex;align-items:center;gap:12px;border-top:1px solid var(--line);padding-top:16px}
+.tq .who i{width:40px;height:40px;border-radius:50%;display:grid;place-items:center;font:700 1rem "Inter Tight";font-style:normal;color:#fff}
+.tq .who b{display:block;font-size:.95rem}.tq .who small{color:var(--mut);font-size:.82rem}
+.carnav{display:flex;justify-content:center;gap:10px;margin-top:28px}
+.carnav button{width:46px;height:46px;border-radius:10px;border:1.5px solid var(--ink);background:var(--paper);display:grid;place-items:center;cursor:pointer;transition:transform .1s ease-out,background .2s}
+.carnav button:hover{background:var(--lav)}
+.carnav button:active{transform:scale(.94)}
+.carnav button:disabled{opacity:.35;cursor:default}
+.carnav svg{width:18px;height:18px}
+
+/* FAQ: chat bubbles */
+.faq{max-width:760px;margin:0 auto;display:grid;gap:10px}
+.fq button{all:unset;box-sizing:border-box;width:min(100%,520px);display:flex;justify-content:space-between;align-items:center;gap:16px;background:#fff;border:1px solid var(--line);border-radius:6px;padding:16px 18px;cursor:pointer;font-weight:500;transition:transform .1s ease-out}
+.fq button:active{transform:scale(.985)}
+.fq button:focus-visible{outline:3px solid var(--ind);outline-offset:2px}
+.fq .pm{width:24px;height:24px;border-radius:50%;background:var(--ink);flex:none;position:relative}
+.fq .pm::before,.fq .pm::after{content:"";position:absolute;left:6px;right:6px;top:11px;height:2px;background:#fff;transition:transform .45s var(--ease)}
+.fq .pm::after{transform:rotate(90deg)}
+.fq.open .pm{background:var(--ind)}
+.fq.open .pm::after{transform:rotate(0)}
+.fq .bd{display:grid;grid-template-rows:0fr;transition:grid-template-rows .45s var(--ease)}
+.fq.open .bd{grid-template-rows:1fr}
+.fq .bd>div{overflow:hidden}
+.fq .bub{margin:10px 0 6px auto;width:min(92%,480px);background:var(--ind);color:#fff;border-radius:16px 16px 4px 16px;padding:16px 18px;font-size:.95rem;transform-origin:100% 0;transform:scale(.96);opacity:0;transition:transform .45s var(--ease),opacity .3s}
+.fq.open .bub{transform:none;opacity:1}
+
+/* Resources */
+.res{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:18px}
+@media(max-width:860px){.res{grid-template-columns:1fr}}
+.rc{background:#fff;border:1px solid var(--line);border-radius:6px;overflow:hidden;text-decoration:none;display:flex;flex-direction:column;transition:transform .1s ease-out}
+.rc:active{transform:scale(.985)}
+.rc .th{aspect-ratio:16/10;display:grid;place-items:center}
+.rc .th .mock{width:62%;font-size:.7rem;padding:14px}
+.rc .bdy{padding:16px 18px 20px}
+.rc .row{display:flex;justify-content:space-between;font-size:.8rem;color:var(--mut);margin-bottom:10px}
+.rc .row b{color:var(--ind);font-weight:600}
+.rc h3{margin:0 0 6px;font-size:1.08rem}
+.rc p{margin:0;color:var(--mut);font-size:.92rem}
+
+/* Closing dome + booking */
+.cdome{position:relative;height:clamp(260px,34vw,460px);overflow:hidden;background:var(--paper)}
+.cdome .b{position:absolute;background:var(--navy);border-radius:50%}
+.cdome .b1{width:min(1000px,78vw);aspect-ratio:1;left:50%;top:14%;transform:translateX(-50%)}
+.cdome .b2,.cdome .b3{width:46vw;aspect-ratio:1;top:60%}.cdome .b2{left:-26vw}.cdome .b3{right:-26vw}
+.cdome .mark{color:#fff;bottom:-2%;width:clamp(110px,14vw,180px)}
+.closing{background:var(--navy);color:#fff;text-align:center;padding:0 0 70px;margin-top:-1px}
+.closing h2{font-size:clamp(3rem,8vw,6.4rem);margin-bottom:28px}
+.book{background:var(--navy);color:#fff;border-top:1px solid #253A75}
+.book .wrap{display:grid;grid-template-columns:1fr 1.1fr;gap:0}
+.book .lft,.book .rgt{padding:56px 40px 56px 0}
+.book .rgt{padding:56px 0 56px 40px;border-left:1px solid #253A75}
+@media(max-width:860px){.book .wrap{grid-template-columns:1fr}.book .lft,.book .rgt{padding:44px 0}.book .rgt{border-left:0;border-top:1px solid #253A75}}
+.book .lft p.lead{font-size:1.35rem;line-height:1.35;max-width:24ch}
+.coach{display:inline-flex;align-items:center;gap:12px;background:var(--navy2);border:1px solid #2C4385;border-radius:999px;padding:6px 16px 6px 6px;margin-top:10px}
+.coach i{width:38px;height:38px;border-radius:50%;background:var(--ind);display:grid;place-items:center;font-style:normal}
+.coach i svg{width:18px;height:18px}
+.coach b{display:block;font-size:.92rem}.coach small{font-size:.75rem;color:#AEB6DA}
+.steps3{list-style:none;padding:0;margin:30px 0 0;display:grid;gap:10px;counter-reset:s}
+.steps3 li{display:flex;gap:14px;align-items:center;font-size:.95rem;color:#C5CBEA}
+.steps3 li::before{counter-increment:s;content:counter(s);width:32px;height:32px;border-radius:8px;background:var(--ind);color:#fff;display:grid;place-items:center;font-weight:700;flex:none}
+form{display:grid;gap:18px}
+.row2{display:grid;grid-template-columns:1fr 1fr;gap:18px}
+@media(max-width:520px){.row2{grid-template-columns:1fr}}
+label{display:block;font-size:.8rem;color:#AEB6DA;margin-bottom:2px}
+input,select{width:100%;font:1rem "Inter Tight";color:#fff;background:transparent;border:0;border-bottom:1.5px solid #3A4E8E;padding:10px 0;min-height:46px;border-radius:0;transition:border-color .2s}
+select option{color:var(--ink)}
+input:focus,select:focus{outline:none;border-bottom-color:var(--lav2)}
+input::placeholder{color:#6F7AAE}
+input.bad{border-bottom-color:#FF8A7A}
+.err{font-size:.8rem;color:#FFB2A8;min-height:0}
+.ok{display:none;background:var(--navy3);border:1px solid #3A4E8E;border-radius:10px;padding:16px;font-size:.95rem}
+.fine{font-size:.82rem;color:#8E98C8;margin:0}
+.fine a{color:var(--lav2)}
+
+footer{background:var(--navy);color:#C5CBEA;border-top:1px solid #253A75;overflow:hidden}
+.fgrid{display:grid;grid-template-columns:1.2fr repeat(3,minmax(0,1fr));gap:30px;padding:50px 0 36px}
+@media(max-width:860px){.fgrid{grid-template-columns:1fr 1fr}}
+.fgrid h4{margin:0 0 12px;font-size:.75rem;letter-spacing:.08em;text-transform:uppercase;color:#8E98C8;font-weight:600}
+.fgrid ul{list-style:none;padding:0;margin:0;display:grid;gap:8px;font-size:.92rem}
+.fgrid a{text-decoration:none}.fgrid a:hover{color:#fff}
+.fgrid .big a{font:800 1.5rem/1.2 var(--disp);color:#fff;text-decoration:underline;text-underline-offset:4px;text-decoration-thickness:2px}
+.fbar{display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap;font-size:.82rem;border-top:1px solid #253A75;padding:18px 0;color:#8E98C8}
+.giant{font:800 clamp(4rem,15.2vw,15rem)/.8 var(--disp);text-transform:uppercase;color:#1C3069;white-space:nowrap;text-align:center;margin:10px 0 -.06em;letter-spacing:-.01em;user-select:none}
+.giant span{color:var(--ind)}
+
+.mobilecta{position:fixed;left:12px;right:12px;bottom:12px;z-index:40;display:none;border-color:#3A4E8E!important;box-shadow:0 14px 30px -12px rgba(15,30,69,.6)}
+@media(max-width:760px){.mobilecta{display:inline-flex}body{padding-bottom:80px}}
+
+/* Gentle reveal on scroll */
+.rv{opacity:0;transform:translateY(24px);transition:opacity .8s var(--ease),transform .8s var(--ease)}
+.rv.in{opacity:1;transform:none}
+.no-js .rv{opacity:1;transform:none}
+
+/* Reduced motion: no slides, no loops, no springs; keep fades */
+@media(prefers-reduced-motion:reduce){
+  html{scroll-behavior:auto}
+  .mq .t,.tiles .t,.bigmq .t{animation:none}
+  .mq,.tiles,.bigmq{overflow-x:auto}
+  .rv{transform:none;transition:opacity .3s}
+  .ai .bd,.fq .bd{transition:none}
+  .fq .bub{transform:none;transition:opacity .2s}
+  .statement .w{color:var(--ink)}
+  .chip{cursor:default}
+}
 </style>
 </head>
-<body>
+<body class="no-js">
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+  <defs>
+    <symbol id="arr" viewBox="0 0 24 24"><path d="M5 12h13M12 5l7 7-7 7" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></symbol>
+    <symbol id="arrl" viewBox="0 0 24 24"><path d="M19 12H6M12 5l-7 7 7 7" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></symbol>
+    <symbol id="chk" viewBox="0 0 24 24"><circle cx="12" cy="12" r="10" fill="currentColor" opacity=".18"/><path d="M7.5 12.5l3 3 6-6.5" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></symbol>
+    <symbol id="cur" viewBox="0 0 24 24"><path d="M3 2l18 8-8 2.5L10 21z" fill="currentColor"/></symbol>
+    <symbol id="cal" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><rect x="3.5" y="5" width="17" height="15.5" rx="2"/><path d="M3.5 10h17M8 3v4M16 3v4"/></g></symbol>
+    <symbol id="plane" viewBox="0 0 24 24"><path d="M2.5 13.5l19-8-4.5 15-5-5.5-4 3v-5z" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"/></symbol>
+    <symbol id="inbox" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"><path d="M3 13l3-8h12l3 8v6H3z"/><path d="M3 13h5l1 2h6l1-2h5"/></g></symbol>
+    <symbol id="route" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><circle cx="6" cy="18" r="2.5"/><circle cx="18" cy="6" r="2.5"/><path d="M8.5 18H15a3 3 0 0 0 0-6H9a3 3 0 0 1 0-6h6.5"/></g></symbol>
+    <symbol id="up" viewBox="0 0 24 24"><path d="M4 18l6-6 4 4 6-8M15 8h5v5" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></symbol>
+    <symbol id="spark" viewBox="0 0 24 24"><path d="M12 2l2.2 7.8L22 12l-7.8 2.2L12 22l-2.2-7.8L2 12l7.8-2.2z" fill="currentColor"/></symbol>
+    <symbol id="user" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="8" r="4"/><path d="M4 21c0-4.4 3.6-7 8-7s8 2.6 8 7"/></g></symbol>
+    <symbol id="shield" viewBox="0 0 24 24"><path d="M12 3l8 3v6c0 4.5-3.4 8.2-8 9-4.6-.8-8-4.5-8-9V6z M8.5 12l2.5 2.5 4.5-5" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round" stroke-linecap="round"/></symbol>
+    <symbol id="brief" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="1.8"><rect x="3" y="7" width="18" height="13" rx="2"/><path d="M9 7V5h6v2M3 12h18"/></g></symbol>
+    <symbol id="logo" viewBox="0 0 160 160"><path d="M127 20H24V140H141V34" stroke="currentColor" stroke-width="7" fill="none"/><g class="arr"><path d="M121 39L155 7M155 7V23M155 7H139" stroke="#5B5BFF" stroke-width="8" stroke-linecap="round" stroke-linejoin="round" fill="none"/></g><g font-family="Helvetica Neue,Helvetica,Arial,sans-serif" font-weight="800" font-size="25" fill="currentColor"><text x="33" y="58">the</text><text x="33" y="93">hiring</text><text x="33" y="128">project</text></g></symbol>
+  </defs>
+</svg>
 
-<header class="top">
-<a class="logo" href="#top" aria-label="The Hiring Project home"><span>the<br>hiring<br>project</span></a>
-<nav aria-label="Main"><a href="#why">Why you're missed</a><a href="#how">How it works</a><a href="#pricing">Programmes</a><a href="#faq">FAQ</a></nav>
-<a class="btn sm" href="#book">Book a free call</a>
+<header class="nav" id="nav">
+  <div class="wrap">
+    <nav aria-label="Main"><ul>
+      <li><a href="#top">Home</a></li><li><a href="#program">Program</a></li><li><a href="#pricing">Pricing</a></li><li><a href="#stories">Stories</a></li><li><a href="#faq">FAQ</a></li>
+    </ul></nav>
+    <a class="logo" href="#top" aria-label="The Hiring Project home"><svg aria-hidden="true"><use href="#logo"/></svg></a>
+    <div class="right"><a class="cta sm" href="#book"><span>Book a free call</span><i><svg aria-hidden="true"><use href="#arr"/></svg></i></a></div>
+  </div>
 </header>
 
-<section class="band dark" id="top">
-<div class="in hero">
-<div>
-<div class="eyebrow">Career coaching for professionals building a career in Australia</div>
-<h1>Get job-ready for Australian recruiters in 6 weeks</h1>
-<p class="mut" style="font-size:18px">Talent is everywhere. Positioning is the difference. Our coaches have 10–15 years in recruitment and hiring. Together we rebuild your resume, LinkedIn, SEEK profile and interview answers for the Australian market, one step at a time.</p>
-<div class="ticks"><span>1-to-1 online coaching</span><span>From $210 a fortnight</span><span>Australian business hours</span></div>
-<div style="display:flex;gap:12px;flex-wrap:wrap">
-<a class="btn" href="#book">Book my free Career Gap Call</a>
-<a class="btn alt" href="#pricing">See programmes and prices</a>
-</div>
-<p class="small mut" style="margin-top:14px">Free 20-minute call. You'll leave knowing your top 3 positioning gaps, even if you don't join.</p>
-</div>
-
-<div>
-<div class="stage" aria-hidden="true">
-<div class="glow"></div>
-<div class="doc old">
-<div class="nm">CURRICULUM VITAE</div><div class="rl">Photo · DOB · Marital status · Father's name</div>
-<div class="ln"></div><div class="ln" style="width:80%"></div><div class="ln"></div><div class="ln" style="width:70%"></div>
-<div class="sec" style="color:#888">Duties</div>
-<div class="ln"></div><div class="ln" style="width:90%"></div><div class="ln" style="width:60%"></div>
-<div class="oldtag">4 pages · duties, not results</div>
-</div>
-<div class="doc new">
-<div class="nm">Priya Sharma</div><div class="rl">Senior Business Analyst · Melbourne VIC · LinkedIn</div>
-<div class="sec">Profile</div>
-<div class="ln k"></div><div class="ln" style="width:85%"></div>
-<div class="sec">Key achievements</div>
-<div class="ln"></div><div class="ln" style="width:75%"></div>
-<div><span class="hl">Cut reporting time 40%</span><span class="hl">Stakeholder management</span><span class="hl">SQL · Power BI</span><span class="hl">Agile</span></div>
-<div class="sec">Experience</div>
-<div class="ln"></div><div class="ln" style="width:65%"></div><div class="ln" style="width:88%"></div>
-</div>
-<div class="score">
-<svg viewBox="0 0 64 64"><circle cx="32" cy="32" r="26" fill="none" stroke="#e5e6f2" stroke-width="8"/><circle cx="32" cy="32" r="26" fill="none" stroke="#5b5bf6" stroke-width="8" stroke-linecap="round" stroke-dasharray="142 164" transform="rotate(-90 32 32)"/></svg>
-<div><b>87</b><span style="font-size:13px;color:#666b80"> /100</span><div style="font-size:12.5px;color:#666b80">Australian resume score<br>was 42 before</div></div>
-</div>
-<div class="ping"><b>A recruiter viewed your profile</b>Business Analyst roles · Melbourne</div>
-</div>
-<p class="note">Illustration of a resume before and after repositioning. The name and scores are examples.</p>
-</div>
-</div>
+<main>
+<!-- HERO -->
+<section class="hero" id="top">
+  <div class="wrap">
+    <div class="eyebrow"><b>(01)</b> Career coaching for professionals building a career in Australia</div>
+    <div class="hstage" id="hstage">
+      <h1 class="disp">You didn't fly across the world to stack shelves <span class="ol">at Woolies.</span></h1>
+      <span class="chip c4" data-chip>LinkedIn &amp; SEEK<svg class="cur" aria-hidden="true"><use href="#cur"/></svg></span>
+      <span class="chip c2" data-chip>Resume repositioning<svg class="cur" aria-hidden="true"><use href="#cur"/></svg></span>
+      <span class="chip c1" data-chip>Recruiter strategy<svg class="cur" aria-hidden="true"><use href="#cur"/></svg></span>
+      <span class="chip c3" data-chip>Mock interviews<svg class="cur" aria-hidden="true"><use href="#cur"/></svg></span>
+    </div>
+    <div class="hrow">
+      <p>You didn't change when you moved here. The way Australia sees you did. We fix the four things making you invisible, and in 4 to 8 weeks you're interviewing again.</p>
+      <a class="callcard" href="#book"><span><small>Free 30-minute call</small><b>Book your Career Gap Call</b></span><span class="av"><svg aria-hidden="true"><use href="#cal"/></svg></span></a>
+      <div class="seal" aria-label="200 plus professionals coached"><div><b>200+</b><small>professionals<br>now hired</small></div></div>
+    </div>
+    <p class="hnote">No pitch. No pressure. If we're not the right help, we'll tell you.</p>
+  </div>
 </section>
 
-<section class="band" id="why">
-<div class="in">
-<h2>It's rarely a talent problem. It's a positioning problem.</h2>
-<p class="mut">After thousands of conversations with job seekers, we keep seeing skilled professionals filtered out for the same four reasons.</p>
-<div class="g4" id="why4"></div>
+<div class="dome" aria-hidden="true">
+  <div class="b b2"></div><div class="b b3"></div><div class="b b1"></div>
+  <svg class="mark" viewBox="0 0 160 160"><use href="#logo"/></svg>
 </div>
+
+<!-- STATEMENT -->
+<section class="statement" id="about">
+  <div class="wrap center">
+    <div class="label">Who we are</div>
+    <h2 class="disp" id="stmt">At The Hiring Project, talented people stop being invisible. We rebuild your resume, LinkedIn, SEEK profile and interview answers until Australian recruiters can't miss you.</h2>
+  </div>
 </section>
 
-<section class="band" id="how" style="background:var(--card)">
-<div class="in">
-<h2>Six steps from where you are to job-ready</h2>
-<p class="mut">Each step builds on the one before. Your coach stays with you through all six.</p>
-<div class="steps" id="steps"></div>
-</div>
+<!-- TRUSTED -->
+<section aria-label="Where our clients work">
+  <p class="trusted"><b>200+</b> people who were stuck where you are now work at</p>
+  <div class="mq logos"><div class="t">
+    <span>Telstra</span><span>Atlassian</span><span>Hilti</span><span>Megaport</span><span>CIMIC</span><span>Laing O'Rourke</span><span>Neuren</span><span>Botanix</span>
+    <span aria-hidden="true">Telstra</span><span aria-hidden="true">Atlassian</span><span aria-hidden="true">Hilti</span><span aria-hidden="true">Megaport</span><span aria-hidden="true">CIMIC</span><span aria-hidden="true">Laing O'Rourke</span><span aria-hidden="true">Neuren</span><span aria-hidden="true">Botanix</span>
+  </div></div>
+  <div class="tiles" aria-hidden="true"><div class="t" id="tiles"></div></div>
 </section>
 
-<section class="band" id="pricing">
-<div class="in">
-<h2>Choose your programme</h2>
-<p class="mut">Prices are in AUD, shown up front. Pay in full or in instalments across the programme.</p>
-<div class="g3" id="plans"></div>
-<div class="bonus">
-<div><b>Enrol within 72 hours of your call</b><br>Get an extra mock interview and a LinkedIn headline and About section rewrite.</div>
-<div><b>Ready by February cohort</b><br>Enrol by 25 January and your resume and LinkedIn are rebuilt before hiring season peaks.</div>
-<div><b>Bring a friend</b><br>You both get $100 off when a friend you refer enrols.</div>
-</div>
-<div class="honest"><b>Honesty first.</b> We don't promise jobs, and we don't give visa advice. What we promise is a clear plan, real feedback and a coach in your corner the whole way.</div>
-</div>
+<!-- WHO IT'S FOR -->
+<section class="sec" id="for">
+  <div class="wrap">
+    <div class="head rv">
+      <div><div class="label">Who it's for</div><h2 class="disp h2">Built for people<br><span class="fd">ready to move.</span></h2></div>
+      <a class="cta" href="#book"><span>Find out if it fits</span><i><svg aria-hidden="true"><use href="#arr"/></svg></i></a>
+    </div>
+    <div class="grid2">
+      <article class="feat rv">
+        <div class="pic p1"><div class="mock tilt">
+          <div class="r"><b>Pre-arrival plan</b><span class="sub">Melbourne VIC</span></div>
+          <div class="ln k"></div><div class="ln" style="width:80%"></div>
+          <span class="tag">Market research</span><span class="tag">Target roles</span><span class="tag">Profile ready</span>
+        </div></div>
+        <div class="meta"><span class="dot" style="background:var(--navy)"><svg><use href="#plane"/></svg></span><h3>Planning a move</h3><em>Overseas</em></div>
+        <p>You want to understand the market and arrive with a profile employers take seriously.</p>
+      </article>
+      <article class="feat rv">
+        <div class="pic p2"><div class="mock tilt2">
+          <div class="r"><b>Applications</b><span class="sub">This month</span></div>
+          <div class="r" style="margin-top:10px"><div><div class="big">64</div><div class="sub">sent</div></div><div><div class="big" style="color:var(--mut)">0</div><div class="sub">callbacks</div></div></div>
+          <div class="ln" style="margin-top:12px"></div>
+        </div></div>
+        <div class="meta"><span class="dot" style="background:var(--ind)"><svg><use href="#inbox"/></svg></span><h3>Not getting interviews</h3><em>In Australia</em></div>
+        <p>You're applying, but the shortlists aren't coming. We find out why.</p>
+      </article>
+      <article class="feat rv">
+        <div class="pic p3"><div class="mock tilt">
+          <div class="r"><b>Transferable skills</b></div>
+          <span class="tag">Stakeholder mgmt</span><span class="tag">SQL</span><span class="tag">Process design</span><span class="tag">Reporting</span>
+          <div class="ln k" style="margin-top:12px"></div><div class="ln" style="width:65%"></div>
+        </div></div>
+        <div class="meta"><span class="dot" style="background:var(--ind-deep)"><svg><use href="#route"/></svg></span><h3>Changing careers</h3><em>New direction</em></div>
+        <p>You have transferable skills. We help you position them for a new direction.</p>
+      </article>
+      <article class="feat rv">
+        <div class="pic p4"><div class="mock tilt2">
+          <div class="r"><b>Australian resume score</b></div>
+          <div class="r" style="margin-top:10px"><div><div class="big" style="color:var(--mut)">42</div><div class="sub">before</div></div><svg width="28" height="28" style="color:var(--ind)"><use href="#arr"/></svg><div><div class="big">87</div><div class="sub">after</div></div></div>
+          <div class="sub" style="margin-top:10px">Illustrative example</div>
+        </div></div>
+        <div class="meta"><span class="dot" style="background:var(--ink)"><svg><use href="#up"/></svg></span><h3>Under-positioned</h3><em>Experienced</em></div>
+        <p>Years of experience that your resume and LinkedIn don't yet reflect.</p>
+      </article>
+    </div>
+  </div>
 </section>
 
-<section class="band" style="background:var(--card)">
-<div class="in mentor">
-<div class="card" style="background:var(--navy);color:#eef0fa;border:0">
-<div class="big2">2</div>
-<h3 style="margin-top:8px">One-to-one sessions with an industry mentor</h3>
-<p style="color:#aeb6da">45–60 minutes each, online by video call (Job Ready Program +). You're matched with a professional already working in your field in Australia. Mentors give guidance, not promises: no mentor can guarantee an interview or a job.</p>
-</div>
-<div>
-<h2>Learn from someone already doing the job</h2>
-<div class="chips"><span>Career paths in your field</span><span>Industry insights</span><span>Resume and LinkedIn feedback</span><span>Your job-search approach</span><span>Networking in your industry</span><span>Interview practice</span></div>
-<p class="mut" style="margin-top:18px">Our coaches bring 10 to 15+ years in recruitment, hiring and career coaching, with advanced degrees up to PhD level. They know what a recruiter notices in the first few seconds, and what makes a candidate easy to say yes to.</p>
-</div>
-</div>
+<!-- PROGRAM -->
+<section class="sec" id="program" style="padding-top:20px">
+  <div class="wrap">
+    <div class="center rv" style="margin-bottom:44px"><div class="label">The Job Ready Program</div><h2 class="disp h2">From where you are<br><span class="fd">to job-ready.</span></h2></div>
+    <div class="acc" id="acc"></div>
+  </div>
 </section>
 
-<section class="band dark" id="book">
-<div class="in hero">
-<div>
-<h2>Book your free Career Gap Call</h2>
-<p class="mut">20 minutes, online. Tell us where you are and where you want to be. We'll show you the gaps holding you back and recommend the programme that fits. If you don't need us, we'll say so.</p>
-<div class="steps" style="margin-top:24px">
-<div class="step" style="background:#121e48;border-color:#2c3c7a"><i></i><div><b>Book a free call</b><p style="color:#aeb6da">Pick a time in Australian business hours.</p></div></div>
-<div class="step" style="background:#121e48;border-color:#2c3c7a"><i></i><div><b>Get your plan</b><p style="color:#aeb6da">We recommend the programme that fits.</p></div></div>
-<div class="step" style="background:#121e48;border-color:#2c3c7a"><i></i><div><b>Start step 1</b><p style="color:#aeb6da">Your profile assessment begins straight away.</p></div></div>
-</div>
-</div>
-<div class="formcard">
-<form id="f" novalidate>
-<div class="row2">
-<div><label for="fn">Full name</label><input id="fn" name="name" autocomplete="name" required></div>
-<div><label for="fe">Email</label><input id="fe" name="email" type="email" autocomplete="email" required></div>
-</div>
-<div class="row2">
-<div><label for="fp">WhatsApp number</label><input id="fp" name="phone" type="tel" autocomplete="tel" placeholder="+61 4…" required></div>
-<div><label for="fr">Target role</label><input id="fr" name="role" placeholder="e.g. Business Analyst" required></div>
-</div>
-<div class="row2">
-<div><label for="fv">Where are you now?</label><select id="fv" name="stage"><option>In Australia, recently graduated</option><option>In Australia, experienced professional</option><option>Overseas, moving in 2027</option></select></div>
-<div><label for="fx">Years of experience</label><select id="fx" name="exp"><option>0–2</option><option>3–5</option><option>6–10</option><option>10+</option></select></div>
-</div>
-<button class="btn" type="submit" style="width:100%;margin-top:6px">Book my free call</button>
-<p class="small" style="color:#8d95bd;margin:0">We'll message you on WhatsApp within 2 business hours to confirm a time. No spam.</p>
-<div class="ok" id="ok" role="status"></div>
-</form>
-</div>
-</div>
+<div class="bigmq" aria-hidden="true"><div class="t">
+  <span>Talent is everywhere</span><span class="stk a">Honesty first</span><span class="o">Positioning</span><span>is the difference</span><span class="stk b">No job guarantees</span>
+  <span>Talent is everywhere</span><span class="stk a">Honesty first</span><span class="o">Positioning</span><span>is the difference</span><span class="stk b">No job guarantees</span>
+</div></div>
+
+<!-- PRICING -->
+<section class="sec" id="pricing">
+  <div class="wrap">
+    <div class="center rv"><div class="label">Simple pricing</div><h2 class="disp h2">Honest prices,<br><span class="fd">zero surprises.</span></h2>
+      <p class="mut" style="max-width:52ch;margin:18px auto 0">Prices in AUD, shown up front. Pay in full or in instalments across the programme.</p></div>
+    <div class="plans" id="plans"></div>
+    <div class="perks rv">
+      <div><b>Enrol within 72 hours of your call</b><br>Get an extra mock interview and a LinkedIn headline and About rewrite.</div>
+      <div><b>Ready by the February cohort</b><br>Enrol by 25 January and you're rebuilt before hiring season peaks.</div>
+      <div><b>Bring a friend</b><br>You both get $100 off when a friend you refer enrols.</div>
+    </div>
+    <div class="honest rv"><svg aria-hidden="true"><use href="#shield"/></svg><p><b>Honesty first.</b> We don't promise jobs, and we don't give visa advice. Anyone who guarantees you a job isn't telling you the truth. What we promise: a clear plan, real feedback and a coach in your corner the whole way.</p></div>
+  </div>
 </section>
 
-<section class="band" id="faq">
-<div class="in" style="max-width:820px">
-<h2>Questions people ask before they book</h2>
-<div id="faqs"></div>
-</div>
+<!-- MENTORS -->
+<section class="sec" id="mentors" style="padding-top:0">
+  <div class="wrap">
+    <div class="head rv">
+      <div><div class="label">Our mentors</div><h2 class="disp h2">Learn from people<br><span class="fd">doing the job.</span></h2></div>
+      <p class="mut" style="max-width:40ch;margin:0">Senior leaders and engineers across AI, data and tech consulting. They know what hiring managers look for, because they are hiring managers.</p>
+    </div>
+    <div class="mentors" id="mentorlist"></div>
+  </div>
 </section>
 
-<footer class="band">
-<div class="in">
-<div><b style="color:#fff;font-family:'Inter Tight'">The Hiring Project</b><br>Your next career starts here.</div>
-<div>Website<br><a href="https://thehiringproject.co">thehiringproject.co</a></div>
-<div>Call or WhatsApp<br><a href="tel:+61347084182">+61 3 4708 4182</a></div>
-<div>Email<br><a href="mailto:support@thehiringproject.co">support@thehiringproject.co</a></div>
-</div>
+<!-- TESTIMONIALS -->
+<section class="sec" id="stories" style="padding-top:0">
+  <div class="wrap center rv" style="margin-bottom:44px"><div class="label">Client stories</div><h2 class="disp h2">Don't take our word<br><span class="fd">for it. Take theirs.</span></h2></div>
+  <div class="car" id="car" role="region" aria-roledescription="carousel" aria-label="Client testimonials"><div class="track" id="track"></div></div>
+  <div class="carnav"><button type="button" id="prev" aria-label="Previous testimonial"><svg aria-hidden="true"><use href="#arrl"/></svg></button><button type="button" id="next" aria-label="Next testimonial"><svg aria-hidden="true"><use href="#arr"/></svg></button></div>
+</section>
+
+<!-- FAQ -->
+<section class="sec" id="faq" style="padding-top:0">
+  <div class="wrap">
+    <div class="center rv" style="margin-bottom:44px"><div class="label">Quick answers</div><h2 class="disp h2">Got questions?<br><span class="fd">We've got answers.</span></h2></div>
+    <div class="faq" id="faqs"></div>
+  </div>
+</section>
+
+<!-- RESOURCES -->
+<section class="sec" id="resources" style="padding-top:0">
+  <div class="wrap">
+    <div class="head rv">
+      <div><div class="label">Get started free</div><h2 class="disp h2">Free tools for<br><span class="fd">your search.</span></h2></div>
+      <a class="cta" href="https://www.thehiringproject.co/#resources"><span>View all resources</span><i><svg aria-hidden="true"><use href="#arr"/></svg></i></a>
+    </div>
+    <div class="res">
+      <a class="rc rv" href="https://www.thehiringproject.co/#resources"><div class="th p1"><div class="mock tilt"><b>Your Name</b><div class="sub">Role · City · LinkedIn</div><div class="ln k"></div><div class="ln" style="width:70%"></div><div class="ln"></div></div></div>
+        <div class="bdy"><div class="row"><b>Template</b><span>Resume</span></div><h3>Australian resume template</h3><p>A ready-to-edit resume built around what Australian recruiters check first.</p></div></a>
+      <a class="rc rv" href="https://www.thehiringproject.co/#resources"><div class="th p2"><div class="mock tilt2"><b>Headline</b><div class="ln k"></div><b>About</b><div class="ln"></div><div class="ln" style="width:60%"></div></div></div>
+        <div class="bdy"><div class="row"><b>Template</b><span>LinkedIn</span></div><h3>LinkedIn profile template</h3><p>Turn your resume into a profile that tells the same story, section by section.</p></div></a>
+      <a class="rc rv" href="https://www.thehiringproject.co/#resources"><div class="th p3"><div class="mock tilt"><b>Summary</b><div class="ln"></div><b>Screening questions</b><div class="ln k"></div><div class="ln" style="width:75%"></div></div></div>
+        <div class="bdy"><div class="row"><b>Template</b><span>SEEK</span></div><h3>SEEK profile template</h3><p>Everything your SEEK profile needs, from summary to screening questions.</p></div></a>
+    </div>
+  </div>
+</section>
+
+<!-- CLOSING -->
+<div class="cdome" aria-hidden="true"><div class="b b2"></div><div class="b b3"></div><div class="b b1"></div><svg class="mark" viewBox="0 0 160 160"><use href="#logo"/></svg></div>
+<section class="closing">
+  <div class="wrap">
+    <div class="label" style="justify-content:center">Ready to be seen?</div>
+    <h2 class="disp">Let's get you<br><span class="fd l">shortlisted.</span></h2>
+    <a class="cta light" href="#book"><span>Book my free call</span><i><svg aria-hidden="true"><use href="#arr"/></svg></i></a>
+  </div>
+</section>
+
+<section class="book" id="book">
+  <div class="wrap">
+    <div class="lft">
+      <p class="lead">Tell us where you are and where you want to be. In 30 minutes we'll show you the gaps holding you back.</p>
+      <div class="coach"><i><svg aria-hidden="true"><use href="#user"/></svg></i><span><b>A coach in your field</b><small>10–15+ years in recruitment and hiring</small></span></div>
+      <ol class="steps3"><li>Book a free call in Australian business hours</li><li>Get your top 3 positioning gaps and a plan</li><li>Start step 1, your profile assessment</li></ol>
+    </div>
+    <div class="rgt">
+      <h3 style="margin:0 0 20px;font-weight:600">Book your free Career Gap Call</h3>
+      <form id="f" novalidate>
+        <div class="row2">
+          <div><label for="fn">Full name</label><input id="fn" name="name" autocomplete="name" required><div class="err" id="fn-e"></div></div>
+          <div><label for="fe">Email</label><input id="fe" name="email" type="email" autocomplete="email" required><div class="err" id="fe-e"></div></div>
+        </div>
+        <div class="row2">
+          <div><label for="fp">WhatsApp number</label><input id="fp" name="phone" type="tel" autocomplete="tel" placeholder="+61 4…" required><div class="err" id="fp-e"></div></div>
+          <div><label for="fr">Target role</label><input id="fr" name="role" placeholder="e.g. Business Analyst" required><div class="err" id="fr-e"></div></div>
+        </div>
+        <div class="row2">
+          <div><label for="fv">Where are you now?</label><select id="fv" name="stage"><option>In Australia, recently graduated</option><option>In Australia, experienced professional</option><option>Overseas, moving in 2027</option></select></div>
+          <div><label for="fx">Years of experience</label><select id="fx" name="exp"><option>0–2</option><option>3–5</option><option>6–10</option><option>10+</option></select></div>
+        </div>
+        <button class="cta light full" type="submit" style="margin-top:6px"><span>Book my free call</span><i><svg aria-hidden="true"><use href="#arr"/></svg></i></button>
+        <p class="fine">We'll message you on WhatsApp within 2 business hours. No spam. Prefer to pick a time yourself? <a href="https://calendly.com/thehiringproject-support/30min">Open the calendar</a>.</p>
+        <div class="ok" id="ok" role="status"></div>
+      </form>
+    </div>
+  </div>
+</section>
+</main>
+
+<footer>
+  <div class="wrap">
+    <div class="fgrid">
+      <div class="big"><h4>Call or WhatsApp</h4><a href="tel:+61347084182">+61 3 4708 4182</a><h4 style="margin-top:22px">Email</h4><a href="mailto:support@thehiringproject.co" style="font-size:1.2rem">support@thehiringproject.co</a></div>
+      <div><h4>Program</h4><ul><li><a href="#program">How it works</a></li><li><a href="#pricing">Pricing</a></li><li><a href="#mentors">Mentors</a></li><li><a href="#for">Who it's for</a></li></ul></div>
+      <div><h4>Proof</h4><ul><li><a href="#stories">Client stories</a></li><li><a href="#faq">FAQ</a></li><li><a href="#resources">Free resources</a></li></ul></div>
+      <div><h4>Start</h4><ul><li><a href="#book">Book a free call</a></li><li><a href="https://www.thehiringproject.co/readiness-score">Job Readiness Score</a></li><li><a href="https://thehiringproject.co">thehiringproject.co</a></li></ul></div>
+    </div>
+    <div class="fbar"><span>© 2026 The Hiring Project. Your next career starts here.</span><span>We don't give visa or migration advice.</span></div>
+  </div>
+  <div class="giant" aria-hidden="true">Get hired<span>.</span></div>
 </footer>
 
-<a class="btn mobilecta" href="#book">Book a free Career Gap Call</a>
+<a class="cta dark mobilecta full" href="#book"><span>Book a free Career Gap Call</span><i><svg aria-hidden="true"><use href="#arr"/></svg></i></a>
 
 <script>
-{
-const $=id=>document.getElementById(id);
-const W=[['The wrong resume','Written for another job market. Duties, not results.'],['Invisible online','LinkedIn and SEEK profiles recruiters never find.'],['No strategy','Applying everywhere, connecting with no one.'],['Interviews that undersell','Real ability, explained in a way interviewers don\'t hear.']];
-$('why4').innerHTML=W.map((w,i)=>`<div class="card"><div class="num">${i+1}</div><h3>${w[0]}</h3><p class="mut" style="margin:0">${w[1]}</p></div>`).join('');
-const S=[['Profile assessment','Where you stand today: experience, goals and target roles.'],['Gap analysis','Your target role and industry, visibility, credibility and how to reach decision makers.'],['Resume repositioning','ATS-friendly formatting, quantified achievements and keywords matched to the roles you want.'],['LinkedIn and SEEK optimisation','Profiles that recruiters can find, telling the same story as your resume.'],['Networking and recruiter strategy','Targeting the right companies and the people who make hiring decisions.'],['Interview preparation','Mock interviews with honest feedback, until you walk in confident.']];
-$('steps').innerHTML=S.map(s=>`<div class="step"><i></i><div><b>${s[0]}</b><p>${s[1]}</p></div></div>`).join('');
-const P=[
-{t:'6 weeks',n:'Job Ready Program',p:'$600',i:'or 3 × $210',d:'For professionals who need to be seen and shortlisted by Australian recruiters, fast.',f:['Profile assessment and gap analysis','Resume repositioned for Australian recruiters','LinkedIn and SEEK optimisation','Networking and targeting companies and decision makers','Mock interviews with honest feedback','One-to-one coaching throughout']},
-{t:'12 weeks',n:'Job Ready Program +',p:'$1,200',i:'or 4 × $320',d:'For those who want insider guidance from their industry, and skills that build income beyond one job.',f:['Everything in the 6-week programme','2 one-to-one sessions with an industry mentor in your field','Entrepreneurship and freelancing','Website development','Blogging and personal brand','Real projects and assignments'],feat:1,tag:'Most complete'},
-{t:'12 weeks · 30 places a month',n:'Job Ready Elite',p:'$2,400',i:'or 6 × $420',d:'For experienced professionals who want the most support while they search.',f:['Everything in Job Ready Program +','4 industry mentor sessions instead of 2','Weekly small-group hot seat with a senior coach','LinkedIn content kit: 6 posts written with you','Application tracker reviewed every week','30 days of WhatsApp support after you finish']}];
-$('plans').innerHTML=P.map(p=>`<div class="card plan${p.feat?' feat':''}"><div style="display:flex;justify-content:space-between;gap:8px;flex-wrap:wrap"><span class="small ${p.feat?'':'mut'}" style="${p.feat?'color:#b8bff0':''}">${p.t}</span>${p.tag?`<span class="pill">${p.tag}</span>`:''}</div><h3 style="margin-top:6px">${p.n}</h3><div class="pr">${p.p}</div><div class="small mut">${p.i}</div><p class="small mut" style="margin-top:12px">${p.d}</p><ul>${p.f.map(x=>`<li>${x}</li>`).join('')}</ul><a class="btn" href="#book" style="${p.feat?'':'background:var(--navy)'}">Start with a free call</a></div>`).join('');
-const F=[['Do you guarantee a job?','No. Nobody honest can. We promise a clear plan, real feedback and a coach in your corner the whole way. What you get: a resume, LinkedIn and SEEK profile built for Australian recruiters, a target list of companies and decision makers, and interview practice until you feel confident.'],['Can you help with my visa?','We don\'t give visa or migration advice. For that, speak to a registered migration agent. We focus on how you show up to Australian recruiters.'],['I\'m not in IT. Is this for me?','Yes. The programme works for any profession: finance, engineering, healthcare admin, marketing, operations, project management and more. The 12-week programme matches you with a mentor working in your field.'],['I\'m still overseas. Can I join?','Yes. Sessions are online by video. Many people start before they arrive so they can apply from day one.'],['How do instalments work?','You can spread the cost across the programme. We\'ll go through the options on your free call.'],['What happens on the free call?','A 20-minute video call with a coach. We look at where you are, the roles you want and the biggest gaps. You leave with your top 3 fixes, and we recommend a programme only if it fits.']];
-$('faqs').innerHTML=F.map(f=>`<details><summary>${f[0]}</summary><p>${f[1]}</p></details>`).join('');
-$('f').addEventListener('submit',e=>{e.preventDefault();const f=e.target;const bad=[...f.querySelectorAll('[required]')].find(x=>!x.value.trim());if(bad){bad.focus();bad.style.borderColor='#ff6a3d';return}const ok=$('ok');ok.style.display='block';ok.textContent='Thanks, '+f.name.value.trim().split(' ')[0]+'. This preview doesn\'t send anything yet. On the live page, this form will connect to the booking calendar and WhatsApp follow-up.'});
+(() => {
+document.body.classList.remove('no-js');
+const $ = id => document.getElementById(id);
+const reduce = matchMedia('(prefers-reduced-motion: reduce)');
+const esc = s => s.replace(/[&<>"]/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
+
+/* ---------- Spring (damping ratio + response, Apple-style) ----------
+   Semi-implicit Euler with substeps. Starts from the live value and an initial
+   velocity, so re-targeting mid-flight is continuous. */
+function spring({from, to, velocity = 0, damping = 1, response = 0.4, onUpdate, onDone}) {
+  const k = (2 * Math.PI / response) ** 2, c = 4 * Math.PI * damping / response;
+  let x = from, v = velocity, last = performance.now(), raf = 0, live = true;
+  if (reduce.matches) { onUpdate(to); onDone && onDone(); return {stop(){}, get x(){return to}, get v(){return 0}}; }
+  const step = now => {
+    const dt = Math.min(0.064, (now - last) / 1000); last = now;
+    const n = Math.max(1, Math.ceil(dt / 0.004)), h = dt / n;
+    for (let i = 0; i < n; i++) { v += (-k * (x - to) - c * v) * h; x += v * h; }
+    if (Math.abs(v) < 2 && Math.abs(x - to) < 0.3) { x = to; v = 0; onUpdate(x); live = false; onDone && onDone(); return; }
+    onUpdate(x); raf = requestAnimationFrame(step);
+  };
+  raf = requestAnimationFrame(step);
+  return {stop(){ cancelAnimationFrame(raf); live = false; }, get x(){return x}, get v(){return live ? v : 0}};
 }
+const project = (v, d = 0.998) => (v / 1000) * d / (1 - d);           // momentum projection
+const rubber = (o, dim, c = 0.55) => (o * dim * c) / (dim + c * Math.abs(o)); // soft boundary
+
+/* Velocity from a short pointer history (last ~100ms) */
+function tracker() {
+  const h = [];
+  return {
+    add(x, y) { const t = performance.now(); h.push({x, y, t}); while (h.length > 2 && t - h[0].t > 100) h.shift(); },
+    vel() { if (h.length < 2) return {x: 0, y: 0}; const a = h[0], b = h[h.length - 1], dt = (b.t - a.t) / 1000 || 1; return {x: (b.x - a.x) / dt, y: (b.y - a.y) / dt}; },
+    reset() { h.length = 0; }
+  };
+}
+
+/* ---------- Nav: dark over hero, light material after ---------- */
+const nav = $('nav');
+new IntersectionObserver(([e]) => nav.classList.toggle('light', !e.isIntersecting), {rootMargin: '-70px 0px 0px 0px'}).observe(document.querySelector('.hero'));
+
+/* ---------- Hero chips: drag 1:1 from grab point, spring home with release velocity ---------- */
+document.querySelectorAll('[data-chip]').forEach(el => {
+  let ox = 0, oy = 0, sx = null, sy = null, gx = 0, gy = 0, id = null;
+  const tr = tracker();
+  const paint = () => { el.style.transform = `translate(${ox}px,${oy}px)`; };
+  el.addEventListener('pointerdown', e => {
+    if (reduce.matches) return;
+    // interrupt: read the live (presentation) values, no jump
+    if (sx) { ox = sx.x; sx.stop(); } if (sy) { oy = sy.x; sy.stop(); }
+    id = e.pointerId; el.setPointerCapture(id);
+    gx = e.clientX - ox; gy = e.clientY - oy; tr.reset(); tr.add(e.clientX, e.clientY);
+    el.style.zIndex = 5;
+  });
+  el.addEventListener('pointermove', e => {
+    if (e.pointerId !== id) return;
+    const W = innerWidth * .35, H = innerHeight * .35;
+    let x = e.clientX - gx, y = e.clientY - gy;
+    // progressive resistance the further it travels
+    ox = Math.sign(x) * rubber(Math.abs(x), W, 1); oy = Math.sign(y) * rubber(Math.abs(y), H, 1);
+    tr.add(e.clientX, e.clientY); paint();
+  });
+  const end = e => {
+    if (e.pointerId !== id) return; id = null; el.style.zIndex = '';
+    const v = tr.vel();
+    // a flick carried momentum, so a little bounce is earned; independent X/Y springs
+    sx = spring({from: ox, to: 0, velocity: v.x * .5, damping: .7, response: .45, onUpdate: val => { ox = val; paint(); }});
+    sy = spring({from: oy, to: 0, velocity: v.y * .5, damping: .7, response: .45, onUpdate: val => { oy = val; paint(); }});
+  };
+  el.addEventListener('pointerup', end); el.addEventListener('pointercancel', end);
+});
+
+/* ---------- Statement: words light with scroll position ---------- */
+const st = $('stmt');
+const accentWords = new Set(['invisible.', "can't", 'miss', 'you.']);
+st.innerHTML = st.textContent.trim().split(/\s+/).map(w => `<span class="w${accentWords.has(w) ? ' hl' : ''}">${esc(w)}</span> `).join('');
+const words = [...st.querySelectorAll('.w')];
+let ticking = false;
+const light = () => {
+  ticking = false;
+  const r = st.getBoundingClientRect(), vh = innerHeight;
+  const p = Math.min(1, Math.max(0, (vh * .85 - r.top) / (r.height + vh * .35)));
+  const n = Math.round(p * words.length);
+  words.forEach((w, i) => w.classList.toggle('on', reduce.matches || i < n));
+};
+addEventListener('scroll', () => { if (!ticking) { ticking = true; requestAnimationFrame(light); } }, {passive: true});
+light();
+
+/* ---------- Audience tiles ---------- */
+const T = [['Engineers','brief'],['Analysts','up'],['Marketers','spark'],['Nurses','user'],['Accountants','brief'],['Designers','spark'],['Graduates','route'],['Senior leaders','up'],['Project managers','cal']];
+const tileHTML = T.map((t, i) => `<div class="tile t${i % 6 + 1}"><span class="ic"><svg><use href="#${t[1]}"/></svg></span><div><b>${t[0]}</b><br><small>Repositioned for Australia</small></div></div>`).join('');
+$('tiles').innerHTML = tileHTML + tileHTML;
+
+/* ---------- Program accordion ---------- */
+const S = [
+  ['Profile assessment','We review your experience, resume and LinkedIn to see exactly where you stand in the Australian market.',['Experience and goals review','Target roles shortlist','Baseline resume score']],
+  ['Gap analysis','We identify what\'s holding your profile back and build a clear plan to close those gaps.',['Visibility and credibility gaps','Industry and role fit','Your step-by-step plan']],
+  ['Resume repositioning','Your resume, rebuilt around the roles you want and the way Australian recruiters read applications.',['ATS-friendly format','Quantified achievements','Keywords matched to each job ad']],
+  ['LinkedIn & SEEK optimisation','A profile that tells your story, gets found by recruiters on LinkedIn and SEEK, and earns their trust.',['Headline and About rewrite','SEEK summary and screening answers','One story across every profile']],
+  ['Recruiter strategy','Targeting the right companies and decision makers: who to approach, what to say and how to follow up.',['Target company list','Outreach messages that feel genuine','Follow-up rhythm']],
+  ['Interview preparation','Mock interviews and real feedback, so you know how to position yourself before the real one.',['Mock interviews with honest feedback','Answers built on real examples','Practice until it feels natural']]
+];
+$('acc').innerHTML = S.map((s, i) => `<div class="ai a${i + 1}${i === 0 ? ' open' : ''}"><h3><button class="hd" type="button" aria-expanded="${i === 0}" aria-controls="ap${i}" id="ah${i}"><span class="n">+ 0${i + 1}</span><span class="tt">${esc(s[0])}</span><span class="pm" aria-hidden="true"></span></button></h3><div class="bd" id="ap${i}" role="region" aria-labelledby="ah${i}"><div><div class="in"><div class="l"><span>Step 0${i + 1} of 06</span><span class="bignum" aria-hidden="true">0${i + 1}</span></div><div class="r"><h4>${esc(s[0])}</h4><p>${esc(s[1])}</p><ul>${s[2].map(x => `<li>${esc(x)}</li>`).join('')}</ul><a href="#book">Start with a free call <svg><use href="#arr"/></svg></a></div></div></div></div></div>`).join('');
+const items = [...document.querySelectorAll('.ai')];
+items.forEach(it => it.querySelector('.hd').addEventListener('click', () => {
+  const open = !it.classList.contains('open');
+  items.forEach(o => { o.classList.remove('open'); o.querySelector('.hd').setAttribute('aria-expanded', 'false'); });
+  if (open) { it.classList.add('open'); it.querySelector('.hd').setAttribute('aria-expanded', 'true'); }
+}));
+
+/* ---------- Pricing ---------- */
+const P = [
+  {c:'pl1',tab:'The essentials',n:'Job Ready Program',p:'$600',dur:'6 weeks',inst:'3 × $210',d:'For professionals who need to be seen and shortlisted by Australian recruiters, fast.',f:['Profile assessment and gap analysis','Resume repositioned for Australian recruiters','LinkedIn and SEEK optimisation','Networking and recruiter strategy','Mock interviews with honest feedback'],x:[['1:1 coaching','Included'],['Industry mentor','—'],['Pay in','3 instalments']]},
+  {c:'pl2',tab:'Most complete',n:'Job Ready Program +',p:'$1,200',dur:'12 weeks',inst:'4 × $320',d:'For those who want insider guidance from their industry, and skills that build income beyond one job.',f:['Everything in the 6-week programme','2 one-to-one sessions with an industry mentor','Entrepreneurship and freelancing','Website, blogging and personal brand','Real projects and assignments'],x:[['1:1 coaching','Included'],['Industry mentor','2 sessions'],['Pay in','4 instalments']]},
+  {c:'pl3',tab:'30 places a month',n:'Job Ready Elite',p:'$2,400',dur:'12 weeks',inst:'6 × $420',d:'For experienced professionals who want the most support while they search.',f:['Everything in Job Ready Program +','Weekly small-group hot seat with a senior coach','LinkedIn content kit: 6 posts written with you','Application tracker reviewed every week','30 days of WhatsApp support after you finish'],x:[['1:1 coaching','Included'],['Industry mentor','4 sessions'],['Pay in','6 instalments']]}
+];
+$('plans').innerHTML = P.map(p => `<article class="plan ${p.c} rv"><div class="tab"><svg><use href="#spark"/></svg>${p.tab}</div><div class="top"><div class="r1"><h3>${p.n}</h3><span class="per">${p.dur}</span></div><div class="r2"><div><div class="k">Pay in full</div><div class="price">${p.p}<small>AUD</small></div><div class="mini"><div><div class="k">Or instalments</div>${p.inst}</div><div><div class="k">Duration</div>${p.dur}</div></div></div><div><p class="desc">${p.d}</p><a class="cta${p.c === 'pl1' ? ' dark' : ''}" href="#book"><span>Start with a free call</span><i><svg><use href="#arr"/></svg></i></a></div></div></div><div class="bot"><div><h4>What's included</h4><ul>${p.f.map(x => `<li><svg><use href="#chk"/></svg>${x}</li>`).join('')}</ul></div><div><h4>At a glance</h4><ul class="kv">${p.x.map(x => `<li><span>${x[0]}</span><b>${x[1]}</b></li>`).join('')}</ul></div></div></article>`).join('');
+
+/* ---------- Mentors ---------- */
+const M = [
+  ['Dr. Mukundan A P','Data Management & AI Leader','Ex-President of AI & Data Science. Chief Growth Officer and Board Director with a PhD.',['AI & Data','Governance','Leadership'],'var(--navy)'],
+  ['Ankur Napa','Growth Officer, Disruptive Advantage','Brewer turned digital transformation leader who led data & AI at AB InBev.',['Data & AI','Transformation','FMCG'],'var(--ind)'],
+  ['Jayveer Nanda','Data Science & Gen AI Leader','Data science, Gen AI and engineering leader. AI/ML trainer with 50,000+ LinkedIn followers.',['Data Science','Gen AI','Mentoring'],'var(--ind-deep)'],
+  ['Krunal Tanna','Senior Agentic AI Engineer, CloudBees','Building production AI systems in Australia. Knows exactly what tech teams hire for.',['AI Engineering','LLMOps','Australia'],'var(--ink)']
+];
+$('mentorlist').innerHTML = M.map(m => `<article class="mt rv"><div class="mono" style="background:${m[4]}">${m[0].replace('Dr. ','').split(' ').map(x => x[0]).slice(0, 2).join('')}</div><h3>${m[0]}</h3><div class="role">${m[1]}</div><p>${m[2]}</p><div class="tags">${m[3].map(t => `<span>${t}</span>`).join('')}</div></article>`).join('');
+
+/* ---------- Testimonials carousel: 1:1 drag, momentum projection, snap, rubber-band ---------- */
+const Q = [
+  ['Interviews finally clicked','Interviews were always where I fell apart. I knew my work, but I\'d ramble and undersell myself. My coach made me answer with real examples, gave honest feedback after every round, and we practised until it felt natural.','Puja','Interview prep'],
+  ['Recruiters called back','I\'d been sending the same resume everywhere and hearing nothing. My coach showed me it was written for back home, not for Australian recruiters. We rebuilt it around results instead of duties. For the first time, recruiters started calling me back.','Anushka','Resume'],
+  ['Fewer, better applications','I was applying to 20 jobs a day and burning out. The biggest thing I learned was strategy. We picked the right roles and companies, and I sent fewer applications that were actually tailored.','Sarthak','Job-search strategy'],
+  ['Recruiters came to me','I didn\'t realise how much my LinkedIn and SEEK profiles mattered until we fixed them. Within a couple of weeks, I started getting messages from recruiters instead of chasing them.','Sri','LinkedIn & SEEK'],
+  ['Networking without the cringe','Networking felt awkward to me. My coach helped me find the right people at the companies I wanted and write messages that felt genuine, not pushy. Those conversations opened doors applications never did.','Atharv','Networking'],
+  ['Someone in my corner','The coaches knew the recruitment process inside out, and they genuinely cared. At a point when I was losing confidence, they kept me focused. It never felt like a course. It felt like having someone in my corner.','Krishna','The coaches']
+];
+const cols = ['var(--navy)','var(--ind)','var(--ind-deep)','var(--ink)'];
+const track = $('track'), car = $('car');
+track.innerHTML = Q.map((q, i) => `<figure class="tq" role="group" aria-roledescription="slide" aria-label="${i + 1} of ${Q.length}" style="margin:0"><h3>${q[0]}</h3><blockquote>“${q[1]}”</blockquote><figcaption class="who"><i style="background:${cols[i % 4]}">${q[2][0]}</i><span><b>${q[2]}</b><small>${q[3]}</small></span></figcaption></figure>`).join('');
+let X = 0, anim = null, snaps = [], minX = 0;
+const setX = v => { X = v; track.style.transform = `translate3d(${v}px,0,0)`; updBtns(); };
+const measure = () => {
+  const cards = [...track.children], pad = cards[0].offsetLeft;
+  minX = Math.min(0, car.clientWidth - track.scrollWidth);
+  snaps = cards.map(c => Math.max(minX, -(c.offsetLeft - pad))).filter((v, i, a) => a.indexOf(v) === i);
+  setX(Math.max(minX, Math.min(0, X)));
+};
+const nearest = v => snaps.reduce((a, b) => Math.abs(b - v) < Math.abs(a - v) ? b : a, snaps[0]);
+const goTo = (target, velocity = 0, damping = 1) => {
+  const from = anim ? anim.x : X; anim && anim.stop();
+  anim = spring({from, to: target, velocity, damping, response: .45, onUpdate: setX, onDone: () => { anim = null; }});
+};
+const updBtns = () => { $('prev').disabled = X > -2; $('next').disabled = X < minX + 2; };
+let drag = null; const ctr = tracker();
+car.addEventListener('pointerdown', e => {
+  if (e.button !== 0) return;
+  const live = anim ? anim.x : X; anim && anim.stop(); anim = null; setX(live); // grab mid-flight
+  drag = {id: e.pointerId, sx: e.clientX, sy: e.clientY, gx: e.clientX - X, on: false};
+  ctr.reset(); ctr.add(e.clientX, 0);
+});
+car.addEventListener('pointermove', e => {
+  if (!drag || e.pointerId !== drag.id) return;
+  const dx = e.clientX - drag.sx, dy = e.clientY - drag.sy;
+  if (!drag.on) {                                   // ~10px hysteresis before committing to horizontal
+    if (Math.abs(dy) > 10 && Math.abs(dy) > Math.abs(dx)) { drag = null; return; }
+    if (Math.abs(dx) < 10) return;
+    drag.on = true; car.setPointerCapture(e.pointerId); car.classList.add('drag');
+  }
+  let x = e.clientX - drag.gx;
+  const dim = car.clientWidth;
+  if (x > 0) x = rubber(x, dim); else if (x < minX) x = minX - rubber(minX - x, dim);
+  ctr.add(e.clientX, 0); setX(x);
+});
+const release = e => {
+  if (!drag || e.pointerId !== drag.id) return;
+  const was = drag.on; drag = null; car.classList.remove('drag');
+  if (!was) return;
+  const v = ctr.vel().x;
+  const target = nearest(Math.max(minX, Math.min(0, X + project(v))));
+  goTo(target, v, Math.abs(v) > 400 ? .8 : 1);     // bounce only when a flick carried momentum
+};
+car.addEventListener('pointerup', release); car.addEventListener('pointercancel', release);
+let tgt = 0;
+$('next').addEventListener('click', () => { const i = snaps.findIndex(s => s < (anim ? tgt : X) - 2); if (i > -1) { tgt = snaps[i]; goTo(tgt); } });
+$('prev').addEventListener('click', () => { const c = anim ? tgt : X; const i = snaps.map((s, k) => [s, k]).reverse().find(([s]) => s > c + 2); if (i) { tgt = i[0]; goTo(tgt); } });
+car.addEventListener('keydown', e => { if (e.key === 'ArrowRight') $('next').click(); if (e.key === 'ArrowLeft') $('prev').click(); });
+car.tabIndex = 0;
+addEventListener('resize', measure); measure();
+
+/* ---------- FAQ: chat bubbles ---------- */
+const F = [
+  ['Do you guarantee a job?','No. Nobody honest can. We promise a clear plan, real feedback and a coach in your corner. You get a resume, LinkedIn and SEEK profile built for Australian recruiters, a target list of companies and decision makers, and interview practice until you feel confident.'],
+  ['Can you help with my visa?','We don\'t give visa or migration advice. For that, speak to a registered migration agent. We focus on how you show up to Australian recruiters.'],
+  ['I\'m not in IT. Is this for me?','Yes. It works for any profession: finance, engineering, healthcare admin, marketing, operations, project management and more. The 12-week programme matches you with a mentor in your field.'],
+  ['I\'m still overseas. Can I join?','Yes. Sessions are online by video. Many people start before they arrive so they can apply from day one.'],
+  ['How do instalments work?','You can spread the cost across the programme. We\'ll go through the options on your free call.'],
+  ['What happens on the free call?','A 30-minute video call with a coach. We look at where you are, the roles you want and the biggest gaps. You leave with your top 3 fixes, and we recommend a programme only if it fits.']
+];
+$('faqs').innerHTML = F.map((f, i) => `<div class="fq${i === 0 ? ' open' : ''}"><button type="button" aria-expanded="${i === 0}" aria-controls="fa${i}">${esc(f[0])}<span class="pm" aria-hidden="true"></span></button><div class="bd" id="fa${i}"><div><p class="bub">${esc(f[1])}</p></div></div></div>`).join('');
+document.querySelectorAll('.fq button').forEach(b => b.addEventListener('click', () => {
+  const fq = b.parentElement, open = !fq.classList.contains('open');
+  fq.classList.toggle('open', open); b.setAttribute('aria-expanded', open);
+}));
+
+/* ---------- Reveal on scroll ---------- */
+const io = new IntersectionObserver(es => es.forEach(e => { if (e.isIntersecting) { e.target.classList.add('in'); io.unobserve(e.target); } }), {rootMargin: '0px 0px -8% 0px'});
+document.querySelectorAll('.rv').forEach(el => io.observe(el));
+
+/* ---------- Booking form: inline validation ---------- */
+const f = $('f');
+const rules = {fn: v => v.trim() ? '' : 'Please add your name.', fe: v => /^\S+@\S+\.\S+$/.test(v) ? '' : 'Please add a valid email.', fp: v => v.replace(/\D/g, '').length >= 8 ? '' : 'Please add a number we can WhatsApp.', fr: v => v.trim() ? '' : 'Which role are you aiming for?'};
+const check = id => { const el = $(id), m = rules[id](el.value); el.classList.toggle('bad', !!m); $(id + '-e').textContent = m; el.setAttribute('aria-invalid', !!m); return !m; };
+Object.keys(rules).forEach(id => $(id).addEventListener('blur', () => { if ($(id).value) check(id); }));
+f.addEventListener('submit', e => {
+  e.preventDefault();
+  const bad = Object.keys(rules).filter(id => !check(id));
+  if (bad.length) { $(bad[0]).focus(); return; }
+  const ok = $('ok'); ok.style.display = 'block';
+  ok.textContent = 'Thanks, ' + f.name.value.trim().split(' ')[0] + '. This preview doesn\'t send anything yet. On the live page, this form connects to the booking calendar and WhatsApp follow-up.';
+});
+})();
 </script>
 </body>
 </html>
