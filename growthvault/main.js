@@ -171,3 +171,21 @@ var CONFIG = {
     } catch (e) {}
   }
 })();
+
+
+/* Case-study carousel: prev/next buttons and arrow keys */
+(function () {
+  var track = document.querySelector('[data-cases]');
+  if (!track) return;
+  function step(dir) {
+    var card = track.querySelector('.case');
+    var gap = parseFloat(getComputedStyle(track).columnGap || getComputedStyle(track).gap) || 20;
+    track.scrollBy({ left: dir * (card.offsetWidth + gap), behavior: matchMedia('(prefers-reduced-motion: reduce)').matches ? 'auto' : 'smooth' });
+  }
+  document.querySelector('[data-prev]').addEventListener('click', function () { step(-1); });
+  document.querySelector('[data-next]').addEventListener('click', function () { step(1); });
+  track.addEventListener('keydown', function (e) {
+    if (e.key === 'ArrowRight') { e.preventDefault(); step(1); }
+    if (e.key === 'ArrowLeft') { e.preventDefault(); step(-1); }
+  });
+})();
