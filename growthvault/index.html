@@ -3,6 +3,7 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#004c3f">
   <title>Free 1:1 Store Audit for E-commerce Brands | Growth Vault</title>
   <meta name="description" content="Watch the 6-minute breakdown, then book a free 1:1 audit. We find where your store is leaking revenue across ads, CRO, email & SMS. No retainer: we only get paid when you grow.">
   <meta property="og:title" content="Your store isn't broken. It's leaking. Get a free 1:1 audit.">
@@ -13,14 +14,15 @@
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
   <link rel="stylesheet" href="styles.css">
+  <link rel="stylesheet" href="holiday.css">
 </head>
-<body>
+<body class="is-holiday">
 
 <a class="skip" href="#main">Skip to content</a>
 
 <!-- ============ TOP BAR (scarcity, honest) ============ -->
 <div class="topbar">
-  Free 1:1 audits are <strong>limited each week</strong>. <a href="#book">Check this week's availability →</a>
+  🎄 <strong>Holiday audit sprint:</strong> book before the new year and walk into 2027 with a 90-day fix list. <a href="#book">See open slots →</a>
 </div>
 
 <!-- ============ NAV ============ -->
@@ -35,7 +37,7 @@
       <a href="#how">How it works</a>
       <a href="#faq">FAQ</a>
     </nav>
-    <a href="#book" class="btn btn--sm">Book free audit</a>
+    <a href="#book" class="btn btn--sm">Book free audit <span aria-hidden="true">→</span></a>
   </div>
 </header>
 
@@ -43,7 +45,9 @@
 
 <!-- ============ HERO + VSL ============ -->
 <section class="hero">
+  <div class="lights" data-lights aria-hidden="true"></div>
   <div class="wrap hero__inner">
+    <p class="xmas-pill">🎁 Holiday edition: get your audit before 2027</p>
     <p class="eyebrow">For Shopify &amp; DTC brands doing $30k+/month</p>
     <h1 class="hero__title">Your store isn't broken.<br><span class="gold">It's leaking revenue.</span></h1>
     <p class="hero__sub">Watch the 6-minute breakdown of the 5 leaks we find in almost every store we audit. Then book a free 1:1 audit and we'll show you exactly where <em>yours</em> are.</p>
@@ -69,7 +73,8 @@
     </div>
 
     <div class="hero__cta">
-      <a href="#book" class="btn btn--lg">Book my free 1:1 audit <span aria-hidden="true">→</span></a>
+      <a href="#book" class="btn btn--lg btn--pulse">🎁 Book my free 1:1 audit <span aria-hidden="true">→</span></a>
+      <p class="cta-note">Takes 30 seconds · <b>100% free</b> · no credit card</p>
       <ul class="ticks">
         <li>45-min call with a specialist</li>
         <li>No retainer, ever</li>
@@ -130,7 +135,7 @@
     <article class="leak leak--cta reveal">
       <h3>Find out which one is costing you most.</h3>
       <p>That's what the free audit is for.</p>
-      <a href="#book" class="btn btn--light">Book my audit →</a>
+      <a href="#book" class="btn btn--light">Book my audit <span aria-hidden="true">→</span></a>
     </article>
   </div>
 </section>
@@ -265,7 +270,7 @@
     </div>
 
     <div class="center mt">
-      <a href="#book" class="btn btn--lg btn--gold">Get results like these: book my audit →</a>
+      <a href="#book" class="btn btn--lg btn--gold">Get results like these: book my audit <span aria-hidden="true">→</span></a>
     </div>
   </div>
 </section>
@@ -277,7 +282,7 @@
       <p class="eyebrow">The free 1:1 audit</p>
       <h2>A specialist reviews your store before the call, not during it.</h2>
       <p class="lead">This isn't a sales call wearing an audit costume. We do the homework first, so the 45 minutes are spent on your numbers.</p>
-      <a href="#book" class="btn btn--lg">Claim my free audit →</a>
+      <a href="#book" class="btn btn--lg btn--pulse">🎁 Claim my free audit <span aria-hidden="true">→</span></a>
       <p class="small muted mt-s">Only for brands we believe we can grow. If we can't help, we'll tell you who can.</p>
     </div>
     <ol class="deliver">
@@ -421,6 +426,7 @@
     </div>
 
     <div class="card">
+      <span class="ribbon" aria-hidden="true">🎁 Free this holiday season</span>
       <form class="form" data-form novalidate>
         <div class="form__step is-active" data-step="1">
           <p class="form__progress">Step 1 of 2</p>
@@ -523,9 +529,11 @@
 <!-- ============ FINAL CTA ============ -->
 <section class="final">
   <div class="wrap narrow center">
+    <p class="xmas-pill">🎄 Start 2027 with a plan, not a guess</p>
     <h2>You can keep guessing, or find out in 45 minutes.</h2>
     <p class="lead">Every week a leak stays open is revenue you don't get back.</p>
-    <a href="#book" class="btn btn--lg btn--gold">Book my free 1:1 audit →</a>
+    <a href="#book" class="btn btn--lg btn--gold btn--pulse">🎁 Book my free 1:1 audit <span aria-hidden="true">→</span></a>
+    <p class="cta-note">Takes 30 seconds · <b>100% free</b> · keep the plan either way</p>
   </div>
 </section>
 
@@ -560,5 +568,6 @@
 </div>
 
 <script src="main.js" defer></script>
+<script src="holiday.js" defer></script>
 </body>
 </html>
