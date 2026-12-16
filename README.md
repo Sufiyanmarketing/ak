@@ -15,3 +15,11 @@ Statisk landingsside for Krystallklart budskap. Åpne `index.html` i nettleseren
 
 ## Kajabi
 `kajabi/kajabi-landing.html` er en selvstendig versjon (HTML + CSS + JS + bilder i én fil) som limes inn i en «Custom Code»-blokk i Kajabi. All CSS er avgrenset til `.kob`, så den ikke kolliderer med Kajabi-temaet. Bytt bilder ved å endre `--img-hero` / `--img-coach` øverst i `<style>`.
+
+---
+
+## Growth Vault (`growthvault/`)
+Free 1:1 audit VSL landing page for getgrowthvault.com. Open `growthvault/index.html`.
+- `AUDIT.md`: what's wrong with the current page and what changed
+- `VSL-SCRIPT.md`: 6-minute VSL script for the hero video
+- Set the video URL (`data-video` in `index.html`) plus the webhook and calendar URLs (`CONFIG` in `main.js`) before launch.
