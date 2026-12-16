@@ -1,0 +1,68 @@
+/* Holiday theme. Remove after the season: delete the holiday.css/holiday.js tags in index.html
+   and the "is-holiday" class on <body>. Nothing else depends on this file. */
+.is-holiday { --xmas-red: #c8102e; --xmas-red-2: #9e0b23; }
+
+/* Top bar: deep red with a faint candy-cane stripe */
+.is-holiday .topbar {
+  background:
+    repeating-linear-gradient(-45deg, rgba(255,255,255,.06) 0 12px, transparent 12px 24px),
+    linear-gradient(90deg, var(--xmas-red-2), var(--xmas-red), var(--xmas-red-2));
+  color: #fff;
+}
+.is-holiday .topbar a { color: #ffe08a; }
+
+/* String of lights under the nav */
+.lights {
+  display: flex; justify-content: space-between; gap: 6px; overflow: hidden;
+  height: 22px; padding: 0 12px; pointer-events: none;
+  position: absolute; top: 0; left: 0; right: 0; z-index: 2;
+}
+.lights::before { /* the wire */
+  content: ""; position: absolute; left: 0; right: 0; top: 4px; height: 8px;
+  border-bottom: 1.5px solid rgba(0, 76, 63, .35); border-radius: 0 0 50% 50% / 0 0 100% 100%;
+}
+.lights i {
+  position: relative; top: 8px; flex: 0 0 auto; width: 9px; height: 13px;
+  border-radius: 50% 50% 50% 50% / 60% 60% 40% 40%;
+  background: var(--c); box-shadow: 0 0 10px 2px var(--c);
+  animation: twinkle 2.4s ease-in-out infinite; animation-delay: var(--d);
+}
+.lights i::before { content: ""; position: absolute; top: -3px; left: 2px; width: 5px; height: 4px; border-radius: 1px; background: #5f6f69; }
+@keyframes twinkle { 0%, 100% { opacity: 1; } 50% { opacity: .35; box-shadow: none; } }
+
+/* Snow over the hero */
+.is-holiday .hero { position: relative; }
+.snow { position: absolute; inset: 0; width: 100%; height: 100%; pointer-events: none; z-index: 0; }
+.is-holiday .hero__inner { position: relative; z-index: 1; }
+
+/* Holiday pill above the hero eyebrow */
+.xmas-pill {
+  display: flex; width: fit-content; align-items: center; gap: .45rem; margin: 0 auto var(--sp4);
+  padding: .4rem .9rem; border-radius: 999px; font-size: .82rem; font-weight: 700;
+  background: #fff; color: var(--xmas-red); border: 1.5px dashed rgba(200, 16, 46, .45);
+  box-shadow: 0 6px 18px -10px rgba(200, 16, 46, .6);
+}
+
+/* Gift ribbon on the booking card */
+.is-holiday .card { position: relative; }
+.ribbon {
+  position: absolute; top: -14px; right: 20px; z-index: 2;
+  padding: .45rem .9rem; border-radius: 8px; font-size: .8rem; font-weight: 800; color: #fff;
+  background: linear-gradient(180deg, var(--xmas-red), var(--xmas-red-2));
+  box-shadow: 0 8px 18px -8px rgba(158, 11, 35, .8);
+}
+
+/* Final CTA: warm glow + snow-white */
+.is-holiday .final {
+  background:
+    radial-gradient(700px 320px at 50% 115%, rgba(200, 16, 46, .14), transparent 70%),
+    radial-gradient(800px 360px at 50% -10%, rgba(149, 191, 71, .22), transparent 70%),
+    var(--cream);
+}
+.is-holiday .ticker__track li::before { content: "❄"; font-size: .8rem; }
+
+@media (prefers-reduced-motion: reduce) {
+  .lights i { animation: none; }
+  .snow { display: none; }
+}
+@media (max-width: 640px) { .lights i:nth-child(n+19) { display: none; } }
