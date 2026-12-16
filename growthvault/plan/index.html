@@ -1,0 +1,453 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Growth Vault 3-month Meta plan</title>
+<meta name="claude:search" content="A three-month Meta ads marketing plan for an e-commerce growth agency selling free one-to-one store audits in the US, UK, Australia, Europe and the UAE. It covers fixing tracking and the landing page, campaign and ad set structure (broad, interest and lookalike), verified interest targeting with audience sizes, ad hooks, budgets, weekly rules and KPIs. Like a media plan or paid social playbook.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light dark;
+--bg:light-dark(#fff,#0e1524);--soft:light-dark(#f5efe7,#162036);--card:light-dark(#fff,#131c30);
+--ink:light-dark(#182338,#eef1f7);--muted:light-dark(#5d6576,#a3acbe);--line:light-dark(#e6e1d8,#26314a);
+--navy:#182338;--gold:#b08d57;--gold-ink:light-dark(#8a6a3c,#d6b27a);--chip:light-dark(#f1ebe1,#1d2840);--red:light-dark(#b2453a,#e07a6f);--green:light-dark(#2f7a43,#6cc488)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html{scroll-padding-top:72px}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.6 "Plus Jakarta Sans",system-ui,sans-serif;overflow-x:clip}
+a{color:var(--gold-ink)}
+h1,h2,h3{line-height:1.08;margin:0 0 .5rem;letter-spacing:-.02em}
+h1{font-size:clamp(30px,5vw,50px);font-weight:800}
+h2{font-size:clamp(24px,3.4vw,34px);font-weight:800}
+h3{font-size:19px;letter-spacing:-.01em;line-height:1.25}
+p{margin:0 0 .8rem}
+.wrap{width:min(1240px,100% - 32px);margin-inline:auto}
+header.top{background:var(--navy);color:#fff;padding:40px 0 34px}
+header.top h1{color:#fff;max-width:960px}
+header.top p{color:#c3cad7;max-width:760px}
+.answer{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px;margin-top:24px}
+.answer div{background:rgba(255,255,255,.06);border:1px solid rgba(255,255,255,.14);border-radius:14px;padding:16px}
+.answer b{display:block;color:var(--gold);font-size:13px;margin-bottom:4px}
+.answer span{color:#fff;font-weight:600;font-size:15.5px;line-height:1.4;display:block}
+nav.scroll{position:sticky;top:0;z-index:5;background:color-mix(in srgb,var(--bg) 86%,transparent);backdrop-filter:blur(16px);-webkit-backdrop-filter:blur(16px);border-bottom:1px solid var(--line)}
+nav.scroll .wrap{display:flex;gap:4px;overflow-x:auto;padding:10px 0}
+nav.scroll a{flex:none;text-decoration:none;color:var(--ink);font-weight:600;font-size:14px;padding:8px 13px;border-radius:999px}
+nav.scroll a:hover{background:var(--chip)}
+section{padding:52px 0}
+section.soft{background:var(--soft)}
+.lead{color:var(--muted);max-width:780px;margin-bottom:24px}
+.cards.two{grid-template-columns:repeat(2,minmax(0,1fr))}@media(max-width:760px){.cards.two{grid-template-columns:minmax(0,1fr)}}
+.cards{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,300px),1fr));gap:16px}
+.card{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:22px}
+.card ul,.card ol{margin:.4rem 0 0;padding-left:1.15rem}
+.card li{margin:.3rem 0}
+.k{display:block;font-size:13px;font-weight:700;color:var(--gold-ink);margin-bottom:4px}
+.big{font-size:30px;font-weight:800;letter-spacing:-.03em;color:var(--gold-ink);line-height:1.1;display:block}
+.muted{color:var(--muted)}
+.small{font-size:14px}
+/* verdict */
+.vs{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px}
+.vs .card.win{border:2px solid var(--gold)}
+.tag{display:inline-block;font-size:12px;font-weight:700;padding:3px 10px;border-radius:999px;background:var(--chip);margin-bottom:10px}
+.win .tag{background:var(--gold);color:#fff}
+.meter{display:grid;grid-template-columns:120px minmax(0,1fr);gap:8px;align-items:center;font-size:13.5px;margin:6px 0}
+.meter .t{height:9px;background:var(--chip);border-radius:9px;overflow:hidden}
+.meter .t i{display:block;height:100%;background:var(--gold);border-radius:9px}
+/* structure tree */
+.tree{display:grid;gap:18px}
+.camp{background:var(--card);border:1px solid var(--line);border-radius:18px;padding:22px}
+.camp>.hd{display:flex;flex-wrap:wrap;justify-content:space-between;gap:10px;align-items:baseline;margin-bottom:6px}
+.camp .meta{font-size:14px;color:var(--muted)}
+.adsets{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,260px),1fr));gap:12px;margin-top:14px}
+.adset{background:var(--soft);border-radius:14px;padding:16px}
+.adset h4{margin:0 0 4px;font-size:16px}
+.adset p{font-size:14px;margin:0 0 6px}
+.pct{float:right;font-weight:800;color:var(--gold-ink)}
+code{font-family:ui-monospace,SFMono-Regular,Menlo,monospace;font-size:13px;background:var(--chip);padding:2px 6px;border-radius:6px;overflow-wrap:anywhere}
+/* tables */
+.scroll{overflow-x:auto}
+table{width:100%;border-collapse:collapse;font-size:14.5px;background:var(--card);border-radius:14px;overflow:hidden}
+th,td{text-align:left;padding:11px 12px;border-bottom:1px solid var(--line);vertical-align:top}
+th{font-size:13px;color:var(--muted);font-weight:700;background:var(--soft)}
+td.n{font-variant-numeric:tabular-nums;white-space:nowrap}
+.grp{display:grid;gap:18px}
+.grp .card h3{display:flex;justify-content:space-between;gap:10px;flex-wrap:wrap;align-items:center}
+.btn{display:inline-flex;align-items:center;justify-content:center;min-height:40px;padding:0 14px;border-radius:999px;font-weight:700;font-size:13.5px;border:1.5px solid var(--line);background:transparent;color:var(--ink);cursor:pointer;font-family:inherit}
+.btn:active{transform:scale(.97)}
+.btn:focus-visible,a:focus-visible{outline:3px solid var(--gold);outline-offset:2px}
+.bar{height:8px;border-radius:8px;background:var(--gold);display:block;margin-top:5px}
+/* timeline */
+.months{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:14px}
+.month{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:20px;display:flex;flex-direction:column}
+.month .when{font-size:13px;font-weight:700;color:var(--gold-ink)}
+.month h3{margin:.2rem 0 .3rem}
+.month .goal{font-size:14px;background:var(--soft);border-radius:10px;padding:8px 10px;margin:8px 0}
+.month ul{padding-left:1.1rem;margin:0;font-size:14.5px}
+.month li{margin:.35rem 0}
+.month .bud{margin-top:auto;padding-top:10px;font-weight:800;font-size:15px}
+/* hooks */
+.hooks{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,360px),1fr));gap:16px}
+.hook-grp h3{font-size:17px}
+.hook{display:flex;gap:10px;align-items:flex-start;justify-content:space-between;padding:10px 0;border-top:1px solid var(--line);font-weight:600;font-size:15px;line-height:1.45}
+.hook button{flex:none;min-height:36px;padding:0 12px}
+.check li{list-style:none;position:relative;padding-left:1.6rem}
+.check{padding-left:0!important}
+.check li::before{content:"✓";position:absolute;left:0;color:var(--green);font-weight:800}
+.x li::before{content:"✕";color:var(--red)}
+footer{padding:28px 0 44px;font-size:13px;color:var(--muted);border-top:1px solid var(--line)}
+.toast{position:fixed;left:50%;bottom:24px;translate:-50% 20px;opacity:0;background:var(--navy);color:#fff;padding:10px 18px;border-radius:999px;font-weight:600;font-size:14px;transition:.25s;pointer-events:none;z-index:9}
+.toast.on{opacity:1;translate:-50% 0}
+@media(max-width:900px){.answer,.vs{grid-template-columns:minmax(0,1fr)}.months{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:560px){.months{grid-template-columns:minmax(0,1fr)}.meter{grid-template-columns:96px minmax(0,1fr)}}
+@media(max-width:600px){table{font-size:13px}.stack thead{display:none}.stack tr{display:grid;padding-block:10px}.stack td{display:flow-root;border:0;padding:3px 12px;padding-inline-start:8.5em;text-align:start}.stack td::before{content:attr(data-l);float:inline-start;width:7.5em;margin-inline-start:-8em;white-space:normal;color:var(--muted);font-size:12px;font-weight:700}.stack td:empty{display:none}}
+@media(prefers-reduced-motion:reduce){*{transition:none!important}}
+</style>
+<script>new MutationObserver(()=>{for(const c of document.querySelectorAll('.stack td:not([data-l])')){let i=0,p=c;while(p=p.previousElementSibling)i+=p.colSpan;c.dataset.l=c.closest('table').rows[0].cells[i]?.textContent||''}}).observe(document,{childList:true,subtree:true})</script>
+</head>
+<body>
+<header class="top">
+  <div class="wrap">
+    <h1>Fix tracking first, then send traffic to a booking page, not a lead form</h1>
+    <p>A 3-month Meta plan to get Growth Vault booked audit calls from e-commerce founders in the US, UK, Australia, Europe and the UAE. Week 0 fixes why the current campaign gets 0 leads. Months 1–3 test, scale and widen.</p>
+    <div class="answer">
+      <div><b>Why 0 leads today</b><span>Most likely: the Lead event never fires, so Meta can't optimise, plus a page that doesn't convert. Fix both before spending another dollar.</span></div>
+      <div><b>Lead form or call booking?</b><span>Website booking page wins for this offer. Instant forms give cheap leads that rarely show up. Test a "higher intent" form in month 2 only.</span></div>
+      <div><b>Structure</b><span>One Tier A campaign (US, UK, AU, IE) with 3 ad sets: Broad, Interest stack, Lookalike. Plus retargeting. Europe and UAE get their own campaign in month 2.</span></div>
+    </div>
+  </div>
+</header>
+
+<nav class="scroll" aria-label="Sections"><div class="wrap">
+  <a href="#fix">Week 0: fix</a>
+  <a href="#form">Form vs booking</a>
+  <a href="#structure">Campaign structure</a>
+  <a href="#interests">Interests</a>
+  <a href="#geo">Countries &amp; budget</a>
+  <a href="#hooks">Hooks</a>
+  <a href="#roadmap">3-month roadmap</a>
+  <a href="#rules">Rules &amp; KPIs</a>
+</div></nav>
+
+<!-- WEEK 0 -->
+<section id="fix">
+  <div class="wrap">
+    <h2>Week 0: find out why the current campaign got 0 leads</h2>
+    <p class="lead">Zero leads is almost never "bad interests". It's usually one of the four problems below. Work through them in order, and don't launch the new campaigns until every item in the first card is ticked.</p>
+    <div class="cards two">
+      <div class="card">
+        <span class="k">1 · Tracking (most likely cause)</span>
+        <h3>Make Meta see every lead and booking</h3>
+        <ul class="check">
+          <li>Open Events Manager → Test Events. Submit the form yourself. You must see <code>PageView</code> → <code>Lead</code> within seconds. If you don't, the pixel isn't firing the Lead event.</li>
+          <li>Fire <code>Schedule</code> when a call is actually booked. In GoHighLevel, send the appointment-booked trigger to Meta through its Conversions API integration.</li>
+          <li>Turn on the Conversions API (server events) alongside the pixel. iOS and ad blockers hide 20–40% of browser events.</li>
+          <li>Verify the domain in Business Settings → Brand safety → Domains.</li>
+          <li>Check the old campaign's objective. If it was Traffic or Engagement, Meta found clickers, not leads.</li>
+          <li>Check the event match quality score for Lead: aim for 6+/10 by passing email and phone with the event.</li>
+        </ul>
+      </div>
+      <div class="card">
+        <span class="k">2 · Landing page</span>
+        <h3>Switch to the new VSL page</h3>
+        <ul class="check">
+          <li>Publish the new page (VSL, results, 2-step form, calendar), built earlier and in the <code>growthvault/</code> folder.</li>
+          <li>Paste the webhook and calendar links into <code>main.js</code> so leads reach the CRM and the calendar appears.</li>
+          <li>Record the VSL (script in <code>VSL-SCRIPT.md</code>). Until it's ready, use a 60-second founder clip.</li>
+          <li>Mobile load under 3 seconds. Test it on 4G with PageSpeed Insights.</li>
+          <li>Thank-you message plus a confirmation email and SMS to reduce no-shows.</li>
+        </ul>
+      </div>
+      <div class="card">
+        <span class="k">3 · Offer &amp; creative</span>
+        <h3>One clear offer, founder on camera</h3>
+        <ul class="check">
+          <li>Every ad sells one thing: the free 1:1 audit. No "VaultScore", no service list.</li>
+          <li>Record 6–8 founder videos (hooks below). Phone camera, captions burned in, 30–60 seconds.</li>
+          <li>Make 3 statics: "0% retainer", the results carousel, "Before you raise your budget".</li>
+          <li>Confirm every number used in the ads with the client.</li>
+        </ul>
+      </div>
+      <div class="card">
+        <span class="k">4 · Speed to lead</span>
+        <h3>Answer within 5 minutes</h3>
+        <ul class="check">
+          <li>A GHL workflow sends an SMS, WhatsApp and email to every new lead within 60 seconds.</li>
+          <li>Leads who didn't book get a call from the setter within 5 minutes during business hours.</li>
+          <li>Reminders 24 hours and 1 hour before the call. Target a 70%+ show rate.</li>
+          <li>Tag each lead with its revenue band and UTMs, so you can see which ad set produced each booked call.</li>
+        </ul>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- FORM VS BOOKING -->
+<section id="form" class="soft">
+  <div class="wrap">
+    <h2>Booking a call on the website works best for a high-ticket agency</h2>
+    <p class="lead">You're selling a partnership worth thousands a month. What matters is calls that show up and fit, not the cheapest form fill. The bars show how each option typically compares for B2B agency offers; your own numbers will vary.</p>
+    <div class="vs">
+      <div class="card win">
+        <span class="tag">Use as main (≈80% of budget)</span>
+        <h3>Website VSL page + 2-step form + calendar</h3>
+        <div class="meter"><span>Lead quality</span><span class="t"><i style="width:90%"></i></span></div>
+        <div class="meter"><span>Show-up rate</span><span class="t"><i style="width:80%"></i></span></div>
+        <div class="meter"><span>Lead volume</span><span class="t"><i style="width:45%"></i></span></div>
+        <div class="meter"><span>Cost per lead</span><span class="t"><i style="width:70%"></i></span></div>
+        <p class="small mt">The video warms people up before they book. Founders watch Prince explain, qualify themselves on revenue and pick a time. Optimise for the <b>Lead</b> event at first, then switch to <b>Schedule</b> once you get 25+ bookings a week.</p>
+      </div>
+      <div class="card">
+        <span class="tag">Test in month 2 (≈20%)</span>
+        <h3>Instant form, "Higher intent" type</h3>
+        <div class="meter"><span>Lead quality</span><span class="t"><i style="width:50%"></i></span></div>
+        <div class="meter"><span>Show-up rate</span><span class="t"><i style="width:40%"></i></span></div>
+        <div class="meter"><span>Lead volume</span><span class="t"><i style="width:85%"></i></span></div>
+        <div class="meter"><span>Cost per lead</span><span class="t"><i style="width:30%"></i></span></div>
+        <p class="small">Only with the "Higher intent" review step plus 2 qualifying questions (monthly revenue, store URL), and a setter calling within 5 minutes. Without fast follow-up these leads go cold.</p>
+      </div>
+      <div class="card">
+        <span class="tag">Don't use for this offer</span>
+        <h3>Plain instant form, or Messenger</h3>
+        <div class="meter"><span>Lead quality</span><span class="t"><i style="width:20%"></i></span></div>
+        <div class="meter"><span>Show-up rate</span><span class="t"><i style="width:20%"></i></span></div>
+        <div class="meter"><span>Lead volume</span><span class="t"><i style="width:95%"></i></span></div>
+        <div class="meter"><span>Cost per lead</span><span class="t"><i style="width:15%"></i></span></div>
+        <p class="small">Pre-filled forms get submitted by people who didn't mean to. Lots of fake numbers and "what is this?" replies. Fine for a $30 product, wrong for a high-ticket agency.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- STRUCTURE -->
+<section id="structure">
+  <div class="wrap">
+    <h2>Campaign structure: 3 prospecting ad sets plus retargeting</h2>
+    <p class="lead">Objective <b>Leads</b>, conversion location <b>Website</b>, optimise for <b>Lead</b>. Use campaign budget (Advantage campaign budget) so Meta moves money to the winning ad set, with a minimum spend per ad set so each gets a fair test. Every ad set gets the same 4–6 ads, so audience is the only variable.</p>
+    <div class="tree" id="tree"></div>
+    <div class="card" style="margin-top:18px">
+      <span class="k">Naming convention</span>
+      <p class="small" style="margin:0">Campaign: <code>GV | Leads | TierA | Prospecting | CBO</code> · Ad set: <code>Broad | US-UK-AU-IE | 30-60</code> · Ad: <code>V01-Pause | Founder | 45s</code>. Add UTMs to every ad: <code>utm_source=meta&amp;utm_medium=paid&amp;utm_campaign={{campaign.name}}&amp;utm_content={{ad.name}}&amp;utm_term={{adset.name}}</code></p>
+    </div>
+  </div>
+</section>
+
+<!-- INTERESTS -->
+<section id="interests" class="soft">
+  <div class="wrap">
+    <h2>Interests that exist on Meta today, with audience sizes</h2>
+    <p class="lead">Checked against Meta's targeting API on 16 Dec 2026. Sizes are worldwide; your countries will be a fraction of this. Several popular picks no longer exist as interests: Klaviyo, Triple Whale, Gorgias, Shopify Plus, Alex Hormozi and Amazon Seller Central all returned nothing. Lookalikes and broad replace them.</p>
+    <div class="grp" id="grp"></div>
+    <div class="card" style="margin-top:18px">
+      <span class="k">How to build the interest ad set</span>
+      <ol class="small" style="margin:0">
+        <li><b>Include</b> (any of): Group A (E-commerce platforms).</li>
+        <li><b>Narrow further</b> (must also match): Group C (people who run a business page or shop).</li>
+        <li><b>Exclude</b>: Group D.</li>
+        <li>Age 25–60. Leave Advantage+ detailed targeting on, since Meta may widen it anyway when that improves results.</li>
+        <li>Run Group B (marketing-minded owners) as a second interest ad set in month 2 if Group A wins.</li>
+      </ol>
+    </div>
+  </div>
+</section>
+
+<!-- GEO & BUDGET -->
+<section id="geo">
+  <div class="wrap">
+    <h2>Countries and budget: start where founders can afford you</h2>
+    <p class="lead">If every country shares one campaign, Meta spends most of the budget wherever clicks are cheapest, not where buyers are. So keep the high-value English markets together, and give Europe and the UAE their own budget from month 2. The budget uses $100/day as an example; scale every line by the same ratio if your budget differs.</p>
+    <div class="scroll">
+      <table class="stack">
+        <thead><tr><th>Campaign</th><th>Countries</th><th>Starts</th><th>Share of budget</th><th>Creative</th><th>Why</th></tr></thead>
+        <tbody id="geoT"></tbody>
+      </table>
+    </div>
+  </div>
+</section>
+
+<!-- HOOKS -->
+<section id="hooks" class="soft">
+  <div class="wrap">
+    <h2>Hooks: the first 3 seconds decide the result</h2>
+    <p class="lead">These are grouped by the angles that are winning in the Meta Ad Library right now (see the ad board). Record one founder video per hook, with the same body after it. Test 4–6 hooks per round and keep the 2 best.</p>
+    <div class="hooks" id="hookList"></div>
+  </div>
+</section>
+
+<!-- ROADMAP -->
+<section id="roadmap">
+  <div class="wrap">
+    <h2>The 3-month roadmap</h2>
+    <p class="lead">Each phase has one goal. Don't scale anything until it produces booked calls from stores doing $10k+/month.</p>
+    <div class="months" id="months"></div>
+  </div>
+</section>
+
+<!-- RULES -->
+<section id="rules" class="soft">
+  <div class="wrap">
+    <h2>Weekly rules and the numbers to watch</h2>
+    <p class="lead">Targets are typical ranges for B2B agency offers in tier-1 English markets, not guarantees. Replace them with your own averages after month 1.</p>
+    <div class="scroll">
+      <table class="stack">
+        <thead><tr><th>Metric</th><th>Healthy</th><th>If it's worse</th></tr></thead>
+        <tbody id="kpiT"></tbody>
+      </table>
+    </div>
+    <div class="cards" style="margin-top:18px">
+      <div class="card">
+        <span class="k">Kill rules</span>
+        <ul class="check x">
+          <li>An ad spends 2× your target cost per lead with 0 leads → pause it.</li>
+          <li>Hook rate under 25% after 1,000 impressions → pause, re-cut the first 3 seconds.</li>
+          <li>Link CTR under 0.8% after $50 → pause.</li>
+          <li>An ad set spends 3× target cost per booked call with no booked call → pause the ad set.</li>
+        </ul>
+      </div>
+      <div class="card">
+        <span class="k">Scale rules</span>
+        <ul class="check">
+          <li>Cost per booked call under target for 3 days → raise budget 20%. Wait 72 hours before the next change.</li>
+          <li>Never edit a winning ad. Duplicate it into a new ad set to test changes.</li>
+          <li>Frequency over 3 in prospecting → add new creative, not new audiences.</li>
+          <li>Refresh 2–3 new hooks every week from month 2 on.</li>
+        </ul>
+      </div>
+      <div class="card">
+        <span class="k">Weekly review (Mondays, 30 minutes)</span>
+        <ul class="check">
+          <li>Booked calls, show rate and closes, by ad and ad set, from CRM tags.</li>
+          <li>Top 3 and bottom 3 ads: what did the hook promise?</li>
+          <li>Ask the sales team what prospects mention on calls, and turn that into new hooks.</li>
+          <li>Check that Events Manager still shows Lead and Schedule firing.</li>
+        </ul>
+      </div>
+    </div>
+  </div>
+</section>
+
+<footer><div class="wrap">Interest and behaviour names, IDs and sizes come from Meta's targeting search on 16 Dec 2026. Competitor patterns come from the Meta Ad Library research on 14 Dec 2026. Benchmarks are typical ranges, not promises. Results depend on the offer, the follow-up and the market.</div></footer>
+<div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+<script>
+{
+const esc = s => String(s ?? '').replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const toast = document.getElementById('toast'); let tt;
+const say = m => { toast.textContent = m; toast.classList.add('on'); clearTimeout(tt); tt = setTimeout(() => toast.classList.remove('on'), 1500); };
+async function copy(t) { try { await navigator.clipboard.writeText(t); say('Copied'); } catch (e) { say('Copy blocked: select the text instead'); } }
+
+// structure
+const camps = [
+  {name:'Campaign 1 · GV | Leads | Tier A | Prospecting', meta:'US, UK, Australia, Ireland · Advantage campaign budget · 85% of budget in month 1, 55% from month 2 · optimise for Lead (website)', sets:[
+    {n:'Ad set 1 · Broad', pct:'40%', who:'No interests. Age 25–60, all genders, Advantage+ placements.', why:'Meta finds buyers from your creative and pixel data. Usually the cheapest once tracking works. The hook does the targeting: "Shopify founders doing $30k+/month…"'},
+    {n:'Ad set 2 · Interest stack', pct:'30%', who:'Shopify, WooCommerce, E-commerce websites, Online marketplace, Conversion marketing, Email marketing, AND narrowed by Shops admins / Retail Page admins / Business Page admins. Exclude dropshipping.', why:'Gives Meta a head start while the pixel has no data. Full list below.'},
+    {n:'Ad set 3 · Lookalike', pct:'30%', who:'1–3% lookalike, built per country, from: the client\'s past and current customer list (best), IG/FB engagers (365 days), website visitors (180 days), and 50% video viewers.', why:'Needs at least 100 people from one country. In month 1 use the client list and engagers. From month 2, use leads and booked calls as the seed.'}
+  ]},
+  {name:'Campaign 2 · GV | Leads | Retargeting', meta:'Same countries as live prospecting · fixed ad set budget · 15% of budget', sets:[
+    {n:'Warm viewers', pct:'60%', who:'Watched 50%+ of any video ad, or engaged with the page/IG, in the last 30 days. Exclude anyone who booked.', why:'Show the results carousel, "0% retainer", the FAQ objection video and a case-study clip.'},
+    {n:'Hot visitors', pct:'40%', who:'Visited the landing page, or started the form, in the last 14 days but didn\'t book.', why:'"Your slot is still open", a short founder message, and proof. Expect the cheapest cost per booked call here.'}
+  ]},
+  {name:'Campaign 3 · GV | Leads | Tier B (from month 2)', meta:'Netherlands, Germany, Sweden, Denmark, Norway, Finland, Switzerland, Belgium + UAE · 15% of budget', sets:[
+    {n:'Broad + winning interest set', pct:'100%', who:'Copy the winning ad set from Campaign 1 with the 3 best ads. English creative works well in these markets.', why:'Kept separate so cheaper European and UAE clicks don\'t take budget from the US and UK. UAE founders often prefer WhatsApp, so put the WhatsApp number on the thank-you step.'}
+  ]}
+];
+document.getElementById('tree').innerHTML = camps.map(c => `
+  <div class="camp">
+    <div class="hd"><h3>${esc(c.name)}</h3></div>
+    <div class="meta">${esc(c.meta)}</div>
+    <div class="adsets">${c.sets.map(s => `<div class="adset"><h4>${esc(s.n)} <span class="pct">${esc(s.pct)}</span></h4><p><b>Who:</b> ${esc(s.who)}</p><p class="muted">${esc(s.why)}</p></div>`).join('')}</div>
+  </div>`).join('');
+
+// interests
+const groups = [
+  {g:'Group A · E-commerce platforms (include)', note:'Your core: people interested in the tools store owners use.', items:[
+    ['Shopify (software)','6003230166788',23516887,'Interest'],
+    ['WooCommerce','6015859819015',2517515,'Interest'],
+    ['E-commerce websites (website)','6894630202209',850340,'Interest'],
+    ['E-commerce payment system','6003025413050',5641224,'Interest'],
+    ['Online marketplace','6003053088645',19920705,'Interest'],
+    ['Etsy','6003167963322',44931003,'Interest (only for handmade/craft brands)']]},
+  {g:'Group B · Marketing-minded owners (second interest set, month 2)', note:'People who think about growth, conversion and retention.', items:[
+    ['Conversion marketing','6002969952492',1972738,'Interest'],
+    ['Email marketing (marketing)','6003076016339',14417554,'Interest'],
+    ['MailChimp','6004588220333',1663732,'Interest'],
+    ['Marketing automation','6003295328342',955399,'Interest'],
+    ['Content marketing (marketing)','6003031657055',13867762,'Interest'],
+    ['Brand management','6003012540281',40017695,'Interest'],
+    ['influencer marketing (marketing)','6003488208457',33052562,'Interest'],
+    ['Online advertising (marketing)','6003526234370',156407143,'Interest (very broad, use only stacked)']]},
+  {g:'Group C · Business owners (narrow: must also match)', note:'Behaviours that separate people who run a business from people who just shop.', items:[
+    ['Shops admins','6377178995383',1201505,'Behaviour: runs a Facebook/IG Shop'],
+    ['Retail Page admins','6020530250383',17853140,'Behaviour'],
+    ['Health and beauty Page admins','6020568271383',29764215,'Behaviour: matches beauty, supplement, skincare brands'],
+    ['Business Page admins','6020530281783',66850497,'Behaviour'],
+    ['Instagram business profile admins','6297846662583',93338659,'Behaviour'],
+    ['Small business owners','6002714898572',48935947,'Behaviour']]},
+  {g:'Group D · Exclude', note:'Too early-stage to afford you, or wrong business model.', items:[
+    ['Drop shipping (retailer)','6003109292833',19359846,'Interest: mostly beginners'],
+    ['New active business (<6 months)','6273108079183',14832059,'Behaviour: too new for $30k+/month'],
+    ['People who booked a call','—',null,'Custom audience from the Schedule event']]}
+];
+const fmt = n => n == null ? '—' : n >= 1e6 ? (n/1e6).toFixed(n >= 1e7 ? 0 : 1) + 'M+' : Math.round(n/1e3) + 'K+';
+const maxS = 66850497;
+document.getElementById('grp').innerHTML = groups.map((g,i) => `
+  <div class="card">
+    <h3>${esc(g.g)} <button class="btn" type="button" data-g="${i}">Copy names</button></h3>
+    <p class="small muted">${esc(g.note)}</p>
+    <div class="scroll"><table class="stack">
+      <thead><tr><th>Name in Ads Manager</th><th>Type</th><th>Worldwide size</th><th>Meta ID</th></tr></thead>
+      <tbody>${g.items.map(t => `<tr><td><b>${esc(t[0])}</b></td><td>${esc(t[3])}</td><td class="n">${fmt(t[2])}${t[2] ? `<span class="bar" style="width:${Math.max(4, Math.min(100, t[2]/maxS*100))}%"></span>` : ''}</td><td class="n"><code>${esc(t[1])}</code></td></tr>`).join('')}</tbody>
+    </table></div>
+  </div>`).join('');
+document.getElementById('grp').addEventListener('click', e => { const b = e.target.closest('[data-g]'); if (b) copy(groups[b.dataset.g].items.map(t => t[0]).join('\n')); });
+
+// geo
+const geo = [
+  ['Campaign 1 · Tier A prospecting','United States, United Kingdom, Australia, Ireland','Week 1','85% in month 1, then 55%','English. Prices in $; say "UK & Australia brands welcome" in some ads','Highest Shopify density and the ability to pay for a performance partner'],
+  ['Campaign 2 · Retargeting','Every live country','Week 1 (once 1,000+ people have visited or watched)','15%','Proof, objections, "your slot is still open"','Cheapest booked calls come from people who already watched'],
+  ['Campaign 3 · Tier B','NL, DE, SE, DK, NO, FI, CH, BE + UAE','Month 2','15% (rising to 25% if cost per call holds)','English works. Month 3: test a German version in DE/CH','Strong DTC scenes with high English fluency. UAE: WhatsApp follow-up'],
+  ['Instant form test','Tier A only','Month 2, 3 weeks','15%','Higher-intent form, 2 qualifying questions','Checks whether cheap leads turn into calls with fast follow-up']
+];
+document.getElementById('geoT').innerHTML = geo.map(r => `<tr>${r.map((c,i) => `<td>${i===0 ? '<b>'+esc(c)+'</b>' : esc(c)}</td>`).join('')}</tr>`).join('');
+
+// hooks
+const hooks = [
+  {a:'The auditor\'s question', h:['When I audit a Shopify store, I ask one question, and the founder almost always goes quiet.','Do you know exactly where you\'re losing buyers: ads, product page, checkout, or after the first order?','I\'ve audited stores doing $5 million a year that still have this leak.']},
+  {a:'Nobody owns the number', h:['Your ads guy blames the website. Your developer blames the ads. Revenue\'s flat.','You\'re paying six freelancers and none of them owns your revenue.','Revenue\'s flat and every vendor says they\'re doing their job. Here\'s the real problem.']},
+  {a:'Fix before you scale', h:['Before you raise your ad budget in January, check these 3 things.','More traffic into a leaky store just means paying more to lose the same customers.','Stop. Don\'t spend another dollar on Meta until you\'ve checked this on your product page.']},
+  {a:'Risk reversal', h:['We don\'t charge a retainer. We only get paid when your store grows.','Most agencies get paid whether your revenue moves or not. We don\'t.','The audit is free, and the action plan is yours to keep, whether you hire us or not.']},
+  {a:'Callout and qualify', h:['Shopify founders doing $30k+ a month: this is for you.','If your store does $30k to $300k a month and growth has stalled, watch this.','UK and Australian brand owners: your store is probably leaking here.']},
+  {a:'Proof', h:['How a grooming brand got to $800K a month from email and SMS.','A beauty brand changed one landing page and lifted conversions 38%.','We don\'t post client logos. Here are the numbers instead.']},
+  {a:'Seasonal (Dec–Jan)', h:['Q1 audits are open: get your 2027 growth plan before January ad costs reset.','January CPMs drop. Is your store ready to catch the cheaper traffic?','Your post-BFCM customers are going cold. Here\'s how to win them back in 30 days.']}
+];
+document.getElementById('hookList').innerHTML = hooks.map((g,i) => `
+  <div class="card hook-grp"><h3>${esc(g.a)}</h3>${g.h.map((h,j) => `<div class="hook"><span>"${esc(h)}"</span><button class="btn" type="button" data-h="${i}-${j}">Copy</button></div>`).join('')}</div>`).join('');
+document.getElementById('hookList').addEventListener('click', e => { const b = e.target.closest('[data-h]'); if (b) { const [i,j] = b.dataset.h.split('-'); copy(hooks[i].h[j]); } });
+
+// roadmap
+const months = [
+  {w:'Week 0 · now to 22 Dec', t:'Fix & prepare', g:'Goal: Lead and Schedule events fire, and the new page is live.', l:['Tracking checklist: pixel, CAPI, domain verification, test events','Launch the VSL landing page; connect webhook and calendar','Record 6–8 founder hooks and make 3 statics','Upload the client\'s customer list; build engager, video-viewer and visitor audiences','Set up GHL speed-to-lead and reminder workflows'], b:'Budget: $0 on ads'},
+  {w:'Month 1 · 23 Dec – 22 Jan', t:'Test', g:'Goal: first 15–30 booked calls and a winning hook.', l:['Launch Campaign 1 (Broad / Interest / Lookalike) with 5 ads','Launch Retargeting once 1,000+ people have watched or visited','Days 1–7: don\'t touch anything. Days 8–30: apply the kill rules each week','Run the seasonal "Q1 audits" hook until 5 Jan','Add 2–3 new hooks a week, based on the winning angle'], b:'Example: $100/day ≈ $3,000'},
+  {w:'Month 2 · 23 Jan – 22 Feb', t:'Optimise & widen', g:'Goal: cost per booked call down 20–30%, and a steady 8–12 calls a week.', l:['Shift budget to the winning ad set; pause the weakest','Launch Tier B (Europe + UAE) with the 3 best ads','Run a 3-week higher-intent instant form test in Tier A','Rebuild lookalikes from leads and booked calls (100+ per country)','Add Interest Group B as its own ad set if interests are winning','Film 1–2 client video testimonials and turn them into ads'], b:'Example: $150/day ≈ $4,500'},
+  {w:'Month 3 · 23 Feb – 22 Mar', t:'Scale', g:'Goal: scale the budget while holding cost per booked call within target.', l:['Raise winners 20% every 72 hours while cost per call holds','Switch optimisation from Lead to Schedule once you get 25+ bookings a week','Consolidate: Broad plus the best lookalike, so each ad set gets more conversions','Launch a German version for DE/CH if Tier B works','Retarget non-bookers with a lead magnet (the "15-point store checklist") and an email nurture sequence','Month-end review: cost per call, show rate and close rate by country'], b:'Example: $250/day ≈ $7,500'}
+];
+document.getElementById('months').innerHTML = months.map(m => `
+  <div class="month"><span class="when">${esc(m.w)}</span><h3>${esc(m.t)}</h3><div class="goal">${esc(m.g)}</div><ul>${m.l.map(x => `<li>${esc(x)}</li>`).join('')}</ul><div class="bud">${esc(m.b)}</div></div>`).join('');
+
+// KPIs
+const kpis = [
+  ['Hook rate (3-second views ÷ impressions)','30%+','Re-cut the first 3 seconds; try a stronger callout or a pattern-break visual'],
+  ['Hold rate (watched 50%)','15%+','Shorten the video; get to the point (the audit offer) by 20 seconds'],
+  ['Link CTR','1%+','The hook isn\'t speaking to founders. Add a revenue callout'],
+  ['Cost per click (Tier A)','$1.50–$4','Too high: creative fatigue or an audience that\'s too narrow'],
+  ['Landing page → lead','8–15%','Fix the page: VSL above the fold, a shorter form, stronger proof'],
+  ['Lead → booked call','40–60%','Calendar not showing, slow follow-up, or bad leads'],
+  ['Booked call → showed up','65%+','Reminders, a confirmation SMS, a "what to prepare" video'],
+  ['Cost per booked call (Tier A)','$80–$250','Check each step above to find where people drop off']
+];
+document.getElementById('kpiT').innerHTML = kpis.map(r => `<tr><td><b>${esc(r[0])}</b></td><td class="n">${esc(r[1])}</td><td>${esc(r[2])}</td></tr>`).join('');
+}
+</script>
+</body>
+</html>
