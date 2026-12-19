@@ -1,0 +1,1 @@
+{"name":"paper-explainer-demo","private":true,"type":"module","scripts":{"dev":"npx --yes hyperframes@0.10.41 preview"}}
