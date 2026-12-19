@@ -1,0 +1,42 @@
+1
+00:00:00,850 --> 00:00:05,800
+<font face="Inter SemiBold" size="58">Hi, I'm Anne Karin Nordskag,
+founder of Krystallklart Budskap in Norway.</font>
+
+2
+00:00:05,850 --> 00:00:08,550
+<font face="Inter SemiBold" size="58">I've had the pleasure of working with Sufiyan,</font>
+
+3
+00:00:08,600 --> 00:00:12,050
+<font face="Inter SemiBold" size="58">and what I particularly appreciate about him is</font>
+
+4
+00:00:12,100 --> 00:00:14,950
+<font face="Inter SemiBold" size="58">how easy he makes my life as a business owner.</font>
+
+5
+00:00:15,050 --> 00:00:17,800
+<font face="Inter SemiBold" size="58">He's highly skilled, reliable,</font>
+
+6
+00:00:17,850 --> 00:00:20,850
+<font face="Inter SemiBold" size="58">always friendly and incredibly service-minded.</font>
+
+7
+00:00:20,900 --> 00:00:24,300
+<font face="Inter SemiBold" size="58">He responds quickly and delivers just as quickly.</font>
+
+8
+00:00:24,400 --> 00:00:27,000
+<font face="Inter SemiBold" size="58">If you're looking for a Media Buyer
+and Tech Expert</font>
+
+9
+00:00:27,050 --> 00:00:29,800
+<font face="Inter SemiBold" size="58">you can truly count on,</font>
+
+10
+00:00:29,850 --> 00:00:33,600
+<font face="Inter SemiBold" size="58">I highly recommend Sufiyan.</font>
+
