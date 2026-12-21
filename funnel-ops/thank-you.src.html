@@ -1,0 +1,335 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="color-scheme" content="dark">
+<meta name="theme-color" content="#06140e">
+<meta name="robots" content="noindex">
+<title>You’re booked! · Funnel Ops</title>
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='16' fill='%2306140e'/%3E%3Ctext x='50%25' y='56%25' dominant-baseline='middle' text-anchor='middle' font-family='Arial' font-weight='900' font-size='28' fill='%23f2d98c'%3EFO%3C/text%3E%3C/svg%3E">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@500;600;700&family=Inter:wght@400;500;600;700;800&family=Cormorant+Garamond:ital,wght@1,500;1,600&display=swap" rel="stylesheet">
+<style>
+:root{
+  --bg:#06140e; --bg2:#0a2016; --panel:#0d2a1c; --panel2:#113726;
+  --ink:#f8f3e3; --muted:#c9c2ab; --dim:#98a690;
+  --gold:#d9b45c; --gold2:#f2d98c; --gold-ink:#231a05;
+  --red:#b73a2e; --green:#25d366; --line:rgba(217,180,92,.22); --hair:rgba(255,255,255,.08);
+  --r:22px; --spring:cubic-bezier(.22,1,.36,1);
+  --display:"Space Grotesk",Inter,system-ui,sans-serif; --serif:"Cormorant Garamond",Georgia,serif;
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth;-webkit-text-size-adjust:100%}
+body{margin:0;background:var(--bg);color:var(--ink);font-family:Inter,system-ui,sans-serif;line-height:1.55;-webkit-font-smoothing:antialiased;overflow-x:hidden}
+a{color:inherit}
+img,video{max-width:100%;display:block;height:auto}
+button{font:inherit;color:inherit}
+:focus-visible{outline:3px solid var(--gold2);outline-offset:3px;border-radius:10px}
+::selection{background:var(--gold2);color:var(--gold-ink)}
+h1,h2,h3{font-family:var(--display);margin:0}
+.wrap{width:min(1040px,100% - 40px);margin-inline:auto;position:relative}
+.serif{font-family:var(--serif);font-style:italic;font-weight:600;color:var(--gold2);letter-spacing:0}
+#snow{position:fixed;inset:0;pointer-events:none;z-index:1;opacity:.4}
+#confetti{position:fixed;inset:0;pointer-events:none;z-index:90}
+header,main,footer{position:relative;z-index:2}
+
+.navbar{position:sticky;top:0;z-index:40;background:rgba(6,20,14,.7);backdrop-filter:saturate(170%) blur(18px);-webkit-backdrop-filter:saturate(170%) blur(18px);box-shadow:0 1px 0 var(--line)}
+nav{display:flex;align-items:center;justify-content:space-between;gap:16px;height:64px}
+.logo{display:flex;align-items:center;gap:10px;font-family:var(--display);font-weight:700;font-size:20px;letter-spacing:-.025em;text-decoration:none}
+.logo i{width:32px;height:32px;border-radius:10px;background:linear-gradient(135deg,var(--gold2),var(--gold));color:var(--gold-ink);display:grid;place-items:center;font-style:normal;font-size:12px;font-weight:800;letter-spacing:0}
+.logo span{color:var(--gold)}
+.nav-note{font-size:13px;color:var(--dim)}
+
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:10px;min-height:54px;padding:14px 26px;border-radius:999px;font-weight:800;font-size:16px;text-decoration:none;border:0;cursor:pointer;text-align:center;transition:transform .45s var(--spring),box-shadow .3s,background-color .2s;-webkit-tap-highlight-color:transparent}
+.btn:hover{transform:translateY(-2px)}
+.btn:active{transform:scale(.96);transition-duration:.08s}
+.btn-gold{background:linear-gradient(135deg,var(--gold2),var(--gold));color:var(--gold-ink);box-shadow:0 12px 34px -6px rgba(217,180,92,.45),inset 0 1px 0 rgba(255,255,255,.5)}
+.btn-wa{background:var(--green);color:#062b16;box-shadow:0 12px 32px -8px rgba(37,211,102,.4)}
+.btn-ghost{background:rgba(255,255,255,.04);color:var(--ink);border:1px solid var(--line)}
+.btn-ghost:hover{background:rgba(255,255,255,.08)}
+.wa-ico{width:20px;height:20px;flex:none}
+
+/* Hero confirmation */
+.hero{padding:clamp(48px,8vw,88px) 0 48px;text-align:center;position:relative;overflow:hidden}
+.hero::before{content:"";position:absolute;inset:-30% -10% auto;height:140%;z-index:-1;pointer-events:none;background:radial-gradient(700px 420px at 50% 10%,rgba(217,180,92,.22),transparent 62%),radial-gradient(600px 460px at 0% 40%,rgba(31,110,70,.4),transparent 60%),radial-gradient(600px 460px at 100% 40%,rgba(183,58,46,.12),transparent 60%)}
+.check{width:104px;height:104px;margin:0 auto 26px;border-radius:50%;display:grid;place-items:center;background:radial-gradient(circle at 35% 30%,#fff3c9,var(--gold2) 45%,var(--gold));box-shadow:0 0 0 12px rgba(242,217,140,.12),0 0 0 26px rgba(242,217,140,.05),0 24px 60px -10px rgba(217,180,92,.6);transform:scale(.4);opacity:0;animation:pop .9s var(--spring) .1s forwards}
+.check svg{width:52px;height:52px}
+.check path{stroke-dasharray:40;stroke-dashoffset:40;animation:draw .6s ease-out .55s forwards}
+@keyframes pop{to{transform:none;opacity:1}}
+@keyframes draw{to{stroke-dashoffset:0}}
+.eyebrow{display:inline-flex;align-items:center;gap:8px;border:1px solid var(--line);background:rgba(217,180,92,.08);color:var(--gold2);font-size:12.5px;font-weight:700;letter-spacing:.08em;text-transform:uppercase;padding:8px 14px;border-radius:999px}
+.hero h1{font-size:clamp(40px,6.6vw,72px);font-weight:700;line-height:1;letter-spacing:-.035em;margin:20px auto 0;max-width:13em}
+.lede{font-size:clamp(17px,1.9vw,19.5px);color:var(--muted);margin:20px auto 0;max-width:34em;line-height:1.6}
+.lede b{color:var(--ink);font-weight:600}
+.notice{display:flex;gap:14px;align-items:flex-start;text-align:left;max-width:640px;margin:30px auto 0;padding:18px 20px;border-radius:18px;background:rgba(183,58,46,.12);border:1px solid rgba(183,58,46,.45);font-size:15px;color:var(--ink)}
+.notice .ic{flex:none;width:34px;height:34px;border-radius:10px;background:rgba(183,58,46,.25);display:grid;place-items:center;font-size:17px}
+.notice b{color:#ffd9c8}
+.notice span{color:var(--muted)}
+
+section{padding:clamp(48px,7vw,84px) 0}
+.kicker{font-size:12.5px;font-weight:800;letter-spacing:.14em;text-transform:uppercase;color:var(--gold)}
+h2{font-size:clamp(30px,4.4vw,46px);line-height:1.05;letter-spacing:-.03em;margin-top:12px}
+.sub{color:var(--muted);font-size:17px;max-width:38em;margin-top:14px;line-height:1.6}
+.alt{background:linear-gradient(180deg,var(--bg2),var(--bg));border-block:1px solid rgba(217,180,92,.12)}
+
+/* Next steps */
+.steps{list-style:none;margin:36px 0 0;padding:0;display:grid;gap:14px;counter-reset:s}
+.step{display:grid;grid-template-columns:auto 1fr;gap:18px;align-items:start;background:var(--panel);border:1px solid var(--hair);border-radius:var(--r);padding:24px;transition:border-color .3s,transform .5s var(--spring)}
+.step:hover{border-color:var(--line);transform:translateY(-3px)}
+.step .num{width:42px;height:42px;border-radius:50%;display:grid;place-items:center;font-family:var(--display);font-weight:700;color:var(--gold-ink);background:linear-gradient(135deg,var(--gold2),var(--gold))}
+.step.done .num{background:rgba(217,180,92,.16);color:var(--gold2)}
+.step h3{font-size:19px;letter-spacing:-.015em}
+.step p{color:var(--muted);margin:6px 0 0;font-size:15px}
+.step .tag{display:inline-block;margin-left:8px;font-family:Inter;font-size:11px;font-weight:800;letter-spacing:.06em;text-transform:uppercase;color:var(--gold-ink);background:var(--gold2);padding:3px 8px;border-radius:999px;vertical-align:middle}
+
+/* Prep checklist (interactive, saved locally) */
+.prep{margin-top:36px;background:linear-gradient(160deg,var(--panel2),var(--panel));border:1px solid var(--gold);border-radius:28px;padding:clamp(22px,4vw,34px);box-shadow:0 0 0 6px rgba(217,180,92,.06),0 30px 70px rgba(0,0,0,.4)}
+.prep-head{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:12px}
+.prep h3{font-size:clamp(21px,2.4vw,25px);letter-spacing:-.02em}
+.prep .count{font-size:13px;font-weight:700;color:var(--gold2);border:1px solid var(--line);padding:6px 12px;border-radius:999px;font-variant-numeric:tabular-nums}
+.bar{height:6px;background:rgba(255,255,255,.1);border-radius:99px;margin:18px 0 22px;overflow:hidden}
+.bar i{display:block;height:100%;width:0;background:linear-gradient(90deg,var(--gold),var(--gold2));transition:width .5s var(--spring)}
+.items{display:grid;gap:10px}
+@media(min-width:760px){.items{grid-template-columns:1fr 1fr}}
+.item{display:flex;gap:14px;align-items:flex-start;cursor:pointer;background:rgba(0,0,0,.22);border:1px solid var(--hair);border-radius:16px;padding:16px;transition:border-color .2s,background .2s,transform .35s var(--spring);-webkit-tap-highlight-color:transparent}
+.item:hover{border-color:var(--line)}
+.item:active{transform:scale(.985)}
+.item input{position:absolute;opacity:0;pointer-events:none}
+.box{flex:none;width:26px;height:26px;border-radius:8px;border:2px solid var(--gold);display:grid;place-items:center;transition:background .25s,transform .4s var(--spring)}
+.box svg{width:15px;height:15px;opacity:0;transform:scale(.5);transition:opacity .2s,transform .4s var(--spring)}
+.item input:checked + .box{background:var(--gold2);transform:scale(1.06)}
+.item input:checked + .box svg{opacity:1;transform:none}
+.item input:focus-visible + .box{outline:3px solid var(--gold2);outline-offset:3px}
+.item b{display:block;font-size:15.5px}
+.item small{display:block;color:var(--muted);font-size:13.5px;margin-top:3px;line-height:1.45}
+.item input:checked ~ div b{color:var(--gold2)}
+.prep-done{display:none;margin-top:18px;padding:14px 18px;border-radius:14px;background:rgba(37,211,102,.1);border:1px solid rgba(37,211,102,.4);font-weight:600;font-size:15px}
+.prep-done.show{display:block;animation:qin .5s var(--spring)}
+@keyframes qin{from{opacity:0;transform:translateY(8px)}to{opacity:1;transform:none}}
+
+/* Watch while you wait */
+.watch-grid{display:grid;gap:18px;margin-top:36px;align-items:center}
+@media(min-width:900px){.watch-grid{grid-template-columns:1.2fr .8fr}}
+.vcard{margin:0;border-radius:24px;padding:2px;background:linear-gradient(135deg,var(--gold2),var(--gold) 40%,#7e241b);box-shadow:0 40px 80px -30px rgba(217,180,92,.35)}
+.vwrap{position:relative;background:#000;border-radius:22px 22px 0 0;overflow:hidden}
+.vwrap video{width:100%;aspect-ratio:16/9;object-fit:cover;background:#0a2016}
+.play-btn{position:absolute;inset:0;width:100%;border:0;cursor:pointer;display:grid;place-items:center;background:linear-gradient(180deg,rgba(6,20,14,.05) 50%,rgba(6,20,14,.55));padding:0}
+.play-btn .disc{width:70px;height:70px;border-radius:50%;background:linear-gradient(135deg,var(--gold2),var(--gold));display:grid;place-items:center;box-shadow:0 0 0 10px rgba(242,217,140,.16),0 14px 36px rgba(0,0,0,.5);transition:transform .45s var(--spring)}
+.play-btn:hover .disc{transform:scale(1.08)}
+.play-btn:active .disc{transform:scale(.94);transition-duration:.08s}
+.play-btn svg{width:26px;height:26px;margin-left:4px}
+.vcard.playing .play-btn{display:none}
+.vcap{background:var(--panel);border-radius:0 0 22px 22px;padding:16px 20px;font-size:14px;color:var(--muted)}
+.vcap b{color:var(--ink);display:block;font-size:15.5px}
+.stars{color:var(--gold);letter-spacing:3px;font-size:13px;margin-bottom:6px}
+.links{display:grid;gap:12px}
+.loom{display:flex;gap:16px;align-items:center;text-decoration:none;background:var(--panel);border:1px solid var(--hair);border-radius:18px;padding:18px;transition:border-color .3s,transform .5s var(--spring)}
+.loom:hover{border-color:var(--line);transform:translateY(-3px)}
+.loom .pl{flex:none;width:44px;height:44px;border-radius:50%;background:rgba(242,217,140,.15);color:var(--gold2);display:grid;place-items:center;font-size:14px;transition:transform .4s var(--spring)}
+.loom:hover .pl{transform:scale(1.12)}
+.loom b{display:block;font-size:15.5px}
+.loom small{color:var(--muted);font-size:13.5px}
+
+/* Founder note */
+.note{display:grid;gap:26px;align-items:center;background:linear-gradient(160deg,var(--panel2),var(--panel));border:1px solid var(--line);border-radius:28px;padding:clamp(22px,4vw,40px)}
+@media(min-width:800px){.note{grid-template-columns:200px 1fr;gap:38px}}
+.note img{width:200px;height:200px;border-radius:24px;object-fit:cover;object-position:center 18%;border:1px solid rgba(217,180,92,.55);margin-inline:auto;box-shadow:0 20px 44px rgba(0,0,0,.45)}
+.note p{color:var(--muted);font-size:16.5px;margin:14px 0 0;max-width:38em}
+.note p b{color:var(--ink)}
+.sign{font-family:var(--serif);font-style:italic;font-size:27px;color:var(--gold2);margin-top:16px}
+.ctas{display:flex;flex-wrap:wrap;gap:12px;margin-top:22px}
+
+footer{padding:32px 0 40px;border-top:1px solid var(--hair);color:var(--dim);font-size:14px}
+.foot{display:flex;flex-wrap:wrap;gap:16px;justify-content:space-between;align-items:center}
+footer a{color:var(--muted);text-decoration:none;padding:8px 0;display:inline-block}
+footer a:hover{color:var(--gold2)}
+
+.reveal{opacity:0;transform:translateY(26px);filter:blur(6px);transition:opacity .9s var(--spring),transform .9s var(--spring),filter .9s var(--spring)}
+.reveal.in{opacity:1;transform:none;filter:none}
+.no-js .reveal{opacity:1;transform:none;filter:none}
+@media(prefers-reduced-motion:reduce){
+  html{scroll-behavior:auto}
+  *,*::before,*::after{animation:none!important;transition-duration:.01ms!important}
+  .check{transform:none;opacity:1}.check path{stroke-dashoffset:0}
+  .reveal{opacity:1;transform:none;filter:none}
+}
+@media(prefers-reduced-transparency:reduce){.navbar{background:var(--bg);backdrop-filter:none}}
+</style>
+</head>
+<body class="no-js">
+<canvas id="snow" aria-hidden="true"></canvas>
+<canvas id="confetti" aria-hidden="true"></canvas>
+
+<header class="navbar">
+  <div class="wrap">
+    <nav aria-label="Main">
+      <a class="logo" href="index.html" aria-label="Funnel Ops home"><i>FO</i><b style="font-weight:700">Funnel<span>Ops</span></b></a>
+      <span class="nav-note">🎄 Christmas launch offer</span>
+    </nav>
+  </div>
+</header>
+
+<main>
+  <div class="hero">
+    <div class="wrap">
+      <div class="check" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none"><path d="M5 12.5l4.5 4.5L19 7.5" stroke="#231a05" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/></svg></div>
+      <span class="eyebrow">✓ Call booked</span>
+      <h1>You’re booked. <span class="serif">Merry Christmas!</span></h1>
+      <p class="lede">Thank you for booking your free call. On it we’ll look at <b>your offer, your webinar and your numbers</b>, and I’ll show you exactly how your automated webinar system would work from January.</p>
+      <div class="notice" role="note">
+        <span class="ic" aria-hidden="true">📩</span>
+        <div><b>Check your inbox now.</b> <span>Your calendar invite and the meeting link have been sent to your email. Can’t find it? Look in Spam or Promotions and mark it as “not spam”, so you don’t miss my reminder.</span></div>
+      </div>
+    </div>
+  </div>
+
+  <!-- NEXT STEPS -->
+  <section class="alt">
+    <div class="wrap">
+      <div class="reveal">
+        <div class="kicker">What happens next</div>
+        <h2>Three quick steps <span class="serif">before we talk.</span></h2>
+      </div>
+      <ol class="steps">
+        <li class="step done reveal"><span class="num">✓</span><div><h3>Book your call <span class="tag">Done</span></h3><p>Your spot for the free call is saved. One of the 5 free months could be yours.</p></div></li>
+        <li class="step reveal"><span class="num">2</span><div><h3>Add it to your calendar and confirm</h3><p>Open the invite in your email, add it to your calendar and accept it. If the time no longer works, use the reschedule link in the same email.</p></div></li>
+        <li class="step reveal"><span class="num">3</span><div><h3>Prepare 5 things (5 minutes)</h3><p>Tick them off below. The more I know before the call, the more specific my plan for you will be.</p></div></li>
+      </ol>
+
+      <div class="prep reveal" id="prep">
+        <div class="prep-head">
+          <h3>Your call prep checklist</h3>
+          <span class="count" id="prep-count">0 / 5 ready</span>
+        </div>
+        <div class="bar" aria-hidden="true"><i id="prep-bar"></i></div>
+        <div class="items">
+          <label class="item"><input type="checkbox" data-k="offer"><span class="box"><svg viewBox="0 0 24 24" fill="none"><path d="M5 12.5l4.5 4.5L19 7.5" stroke="#231a05" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round"/></svg></span><div><b>Your offer and price</b><small>What you sell, what it costs and who it’s for.</small></div></label>
+          <label class="item"><input type="checkbox" data-k="webinar"><span class="box"><svg viewBox="0 0 24 24" fill="none"><path d="M5 12.5l4.5 4.5L19 7.5" stroke="#231a05" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round"/></svg></span><div><b>Your webinar (if you have one)</b><small>A recording link or slides. No webinar yet? Just bring your topic idea.</small></div></label>
+          <label class="item"><input type="checkbox" data-k="numbers"><span class="box"><svg viewBox="0 0 24 24" fill="none"><path d="M5 12.5l4.5 4.5L19 7.5" stroke="#231a05" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round"/></svg></span><div><b>Your current numbers</b><small>Rough monthly revenue, leads and sales. Estimates are fine.</small></div></label>
+          <label class="item"><input type="checkbox" data-k="budget"><span class="box"><svg viewBox="0 0 24 24" fill="none"><path d="M5 12.5l4.5 4.5L19 7.5" stroke="#231a05" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round"/></svg></span><div><b>Your ad budget for January</b><small>What you’re comfortable spending per month. Paid directly to Meta, never to me.</small></div></label>
+          <label class="item"><input type="checkbox" data-k="tools"><span class="box"><svg viewBox="0 0 24 24" fill="none"><path d="M5 12.5l4.5 4.5L19 7.5" stroke="#231a05" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round"/></svg></span><div><b>Your tools and accounts</b><small>Meta Business Manager, website, email or CRM (Go High Level, Kajabi, etc.).</small></div></label>
+        </div>
+        <div class="prep-done" id="prep-done" aria-live="polite">🎉 You’re fully prepared. See you on the call!</div>
+      </div>
+    </div>
+  </section>
+
+  <!-- WATCH WHILE YOU WAIT -->
+  <section>
+    <div class="wrap">
+      <div class="reveal">
+        <div class="kicker">While you wait</div>
+        <h2>See what we’ll <span class="serif">build together.</span></h2>
+        <p class="sub">A client’s 30-second review, and short walkthroughs of the systems I run for coaches.</p>
+      </div>
+      <div class="watch-grid">
+        <figure class="vcard reveal">
+          <div class="vwrap">
+            <video controls preload="none" playsinline poster="assets/img/poster-anne-karin.webp" src="assets/video/testimonial-anne-karin.mp4" aria-label="Video testimonial from Anne Karin Nordskag"></video>
+            <button type="button" class="play-btn" aria-label="Play Anne Karin Nordskag's video testimonial"><span class="disc"><svg viewBox="0 0 24 24" fill="#231a05" aria-hidden="true"><path d="M6 3.8v16.4c0 .9 1 1.5 1.8 1L21 13a1.2 1.2 0 0 0 0-2L7.8 2.8C7 2.3 6 2.9 6 3.8Z"/></svg></span></button>
+          </div>
+          <figcaption class="vcap"><div class="stars" aria-label="5 stars">★★★★★</div><b>Anne Karin Nordskag</b>Founder, Krystallklart Budskap · Norway</figcaption>
+        </figure>
+        <div class="links">
+          <a class="loom reveal" href="https://www.loom.com/share/845cd2089c7240b1abdaece6adccbdb7" target="_blank" rel="noopener"><span class="pl">▶</span><div><b>My Go High Level funnel walkthrough</b><small>The funnel and follow-up behind the system</small></div></a>
+          <a class="loom reveal" href="https://www.loom.com/share/5690037d62c0482894985ea843ce9f4d" target="_blank" rel="noopener"><span class="pl">▶</span><div><b>My ad dashboard walkthrough</b><small>How I run and track coaching ad accounts</small></div></a>
+          <a class="loom reveal" href="https://www.loom.com/share/4feb8d2e198a4ae491e2ff1632121126" target="_blank" rel="noopener"><span class="pl">▶</span><div><b>Parenting coach: 2.6M NOK revenue</b><small>From ~800K NOK in Meta ads</small></div></a>
+          <a class="loom reveal" href="https://www.loom.com/share/60f502d7d152456b89e0a7d9c763f1e6" target="_blank" rel="noopener"><span class="pl">▶</span><div><b>Astrology coach: 100K NOK, 3.6x ROAS</b><small>Webinar lead ads at ~kr 16 per lead</small></div></a>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- FOUNDER NOTE -->
+  <section class="alt">
+    <div class="wrap">
+      <div class="note reveal">
+        <img src="assets/img/founder.webp" alt="Sufiyan Pathan, founder of Funnel Ops" width="200" height="200" loading="lazy">
+        <div>
+          <div class="kicker">A note from me</div>
+          <h2 style="font-size:clamp(26px,3.4vw,36px)">I’m looking forward to <span class="serif">meeting you.</span></h2>
+          <p>I’ll personally review your answers before the call, so we can skip the small talk and get straight to <b>how your webinar can sell for you in January</b>. If you have a question before then, message me directly on WhatsApp. I reply myself.</p>
+          <div class="ctas">
+            <a class="btn btn-wa" href="https://wa.me/13155970333?text=Hi%20Sufiyan%2C%20I%20just%20booked%20my%20free%20Funnel%20Ops%20call%20and%20I%20have%20a%20question" target="_blank" rel="noopener"><svg class="wa-ico" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2Zm5.2 14.2c-.2.6-1.3 1.2-1.8 1.2-.5.1-1 .2-3.4-.7-2.9-1.2-4.7-4.1-4.9-4.3-.1-.2-1.1-1.5-1.1-2.9s.7-2 1-2.3c.2-.3.5-.3.7-.3h.5c.2 0 .4 0 .6.5l.9 2.1c.1.2.1.4 0 .6l-.4.6-.4.5c-.1.1-.3.3-.1.6.2.3.8 1.4 1.8 2.2 1.2 1.1 2.3 1.5 2.6 1.6.3.1.5.1.7-.1l1-1.2c.2-.3.4-.2.7-.1l2.1 1c.3.2.5.3.6.4 0 .1 0 .7-.2 1.2Z"/></svg> WhatsApp me</a>
+            <a class="btn btn-ghost" href="index.html">Back to the offer</a>
+          </div>
+          <div class="sign">Sufiyan Pathan, founder of Funnel Ops</div>
+        </div>
+      </div>
+    </div>
+  </section>
+</main>
+
+<footer>
+  <div class="wrap foot">
+    <div><strong style="color:var(--ink);font-family:var(--display)">Funnel<span style="color:var(--gold)">Ops</span></strong> · by Sufiyan Pathan · Remote worldwide</div>
+    <div>
+      <a href="https://wa.me/13155970333" target="_blank" rel="noopener">WhatsApp +1 315 597 0333</a> ·
+      <a href="mailto:digitalsufiyanpathan@gmail.com">digitalsufiyanpathan@gmail.com</a>
+    </div>
+  </div>
+</footer>
+
+<script>
+document.body.classList.remove('no-js');
+var reduce=matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+// Reveal
+(function(){
+  var io=new IntersectionObserver(function(es){es.forEach(function(e){if(e.isIntersecting){e.target.classList.add('in');io.unobserve(e.target);}});},{rootMargin:'0px 0px -8% 0px',threshold:.08});
+  document.querySelectorAll('.reveal').forEach(function(el,i){el.style.transitionDelay=(reduce?0:(i%3)*70)+'ms';io.observe(el);});
+})();
+
+// Prep checklist, remembered on this device
+(function(){
+  var KEY='fo-prep',saved={};try{saved=JSON.parse(localStorage.getItem(KEY))||{}}catch(e){}
+  var boxes=document.querySelectorAll('#prep input'),count=document.getElementById('prep-count'),bar=document.getElementById('prep-bar'),done=document.getElementById('prep-done');
+  function update(){var n=0;boxes.forEach(function(b){if(b.checked)n++;});count.textContent=n+' / '+boxes.length+' ready';bar.style.width=(n/boxes.length*100)+'%';done.classList.toggle('show',n===boxes.length);}
+  boxes.forEach(function(b){b.checked=!!saved[b.dataset.k];b.addEventListener('change',function(){saved[b.dataset.k]=b.checked;try{localStorage.setItem(KEY,JSON.stringify(saved))}catch(e){}update();if(b.checked&&[].every.call(boxes,function(x){return x.checked}))burst(.5,.6,90);});});
+  update();
+})();
+
+// Video
+(function(){
+  var card=document.querySelector('.vcard'),v=card.querySelector('video'),b=card.querySelector('.play-btn');
+  b.addEventListener('click',function(){v.play();});
+  v.addEventListener('play',function(){card.classList.add('playing');});
+})();
+
+// Confetti (gold, red, cream). Fires once on arrival.
+var burst=(function(){
+  var c=document.getElementById('confetti'),x=c.getContext('2d'),parts=[],running=false;
+  var cols=['#f2d98c','#d9b45c','#b73a2e','#f8f3e3','#25d366'];
+  function size(){c.width=innerWidth*devicePixelRatio;c.height=innerHeight*devicePixelRatio;x.setTransform(devicePixelRatio,0,0,devicePixelRatio,0,0);}
+  size();addEventListener('resize',size);
+  function loop(){
+    x.clearRect(0,0,innerWidth,innerHeight);
+    parts=parts.filter(function(p){return p.y<innerHeight+20&&p.life-->0;});
+    parts.forEach(function(p){p.vx*=.985;p.vy=p.vy*.985+.22;p.x+=p.vx;p.y+=p.vy;p.r+=p.vr;
+      x.save();x.translate(p.x,p.y);x.rotate(p.r);x.fillStyle=p.c;x.fillRect(-p.w/2,-p.h/2,p.w,p.h*Math.abs(Math.cos(p.r*1.7)));x.restore();});
+    if(parts.length)requestAnimationFrame(loop);else{running=false;x.clearRect(0,0,innerWidth,innerHeight);}
+  }
+  return function(fx,fy,n){
+    if(reduce)return;
+    for(var i=0;i<n;i++){var a=-Math.PI/2+(Math.random()-.5)*1.9,s=7+Math.random()*9;
+      parts.push({x:innerWidth*fx,y:innerHeight*fy,vx:Math.cos(a)*s,vy:Math.sin(a)*s,w:6+Math.random()*6,h:8+Math.random()*8,r:Math.random()*6,vr:(Math.random()-.5)*.3,c:cols[i%cols.length],life:260});}
+    if(!running){running=true;requestAnimationFrame(loop);}
+  };
+})();
+setTimeout(function(){burst(.5,.32,140);},450);
+
+// Gentle snow
+(function(){
+  if(reduce)return;
+  var c=document.getElementById('snow'),x=c.getContext('2d'),W,H,f=[];
+  function r(){W=c.width=innerWidth;H=c.height=innerHeight}r();addEventListener('resize',r);
+  for(var i=0;i<Math.min(60,innerWidth/20);i++)f.push({x:Math.random()*innerWidth,y:Math.random()*innerHeight,r:Math.random()*2+.5,s:Math.random()*.6+.2,ph:Math.random()*6.28});
+  (function d(t){x.clearRect(0,0,W,H);x.fillStyle='rgba(248,243,227,.85)';
+    f.forEach(function(p){p.y+=p.s;p.x+=Math.sin(t/1600+p.ph)*.3;if(p.y>H+4){p.y=-4;p.x=Math.random()*W}x.beginPath();x.arc(p.x,p.y,p.r,0,6.29);x.fill();});
+    requestAnimationFrame(d);})(0);
+})();
+</script>
+</body>
+</html>
