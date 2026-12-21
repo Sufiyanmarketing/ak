@@ -1,0 +1,849 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="color-scheme" content="dark">
+<meta name="theme-color" content="#06140e">
+<title>Free Funnel Audit for Coaches · 5 Spots · Funnel Ops</title>
+<meta name="description" content="Funnel not selling? Ads not working? Get a free 1-on-1 funnel audit for coaches. Only 5 spots this Christmas and New Year.">
+<meta property="og:type" content="website">
+<meta property="og:title" content="Free funnel audit for coaches · 5 spots">
+<meta property="og:description" content="Find exactly where your funnel and ads lose money, and get a simple fix plan for the New Year.">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='16' fill='%2306140e'/%3E%3Ctext x='50%25' y='56%25' dominant-baseline='middle' text-anchor='middle' font-family='Arial' font-weight='900' font-size='28' fill='%23f2d98c'%3EFO%3C/text%3E%3C/svg%3E">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@500;600;700&family=Inter:wght@400;500;600;700;800&family=Cormorant+Garamond:ital,wght@1,500;1,600&display=swap" rel="stylesheet">
+<style>
+:root{
+  --bg:#06140e; --bg2:#0a2016; --panel:#0d2a1c; --panel2:#113726;
+  --ink:#f8f3e3; --muted:#c9c2ab; --dim:#98a690;
+  --gold:#d9b45c; --gold2:#f2d98c; --gold-ink:#231a05;
+  --red:#b73a2e; --green:#25d366; --line:rgba(217,180,92,.22); --hair:rgba(255,255,255,.08);
+  --r:22px; --spring:cubic-bezier(.22,1,.36,1);
+  --display:"Space Grotesk",Inter,system-ui,sans-serif; --serif:"Cormorant Garamond",Georgia,serif;
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth;-webkit-text-size-adjust:100%}
+body{margin:0;background:var(--bg);color:var(--ink);font-family:Inter,system-ui,sans-serif;line-height:1.55;-webkit-font-smoothing:antialiased;overflow-x:hidden;padding-bottom:calc(84px + env(safe-area-inset-bottom,0px))}
+@media(min-width:860px){body{padding-bottom:0}}
+a{color:inherit}
+img,video{max-width:100%;display:block;height:auto}
+button{font:inherit;color:inherit}
+:focus-visible{outline:3px solid var(--gold2);outline-offset:3px;border-radius:10px}
+::selection{background:var(--gold2);color:var(--gold-ink)}
+h1,h2,h3{font-family:var(--display);margin:0;color:var(--ink)}
+.wrap{width:min(1160px,100% - 40px);margin-inline:auto;position:relative}
+.serif{font-family:var(--serif);font-style:italic;font-weight:600;color:var(--gold2);letter-spacing:0}
+#snow{position:fixed;inset:0;pointer-events:none;z-index:1;opacity:.4}
+header,main,footer{position:relative;z-index:2}
+
+/* Top bar + nav (translucent material) */
+.topbar{background:linear-gradient(90deg,#7e241b,#a83226 45%,#7e241b);color:#ffe9d6;text-align:center;font-size:13px;font-weight:700;letter-spacing:.01em;padding:9px 16px}
+.topbar b{color:#fff}
+.topbar .live{display:inline-block;width:7px;height:7px;border-radius:50%;background:#ffd5a8;margin-right:8px;vertical-align:middle;animation:pulse 2s ease-out infinite}
+@keyframes pulse{0%{box-shadow:0 0 0 0 rgba(255,213,168,.7)}80%,100%{box-shadow:0 0 0 8px rgba(255,213,168,0)}}
+.navbar{position:sticky;top:0;z-index:40;background:rgba(6,20,14,.6);backdrop-filter:saturate(170%) blur(18px);-webkit-backdrop-filter:saturate(170%) blur(18px);transition:box-shadow .3s,background .3s}
+.navbar.scrolled{background:rgba(6,20,14,.82);box-shadow:0 1px 0 var(--line),0 10px 30px -18px rgba(0,0,0,.8)}
+nav{display:flex;align-items:center;justify-content:space-between;gap:16px;height:68px}
+.logo{display:flex;align-items:center;gap:10px;font-family:var(--display);font-weight:700;font-size:21px;letter-spacing:-.025em;text-decoration:none}
+.logo i{width:34px;height:34px;border-radius:10px;background:linear-gradient(135deg,var(--gold2),var(--gold));color:var(--gold-ink);display:grid;place-items:center;font-style:normal;font-size:13px;font-weight:800;letter-spacing:0}
+.logo span{color:var(--gold)}
+.navlinks{display:none;gap:4px;font-size:14px;font-weight:600}
+.navlinks a{text-decoration:none;color:var(--muted);padding:8px 12px;border-radius:999px;transition:color .2s,background .2s}
+.navlinks a:hover{color:var(--ink);background:rgba(255,255,255,.06)}
+@media(min-width:960px){.navlinks{display:flex}}
+
+/* Buttons: feedback on press */
+.btn{position:relative;display:inline-flex;align-items:center;justify-content:center;gap:10px;min-height:54px;padding:14px 26px;border-radius:999px;font-weight:800;font-size:16px;letter-spacing:-.005em;text-decoration:none;border:0;cursor:pointer;text-align:center;transition:transform .45s var(--spring),box-shadow .3s,background-color .2s;-webkit-tap-highlight-color:transparent}
+.btn:hover{transform:translateY(-2px)}
+.btn:active{transform:scale(.96);transition-duration:.08s}
+.btn .arr{transition:transform .4s var(--spring)}
+.btn:hover .arr{transform:translateX(4px)}
+.btn-gold{background:linear-gradient(135deg,var(--gold2),var(--gold));color:var(--gold-ink);box-shadow:0 12px 34px -6px rgba(217,180,92,.45),inset 0 1px 0 rgba(255,255,255,.5)}
+.btn-gold:hover{box-shadow:0 0 0 6px rgba(217,180,92,.14),0 16px 40px -6px rgba(217,180,92,.55),inset 0 1px 0 rgba(255,255,255,.5)}
+.btn-wa{background:var(--green);color:#062b16;box-shadow:0 12px 32px -8px rgba(37,211,102,.4)}
+.btn-ghost{background:rgba(255,255,255,.04);color:var(--ink);border:1px solid var(--line)}
+.btn-ghost:hover{background:rgba(255,255,255,.08)}
+.btn-sm{min-height:44px;padding:10px 20px;font-size:14px}
+.wa-ico{width:20px;height:20px;flex:none}
+
+/* Hero */
+.hero{padding:44px 0 72px;position:relative;overflow:hidden}
+.hero::before{content:"";position:absolute;inset:-20% -10% auto;height:130%;z-index:-1;pointer-events:none;background:radial-gradient(800px 460px at 85% 0%,rgba(217,180,92,.18),transparent 60%),radial-gradient(700px 520px at -5% 25%,rgba(31,110,70,.42),transparent 60%),radial-gradient(500px 300px at 50% 90%,rgba(183,58,46,.12),transparent 70%)}
+.eyebrow{display:inline-flex;align-items:center;gap:8px;border:1px solid var(--line);background:rgba(217,180,92,.08);color:var(--gold2);font-size:12.5px;font-weight:700;letter-spacing:.08em;text-transform:uppercase;padding:8px 14px;border-radius:999px}
+.hero-grid{display:grid;gap:44px}
+@media(min-width:980px){.hero-grid{grid-template-columns:1.12fr .88fr;align-items:center;gap:56px}}
+.hero h1{font-size:clamp(40px,6.4vw,70px);font-weight:700;line-height:1;letter-spacing:-.035em;margin-top:22px}
+.hero h1 .serif{font-size:1.08em;line-height:.9}
+.lede{font-size:clamp(17px,1.9vw,19.5px);color:var(--muted);margin:22px 0 0;max-width:34em;line-height:1.6}
+.lede b{color:var(--ink);font-weight:600}
+.ticks{list-style:none;padding:0;margin:22px 0 0;display:grid;gap:10px;font-size:15.5px}
+.ticks li{display:flex;gap:12px;align-items:flex-start}
+.ticks li::before{content:"✓";flex:none;width:22px;height:22px;border-radius:50%;background:rgba(217,180,92,.16);color:var(--gold2);display:grid;place-items:center;font-size:12px;font-weight:800;margin-top:1px}
+.hero-ctas{display:flex;flex-wrap:wrap;gap:12px;margin-top:30px}
+.hero-note{font-size:13px;color:var(--dim);margin-top:14px}
+.spots{display:flex;align-items:center;gap:14px;margin-top:26px;font-size:14px;font-weight:600;flex-wrap:wrap}
+.dots{display:flex;gap:6px}
+.dot{width:14px;height:14px;border-radius:50%;border:2px solid var(--gold);background:transparent;transition:background .3s}
+.dot.open{background:var(--gold);box-shadow:0 0 10px rgba(217,180,92,.7)}
+.founder-chip{display:flex;align-items:center;gap:12px;margin-top:26px;text-decoration:none;width:fit-content;max-width:100%;padding:8px 16px 8px 8px;border-radius:999px;background:rgba(255,255,255,.04);border:1px solid var(--hair);transition:border-color .2s,background .2s}
+.founder-chip:hover{border-color:var(--line);background:rgba(255,255,255,.07)}
+.founder-chip img{width:46px;height:46px;border-radius:50%;object-fit:cover;object-position:center 22%;border:2px solid var(--gold);flex:none}
+.founder-chip span{font-size:14px;color:var(--muted);line-height:1.4}
+.founder-chip b{color:var(--ink)}
+
+/* Offer card (gift) */
+.offer{position:relative;background:linear-gradient(160deg,rgba(17,55,38,.92),rgba(13,42,28,.92));border:1px solid var(--line);border-radius:28px;padding:30px;overflow:hidden;box-shadow:0 40px 90px -30px rgba(0,0,0,.75),inset 0 1px 0 rgba(255,255,255,.06)}
+.offer::before{content:"";position:absolute;inset:0 0 auto;height:6px;background:repeating-linear-gradient(90deg,var(--red) 0 26px,#f3e5c0 26px 52px,var(--gold) 52px 78px)}
+.offer::after{content:"";position:absolute;right:-80px;top:-80px;width:240px;height:240px;border-radius:50%;background:radial-gradient(closest-side,rgba(242,217,140,.22),transparent);pointer-events:none}
+.offer .tag{font-size:12px;font-weight:800;letter-spacing:.14em;text-transform:uppercase;color:var(--gold2)}
+.offer .big{font-family:var(--display);font-size:clamp(46px,5.4vw,62px);font-weight:700;line-height:.95;letter-spacing:-.04em;margin:12px 0 6px}
+.offer .big span{background:linear-gradient(135deg,#fff3c9,var(--gold2) 40%,var(--gold));-webkit-background-clip:text;background-clip:text;color:transparent}
+.offer p{color:var(--muted);margin:8px 0 0;font-size:15px}
+.price-row{display:flex;align-items:baseline;gap:12px;margin-top:14px;padding:12px 16px;border-radius:14px;background:rgba(0,0,0,.25);border:1px solid var(--hair)}
+.price-old{text-decoration:line-through;color:var(--dim);font-weight:600;font-size:14px}
+.price-new{font-family:var(--display);font-size:30px;font-weight:700;color:var(--gold2);line-height:1}
+.offer ul{list-style:none;margin:18px 0 20px;padding:0;display:grid;gap:10px;font-size:15px}
+.offer li{display:flex;gap:10px;align-items:flex-start}
+.offer li::before{content:"✓";color:var(--gold);font-weight:800;flex:none}
+.countdown{display:grid;grid-template-columns:repeat(4,1fr);gap:8px;margin-top:20px}
+.cd{background:rgba(0,0,0,.3);border:1px solid var(--line);border-radius:14px;padding:12px 4px 10px;text-align:center}
+.cd b{display:block;font-family:var(--display);font-size:26px;line-height:1;font-variant-numeric:tabular-nums}
+.cd span{font-size:10.5px;letter-spacing:.1em;text-transform:uppercase;color:var(--dim)}
+.cd-label{font-size:12.5px;color:var(--dim);margin-top:10px;text-align:center}
+
+/* Proof strip */
+.proofstrip{border-block:1px solid var(--line);background:rgba(255,255,255,.02)}
+.proofstrip .wrap{display:grid;grid-template-columns:repeat(2,1fr)}
+@media(min-width:860px){.proofstrip .wrap{grid-template-columns:repeat(4,1fr)}}
+.stat{padding:26px 18px;text-align:center;position:relative}
+@media(min-width:860px){.stat+.stat::before{content:"";position:absolute;left:0;top:24%;bottom:24%;width:1px;background:var(--line)}}
+.stat b{display:block;font-family:var(--display);font-size:clamp(26px,3.4vw,38px);letter-spacing:-.03em;color:var(--gold2);font-variant-numeric:tabular-nums}
+.stat span{font-size:13px;color:var(--muted)}
+
+/* Sections */
+section{padding:clamp(64px,9vw,104px) 0}
+.kicker{font-size:12.5px;font-weight:800;letter-spacing:.14em;text-transform:uppercase;color:var(--gold)}
+h2{font-size:clamp(32px,4.8vw,52px);line-height:1.04;letter-spacing:-.03em;margin-top:12px;max-width:17em}
+.sub{color:var(--muted);font-size:17.5px;max-width:40em;margin-top:16px;line-height:1.6}
+.alt{background:linear-gradient(180deg,var(--bg2),var(--bg));border-block:1px solid rgba(217,180,92,.12)}
+.center{text-align:center}.center h2,.center .sub{margin-inline:auto}
+
+.card{background:var(--panel);border:1px solid var(--hair);border-radius:var(--r);padding:28px;transition:transform .5s var(--spring),border-color .3s}
+.card:hover{transform:translateY(-4px);border-color:var(--line)}
+.pain-grid{display:grid;gap:16px;margin-top:40px}
+@media(min-width:820px){.pain-grid{grid-template-columns:repeat(3,1fr)}}
+.card h3{font-size:20px;margin-bottom:10px;letter-spacing:-.015em}
+.card p{color:var(--muted);margin:0;font-size:15px}
+.card .ico{width:48px;height:48px;border-radius:14px;background:rgba(183,58,46,.16);display:grid;place-items:center;font-size:22px;margin-bottom:16px}
+.shift{margin-top:22px;display:flex;align-items:center;gap:14px;padding:18px 22px;border-radius:18px;background:linear-gradient(90deg,rgba(217,180,92,.1),transparent);border:1px solid var(--line);font-size:16px;color:var(--ink)}
+.shift b{color:var(--gold2)}
+
+/* System pipeline */
+.pipe{margin-top:44px;background:var(--panel);border:1px solid var(--line);border-radius:28px;padding:clamp(18px,3vw,34px);overflow:hidden}
+.pipe svg{width:100%;height:auto;display:block}
+@media(max-width:700px){.pipe{display:none}}
+.pipe .node rect{fill:#0a2217;stroke:rgba(217,180,92,.35)}
+.pipe .node text{fill:var(--ink);font-family:var(--display);font-weight:700}
+.pipe .node .s{fill:var(--dim);font-family:Inter,sans-serif;font-weight:500}
+.pipe .wire{fill:none;stroke:rgba(217,180,92,.3);stroke-width:2;stroke-dasharray:5 8}
+.pipe .flow{fill:var(--gold2);filter:drop-shadow(0 0 6px rgba(242,217,140,.9))}
+.steps{display:grid;gap:16px;margin-top:18px}
+@media(min-width:960px){.steps{grid-template-columns:repeat(4,1fr)}}
+.step{background:var(--panel);border:1px solid var(--hair);border-radius:var(--r);padding:26px}
+.step .num{font-family:var(--display);font-size:13px;font-weight:700;color:var(--gold-ink);background:linear-gradient(135deg,var(--gold2),var(--gold));width:34px;height:34px;border-radius:50%;display:grid;place-items:center;margin-bottom:16px}
+.step h3{font-size:19px;margin-bottom:8px;letter-spacing:-.015em}
+.step p{color:var(--muted);font-size:14.5px;margin:0}
+
+/* Included */
+.inc-grid{display:grid;gap:14px;margin-top:40px}
+@media(min-width:820px){.inc-grid{grid-template-columns:repeat(2,1fr)}}
+@media(min-width:1100px){.inc-grid{grid-template-columns:repeat(3,1fr)}}
+.inc{display:flex;gap:14px;background:var(--panel);border:1px solid var(--hair);border-radius:18px;padding:22px;transition:border-color .3s}
+.inc:hover{border-color:var(--line)}
+.inc .tick{flex:none;width:32px;height:32px;border-radius:50%;background:rgba(217,180,92,.14);color:var(--gold2);display:grid;place-items:center;font-weight:800}
+.inc h3{font-size:16.5px;font-family:Inter;font-weight:700;letter-spacing:-.005em}
+.inc p{margin:5px 0 0;color:var(--muted);font-size:14px}
+.stack{display:flex;flex-wrap:wrap;gap:8px;margin-top:28px}
+.chip{border:1px solid var(--line);color:var(--muted);font-size:13px;font-weight:600;padding:8px 14px;border-radius:999px}
+.value{margin-top:28px;display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:18px;padding:24px 28px;border-radius:22px;background:linear-gradient(135deg,rgba(242,217,140,.14),rgba(217,180,92,.04));border:1px solid var(--gold)}
+.value p{margin:0;font-size:17px;color:var(--ink);max-width:36em}
+.value p b{color:var(--gold2)}
+
+/* Cases */
+.cases{display:grid;gap:18px;margin-top:44px}
+@media(min-width:960px){.cases{grid-template-columns:repeat(3,1fr)}}
+.case{position:relative;background:linear-gradient(165deg,var(--panel2),var(--panel));border:1px solid var(--line);border-radius:24px;padding:28px;display:flex;flex-direction:column;overflow:hidden;transition:transform .5s var(--spring),box-shadow .5s var(--spring)}
+.case:hover{transform:translateY(-5px);box-shadow:0 30px 60px -30px rgba(0,0,0,.8)}
+.case.hero-case{border-color:var(--gold);background:linear-gradient(165deg,#1a4630,var(--panel))}
+.case .badge{position:absolute;top:18px;right:18px;}
+@media(max-width:520px){.case .badge{position:static;align-self:flex-start;margin-bottom:12px}}
+.case .badge{font-size:11px;font-weight:800;letter-spacing:.08em;text-transform:uppercase;color:var(--gold-ink);background:var(--gold2);padding:5px 10px;border-radius:999px}
+.case .who{font-size:12.5px;font-weight:800;letter-spacing:.1em;text-transform:uppercase;color:var(--gold2)}
+.case .rev{font-family:var(--display);font-size:46px;font-weight:700;line-height:1;letter-spacing:-.04em;margin:16px 0 6px}
+.case .rev small{font-size:17px;color:var(--gold2);letter-spacing:-.01em}
+.case p{color:var(--muted);font-size:14.5px;margin:8px 0 0}
+.metrics{display:flex;flex-wrap:wrap;gap:8px;margin-top:18px}
+.metric{background:rgba(0,0,0,.3);border:1px solid var(--hair);border-radius:10px;padding:7px 11px;font-size:13px}
+.metric b{color:var(--gold2)}
+.case a.watch{margin-top:auto;padding-top:22px;color:var(--gold2);font-weight:700;font-size:14.5px;text-decoration:none;display:inline-flex;gap:8px;min-height:40px;align-items:center}
+.case a.watch .pl{width:28px;height:28px;border-radius:50%;background:rgba(242,217,140,.15);display:grid;place-items:center;font-size:11px;transition:transform .4s var(--spring)}
+.case a.watch:hover .pl{transform:scale(1.15)}
+.dash-row{display:grid;gap:16px;margin-top:22px}
+@media(min-width:820px){.dash-row{grid-template-columns:repeat(3,1fr)}}
+.dash{margin:0;padding:0;border-radius:16px;overflow:hidden;border:1px solid var(--line);background:#fff;cursor:zoom-in;position:relative;transition:transform .5s var(--spring)}
+.dash:hover{transform:translateY(-4px)}
+.dash img{width:100%;height:100%;object-fit:cover;object-position:0 0;aspect-ratio:16/10}
+.dash::after{content:"⤢";position:absolute;right:10px;top:10px;width:32px;height:32px;border-radius:50%;background:rgba(6,20,14,.8);color:var(--gold2);display:grid;place-items:center;font-size:15px;opacity:0;transition:opacity .25s}
+.dash:hover::after{opacity:1}
+.caption{font-size:13px;color:var(--dim);margin-top:14px;text-align:center}
+.caption a{color:var(--gold2)}
+
+/* Testimonials */
+.testi-feature{display:grid;gap:18px;margin-top:44px;align-items:center}
+@media(min-width:960px){.testi-feature{grid-template-columns:1.2fr .8fr}}
+.vcard{background:var(--panel);border:1px solid var(--line);border-radius:24px;overflow:hidden;display:flex;flex-direction:column;margin:0}
+.vcard.wide{border:0;padding:2px;background:linear-gradient(135deg,var(--gold2),var(--gold) 40%,#7e241b);box-shadow:0 40px 80px -30px rgba(217,180,92,.35)}
+.vcard.wide .vwrap{border-radius:22px 22px 0 0;overflow:hidden}
+.vcard.wide .vcap{background:var(--panel);border-radius:0 0 22px 22px}
+.vwrap{position:relative;background:#000}
+.vwrap video{width:100%;object-fit:cover;background:#0a2016}
+.vwrap.wide video{aspect-ratio:16/9}
+.vwrap.tall video{aspect-ratio:9/16}
+.play-btn{position:absolute;inset:0;width:100%;border:0;cursor:pointer;display:grid;place-items:center;background:linear-gradient(180deg,rgba(6,20,14,.05) 50%,rgba(6,20,14,.55));padding:0}
+.play-btn .disc{width:70px;height:70px;border-radius:50%;background:linear-gradient(135deg,var(--gold2),var(--gold));display:grid;place-items:center;box-shadow:0 0 0 10px rgba(242,217,140,.16),0 14px 36px rgba(0,0,0,.5);transition:transform .45s var(--spring)}
+.play-btn:hover .disc,.play-btn:focus-visible .disc{transform:scale(1.08)}
+.play-btn:active .disc{transform:scale(.94);transition-duration:.08s}
+.play-btn svg{width:26px;height:26px;margin-left:4px}
+.vdur{position:absolute;top:12px;right:12px;background:rgba(6,20,14,.78);color:var(--gold2);font-size:12.5px;font-weight:700;padding:5px 10px;border-radius:999px;pointer-events:none;backdrop-filter:blur(8px);-webkit-backdrop-filter:blur(8px)}
+.vcard.playing .play-btn,.vcard.playing .vdur{display:none}
+.vcap{padding:16px 20px;font-size:14px;color:var(--muted)}
+.stars{color:var(--gold);letter-spacing:3px;font-size:13px;margin-bottom:6px}
+.vcap b{color:var(--ink);display:block;font-size:15.5px}
+.video-grid{display:grid;grid-template-columns:1fr 1fr;gap:14px;margin-top:22px}
+.video-grid .vcard:last-child{grid-column:1/-1;width:calc(50% - 7px);margin-inline:auto}
+@media(min-width:860px){.video-grid{grid-template-columns:repeat(3,1fr);gap:20px}.video-grid .vcard:last-child{grid-column:auto;width:auto;margin-inline:0}}
+@media(max-width:859px){.video-grid .vcap{padding:12px 14px;font-size:13px}.video-grid .vcap b{font-size:14px}.play-btn .disc{width:56px;height:56px}}
+.quote{position:relative;background:var(--panel);border:1px solid var(--hair);border-radius:var(--r);padding:28px;margin:0;display:flex;flex-direction:column;overflow:hidden}
+.quote::before{content:"“";position:absolute;right:18px;top:-18px;font-family:var(--serif);font-size:130px;line-height:1;color:var(--gold);opacity:.22}
+.quote p{margin:0;font-size:16px;color:#efe8d2}
+.quote.big p{font-family:var(--display);font-size:clamp(19px,2vw,23px);line-height:1.38;letter-spacing:-.015em;font-weight:500;color:var(--ink)}
+.quote.big p mark{background:none;color:var(--gold2)}
+.quote .who{margin-top:auto;padding-top:20px;font-size:14px;color:var(--muted)}
+.quote .who b{color:var(--ink);display:block;font-size:15px}
+.quotes-grid{display:grid;gap:16px;margin-top:22px}
+@media(min-width:860px){.quotes-grid{grid-template-columns:1fr 1fr}}
+.quote .proof{margin-top:18px;border-radius:12px;overflow:hidden;border:1px solid var(--line);background:#fff;cursor:zoom-in;padding:0}
+.quote .proof img{width:100%}
+.testi-cta{text-align:center;margin-top:44px}
+
+/* Founder */
+.founder-panel{background:linear-gradient(160deg,var(--panel2),var(--panel));border:1px solid var(--line);border-radius:30px;padding:clamp(22px,4vw,48px);box-shadow:0 30px 70px rgba(0,0,0,.38)}
+.founder-grid{display:grid;gap:34px;align-items:center}
+@media(min-width:920px){.founder-grid{grid-template-columns:.8fr 1.2fr;gap:52px}}
+.founder-photo{margin:0;position:relative;border-radius:24px;overflow:hidden;border:1px solid rgba(217,180,92,.55);box-shadow:0 24px 54px rgba(0,0,0,.45);background:#d8dbe0}
+.founder-photo img{width:100%;aspect-ratio:1/1;object-fit:cover;object-position:center 18%}
+@media(max-width:919px){.founder-photo{max-width:440px;margin-inline:auto;width:100%}}
+.founder-photo figcaption{position:absolute;left:0;right:0;bottom:0;padding:48px 22px 18px;background:linear-gradient(180deg,transparent,rgba(6,20,14,.9))}
+.founder-photo figcaption b{display:block;font-family:var(--display);font-size:21px}
+.founder-photo figcaption span{color:var(--gold2);font-size:12.5px;font-weight:700;letter-spacing:.06em;text-transform:uppercase}
+.founder-copy p{color:var(--muted);font-size:16.5px;margin:16px 0 0;max-width:38em}
+.founder-copy p b{color:var(--ink)}
+.founder-stats{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin-top:26px}
+@media(min-width:640px){.founder-stats{grid-template-columns:repeat(4,1fr)}}
+.founder-stat{background:rgba(0,0,0,.26);border:1px solid var(--hair);border-radius:16px;padding:16px 14px}
+.founder-stat b{display:block;font-family:var(--display);font-size:23px;color:var(--gold2);line-height:1.1;letter-spacing:-.02em}
+.founder-stat span{font-size:12.5px;color:var(--muted);line-height:1.35;display:block;margin-top:5px}
+.founder-ctas{display:flex;flex-wrap:wrap;gap:12px;margin-top:28px}
+.founder-sign{font-family:var(--serif);font-style:italic;font-size:27px;color:var(--gold2);margin-top:22px}
+
+/* Qualify + quiz */
+.qual-grid{display:grid;gap:18px;margin-top:44px}
+@media(min-width:860px){.qual-grid{grid-template-columns:1fr 1fr}}
+.qual{border-radius:24px;padding:30px;border:1px solid var(--line)}
+.qual.yes{background:linear-gradient(165deg,#123c26,var(--panel))}
+.qual.no{background:rgba(255,255,255,.02);border-color:var(--hair)}
+.qual h3{font-size:22px;margin-bottom:18px}
+.qual ul{list-style:none;margin:0;padding:0;display:grid;gap:14px;font-size:15.5px}
+.qual li{display:flex;gap:12px;align-items:flex-start}
+.qual.yes li::before{content:"✓";color:var(--gold2);font-weight:800}
+.qual.no li{color:var(--muted)}
+.qual.no li::before{content:"✕";color:#d97a6c;font-weight:800}
+.quiz{position:relative;background:linear-gradient(160deg,var(--panel2),var(--panel));border:1px solid var(--gold);border-radius:28px;padding:clamp(22px,4vw,36px);margin-top:40px;box-shadow:0 0 0 6px rgba(217,180,92,.06),0 30px 70px rgba(0,0,0,.45);scroll-margin-top:90px}
+.quiz-head{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:flex-start;gap:12px}
+.quiz h3{font-size:clamp(22px,2.6vw,28px);letter-spacing:-.02em}
+.quiz .time{font-size:12.5px;font-weight:700;color:var(--gold2);border:1px solid var(--line);padding:6px 12px;border-radius:999px;white-space:nowrap}
+.quiz .prog{height:6px;background:rgba(255,255,255,.1);border-radius:99px;margin:22px 0 26px;overflow:hidden}
+.quiz .prog i{display:block;height:100%;background:linear-gradient(90deg,var(--gold),var(--gold2));width:0;transition:width .5s var(--spring)}
+.q{font-size:19px;font-weight:700;margin-bottom:16px;font-family:var(--display);letter-spacing:-.01em}
+.opts{display:grid;gap:10px}
+@media(min-width:640px){.opts{grid-template-columns:1fr 1fr}}
+.opt{min-height:56px;text-align:left;background:rgba(0,0,0,.25);border:1px solid var(--line);color:var(--ink);border-radius:16px;padding:14px 18px;font:600 15.5px Inter;cursor:pointer;transition:border-color .2s,background .2s,transform .35s var(--spring)}
+.opt:hover,.opt:focus-visible{border-color:var(--gold);background:rgba(217,180,92,.1)}
+.opt:active{transform:scale(.98);transition-duration:.08s}
+#quiz-body{animation:none}
+#quiz-body.swap{animation:qin .45s var(--spring)}
+@keyframes qin{from{opacity:0;transform:translateY(10px)}to{opacity:1;transform:none}}
+.quiz-result{display:none}.quiz-result.show{display:block}
+.quiz-back{background:none;border:0;color:var(--dim);font:600 14px Inter;cursor:pointer;padding:10px 0;min-height:40px;margin-right:16px}
+.quiz-back:hover{color:var(--ink)}
+.quiz .q:focus,.quiz-result .q:focus{outline:none}
+.quiz-summary{list-style:none;margin:0 0 22px;padding:16px 18px;background:rgba(0,0,0,.25);border:1px solid var(--hair);border-radius:14px;display:grid;gap:8px;font-size:14.5px;color:var(--muted)}
+.quiz-summary b{color:var(--gold2)}
+.quiz-actions{display:flex;flex-wrap:wrap;gap:12px;align-items:center}
+.quiz-result p{color:var(--muted);margin:0 0 20px;max-width:38em}
+
+/* Timeline */
+.timeline{display:grid;gap:16px;margin-top:44px;position:relative}
+@media(min-width:960px){.timeline{grid-template-columns:repeat(4,1fr)}}
+.tl{position:relative;padding:28px 26px 26px;background:var(--panel);border:1px solid var(--hair);border-radius:var(--r);overflow:hidden}
+.tl::before{content:"";position:absolute;inset:0 0 auto;height:3px;background:linear-gradient(90deg,var(--gold),var(--gold2))}
+.tl.now{border-color:var(--gold)}
+.tl.now::after{content:"You are here";position:absolute;top:14px;right:14px;font-size:10.5px;font-weight:800;letter-spacing:.06em;text-transform:uppercase;background:var(--gold2);color:var(--gold-ink);padding:4px 8px;border-radius:999px}
+.tl .when{font-size:12px;font-weight:800;letter-spacing:.12em;text-transform:uppercase;color:var(--gold2)}
+.tl h3{font-size:19px;margin:10px 0 8px;letter-spacing:-.015em}
+.tl p{color:var(--muted);font-size:14.5px;margin:0}
+
+/* FAQ (animated) */
+.faq{max-width:820px;margin:40px auto 0;display:grid;gap:12px}
+details{background:var(--panel);border:1px solid var(--hair);border-radius:18px;padding:0 22px;transition:border-color .3s}
+details[open]{border-color:var(--line)}
+summary{cursor:pointer;font-weight:700;font-size:16.5px;padding:20px 0;list-style:none;display:flex;justify-content:space-between;gap:16px;align-items:center;min-height:60px}
+summary::-webkit-details-marker{display:none}
+summary::after{content:"+";color:var(--gold);font-size:24px;flex:none;transition:transform .4s var(--spring)}
+details[open] summary::after{transform:rotate(45deg)}
+details .ans{overflow:hidden}
+details p{color:var(--muted);margin:0 0 20px;font-size:15px}
+.help-strip{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:18px;max-width:820px;margin:28px auto 0;background:linear-gradient(150deg,#123c26,var(--panel));border:1px solid rgba(37,211,102,.45);border-radius:22px;padding:24px 26px}
+.help-strip h3{font-size:21px}
+.help-strip p{color:var(--muted);margin:6px 0 0;font-size:15px}
+.help-strip p b{color:var(--ink);white-space:nowrap}
+
+/* Final */
+.final{text-align:center;position:relative;overflow:hidden;background:radial-gradient(800px 420px at 50% 0%,rgba(217,180,92,.2),transparent 65%),linear-gradient(180deg,var(--bg2),var(--bg));border-top:1px solid var(--line)}
+.final h2{margin-inline:auto;font-size:clamp(36px,5.6vw,62px)}
+.final .sub{margin-inline:auto}
+.final .hero-ctas,.final .spots{justify-content:center}
+.final .founder-chip{margin-inline:auto}
+
+footer{padding:36px 0 44px;border-top:1px solid var(--hair);color:var(--dim);font-size:14px}
+.foot{display:flex;flex-wrap:wrap;gap:16px;justify-content:space-between;align-items:center}
+footer a{color:var(--muted);text-decoration:none;padding:8px 0;display:inline-block}
+footer a:hover{color:var(--gold2)}
+
+/* Sticky mobile CTA + WhatsApp float */
+.sticky{position:fixed;left:0;right:0;bottom:0;z-index:50;background:rgba(6,20,14,.86);backdrop-filter:saturate(160%) blur(16px);-webkit-backdrop-filter:saturate(160%) blur(16px);border-top:1px solid var(--line);padding:12px 16px calc(12px + env(safe-area-inset-bottom,0px));display:flex;gap:12px;align-items:center;transform:translateY(110%);transition:transform .5s var(--spring)}
+.sticky.show{transform:none}
+.sticky .txt{font-size:13px;font-weight:700;line-height:1.3}
+.sticky .txt span{display:block;color:var(--gold2);font-size:12px}
+.sticky .btn{flex:1;min-height:52px;padding:12px 16px;font-size:15px}
+@media(min-width:860px){.sticky{display:none}}
+.wa-float{opacity:0;pointer-events:none;transition:transform .45s var(--spring),opacity .3s;position:fixed;right:16px;bottom:calc(96px + env(safe-area-inset-bottom,0px));z-index:60;display:inline-flex;align-items:center;gap:10px;background:var(--green);color:#062b16;font-weight:800;font-size:14.5px;text-decoration:none;border-radius:999px;padding:14px;box-shadow:0 16px 40px rgba(0,0,0,.45);border:2px solid rgba(255,255,255,.35)}
+.wa-float .wa-ico{width:26px;height:26px}
+.wa-float span{display:none}
+.wa-float:hover{transform:translateY(-3px)}
+.wa-float:active{transform:scale(.94)}
+.wa-float.show{opacity:1;pointer-events:auto}
+@media(min-width:860px){.wa-float{right:24px;bottom:24px;padding:14px 20px}.wa-float span{display:inline}}
+
+/* Reveal: materialize */
+.reveal{opacity:0;transform:translateY(26px);filter:blur(6px);transition:opacity .9s var(--spring),transform .9s var(--spring),filter .9s var(--spring)}
+.reveal.in{opacity:1;transform:none;filter:none}
+.no-js .reveal{opacity:1;transform:none;filter:none}
+
+/* Lightbox */
+.lb{position:fixed;inset:0;z-index:100;display:none;align-items:center;justify-content:center;padding:70px 16px}
+.lb.open{display:flex}
+.lb-scrim{position:absolute;inset:0;background:rgba(3,10,7,.85);backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px);opacity:0;transition:opacity .3s}
+.lb.show .lb-scrim{opacity:1}
+.lb img{position:relative;max-width:min(1300px,100%);max-height:calc(100vh - 140px);border-radius:14px;box-shadow:0 30px 80px rgba(0,0,0,.6);background:#fff;transform:scale(.92);opacity:0;transition:transform .5s var(--spring),opacity .3s}
+.lb.show img{transform:none;opacity:1}
+.lb-close{position:absolute;top:16px;right:16px;z-index:2;width:46px;height:46px;border-radius:50%;border:1px solid var(--line);background:rgba(255,255,255,.08);color:var(--ink);font-size:22px;cursor:pointer}
+
+@media(prefers-reduced-motion:reduce){
+  html{scroll-behavior:auto}
+  *,*::before,*::after{animation:none!important;transition-duration:.01ms!important}
+  .reveal{opacity:1;transform:none;filter:none}
+}
+@media(prefers-reduced-transparency:reduce){.navbar,.sticky{background:var(--bg);backdrop-filter:none}}
+
+/* ===== Free audit funnel additions ===== */
+.topbar{background:linear-gradient(90deg,#0f3a26,#145236 50%,#0f3a26);color:var(--gold2)}
+.topbar b{color:#fff}
+.hero h1{font-size:clamp(40px,6vw,66px)}
+.hero-proof{position:relative}
+.proof-card{position:relative;background:linear-gradient(160deg,rgba(26,70,48,.95),rgba(13,42,28,.95));border:1px solid var(--gold);border-radius:28px;padding:26px;overflow:hidden;box-shadow:0 0 0 6px rgba(217,180,92,.06),0 40px 90px -30px rgba(0,0,0,.75)}
+.proof-card::after{content:"";position:absolute;right:-70px;top:-70px;width:220px;height:220px;border-radius:50%;background:radial-gradient(closest-side,rgba(242,217,140,.22),transparent);pointer-events:none}
+.proof-label{display:inline-flex;align-items:center;gap:8px;font-size:11.5px;font-weight:800;letter-spacing:.12em;text-transform:uppercase;color:var(--gold-ink);background:var(--gold2);padding:5px 11px;border-radius:999px}
+.proof-big{font-family:var(--display);font-size:clamp(54px,6.4vw,76px);font-weight:700;line-height:.95;letter-spacing:-.045em;margin:16px 0 2px;background:linear-gradient(135deg,#fff3c9,var(--gold2) 40%,var(--gold));-webkit-background-clip:text;background-clip:text;color:transparent}
+.proof-sub{color:var(--muted);font-size:15px}
+.proof-sub b{color:var(--ink)}
+.proof-shot{margin:18px 0 0;padding:0;border:1px solid var(--line);border-radius:14px;overflow:hidden;background:#fff;cursor:zoom-in;width:100%;display:block;transition:transform .5s var(--spring)}
+.proof-shot:hover{transform:translateY(-3px)}
+.proof-shot img{width:100%;aspect-ratio:16/8;object-fit:cover;object-position:0 0}
+.proof-metrics{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin-top:14px}
+.proof-metrics div{background:rgba(0,0,0,.28);border:1px solid var(--hair);border-radius:12px;padding:10px 8px;text-align:center}
+.proof-metrics b{display:block;font-family:var(--display);font-size:20px;color:var(--gold2);line-height:1.1}
+.proof-metrics span{font-size:11.5px;color:var(--dim)}
+.bubble{position:relative;margin:-18px 0 0 auto;width:min(340px,92%);z-index:2;display:flex;gap:12px;align-items:center;background:rgba(6,20,14,.88);backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px);border:1px solid var(--line);border-radius:18px;padding:12px 14px;box-shadow:0 20px 40px -12px rgba(0,0,0,.7);text-decoration:none;transition:transform .5s var(--spring)}
+.bubble:hover{transform:translateY(-3px)}
+.bubble img{width:46px;height:46px;border-radius:50%;object-fit:cover;object-position:60% 20%;border:2px solid var(--gold);flex:none}
+.bubble p{margin:0;font-size:13.5px;line-height:1.4;color:var(--ink)}
+.bubble small{display:block;color:var(--dim);font-size:12px;margin-top:2px}
+.bubble .stars{margin:0 0 2px;font-size:11px}
+.trust{display:flex;flex-wrap:wrap;gap:8px 18px;margin-top:22px;font-size:13.5px;color:var(--muted)}
+.trust span::before{content:"✓ ";color:var(--gold2);font-weight:800}
+.section-cta{display:flex;flex-wrap:wrap;align-items:center;gap:14px 18px;margin-top:36px}
+.section-cta p{margin:0;color:var(--dim);font-size:14px}
+.result-tag{display:inline-block;margin-top:8px;font-size:12px;font-weight:800;color:var(--gold-ink);background:var(--gold2);padding:4px 9px;border-radius:999px}
+.pain-grid.four{grid-template-columns:1fr}
+@media(min-width:700px){.pain-grid.four{grid-template-columns:1fr 1fr}}
+@media(min-width:1100px){.pain-grid.four{grid-template-columns:repeat(4,1fr)}}
+.audit-wrap{display:grid;gap:22px;margin-top:40px;align-items:start}
+@media(min-width:960px){.audit-wrap{grid-template-columns:1.25fr .75fr}}
+.audit-list{display:grid;gap:12px}
+.audit-item{display:flex;gap:16px;background:var(--panel);border:1px solid var(--hair);border-radius:18px;padding:20px 22px;transition:border-color .3s,transform .5s var(--spring)}
+.audit-item:hover{border-color:var(--line);transform:translateY(-3px)}
+.audit-item .n{flex:none;width:40px;height:40px;border-radius:12px;background:rgba(217,180,92,.14);display:grid;place-items:center;font-size:19px}
+.audit-item h3{font-size:17px;font-family:Inter;font-weight:700}
+.audit-item p{margin:4px 0 0;color:var(--muted);font-size:14.5px}
+.ticket{position:sticky;top:96px;background:linear-gradient(160deg,var(--panel2),var(--panel));border:1px solid var(--gold);border-radius:26px;padding:28px;overflow:hidden;box-shadow:0 30px 70px rgba(0,0,0,.4)}
+.ticket::before{content:"";position:absolute;inset:0 0 auto;height:5px;background:repeating-linear-gradient(90deg,var(--red) 0 22px,#f3e5c0 22px 44px,var(--gold) 44px 66px)}
+.ticket .tag{font-size:12px;font-weight:800;letter-spacing:.14em;text-transform:uppercase;color:var(--gold2)}
+.ticket .big{font-family:var(--display);font-size:44px;font-weight:700;line-height:1;letter-spacing:-.04em;margin:10px 0 4px}
+.ticket .big span{color:var(--gold2)}
+.ticket ul{list-style:none;margin:16px 0 20px;padding:0;display:grid;gap:10px;font-size:15px}
+.ticket li{display:flex;gap:10px}
+.ticket li::before{content:"✓";color:var(--gold);font-weight:800}
+.ticket .fine{font-size:12.5px;color:var(--dim);margin-top:12px;text-align:center}
+.timeline.three{grid-template-columns:1fr}
+@media(min-width:900px){.timeline.three{grid-template-columns:repeat(3,1fr)}}
+.founder-mini{display:grid;gap:26px;align-items:center;background:linear-gradient(160deg,var(--panel2),var(--panel));border:1px solid var(--line);border-radius:28px;padding:clamp(22px,4vw,40px)}
+@media(min-width:820px){.founder-mini{grid-template-columns:220px 1fr;gap:40px}}
+.founder-mini img{width:220px;height:220px;border-radius:24px;object-fit:cover;object-position:center 18%;border:1px solid rgba(217,180,92,.55);margin-inline:auto;box-shadow:0 20px 44px rgba(0,0,0,.45)}
+.founder-mini p{color:var(--muted);font-size:16.5px;margin:14px 0 0;max-width:40em}
+.founder-mini p b{color:var(--ink)}
+</style>
+</head>
+<body class="no-js">
+<canvas id="snow" aria-hidden="true"></canvas>
+
+<div class="topbar"><span class="live" aria-hidden="true"></span>🎄 Christmas &amp; New Year special: <b>5 free funnel audits</b> · <span data-spots>5</span> left</div>
+
+<header class="navbar" id="navbar">
+  <div class="wrap">
+    <nav aria-label="Main">
+      <a class="logo" href="#top" aria-label="Funnel Ops, back to top"><i>FO</i><b style="font-weight:700">Funnel<span>Ops</span></b></a>
+      <div class="navlinks">
+        <a href="#results">Results</a><a href="#reviews">Reviews</a><a href="#audit">The audit</a><a href="#faq">FAQ</a>
+      </div>
+      <a class="btn btn-gold btn-sm" href="https://calendly.com/digitalsufiyanpathan/45min" target="_blank" rel="noopener">Book free audit</a>
+    </nav>
+  </div>
+</header>
+
+<main id="top">
+  <!-- HERO -->
+  <div class="hero">
+    <div class="wrap hero-grid">
+      <div>
+        <span class="eyebrow">✦ Free 1-on-1 funnel audit for coaches</span>
+        <h1>Funnel not selling? Ads not working? <span class="serif">Let’s fix it, free.</span></h1>
+        <p class="lede">You’re a great coach, not a tech expert. On a free 45-minute call I’ll find <b>exactly where your funnel and ads are losing money</b>, and give you a simple fix plan to start the New Year strong.</p>
+        <div class="hero-ctas">
+          <a class="btn btn-gold" href="https://calendly.com/digitalsufiyanpathan/45min" target="_blank" rel="noopener">Book my free audit <span class="arr">→</span></a>
+          <a class="btn btn-ghost" href="#results">See client results</a>
+        </div>
+        <div class="spots" aria-live="polite">
+          <span class="dots" data-dots></span>
+          <span>Only 5 free audits. <b data-spots>5</b> left.</span>
+        </div>
+        <div class="trust"><span>100% free</span><span>No tech skills needed</span><span>No hard sell</span></div>
+      </div>
+
+      <aside class="hero-proof reveal" aria-label="A real client result">
+        <div class="proof-card">
+          <span class="proof-label">★ Real client result</span>
+          <div class="proof-big">1M NOK</div>
+          <div class="proof-sub">in <b>30 days</b> for a health coach in Norway, from one webinar funnel.</div>
+          <button class="proof-shot" data-lb="assets/img/dash-1.webp" aria-label="Enlarge the Meta Ads dashboard"><img src="assets/img/dash-1.webp" alt="Meta Ads Manager dashboard from a coaching account Sufiyan manages" width="900" height="518"></button>
+          <div class="proof-metrics">
+            <div><b>4x</b><span>ROAS</span></div>
+            <div><b>4,100</b><span>sign-ups</span></div>
+            <div><b>75</b><span>sales</span></div>
+          </div>
+        </div>
+        <a class="bubble" href="#reviews">
+          <img src="assets/img/poster-anne-karin.webp" alt="" width="46" height="46">
+          <div><div class="stars" aria-label="5 stars">★★★★★</div><p>“He responds quickly and delivers just as quickly.”</p><small>Anne Karin Nordskag, founder</small></div>
+        </a>
+      </aside>
+    </div>
+  </div>
+
+  <!-- PROOF STRIP -->
+  <div class="proofstrip">
+    <div class="wrap">
+      <div class="stat"><b data-count="800" data-prefix="$" data-suffix="K+">$800K+</b><span>revenue generated for coaches</span></div>
+      <div class="stat"><b>3–6x</b><span>ROAS across coaching accounts</span></div>
+      <div class="stat"><b data-count="250" data-prefix="$" data-suffix="K+/mo">$250K+/mo</b><span>ad spend managed</span></div>
+      <div class="stat"><b data-count="170" data-suffix="+">170+</b><span>campaigns · 10+ accounts</span></div>
+    </div>
+  </div>
+
+  <!-- RESULTS -->
+  <section class="alt" id="results">
+    <div class="wrap">
+      <div class="reveal">
+        <div class="kicker">Proof, not promises</div>
+        <h2>Coaches whose funnels <span class="serif">now sell.</span></h2>
+        <p class="sub">Real numbers from coaching accounts I’ve run. Tap a card to watch me walk through it.</p>
+      </div>
+      <div class="cases">
+        <article class="case hero-case reveal">
+          <span class="badge">Record month</span>
+          <div class="who">Health coach · Norway</div>
+          <div class="rev">1M <small>NOK in 30 days</small></div>
+          <p>One webinar launch, built and run end to end. The agency’s biggest single-month client result.</p>
+          <div class="metrics"><span class="metric"><b>$25K</b> Meta spend</span><span class="metric"><b>4x</b> ROAS</span><span class="metric"><b>~$6</b> CPL</span><span class="metric"><b>75</b> sales</span></div>
+          <a class="watch" href="https://www.loom.com/share/5690037d62c0482894985ea843ce9f4d" target="_blank" rel="noopener"><span class="pl">▶</span> Watch my ad dashboard walkthrough</a>
+        </article>
+        <article class="case reveal">
+          <div class="who">Parenting coach · Norway</div>
+          <div class="rev">2.6M <small>NOK revenue</small></div>
+          <p>Winning Meta creatives scaled into a webinar funnel, with weekly tests keeping ROAS healthy as spend grew.</p>
+          <div class="metrics"><span class="metric"><b>~800K NOK</b> ad spend</span><span class="metric"><b>3.1x</b> ROAS</span></div>
+          <a class="watch" href="https://www.loom.com/share/4feb8d2e198a4ae491e2ff1632121126" target="_blank" rel="noopener"><span class="pl">▶</span> Watch the breakdown</a>
+        </article>
+        <article class="case reveal">
+          <div class="who">Astrology coach · Norway</div>
+          <div class="rev">3.6x <small>ROAS in 3 months</small></div>
+          <p>New webinar lead-ad angles tested every week, with budget moved to the cheapest leads.</p>
+          <div class="metrics"><span class="metric"><b>1,819</b> leads</span><span class="metric"><b>~kr 16</b> CPL</span><span class="metric"><b>100K NOK</b> revenue</span></div>
+          <a class="watch" href="https://www.loom.com/share/60f502d7d152456b89e0a7d9c763f1e6" target="_blank" rel="noopener"><span class="pl">▶</span> Watch the breakdown</a>
+        </article>
+      </div>
+      <div class="dash-row">
+        <button class="dash reveal" data-lb="assets/img/dash-1.webp"><img src="assets/img/dash-1.webp" alt="Meta Ads Manager dashboard from a coaching account" loading="lazy" width="900" height="518"></button>
+        <button class="dash reveal" data-lb="assets/img/dash-2.webp"><img src="assets/img/dash-2.webp" alt="Meta Ads Manager campaign results from a coaching account" loading="lazy" width="900" height="523"></button>
+        <button class="dash reveal" data-lb="assets/img/dash-3.webp"><img src="assets/img/dash-3.webp" alt="Meta Ads Manager spend and results dashboard" loading="lazy" width="900" height="515"></button>
+      </div>
+      <p class="caption">Real Meta Ads Manager dashboards from accounts I manage. Tap to enlarge · <a href="https://www.loom.com/share/845cd2089c7240b1abdaece6adccbdb7" target="_blank" rel="noopener">Watch my Go High Level funnel walkthrough →</a></p>
+    </div>
+  </section>
+
+  <!-- REVIEWS -->
+  <section id="reviews">
+    <div class="wrap">
+      <div class="reveal">
+        <div class="kicker">Client reviews</div>
+        <h2>Don’t take my word. <span class="serif">Hear it from them.</span></h2>
+        <p class="sub">Unscripted video reviews and messages from coaches and founders I’ve worked with.</p>
+      </div>
+
+      <div class="testi-feature">
+        <figure class="vcard wide reveal">
+          <div class="vwrap wide">
+            <video controls preload="none" playsinline poster="assets/img/poster-anne-karin.webp" src="assets/video/testimonial-anne-karin.mp4" aria-label="Video testimonial from Anne Karin Nordskag, founder of Krystallklart Budskap"></video>
+            <button type="button" class="play-btn" aria-label="Play Anne Karin Nordskag's video testimonial"><span class="disc"><svg viewBox="0 0 24 24" fill="#231a05" aria-hidden="true"><path d="M6 3.8v16.4c0 .9 1 1.5 1.8 1L21 13a1.2 1.2 0 0 0 0-2L7.8 2.8C7 2.3 6 2.9 6 3.8Z"/></svg></span></button>
+            <span class="vdur">▶ 0:34</span>
+          </div>
+          <figcaption class="vcap"><div class="stars" aria-label="5 stars">★★★★★</div><b>Anne Karin Nordskag</b>Founder, Krystallklart Budskap · Norway</figcaption>
+        </figure>
+        <blockquote class="quote big reveal">
+          <div class="stars" aria-label="5 stars">★★★★★</div>
+          <p>“He’s highly skilled, reliable, always friendly and incredibly service-minded. <mark>He responds quickly and delivers just as quickly.</mark> If you’re looking for a Media Buyer and Tech Expert you can truly count on, I highly recommend Sufiyan.”</p>
+          <div class="who"><b>Anne Karin Nordskag</b>Founder, Krystallklart Budskap · Norway</div>
+        </blockquote>
+      </div>
+
+      <div class="video-grid">
+        <figure class="vcard reveal">
+          <div class="vwrap tall">
+            <video controls preload="none" playsinline poster="assets/img/poster-eva.webp" src="assets/video/testimonial-eva.mp4" aria-label="Video testimonial from Eva"></video>
+            <button type="button" class="play-btn" aria-label="Play Eva's video testimonial"><span class="disc"><svg viewBox="0 0 24 24" fill="#231a05" aria-hidden="true"><path d="M6 3.8v16.4c0 .9 1 1.5 1.8 1L21 13a1.2 1.2 0 0 0 0-2L7.8 2.8C7 2.3 6 2.9 6 3.8Z"/></svg></span></button>
+            <span class="vdur">▶ 0:57</span>
+          </div>
+          <figcaption class="vcap"><div class="stars" aria-label="5 stars">★★★★★</div><b>Eva</b>Video reference · client review</figcaption>
+        </figure>
+        <figure class="vcard reveal">
+          <div class="vwrap tall">
+            <video controls preload="none" playsinline poster="assets/img/poster-1.webp" src="assets/video/testimonial-1.mp4" aria-label="Client video testimonial from Norway"></video>
+            <button type="button" class="play-btn" aria-label="Play client video testimonial from Norway"><span class="disc"><svg viewBox="0 0 24 24" fill="#231a05" aria-hidden="true"><path d="M6 3.8v16.4c0 .9 1 1.5 1.8 1L21 13a1.2 1.2 0 0 0 0-2L7.8 2.8C7 2.3 6 2.9 6 3.8Z"/></svg></span></button>
+            <span class="vdur">▶ 1:00</span>
+          </div>
+          <figcaption class="vcap"><div class="stars" aria-label="5 stars">★★★★★</div><b>Client testimonial</b>Norway · video review</figcaption>
+        </figure>
+        <figure class="vcard reveal">
+          <div class="vwrap tall">
+            <video controls preload="none" playsinline poster="assets/img/poster-2.webp" src="assets/video/testimonial-2.mp4" aria-label="Client video testimonial"></video>
+            <button type="button" class="play-btn" aria-label="Play client video testimonial"><span class="disc"><svg viewBox="0 0 24 24" fill="#231a05" aria-hidden="true"><path d="M6 3.8v16.4c0 .9 1 1.5 1.8 1L21 13a1.2 1.2 0 0 0 0-2L7.8 2.8C7 2.3 6 2.9 6 3.8Z"/></svg></span></button>
+            <span class="vdur">▶ 1:40</span>
+          </div>
+          <figcaption class="vcap"><div class="stars" aria-label="5 stars">★★★★★</div><b>Client testimonial</b>Video review</figcaption>
+        </figure>
+      </div>
+
+      <div class="quotes-grid">
+        <blockquote class="quote reveal">
+          <div class="stars" aria-label="5 stars">★★★★★</div>
+          <p>“I have worked with Sufyan for months and he has been very professional, service-minded and skilled in helping me with brand building, tech support, marketing, social media understanding and has designed a great new website for me. I highly recommend Sufyan.”</p>
+          <div class="who"><b>Chamilla Skjelstad</b>Coach · Norway</div>
+          <span class="result-tag">Tech support + new website</span>
+          <button class="proof" data-lb="assets/img/slack-chamilla.webp" aria-label="View Chamilla's original Slack message"><img src="assets/img/slack-chamilla.webp" alt="Slack message from Chamilla Skjelstad recommending Sufiyan" loading="lazy" width="2000" height="194"></button>
+        </blockquote>
+        <blockquote class="quote reveal">
+          <div class="stars" aria-label="5 stars">★★★★★</div>
+          <p>“30 sales from Sunday’s webinar 🎉 … If we get 12+ customers on Wednesday’s webinar, we will break another record and hit 1 million NOK in revenue in July 💥”</p>
+          <div class="who"><b>Pia Torper</b>Client · Norway · webinar launch</div>
+          <span class="result-tag">30 sales from one webinar</span>
+          <button class="proof" data-lb="assets/img/slack-pia.webp" aria-label="View Pia's original Slack message"><img src="assets/img/slack-pia.webp" alt="Slack message from Pia Torper: 30 sales from Sunday's webinar, good work team" loading="lazy" width="1374" height="336"></button>
+        </blockquote>
+      </div>
+
+      <div class="testi-cta reveal">
+        <a class="btn btn-gold" href="https://calendly.com/digitalsufiyanpathan/45min" target="_blank" rel="noopener">Get my free funnel audit <span class="arr">→</span></a>
+        <p class="hero-note">Only 5 free audits this Christmas &amp; New Year</p>
+      </div>
+    </div>
+  </section>
+  <noscript><style>.play-btn,.vdur{display:none}</style></noscript>
+
+  <!-- PAIN -->
+  <section class="alt">
+    <div class="wrap">
+      <div class="reveal">
+        <div class="kicker">Sound familiar?</div>
+        <h2>You’re great at coaching. <span class="serif">The tech is the problem.</span></h2>
+        <p class="sub">Most coaches I speak to aren’t short of talent. They’re stuck with a funnel that doesn’t convert, ads that burn money and too many tools.</p>
+      </div>
+      <div class="pain-grid four">
+        <div class="card reveal"><div class="ico" aria-hidden="true">📉</div><h3>Your funnel isn’t selling</h3><p>People visit your page, maybe even sign up, and then nothing. You don’t know where they drop off.</p></div>
+        <div class="card reveal"><div class="ico" aria-hidden="true">💸</div><h3>Your ads burn money</h3><p>You boosted posts or tried Ads Manager, spent money and got few leads or none. Ads feel too complicated.</p></div>
+        <div class="card reveal"><div class="ico" aria-hidden="true">🧩</div><h3>Tech overwhelm</h3><p>Pages, pixels, emails, automations, calendars… Building it all yourself takes weeks and still breaks.</p></div>
+        <div class="card reveal"><div class="ico" aria-hidden="true">🤖</div><h3>AI and tools confusion</h3><p>Everyone says “just use AI”, but nobody shows you how to use it for your offer and your clients.</p></div>
+      </div>
+      <div class="shift reveal"><span aria-hidden="true">✨</span><span>You don’t need to learn all of this. You need someone to <b>show you exactly what’s broken and how to fix it.</b></span></div>
+    </div>
+  </section>
+
+  <!-- THE AUDIT -->
+  <section id="audit">
+    <div class="wrap">
+      <div class="reveal">
+        <div class="kicker">Your free audit</div>
+        <h2>What we’ll cover <span class="serif">in 45 minutes.</span></h2>
+        <p class="sub">I look at your whole setup with you, in plain language, with no jargon.</p>
+      </div>
+      <div class="audit-wrap">
+        <div class="audit-list">
+          <div class="audit-item reveal"><span class="n" aria-hidden="true">🔍</span><div><h3>Funnel teardown</h3><p>Your landing page, offer and follow-up. Where people drop off, and why they don’t buy.</p></div></div>
+          <div class="audit-item reveal"><span class="n" aria-hidden="true">📊</span><div><h3>Ads check</h3><p>Targeting, creatives, budget and tracking. Where money is being wasted, and what to test instead.</p></div></div>
+          <div class="audit-item reveal"><span class="n" aria-hidden="true">⚙️</span><div><h3>Tech and tools check</h3><p>What to keep, what to fix and what to cut, plus simple AI shortcuts that save you hours every week.</p></div></div>
+          <div class="audit-item reveal"><span class="n" aria-hidden="true">🗺️</span><div><h3>Your New Year fix plan</h3><p>The 3 highest-impact fixes for January, in order. Yours to keep, whether or not we work together.</p></div></div>
+        </div>
+        <aside class="ticket reveal" aria-label="Book your free audit">
+          <div class="tag">🎁 Christmas &amp; New Year</div>
+          <div class="big">Free <span>audit</span></div>
+          <p style="color:var(--muted);margin:6px 0 0;font-size:15px">A 45-minute 1-on-1 video call with me, Sufiyan.</p>
+          <ul>
+            <li>Funnel, ads and tech reviewed</li>
+            <li>A clear 3-step fix plan</li>
+            <li>No tech skills needed</li>
+            <li>No hard sell. If I can’t help, I’ll say so.</li>
+          </ul>
+          <a class="btn btn-gold" style="width:100%" href="https://calendly.com/digitalsufiyanpathan/45min" target="_blank" rel="noopener">Book my free audit <span class="arr">→</span></a>
+          <div class="spots" style="justify-content:center;margin-top:16px"><span class="dots" data-dots></span><span><b data-spots>5</b> of 5 left</span></div>
+          <p class="fine">Pick a time that suits you. It takes 30 seconds.</p>
+        </aside>
+      </div>
+    </div>
+  </section>
+
+  <!-- HOW IT WORKS -->
+  <section class="alt">
+    <div class="wrap">
+      <div class="reveal">
+        <div class="kicker">How it works</div>
+        <h2>Three simple steps. <span class="serif">Zero tech.</span></h2>
+      </div>
+      <div class="timeline three">
+        <div class="tl now reveal"><div class="when">Step 1 · Today</div><h3>Book your call</h3><p>Click the button and pick a time on my calendar. It takes 30 seconds.</p></div>
+        <div class="tl reveal"><div class="when">Step 2 · Before the call</div><h3>I review your setup</h3><p>I look at your funnel, page and ads before we talk, so we spend the call on answers.</p></div>
+        <div class="tl reveal"><div class="when">Step 3 · On the call</div><h3>You get your fix plan</h3><p>We go through what’s broken and the 3 fixes that matter most. Take it and run with it.</p></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- FOUNDER -->
+  <section id="founder">
+    <div class="wrap">
+      <div class="founder-mini reveal">
+        <img src="assets/img/founder.webp" alt="Sufiyan Pathan, founder of Funnel Ops" width="220" height="220" loading="lazy">
+        <div>
+          <div class="kicker">Who you’ll talk to</div>
+          <h2 style="font-size:clamp(28px,3.6vw,40px)">Hi, I’m Sufiyan. <span class="serif">I do the tech, so you can coach.</span></h2>
+          <p>I’m a growth marketer working with coaches in Norway, the US and the UK. I’ve generated <b>$800K+ in revenue for coaches</b> with Meta ads, webinar funnels, Go High Level and automation, and managed <b>$250K+ a month</b> in ad spend.</p>
+          <p>Your audit is with me personally, not a sales rep. If you have a question before booking, message me on WhatsApp.</p>
+          <div class="founder-ctas">
+            <a class="btn btn-gold" href="https://calendly.com/digitalsufiyanpathan/45min" target="_blank" rel="noopener">Book my free audit <span class="arr">→</span></a>
+            <a class="btn btn-wa" href="https://wa.me/13155970333?text=Hi%20Sufiyan%2C%20I%20have%20a%20question%20about%20the%20free%20funnel%20audit" target="_blank" rel="noopener"><svg class="wa-ico" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2Zm5.2 14.2c-.2.6-1.3 1.2-1.8 1.2-.5.1-1 .2-3.4-.7-2.9-1.2-4.7-4.1-4.9-4.3-.1-.2-1.1-1.5-1.1-2.9s.7-2 1-2.3c.2-.3.5-.3.7-.3h.5c.2 0 .4 0 .6.5l.9 2.1c.1.2.1.4 0 .6l-.4.6-.4.5c-.1.1-.3.3-.1.6.2.3.8 1.4 1.8 2.2 1.2 1.1 2.3 1.5 2.6 1.6.3.1.5.1.7-.1l1-1.2c.2-.3.4-.2.7-.1l2.1 1c.3.2.5.3.6.4 0 .1 0 .7-.2 1.2Z"/></svg> Ask on WhatsApp</a>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- FAQ -->
+  <section class="alt" id="faq">
+    <div class="wrap">
+      <div class="center reveal">
+        <div class="kicker">Questions</div>
+        <h2>Before you <span class="serif">book…</span></h2>
+      </div>
+      <div class="faq">
+        <details><summary>Is the audit really free?</summary><div class="ans"><p>Yes. There’s no cost and no card needed. I’m offering 5 free audits this Christmas and New Year to help coaches start the year with a funnel that works.</p></div></details>
+        <details><summary>I’m not techy at all. Is that a problem?</summary><div class="ans"><p>Not at all. That’s exactly who this is for. I explain everything in plain language and you don’t need to prepare anything technical.</p></div></details>
+        <details><summary>I haven’t run ads yet, or my funnel isn’t finished. Can I still book?</summary><div class="ans"><p>Yes. We’ll look at what you have, your offer and your goals, and I’ll show you the simplest setup to get your first leads and sales.</p></div></details>
+        <details><summary>Will you try to sell me something?</summary><div class="ans"><p>No hard sell. You leave with a fix plan you can use yourself. If you’d like my help putting it in place, we can talk about that, but only if you ask.</p></div></details>
+        <details><summary>Why only 5 audits?</summary><div class="ans"><p>I review every funnel personally before the call. Five is what I can do properly over Christmas and New Year.</p></div></details>
+      </div>
+    </div>
+  </section>
+
+  <!-- FINAL CTA -->
+  <section class="final">
+    <div class="wrap reveal">
+      <div class="kicker">🎆 New year, new funnel</div>
+      <h2>Start 2027 with a funnel <span class="serif">that actually sells.</span></h2>
+      <p class="sub">Book your free 45-minute funnel audit while spots are open. Only 5 coaches this Christmas and New Year.</p>
+      <div class="spots"><span class="dots" data-dots></span><span><b data-spots>5</b> of 5 audits left</span></div>
+      <div class="hero-ctas">
+        <a class="btn btn-gold" href="https://calendly.com/digitalsufiyanpathan/45min" target="_blank" rel="noopener">Book my free audit <span class="arr">→</span></a>
+        <a class="btn btn-wa" href="https://wa.me/13155970333?text=Hi%20Sufiyan%2C%20I%20have%20a%20question%20about%20the%20free%20funnel%20audit" target="_blank" rel="noopener"><svg class="wa-ico" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2Zm5.2 14.2c-.2.6-1.3 1.2-1.8 1.2-.5.1-1 .2-3.4-.7-2.9-1.2-4.7-4.1-4.9-4.3-.1-.2-1.1-1.5-1.1-2.9s.7-2 1-2.3c.2-.3.5-.3.7-.3h.5c.2 0 .4 0 .6.5l.9 2.1c.1.2.1.4 0 .6l-.4.6-.4.5c-.1.1-.3.3-.1.6.2.3.8 1.4 1.8 2.2 1.2 1.1 2.3 1.5 2.6 1.6.3.1.5.1.7-.1l1-1.2c.2-.3.4-.2.7-.1l2.1 1c.3.2.5.3.6.4 0 .1 0 .7-.2 1.2Z"/></svg> Ask on WhatsApp</a>
+      </div>
+      <p class="hero-note">Merry Christmas and Happy New Year 🎄 Sufiyan, founder of Funnel Ops</p>
+    </div>
+  </section>
+</main>
+
+<footer>
+  <div class="wrap foot">
+    <div><strong style="color:var(--ink);font-family:var(--display)">Funnel<span style="color:var(--gold)">Ops</span></strong> · by Sufiyan Pathan · Remote worldwide</div>
+    <div>
+      <a href="https://wa.me/13155970333" target="_blank" rel="noopener">WhatsApp +1 315 597 0333</a> ·
+      <a href="mailto:digitalsufiyanpathan@gmail.com">digitalsufiyanpathan@gmail.com</a>
+    </div>
+  </div>
+  <div class="wrap" style="margin-top:14px;font-size:12.5px">Results shown are from past client accounts and are not a guarantee of future results.</div>
+</footer>
+
+<div class="sticky" id="sticky">
+  <div class="txt">Free funnel audit<span><b data-spots>5</b> of 5 left</span></div>
+  <a class="btn btn-gold" href="https://calendly.com/digitalsufiyanpathan/45min" target="_blank" rel="noopener">Book free audit</a>
+</div>
+
+<a class="wa-float" href="https://wa.me/13155970333?text=Hi%20Sufiyan%2C%20I%20have%20a%20question%20about%20the%20free%20funnel%20audit" target="_blank" rel="noopener" aria-label="Ask Sufiyan on WhatsApp, +1 315 597 0333"><svg class="wa-ico" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2Zm5.2 14.2c-.2.6-1.3 1.2-1.8 1.2-.5.1-1 .2-3.4-.7-2.9-1.2-4.7-4.1-4.9-4.3-.1-.2-1.1-1.5-1.1-2.9s.7-2 1-2.3c.2-.3.5-.3.7-.3h.5c.2 0 .4 0 .6.5l.9 2.1c.1.2.1.4 0 .6l-.4.6-.4.5c-.1.1-.3.3-.1.6.2.3.8 1.4 1.8 2.2 1.2 1.1 2.3 1.5 2.6 1.6.3.1.5.1.7-.1l1-1.2c.2-.3.4-.2.7-.1l2.1 1c.3.2.5.3.6.4 0 .1 0 .7-.2 1.2Z"/></svg><span>Questions? Ask me</span></a>
+
+<div class="lb" id="lb" role="dialog" aria-modal="true" aria-label="Image viewer" hidden>
+  <div class="lb-scrim" data-close></div>
+  <button class="lb-close" data-close aria-label="Close">×</button>
+  <img id="lb-img" alt="">
+</div>
+
+<script>
+/* ======= EDIT THIS when a coach signs up: how many of the 5 spots are still open ======= */
+var SPOTS_LEFT = 5;
+/* ======================================================================================= */
+
+document.body.classList.remove('no-js');
+var reduce = matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+// Spots: dots + numbers everywhere
+(function(){
+  document.querySelectorAll('[data-dots]').forEach(function(d){
+    var h=''; for(var i=0;i<5;i++) h+='<span class="dot'+(i<SPOTS_LEFT?' open':'')+'"></span>'; d.innerHTML=h;
+  });
+  document.querySelectorAll('[data-spots]').forEach(function(e){e.textContent=SPOTS_LEFT;});
+  var t=document.getElementById('spots-top'); if(t) t.textContent=SPOTS_LEFT;
+})();
+
+// Nav material on scroll + sticky mobile CTA after hero
+(function(){
+  var nav=document.getElementById('navbar'), st=document.getElementById('sticky'), wa=document.querySelector('.wa-float');
+  function on(){ nav.classList.toggle('scrolled',scrollY>8); st.classList.toggle('show',scrollY>520); wa.classList.toggle('show',scrollY>520); }
+  addEventListener('scroll',on,{passive:true}); on();
+})();
+
+// Reveal on scroll
+(function(){
+  var io=new IntersectionObserver(function(es){es.forEach(function(e){ if(e.isIntersecting){e.target.classList.add('in');io.unobserve(e.target);} });},{rootMargin:'0px 0px -8% 0px',threshold:.08});
+  document.querySelectorAll('.reveal').forEach(function(el,i){ el.style.transitionDelay=(reduce?0:(i%3)*70)+'ms'; io.observe(el); });
+})();
+
+// Count-up stats
+(function(){
+  var io=new IntersectionObserver(function(es){es.forEach(function(e){
+    if(!e.isIntersecting) return; io.unobserve(e.target); if(reduce) return;
+    var el=e.target,to=+el.dataset.count,pre=el.dataset.prefix||'',suf=el.dataset.suffix||'',t0=performance.now();
+    (function step(t){var p=Math.min((t-t0)/1400,1),k=1-Math.pow(1-p,4); el.textContent=pre+Math.round(to*k)+suf; if(p<1) requestAnimationFrame(step);})(t0);
+  });},{threshold:.6});
+  document.querySelectorAll('[data-count]').forEach(function(el){io.observe(el);});
+})();
+
+// Testimonial videos: tap poster to play, one at a time
+(function(){
+  var cards=document.querySelectorAll('.vcard');
+  cards.forEach(function(card){
+    var video=card.querySelector('video'),btn=card.querySelector('.play-btn');
+    if(!video)return;
+    if(btn)btn.addEventListener('click',function(){video.play();});
+    video.addEventListener('play',function(){
+      card.classList.add('playing');
+      cards.forEach(function(other){ if(other!==card){var v=other.querySelector('video');if(v&&!v.paused)v.pause();} });
+    });
+    video.addEventListener('ended',function(){card.classList.remove('playing');});
+  });
+})();
+
+// Lightbox for dashboards and Slack proof
+(function(){
+  var lb=document.getElementById('lb'),img=document.getElementById('lb-img'),last=null;
+  function open(src,alt){ last=document.activeElement; img.src=src; img.alt=alt||''; lb.hidden=false; lb.classList.add('open'); document.body.style.overflow='hidden';
+    requestAnimationFrame(function(){requestAnimationFrame(function(){lb.classList.add('show');});}); lb.querySelector('.lb-close').focus(); }
+  function close(){ lb.classList.remove('show'); setTimeout(function(){lb.classList.remove('open'); lb.hidden=true; document.body.style.overflow=''; if(last) last.focus();},280); }
+  document.querySelectorAll('[data-lb]').forEach(function(b){ b.addEventListener('click',function(){ var i=b.querySelector('img'); open(b.dataset.lb,i?i.alt:''); }); });
+  lb.querySelectorAll('[data-close]').forEach(function(b){b.addEventListener('click',close);});
+  addEventListener('keydown',function(e){ if(e.key==='Escape'&&lb.classList.contains('open')) close(); });
+})();
+
+// FAQ: only one open at a time
+(function(){
+  var ds=document.querySelectorAll('.faq details');
+  ds.forEach(function(d){ d.addEventListener('toggle',function(){ if(d.open) ds.forEach(function(o){ if(o!==d) o.open=false; }); }); });
+})();
+
+// Gentle snow (respects reduced motion)
+(function(){
+  if(reduce)return;
+  var c=document.getElementById('snow'),x=c.getContext('2d'),W,H,flakes=[];
+  function resize(){W=c.width=innerWidth;H=c.height=innerHeight}
+  resize();addEventListener('resize',resize);
+  var N=Math.min(70,Math.floor(innerWidth/18));
+  for(var i=0;i<N;i++)flakes.push({x:Math.random()*innerWidth,y:Math.random()*innerHeight,r:Math.random()*2+.5,s:Math.random()*.6+.2,drift:Math.random()*1.2-.6,ph:Math.random()*6.28});
+  (function draw(t){
+    x.clearRect(0,0,W,H);x.fillStyle='rgba(248,243,227,.85)';
+    flakes.forEach(function(f){
+      f.y+=f.s;f.x+=Math.sin(t/1600+f.ph)*.3+f.drift*.15;
+      if(f.y>H+4){f.y=-4;f.x=Math.random()*W}
+      if(f.x>W+4)f.x=-4;if(f.x<-4)f.x=W+4;
+      x.beginPath();x.arc(f.x,f.y,f.r,0,6.29);x.fill();
+    });
+    requestAnimationFrame(draw);
+  })(0);
+})();
+</script>
+</body>
+</html>
