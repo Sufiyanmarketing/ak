@@ -1,0 +1,992 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="color-scheme" content="dark">
+<meta name="theme-color" content="#06140e">
+<title>Funnel Ops · 1 Month Free for 5 Coaches · Automated Webinar Systems</title>
+<meta name="description" content="Funnel Ops Christmas launch offer: 1 month of service free for 5 coaches. An automated webinar system that sells while you enjoy the holidays. Built in December, selling from January.">
+<meta property="og:type" content="website">
+<meta property="og:title" content="Funnel Ops · 1 month free for 5 coaches">
+<meta property="og:description" content="Record your best webinar once. Ads, funnel and follow-up sell it every day. Built in December, selling from January.">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='16' fill='%2306140e'/%3E%3Ctext x='50%25' y='56%25' dominant-baseline='middle' text-anchor='middle' font-family='Arial' font-weight='900' font-size='28' fill='%23f2d98c'%3EFO%3C/text%3E%3C/svg%3E">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@500;600;700&family=Inter:wght@400;500;600;700;800&family=Cormorant+Garamond:ital,wght@1,500;1,600&display=swap" rel="stylesheet">
+<style>
+:root{
+  --bg:#06140e; --bg2:#0a2016; --panel:#0d2a1c; --panel2:#113726;
+  --ink:#f8f3e3; --muted:#c9c2ab; --dim:#98a690;
+  --gold:#d9b45c; --gold2:#f2d98c; --gold-ink:#231a05;
+  --red:#b73a2e; --green:#25d366; --line:rgba(217,180,92,.22); --hair:rgba(255,255,255,.08);
+  --r:22px; --spring:cubic-bezier(.22,1,.36,1);
+  --display:"Space Grotesk",Inter,system-ui,sans-serif; --serif:"Cormorant Garamond",Georgia,serif;
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth;-webkit-text-size-adjust:100%}
+body{margin:0;background:var(--bg);color:var(--ink);font-family:Inter,system-ui,sans-serif;line-height:1.55;-webkit-font-smoothing:antialiased;overflow-x:hidden;padding-bottom:calc(84px + env(safe-area-inset-bottom,0px))}
+@media(min-width:860px){body{padding-bottom:0}}
+a{color:inherit}
+img,video{max-width:100%;display:block;height:auto}
+button{font:inherit;color:inherit}
+:focus-visible{outline:3px solid var(--gold2);outline-offset:3px;border-radius:10px}
+::selection{background:var(--gold2);color:var(--gold-ink)}
+h1,h2,h3{font-family:var(--display);margin:0;color:var(--ink)}
+.wrap{width:min(1160px,100% - 40px);margin-inline:auto;position:relative}
+.serif{font-family:var(--serif);font-style:italic;font-weight:600;color:var(--gold2);letter-spacing:0}
+#snow{position:fixed;inset:0;pointer-events:none;z-index:1;opacity:.4}
+header,main,footer{position:relative;z-index:2}
+
+/* Top bar + nav (translucent material) */
+.topbar{background:linear-gradient(90deg,#7e241b,#a83226 45%,#7e241b);color:#ffe9d6;text-align:center;font-size:13px;font-weight:700;letter-spacing:.01em;padding:9px 16px}
+.topbar b{color:#fff}
+.topbar .live{display:inline-block;width:7px;height:7px;border-radius:50%;background:#ffd5a8;margin-right:8px;vertical-align:middle;animation:pulse 2s ease-out infinite}
+@keyframes pulse{0%{box-shadow:0 0 0 0 rgba(255,213,168,.7)}80%,100%{box-shadow:0 0 0 8px rgba(255,213,168,0)}}
+.navbar{position:sticky;top:0;z-index:40;background:rgba(6,20,14,.6);backdrop-filter:saturate(170%) blur(18px);-webkit-backdrop-filter:saturate(170%) blur(18px);transition:box-shadow .3s,background .3s}
+.navbar.scrolled{background:rgba(6,20,14,.82);box-shadow:0 1px 0 var(--line),0 10px 30px -18px rgba(0,0,0,.8)}
+nav{display:flex;align-items:center;justify-content:space-between;gap:16px;height:68px}
+.logo{display:flex;align-items:center;gap:10px;font-family:var(--display);font-weight:700;font-size:21px;letter-spacing:-.025em;text-decoration:none}
+.logo i{width:34px;height:34px;border-radius:10px;background:linear-gradient(135deg,var(--gold2),var(--gold));color:var(--gold-ink);display:grid;place-items:center;font-style:normal;font-size:13px;font-weight:800;letter-spacing:0}
+.logo span{color:var(--gold)}
+.navlinks{display:none;gap:4px;font-size:14px;font-weight:600}
+.navlinks a{text-decoration:none;color:var(--muted);padding:8px 12px;border-radius:999px;transition:color .2s,background .2s}
+.navlinks a:hover{color:var(--ink);background:rgba(255,255,255,.06)}
+@media(min-width:960px){.navlinks{display:flex}}
+
+/* Buttons: feedback on press */
+.btn{position:relative;display:inline-flex;align-items:center;justify-content:center;gap:10px;min-height:54px;padding:14px 26px;border-radius:999px;font-weight:800;font-size:16px;letter-spacing:-.005em;text-decoration:none;border:0;cursor:pointer;text-align:center;transition:transform .45s var(--spring),box-shadow .3s,background-color .2s;-webkit-tap-highlight-color:transparent}
+.btn:hover{transform:translateY(-2px)}
+.btn:active{transform:scale(.96);transition-duration:.08s}
+.btn .arr{transition:transform .4s var(--spring)}
+.btn:hover .arr{transform:translateX(4px)}
+.btn-gold{background:linear-gradient(135deg,var(--gold2),var(--gold));color:var(--gold-ink);box-shadow:0 12px 34px -6px rgba(217,180,92,.45),inset 0 1px 0 rgba(255,255,255,.5)}
+.btn-gold:hover{box-shadow:0 0 0 6px rgba(217,180,92,.14),0 16px 40px -6px rgba(217,180,92,.55),inset 0 1px 0 rgba(255,255,255,.5)}
+.btn-wa{background:var(--green);color:#062b16;box-shadow:0 12px 32px -8px rgba(37,211,102,.4)}
+.btn-ghost{background:rgba(255,255,255,.04);color:var(--ink);border:1px solid var(--line)}
+.btn-ghost:hover{background:rgba(255,255,255,.08)}
+.btn-sm{min-height:44px;padding:10px 20px;font-size:14px}
+.wa-ico{width:20px;height:20px;flex:none}
+
+/* Hero */
+.hero{padding:44px 0 72px;position:relative;overflow:hidden}
+.hero::before{content:"";position:absolute;inset:-20% -10% auto;height:130%;z-index:-1;pointer-events:none;background:radial-gradient(800px 460px at 85% 0%,rgba(217,180,92,.18),transparent 60%),radial-gradient(700px 520px at -5% 25%,rgba(31,110,70,.42),transparent 60%),radial-gradient(500px 300px at 50% 90%,rgba(183,58,46,.12),transparent 70%)}
+.eyebrow{display:inline-flex;align-items:center;gap:8px;border:1px solid var(--line);background:rgba(217,180,92,.08);color:var(--gold2);font-size:12.5px;font-weight:700;letter-spacing:.08em;text-transform:uppercase;padding:8px 14px;border-radius:999px}
+.hero-grid{display:grid;gap:44px}
+@media(min-width:980px){.hero-grid{grid-template-columns:1.12fr .88fr;align-items:center;gap:56px}}
+.hero h1{font-size:clamp(40px,6.4vw,70px);font-weight:700;line-height:1;letter-spacing:-.035em;margin-top:22px}
+.hero h1 .serif{font-size:1.08em;line-height:.9}
+.lede{font-size:clamp(17px,1.9vw,19.5px);color:var(--muted);margin:22px 0 0;max-width:34em;line-height:1.6}
+.lede b{color:var(--ink);font-weight:600}
+.ticks{list-style:none;padding:0;margin:22px 0 0;display:grid;gap:10px;font-size:15.5px}
+.ticks li{display:flex;gap:12px;align-items:flex-start}
+.ticks li::before{content:"✓";flex:none;width:22px;height:22px;border-radius:50%;background:rgba(217,180,92,.16);color:var(--gold2);display:grid;place-items:center;font-size:12px;font-weight:800;margin-top:1px}
+.hero-ctas{display:flex;flex-wrap:wrap;gap:12px;margin-top:30px}
+.hero-note{font-size:13px;color:var(--dim);margin-top:14px}
+.spots{display:flex;align-items:center;gap:14px;margin-top:26px;font-size:14px;font-weight:600;flex-wrap:wrap}
+.dots{display:flex;gap:6px}
+.dot{width:14px;height:14px;border-radius:50%;border:2px solid var(--gold);background:transparent;transition:background .3s}
+.dot.open{background:var(--gold);box-shadow:0 0 10px rgba(217,180,92,.7)}
+.founder-chip{display:flex;align-items:center;gap:12px;margin-top:26px;text-decoration:none;width:fit-content;max-width:100%;padding:8px 16px 8px 8px;border-radius:999px;background:rgba(255,255,255,.04);border:1px solid var(--hair);transition:border-color .2s,background .2s}
+.founder-chip:hover{border-color:var(--line);background:rgba(255,255,255,.07)}
+.founder-chip img{width:46px;height:46px;border-radius:50%;object-fit:cover;object-position:center 22%;border:2px solid var(--gold);flex:none}
+.founder-chip span{font-size:14px;color:var(--muted);line-height:1.4}
+.founder-chip b{color:var(--ink)}
+
+/* Offer card (gift) */
+.offer{position:relative;background:linear-gradient(160deg,rgba(17,55,38,.92),rgba(13,42,28,.92));border:1px solid var(--line);border-radius:28px;padding:30px;overflow:hidden;box-shadow:0 40px 90px -30px rgba(0,0,0,.75),inset 0 1px 0 rgba(255,255,255,.06)}
+.offer::before{content:"";position:absolute;inset:0 0 auto;height:6px;background:repeating-linear-gradient(90deg,var(--red) 0 26px,#f3e5c0 26px 52px,var(--gold) 52px 78px)}
+.offer::after{content:"";position:absolute;right:-80px;top:-80px;width:240px;height:240px;border-radius:50%;background:radial-gradient(closest-side,rgba(242,217,140,.22),transparent);pointer-events:none}
+.offer .tag{font-size:12px;font-weight:800;letter-spacing:.14em;text-transform:uppercase;color:var(--gold2)}
+.offer .big{font-family:var(--display);font-size:clamp(46px,5.4vw,62px);font-weight:700;line-height:.95;letter-spacing:-.04em;margin:12px 0 6px}
+.offer .big span{background:linear-gradient(135deg,#fff3c9,var(--gold2) 40%,var(--gold));-webkit-background-clip:text;background-clip:text;color:transparent}
+.offer p{color:var(--muted);margin:8px 0 0;font-size:15px}
+.price-row{display:flex;align-items:baseline;gap:12px;margin-top:14px;padding:12px 16px;border-radius:14px;background:rgba(0,0,0,.25);border:1px solid var(--hair)}
+.price-old{text-decoration:line-through;color:var(--dim);font-weight:600;font-size:14px}
+.price-new{font-family:var(--display);font-size:30px;font-weight:700;color:var(--gold2);line-height:1}
+.offer ul{list-style:none;margin:18px 0 20px;padding:0;display:grid;gap:10px;font-size:15px}
+.offer li{display:flex;gap:10px;align-items:flex-start}
+.offer li::before{content:"✓";color:var(--gold);font-weight:800;flex:none}
+.countdown{display:grid;grid-template-columns:repeat(4,1fr);gap:8px;margin-top:20px}
+.cd{background:rgba(0,0,0,.3);border:1px solid var(--line);border-radius:14px;padding:12px 4px 10px;text-align:center}
+.cd b{display:block;font-family:var(--display);font-size:26px;line-height:1;font-variant-numeric:tabular-nums}
+.cd span{font-size:10.5px;letter-spacing:.1em;text-transform:uppercase;color:var(--dim)}
+.cd-label{font-size:12.5px;color:var(--dim);margin-top:10px;text-align:center}
+
+/* Proof strip */
+.proofstrip{border-block:1px solid var(--line);background:rgba(255,255,255,.02)}
+.proofstrip .wrap{display:grid;grid-template-columns:repeat(2,1fr)}
+@media(min-width:860px){.proofstrip .wrap{grid-template-columns:repeat(4,1fr)}}
+.stat{padding:26px 18px;text-align:center;position:relative}
+@media(min-width:860px){.stat+.stat::before{content:"";position:absolute;left:0;top:24%;bottom:24%;width:1px;background:var(--line)}}
+.stat b{display:block;font-family:var(--display);font-size:clamp(26px,3.4vw,38px);letter-spacing:-.03em;color:var(--gold2);font-variant-numeric:tabular-nums}
+.stat span{font-size:13px;color:var(--muted)}
+
+/* Sections */
+section{padding:clamp(64px,9vw,104px) 0}
+.kicker{font-size:12.5px;font-weight:800;letter-spacing:.14em;text-transform:uppercase;color:var(--gold)}
+h2{font-size:clamp(32px,4.8vw,52px);line-height:1.04;letter-spacing:-.03em;margin-top:12px;max-width:17em}
+.sub{color:var(--muted);font-size:17.5px;max-width:40em;margin-top:16px;line-height:1.6}
+.alt{background:linear-gradient(180deg,var(--bg2),var(--bg));border-block:1px solid rgba(217,180,92,.12)}
+.center{text-align:center}.center h2,.center .sub{margin-inline:auto}
+
+.card{background:var(--panel);border:1px solid var(--hair);border-radius:var(--r);padding:28px;transition:transform .5s var(--spring),border-color .3s}
+.card:hover{transform:translateY(-4px);border-color:var(--line)}
+.pain-grid{display:grid;gap:16px;margin-top:40px}
+@media(min-width:820px){.pain-grid{grid-template-columns:repeat(3,1fr)}}
+.card h3{font-size:20px;margin-bottom:10px;letter-spacing:-.015em}
+.card p{color:var(--muted);margin:0;font-size:15px}
+.card .ico{width:48px;height:48px;border-radius:14px;background:rgba(183,58,46,.16);display:grid;place-items:center;font-size:22px;margin-bottom:16px}
+.shift{margin-top:22px;display:flex;align-items:center;gap:14px;padding:18px 22px;border-radius:18px;background:linear-gradient(90deg,rgba(217,180,92,.1),transparent);border:1px solid var(--line);font-size:16px;color:var(--ink)}
+.shift b{color:var(--gold2)}
+
+/* System pipeline */
+.pipe{margin-top:44px;background:var(--panel);border:1px solid var(--line);border-radius:28px;padding:clamp(18px,3vw,34px);overflow:hidden}
+.pipe svg{width:100%;height:auto;display:block}
+@media(max-width:700px){.pipe{display:none}}
+.pipe .node rect{fill:#0a2217;stroke:rgba(217,180,92,.35)}
+.pipe .node text{fill:var(--ink);font-family:var(--display);font-weight:700}
+.pipe .node .s{fill:var(--dim);font-family:Inter,sans-serif;font-weight:500}
+.pipe .wire{fill:none;stroke:rgba(217,180,92,.3);stroke-width:2;stroke-dasharray:5 8}
+.pipe .flow{fill:var(--gold2);filter:drop-shadow(0 0 6px rgba(242,217,140,.9))}
+.steps{display:grid;gap:16px;margin-top:18px}
+@media(min-width:960px){.steps{grid-template-columns:repeat(4,1fr)}}
+.step{background:var(--panel);border:1px solid var(--hair);border-radius:var(--r);padding:26px}
+.step .num{font-family:var(--display);font-size:13px;font-weight:700;color:var(--gold-ink);background:linear-gradient(135deg,var(--gold2),var(--gold));width:34px;height:34px;border-radius:50%;display:grid;place-items:center;margin-bottom:16px}
+.step h3{font-size:19px;margin-bottom:8px;letter-spacing:-.015em}
+.step p{color:var(--muted);font-size:14.5px;margin:0}
+
+/* Included */
+.inc-grid{display:grid;gap:14px;margin-top:40px}
+@media(min-width:820px){.inc-grid{grid-template-columns:repeat(2,1fr)}}
+@media(min-width:1100px){.inc-grid{grid-template-columns:repeat(3,1fr)}}
+.inc{display:flex;gap:14px;background:var(--panel);border:1px solid var(--hair);border-radius:18px;padding:22px;transition:border-color .3s}
+.inc:hover{border-color:var(--line)}
+.inc .tick{flex:none;width:32px;height:32px;border-radius:50%;background:rgba(217,180,92,.14);color:var(--gold2);display:grid;place-items:center;font-weight:800}
+.inc h3{font-size:16.5px;font-family:Inter;font-weight:700;letter-spacing:-.005em}
+.inc p{margin:5px 0 0;color:var(--muted);font-size:14px}
+.stack{display:flex;flex-wrap:wrap;gap:8px;margin-top:28px}
+.chip{border:1px solid var(--line);color:var(--muted);font-size:13px;font-weight:600;padding:8px 14px;border-radius:999px}
+.value{margin-top:28px;display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:18px;padding:24px 28px;border-radius:22px;background:linear-gradient(135deg,rgba(242,217,140,.14),rgba(217,180,92,.04));border:1px solid var(--gold)}
+.value p{margin:0;font-size:17px;color:var(--ink);max-width:36em}
+.value p b{color:var(--gold2)}
+
+/* Cases */
+.cases{display:grid;gap:18px;margin-top:44px}
+@media(min-width:960px){.cases{grid-template-columns:repeat(3,1fr)}}
+.case{position:relative;background:linear-gradient(165deg,var(--panel2),var(--panel));border:1px solid var(--line);border-radius:24px;padding:28px;display:flex;flex-direction:column;overflow:hidden;transition:transform .5s var(--spring),box-shadow .5s var(--spring)}
+.case:hover{transform:translateY(-5px);box-shadow:0 30px 60px -30px rgba(0,0,0,.8)}
+.case.hero-case{border-color:var(--gold);background:linear-gradient(165deg,#1a4630,var(--panel))}
+.case .badge{position:absolute;top:18px;right:18px;}
+@media(max-width:520px){.case .badge{position:static;align-self:flex-start;margin-bottom:12px}}
+.case .badge{font-size:11px;font-weight:800;letter-spacing:.08em;text-transform:uppercase;color:var(--gold-ink);background:var(--gold2);padding:5px 10px;border-radius:999px}
+.case .who{font-size:12.5px;font-weight:800;letter-spacing:.1em;text-transform:uppercase;color:var(--gold2)}
+.case .rev{font-family:var(--display);font-size:46px;font-weight:700;line-height:1;letter-spacing:-.04em;margin:16px 0 6px}
+.case .rev small{font-size:17px;color:var(--gold2);letter-spacing:-.01em}
+.case p{color:var(--muted);font-size:14.5px;margin:8px 0 0}
+.metrics{display:flex;flex-wrap:wrap;gap:8px;margin-top:18px}
+.metric{background:rgba(0,0,0,.3);border:1px solid var(--hair);border-radius:10px;padding:7px 11px;font-size:13px}
+.metric b{color:var(--gold2)}
+.case a.watch{margin-top:auto;padding-top:22px;color:var(--gold2);font-weight:700;font-size:14.5px;text-decoration:none;display:inline-flex;gap:8px;min-height:40px;align-items:center}
+.case a.watch .pl{width:28px;height:28px;border-radius:50%;background:rgba(242,217,140,.15);display:grid;place-items:center;font-size:11px;transition:transform .4s var(--spring)}
+.case a.watch:hover .pl{transform:scale(1.15)}
+.dash-row{display:grid;gap:16px;margin-top:22px}
+@media(min-width:820px){.dash-row{grid-template-columns:repeat(3,1fr)}}
+.dash{margin:0;padding:0;border-radius:16px;overflow:hidden;border:1px solid var(--line);background:#fff;cursor:zoom-in;position:relative;transition:transform .5s var(--spring)}
+.dash:hover{transform:translateY(-4px)}
+.dash img{width:100%;height:100%;object-fit:cover;object-position:0 0;aspect-ratio:16/10}
+.dash::after{content:"⤢";position:absolute;right:10px;top:10px;width:32px;height:32px;border-radius:50%;background:rgba(6,20,14,.8);color:var(--gold2);display:grid;place-items:center;font-size:15px;opacity:0;transition:opacity .25s}
+.dash:hover::after{opacity:1}
+.caption{font-size:13px;color:var(--dim);margin-top:14px;text-align:center}
+.caption a{color:var(--gold2)}
+
+/* Testimonials */
+.testi-feature{display:grid;gap:18px;margin-top:44px;align-items:center}
+@media(min-width:960px){.testi-feature{grid-template-columns:1.2fr .8fr}}
+.vcard{background:var(--panel);border:1px solid var(--line);border-radius:24px;overflow:hidden;display:flex;flex-direction:column;margin:0}
+.vcard.wide{border:0;padding:2px;background:linear-gradient(135deg,var(--gold2),var(--gold) 40%,#7e241b);box-shadow:0 40px 80px -30px rgba(217,180,92,.35)}
+.vcard.wide .vwrap{border-radius:22px 22px 0 0;overflow:hidden}
+.vcard.wide .vcap{background:var(--panel);border-radius:0 0 22px 22px}
+.vwrap{position:relative;background:#000}
+.vwrap video{width:100%;object-fit:cover;background:#0a2016}
+.vwrap.wide video{aspect-ratio:16/9}
+.vwrap.tall video{aspect-ratio:9/16}
+.play-btn{position:absolute;inset:0;width:100%;border:0;cursor:pointer;display:grid;place-items:center;background:linear-gradient(180deg,rgba(6,20,14,.05) 50%,rgba(6,20,14,.55));padding:0}
+.play-btn .disc{width:70px;height:70px;border-radius:50%;background:linear-gradient(135deg,var(--gold2),var(--gold));display:grid;place-items:center;box-shadow:0 0 0 10px rgba(242,217,140,.16),0 14px 36px rgba(0,0,0,.5);transition:transform .45s var(--spring)}
+.play-btn:hover .disc,.play-btn:focus-visible .disc{transform:scale(1.08)}
+.play-btn:active .disc{transform:scale(.94);transition-duration:.08s}
+.play-btn svg{width:26px;height:26px;margin-left:4px}
+.vdur{position:absolute;top:12px;right:12px;background:rgba(6,20,14,.78);color:var(--gold2);font-size:12.5px;font-weight:700;padding:5px 10px;border-radius:999px;pointer-events:none;backdrop-filter:blur(8px);-webkit-backdrop-filter:blur(8px)}
+.vcard.playing .play-btn,.vcard.playing .vdur{display:none}
+.vcap{padding:16px 20px;font-size:14px;color:var(--muted)}
+.stars{color:var(--gold);letter-spacing:3px;font-size:13px;margin-bottom:6px}
+.vcap b{color:var(--ink);display:block;font-size:15.5px}
+.video-grid{display:grid;grid-template-columns:1fr 1fr;gap:14px;margin-top:22px}
+.video-grid .vcard:last-child{grid-column:1/-1;width:calc(50% - 7px);margin-inline:auto}
+@media(min-width:860px){.video-grid{grid-template-columns:repeat(3,1fr);gap:20px}.video-grid .vcard:last-child{grid-column:auto;width:auto;margin-inline:0}}
+@media(max-width:859px){.video-grid .vcap{padding:12px 14px;font-size:13px}.video-grid .vcap b{font-size:14px}.play-btn .disc{width:56px;height:56px}}
+.quote{position:relative;background:var(--panel);border:1px solid var(--hair);border-radius:var(--r);padding:28px;margin:0;display:flex;flex-direction:column;overflow:hidden}
+.quote::before{content:"“";position:absolute;right:18px;top:-18px;font-family:var(--serif);font-size:130px;line-height:1;color:var(--gold);opacity:.22}
+.quote p{margin:0;font-size:16px;color:#efe8d2}
+.quote.big p{font-family:var(--display);font-size:clamp(19px,2vw,23px);line-height:1.38;letter-spacing:-.015em;font-weight:500;color:var(--ink)}
+.quote.big p mark{background:none;color:var(--gold2)}
+.quote .who{margin-top:auto;padding-top:20px;font-size:14px;color:var(--muted)}
+.quote .who b{color:var(--ink);display:block;font-size:15px}
+.quotes-grid{display:grid;gap:16px;margin-top:22px}
+@media(min-width:860px){.quotes-grid{grid-template-columns:1fr 1fr}}
+.quote .proof{margin-top:18px;border-radius:12px;overflow:hidden;border:1px solid var(--line);background:#fff;cursor:zoom-in;padding:0}
+.quote .proof img{width:100%}
+.testi-cta{text-align:center;margin-top:44px}
+
+/* Founder */
+.founder-panel{background:linear-gradient(160deg,var(--panel2),var(--panel));border:1px solid var(--line);border-radius:30px;padding:clamp(22px,4vw,48px);box-shadow:0 30px 70px rgba(0,0,0,.38)}
+.founder-grid{display:grid;gap:34px;align-items:center}
+@media(min-width:920px){.founder-grid{grid-template-columns:.8fr 1.2fr;gap:52px}}
+.founder-photo{margin:0;position:relative;border-radius:24px;overflow:hidden;border:1px solid rgba(217,180,92,.55);box-shadow:0 24px 54px rgba(0,0,0,.45);background:#d8dbe0}
+.founder-photo img{width:100%;aspect-ratio:1/1;object-fit:cover;object-position:center 18%}
+@media(max-width:919px){.founder-photo{max-width:440px;margin-inline:auto;width:100%}}
+.founder-photo figcaption{position:absolute;left:0;right:0;bottom:0;padding:48px 22px 18px;background:linear-gradient(180deg,transparent,rgba(6,20,14,.9))}
+.founder-photo figcaption b{display:block;font-family:var(--display);font-size:21px}
+.founder-photo figcaption span{color:var(--gold2);font-size:12.5px;font-weight:700;letter-spacing:.06em;text-transform:uppercase}
+.founder-copy p{color:var(--muted);font-size:16.5px;margin:16px 0 0;max-width:38em}
+.founder-copy p b{color:var(--ink)}
+.founder-stats{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin-top:26px}
+@media(min-width:640px){.founder-stats{grid-template-columns:repeat(4,1fr)}}
+.founder-stat{background:rgba(0,0,0,.26);border:1px solid var(--hair);border-radius:16px;padding:16px 14px}
+.founder-stat b{display:block;font-family:var(--display);font-size:23px;color:var(--gold2);line-height:1.1;letter-spacing:-.02em}
+.founder-stat span{font-size:12.5px;color:var(--muted);line-height:1.35;display:block;margin-top:5px}
+.founder-ctas{display:flex;flex-wrap:wrap;gap:12px;margin-top:28px}
+.founder-sign{font-family:var(--serif);font-style:italic;font-size:27px;color:var(--gold2);margin-top:22px}
+
+/* Qualify + quiz */
+.qual-grid{display:grid;gap:18px;margin-top:44px}
+@media(min-width:860px){.qual-grid{grid-template-columns:1fr 1fr}}
+.qual{border-radius:24px;padding:30px;border:1px solid var(--line)}
+.qual.yes{background:linear-gradient(165deg,#123c26,var(--panel))}
+.qual.no{background:rgba(255,255,255,.02);border-color:var(--hair)}
+.qual h3{font-size:22px;margin-bottom:18px}
+.qual ul{list-style:none;margin:0;padding:0;display:grid;gap:14px;font-size:15.5px}
+.qual li{display:flex;gap:12px;align-items:flex-start}
+.qual.yes li::before{content:"✓";color:var(--gold2);font-weight:800}
+.qual.no li{color:var(--muted)}
+.qual.no li::before{content:"✕";color:#d97a6c;font-weight:800}
+.quiz{position:relative;background:linear-gradient(160deg,var(--panel2),var(--panel));border:1px solid var(--gold);border-radius:28px;padding:clamp(22px,4vw,36px);margin-top:40px;box-shadow:0 0 0 6px rgba(217,180,92,.06),0 30px 70px rgba(0,0,0,.45);scroll-margin-top:90px}
+.quiz-head{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:flex-start;gap:12px}
+.quiz h3{font-size:clamp(22px,2.6vw,28px);letter-spacing:-.02em}
+.quiz .time{font-size:12.5px;font-weight:700;color:var(--gold2);border:1px solid var(--line);padding:6px 12px;border-radius:999px;white-space:nowrap}
+.quiz .prog{height:6px;background:rgba(255,255,255,.1);border-radius:99px;margin:22px 0 26px;overflow:hidden}
+.quiz .prog i{display:block;height:100%;background:linear-gradient(90deg,var(--gold),var(--gold2));width:0;transition:width .5s var(--spring)}
+.q{font-size:19px;font-weight:700;margin-bottom:16px;font-family:var(--display);letter-spacing:-.01em}
+.opts{display:grid;gap:10px}
+@media(min-width:640px){.opts{grid-template-columns:1fr 1fr}}
+.opt{min-height:56px;text-align:left;background:rgba(0,0,0,.25);border:1px solid var(--line);color:var(--ink);border-radius:16px;padding:14px 18px;font:600 15.5px Inter;cursor:pointer;transition:border-color .2s,background .2s,transform .35s var(--spring)}
+.opt:hover,.opt:focus-visible{border-color:var(--gold);background:rgba(217,180,92,.1)}
+.opt:active{transform:scale(.98);transition-duration:.08s}
+#quiz-body{animation:none}
+#quiz-body.swap{animation:qin .45s var(--spring)}
+@keyframes qin{from{opacity:0;transform:translateY(10px)}to{opacity:1;transform:none}}
+.quiz-result{display:none}.quiz-result.show{display:block}
+.quiz-back{background:none;border:0;color:var(--dim);font:600 14px Inter;cursor:pointer;padding:10px 0;min-height:40px;margin-right:16px}
+.quiz-back:hover{color:var(--ink)}
+.quiz .q:focus,.quiz-result .q:focus{outline:none}
+.quiz-summary{list-style:none;margin:0 0 22px;padding:16px 18px;background:rgba(0,0,0,.25);border:1px solid var(--hair);border-radius:14px;display:grid;gap:8px;font-size:14.5px;color:var(--muted)}
+.quiz-summary b{color:var(--gold2)}
+.quiz-actions{display:flex;flex-wrap:wrap;gap:12px;align-items:center}
+.quiz-result p{color:var(--muted);margin:0 0 20px;max-width:38em}
+
+/* Timeline */
+.timeline{display:grid;gap:16px;margin-top:44px;position:relative}
+@media(min-width:960px){.timeline{grid-template-columns:repeat(4,1fr)}}
+.tl{position:relative;padding:28px 26px 26px;background:var(--panel);border:1px solid var(--hair);border-radius:var(--r);overflow:hidden}
+.tl::before{content:"";position:absolute;inset:0 0 auto;height:3px;background:linear-gradient(90deg,var(--gold),var(--gold2))}
+.tl.now{border-color:var(--gold)}
+.tl.now::after{content:"You are here";position:absolute;top:14px;right:14px;font-size:10.5px;font-weight:800;letter-spacing:.06em;text-transform:uppercase;background:var(--gold2);color:var(--gold-ink);padding:4px 8px;border-radius:999px}
+.tl .when{font-size:12px;font-weight:800;letter-spacing:.12em;text-transform:uppercase;color:var(--gold2)}
+.tl h3{font-size:19px;margin:10px 0 8px;letter-spacing:-.015em}
+.tl p{color:var(--muted);font-size:14.5px;margin:0}
+
+/* FAQ (animated) */
+.faq{max-width:820px;margin:40px auto 0;display:grid;gap:12px}
+details{background:var(--panel);border:1px solid var(--hair);border-radius:18px;padding:0 22px;transition:border-color .3s}
+details[open]{border-color:var(--line)}
+summary{cursor:pointer;font-weight:700;font-size:16.5px;padding:20px 0;list-style:none;display:flex;justify-content:space-between;gap:16px;align-items:center;min-height:60px}
+summary::-webkit-details-marker{display:none}
+summary::after{content:"+";color:var(--gold);font-size:24px;flex:none;transition:transform .4s var(--spring)}
+details[open] summary::after{transform:rotate(45deg)}
+details .ans{overflow:hidden}
+details p{color:var(--muted);margin:0 0 20px;font-size:15px}
+.help-strip{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:18px;max-width:820px;margin:28px auto 0;background:linear-gradient(150deg,#123c26,var(--panel));border:1px solid rgba(37,211,102,.45);border-radius:22px;padding:24px 26px}
+.help-strip h3{font-size:21px}
+.help-strip p{color:var(--muted);margin:6px 0 0;font-size:15px}
+.help-strip p b{color:var(--ink);white-space:nowrap}
+
+/* Final */
+.final{text-align:center;position:relative;overflow:hidden;background:radial-gradient(800px 420px at 50% 0%,rgba(217,180,92,.2),transparent 65%),linear-gradient(180deg,var(--bg2),var(--bg));border-top:1px solid var(--line)}
+.final h2{margin-inline:auto;font-size:clamp(36px,5.6vw,62px)}
+.final .sub{margin-inline:auto}
+.final .hero-ctas,.final .spots{justify-content:center}
+.final .founder-chip{margin-inline:auto}
+
+footer{padding:36px 0 44px;border-top:1px solid var(--hair);color:var(--dim);font-size:14px}
+.foot{display:flex;flex-wrap:wrap;gap:16px;justify-content:space-between;align-items:center}
+footer a{color:var(--muted);text-decoration:none;padding:8px 0;display:inline-block}
+footer a:hover{color:var(--gold2)}
+
+/* Sticky mobile CTA + WhatsApp float */
+.sticky{position:fixed;left:0;right:0;bottom:0;z-index:50;background:rgba(6,20,14,.86);backdrop-filter:saturate(160%) blur(16px);-webkit-backdrop-filter:saturate(160%) blur(16px);border-top:1px solid var(--line);padding:12px 16px calc(12px + env(safe-area-inset-bottom,0px));display:flex;gap:12px;align-items:center;transform:translateY(110%);transition:transform .5s var(--spring)}
+.sticky.show{transform:none}
+.sticky .txt{font-size:13px;font-weight:700;line-height:1.3}
+.sticky .txt span{display:block;color:var(--gold2);font-size:12px}
+.sticky .btn{flex:1;min-height:52px;padding:12px 16px;font-size:15px}
+@media(min-width:860px){.sticky{display:none}}
+.wa-float{opacity:0;pointer-events:none;transition:transform .45s var(--spring),opacity .3s;position:fixed;right:16px;bottom:calc(96px + env(safe-area-inset-bottom,0px));z-index:60;display:inline-flex;align-items:center;gap:10px;background:var(--green);color:#062b16;font-weight:800;font-size:14.5px;text-decoration:none;border-radius:999px;padding:14px;box-shadow:0 16px 40px rgba(0,0,0,.45);border:2px solid rgba(255,255,255,.35)}
+.wa-float .wa-ico{width:26px;height:26px}
+.wa-float span{display:none}
+.wa-float:hover{transform:translateY(-3px)}
+.wa-float:active{transform:scale(.94)}
+.wa-float.show{opacity:1;pointer-events:auto}
+@media(min-width:860px){.wa-float{right:24px;bottom:24px;padding:14px 20px}.wa-float span{display:inline}}
+
+/* Reveal: materialize */
+.reveal{opacity:0;transform:translateY(26px);filter:blur(6px);transition:opacity .9s var(--spring),transform .9s var(--spring),filter .9s var(--spring)}
+.reveal.in{opacity:1;transform:none;filter:none}
+.no-js .reveal{opacity:1;transform:none;filter:none}
+
+/* Lightbox */
+.lb{position:fixed;inset:0;z-index:100;display:none;align-items:center;justify-content:center;padding:70px 16px}
+.lb.open{display:flex}
+.lb-scrim{position:absolute;inset:0;background:rgba(3,10,7,.85);backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px);opacity:0;transition:opacity .3s}
+.lb.show .lb-scrim{opacity:1}
+.lb img{position:relative;max-width:min(1300px,100%);max-height:calc(100vh - 140px);border-radius:14px;box-shadow:0 30px 80px rgba(0,0,0,.6);background:#fff;transform:scale(.92);opacity:0;transition:transform .5s var(--spring),opacity .3s}
+.lb.show img{transform:none;opacity:1}
+.lb-close{position:absolute;top:16px;right:16px;z-index:2;width:46px;height:46px;border-radius:50%;border:1px solid var(--line);background:rgba(255,255,255,.08);color:var(--ink);font-size:22px;cursor:pointer}
+
+@media(prefers-reduced-motion:reduce){
+  html{scroll-behavior:auto}
+  *,*::before,*::after{animation:none!important;transition-duration:.01ms!important}
+  .reveal{opacity:1;transform:none;filter:none}
+}
+@media(prefers-reduced-transparency:reduce){.navbar,.sticky{background:var(--bg);backdrop-filter:none}}
+</style>
+</head>
+<body class="no-js">
+<canvas id="snow" aria-hidden="true"></canvas>
+
+<div class="topbar"><span class="live" aria-hidden="true"></span>🎄 Christmas launch offer: <b>1 month FREE</b> for the first <b>5 coaches</b> · <span id="spots-top">5</span> spots left</div>
+
+<header class="navbar" id="navbar">
+  <div class="wrap">
+    <nav aria-label="Main">
+      <a class="logo" href="#top" aria-label="Funnel Ops, back to top"><i>FO</i><b style="font-weight:700">Funnel<span>Ops</span></b></a>
+      <div class="navlinks">
+        <a href="#system">The system</a><a href="#proof">Results</a><a href="#reviews">Reviews</a><a href="#founder">Founder</a><a href="#faq">FAQ</a>
+      </div>
+      <a class="btn btn-gold btn-sm" href="#quiz">Book free call</a>
+    </nav>
+  </div>
+</header>
+
+<main id="top">
+  <!-- HERO -->
+  <div class="hero">
+    <div class="wrap hero-grid">
+      <div>
+        <span class="eyebrow">✦ For coaches with a proven offer</span>
+        <h1>Enjoy Christmas. Wake up in January to a webinar that <span class="serif">sells for you.</span></h1>
+        <p class="lede">I turn your best webinar into an <b>automated selling system</b>. You record it once, then ads, funnel and follow-up sell it every day, so <b>you never have to go live again and again.</b></p>
+        <ul class="ticks">
+          <li><span><b>1 month of my full service, free.</b> No service fee for your first month.</span></li>
+          <li><span>I build it in December while you rest. It starts selling in January.</span></li>
+          <li><span>No lock-in. If you’re not happy after month 1, you keep everything we built.</span></li>
+        </ul>
+        <div class="hero-ctas">
+          <a class="btn btn-gold" href="#quiz">Check if you qualify <span class="arr">→</span></a>
+          <a class="btn btn-ghost" href="#proof">See client results</a>
+        </div>
+        <div class="spots" aria-live="polite">
+          <span class="dots" data-dots></span>
+          <span><b data-spots>5</b> of 5 spots open. The offer closes when they’re gone.</span>
+        </div>
+        <a class="founder-chip" href="#founder"><img src="assets/img/founder.webp" alt="Sufiyan Pathan, founder of Funnel Ops" width="46" height="46"><span>You work <b>directly with me, Sufiyan Pathan</b>. No hand-off to a junior team.</span></a>
+      </div>
+
+      <aside class="offer reveal" aria-label="The offer">
+        <div class="tag">🎁 Christmas launch offer</div>
+        <div class="big">1 MONTH<br><span>FREE</span></div>
+        <p>The full Funnel Ops service for one coach for one month: funnel, ads, automation and follow-up.</p>
+        <div class="price-row"><span class="price-old" style="text-decoration:none">Service fee</span><span class="price-new">$0</span><span style="color:var(--muted);font-size:14px">for month 1</span></div>
+        <ul>
+          <li>Automated (evergreen) webinar funnel, built for you</li>
+          <li>Meta ads set up and managed daily</li>
+          <li>Email + SMS follow-up so no lead goes cold</li>
+          <li>Tracking, reporting and weekly optimisation</li>
+        </ul>
+        <a class="btn btn-gold" style="width:100%" href="#quiz">Claim a free spot <span class="arr">→</span></a>
+        <div class="countdown" id="countdown" aria-label="Countdown to 1 January 2027">
+          <div class="cd"><b id="cd-d">–</b><span>Days</span></div>
+          <div class="cd"><b id="cd-h">–</b><span>Hours</span></div>
+          <div class="cd"><b id="cd-m">–</b><span>Mins</span></div>
+          <div class="cd"><b id="cd-s">–</b><span>Secs</span></div>
+        </div>
+        <p class="cd-label">until 1 January 2027 · built in December, selling from January</p>
+      </aside>
+    </div>
+  </div>
+
+  <!-- PROOF STRIP -->
+  <div class="proofstrip">
+    <div class="wrap">
+      <div class="stat"><b data-count="1" data-suffix="M NOK">1M NOK</b><span>in 30 days · health coach, Norway</span></div>
+      <div class="stat"><b data-count="800" data-prefix="$" data-suffix="K+">$800K+</b><span>client revenue from automated webinars</span></div>
+      <div class="stat"><b>3–6x</b><span>ROAS across coaching accounts</span></div>
+      <div class="stat"><b data-count="250" data-prefix="$" data-suffix="K+/mo">$250K+/mo</b><span>ad spend managed · 170+ campaigns</span></div>
+    </div>
+  </div>
+
+  <!-- PAIN -->
+  <section>
+    <div class="wrap">
+      <div class="reveal">
+        <div class="kicker">Sound familiar?</div>
+        <h2>Still doing your webinar <span class="serif">live, again and again?</span></h2>
+        <p class="sub">Every launch means another live session, another week of promotion and another round of chasing no-shows. Your best webinar already works. It shouldn’t need you in the room every time.</p>
+      </div>
+      <div class="pain-grid">
+        <div class="card reveal"><div class="ico" aria-hidden="true">🎥</div><h3>Live every week</h3><p>The same presentation and the same Q&amp;A, whether you feel like it or not. Take a holiday and the sales stop.</p></div>
+        <div class="card reveal"><div class="ico" aria-hidden="true">🧊</div><h3>Leads go cold</h3><p>People register, don’t show up and never hear from you again. Without follow-up, the leads you paid for are wasted.</p></div>
+        <div class="card reveal"><div class="ico" aria-hidden="true">📉</div><h3>Feast or famine</h3><p>Revenue only comes in during launch weeks, with silence in between. Your business runs on your calendar instead of a system.</p></div>
+      </div>
+      <div class="shift reveal"><span aria-hidden="true">✨</span><span>The fix isn’t working harder. It’s <b>one recording that sells every day</b>, with a system around it.</span></div>
+    </div>
+  </section>
+
+  <!-- SYSTEM -->
+  <section class="alt" id="system">
+    <div class="wrap">
+      <div class="reveal">
+        <div class="kicker">The Funnel Ops system</div>
+        <h2>Record once. <span class="serif">Sell every day.</span></h2>
+        <p class="sub">Your best webinar becomes an evergreen selling machine. The system does the presenting, the follow-up and the booking.</p>
+      </div>
+      <div class="pipe reveal" aria-hidden="true">
+        <svg viewBox="0 0 1100 190">
+          <path id="wire" class="wire" d="M20,170 L1080,170"/>
+          <g id="flow"></g>
+          <g class="node"><rect x="10" y="30" width="220" height="110" rx="22"/><text x="36" y="78" font-size="26">📣 Ads</text><text class="s" x="36" y="110" font-size="15">New viewers every day</text></g>
+          <g class="node"><rect x="296" y="30" width="220" height="110" rx="22"/><text x="322" y="78" font-size="26">🎥 Webinar</text><text class="s" x="322" y="110" font-size="15">Your recording, on autopilot</text></g>
+          <g class="node"><rect x="583" y="30" width="220" height="110" rx="22"/><text x="609" y="78" font-size="26">💬 Follow-up</text><text class="s" x="609" y="110" font-size="15">Email + SMS + retargeting</text></g>
+          <g class="node"><rect x="870" y="30" width="220" height="110" rx="22" style="stroke:#f2d98c;fill:#16301f"/><text x="896" y="78" font-size="26" style="fill:#f2d98c">📅 Booked call</text><text class="s" x="896" y="110" font-size="15">Sales in your calendar</text></g>
+        </svg>
+      </div>
+      <div class="steps">
+        <div class="step reveal"><div class="num">1</div><h3>Record your best webinar</h3><p>One great recording of the webinar that already converts. No webinar yet? We’ll plan and record it together.</p></div>
+        <div class="step reveal"><div class="num">2</div><h3>Ads bring people daily</h3><p>Meta ads put your webinar in front of your ideal clients every day. Every ad is tested, tracked and optimised.</p></div>
+        <div class="step reveal"><div class="num">3</div><h3>Funnel + follow-up sells</h3><p>An evergreen webinar room, a landing page, email and SMS sequences and retargeting turn viewers into buyers.</p></div>
+        <div class="step reveal"><div class="num">4</div><h3>You take booked calls</h3><p>Qualified calls and sales land in your calendar while you coach, rest or enjoy New Year with family.</p></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- INCLUDED -->
+  <section>
+    <div class="wrap">
+      <div class="reveal">
+        <div class="kicker">Your free month includes</div>
+        <h2>Everything built, launched <span class="serif">and managed for you.</span></h2>
+      </div>
+      <div class="inc-grid">
+        <div class="inc reveal"><span class="tick">✓</span><div><h3>Automated webinar funnel</h3><p>An evergreen webinar set up in WebinarFuel or Go High Level that runs on your schedule instead of live.</p></div></div>
+        <div class="inc reveal"><span class="tick">✓</span><div><h3>High-converting landing page</h3><p>A registration page written and built to turn ad clicks into webinar sign-ups.</p></div></div>
+        <div class="inc reveal"><span class="tick">✓</span><div><h3>Meta ads setup and management</h3><p>Campaign structure, creative angles, audiences and daily optimisation to a target cost per lead.</p></div></div>
+        <div class="inc reveal"><span class="tick">✓</span><div><h3>Go High Level pipeline</h3><p>A CRM pipeline and lead scoring, so every lead is tracked from click to close.</p></div></div>
+        <div class="inc reveal"><span class="tick">✓</span><div><h3>Email and SMS follow-up</h3><p>Reminder, replay and sales sequences that bring no-shows back and close the people still on the fence.</p></div></div>
+        <div class="inc reveal"><span class="tick">✓</span><div><h3>Tracking and weekly reports</h3><p>Meta Pixel, Conversions API and GA4/GTM, plus a clear weekly report on spend, CPL and ROAS.</p></div></div>
+      </div>
+      <div class="stack reveal" aria-label="Tools I work with">
+        <span class="chip">Meta Ads</span><span class="chip">Google Ads</span><span class="chip">TikTok Ads</span><span class="chip">Go High Level</span><span class="chip">WebinarFuel</span><span class="chip">Conversions API</span><span class="chip">GA4 + GTM</span><span class="chip">n8n automation</span><span class="chip">Email &amp; SMS</span>
+      </div>
+      <div class="value reveal">
+        <p>You pay <b>$0 service fee</b> for month 1. The only cost is your ad spend, which goes <b>directly from your own ad account to Meta</b>. I never touch that money.</p>
+        <a class="btn btn-gold" href="#quiz">Check if you qualify <span class="arr">→</span></a>
+      </div>
+    </div>
+  </section>
+
+  <!-- PROOF -->
+  <section class="alt" id="proof">
+    <div class="wrap">
+      <div class="reveal">
+        <div class="kicker">Proof, not promises</div>
+        <h2>Coaches I’ve already <span class="serif">scaled.</span></h2>
+        <p class="sub">Real numbers from coaching accounts I’ve run over the last 2+ years, mostly in Norway and the US.</p>
+      </div>
+      <div class="cases">
+        <article class="case hero-case reveal">
+          <span class="badge">Record month</span>
+          <div class="who">Health coach · Norway</div>
+          <div class="rev">1M <small>NOK in 30 days</small></div>
+          <p>The agency’s biggest single-month client result ever, from one webinar launch run end to end.</p>
+          <div class="metrics"><span class="metric"><b>$25K</b> Meta spend</span><span class="metric"><b>4x</b> ROAS</span><span class="metric"><b>4,100</b> sign-ups</span><span class="metric"><b>~$6</b> CPL</span><span class="metric"><b>75</b> sales</span></div>
+          <a class="watch" href="https://www.loom.com/share/5690037d62c0482894985ea843ce9f4d" target="_blank" rel="noopener"><span class="pl">▶</span> Watch my ad dashboard walkthrough</a>
+        </article>
+        <article class="case reveal">
+          <div class="who">Parenting coach · Norway</div>
+          <div class="rev">2.6M <small>NOK revenue</small></div>
+          <p>Winning Meta creatives scaled into a webinar funnel, with weekly creative tests keeping ROAS healthy as spend grew.</p>
+          <div class="metrics"><span class="metric"><b>~800K NOK</b> ad spend</span><span class="metric"><b>3.1x</b> ROAS</span><span class="metric"><b>Webinar</b> funnel</span></div>
+          <a class="watch" href="https://www.loom.com/share/4feb8d2e198a4ae491e2ff1632121126" target="_blank" rel="noopener"><span class="pl">▶</span> Watch the breakdown</a>
+        </article>
+        <article class="case reveal">
+          <div class="who">Astrology coach · Norway</div>
+          <div class="rev">3.6x <small>ROAS in 3 months</small></div>
+          <p>New webinar lead-ad angles tested every week, with budget moved to the ones with the lowest cost per lead.</p>
+          <div class="metrics"><span class="metric"><b>1,819</b> webinar leads</span><span class="metric"><b>~kr 16</b> CPL</span><span class="metric"><b>100K NOK</b> revenue</span></div>
+          <a class="watch" href="https://www.loom.com/share/60f502d7d152456b89e0a7d9c763f1e6" target="_blank" rel="noopener"><span class="pl">▶</span> Watch the breakdown</a>
+        </article>
+      </div>
+      <div class="dash-row">
+        <button class="dash reveal" data-lb="assets/img/dash-1.webp"><img src="assets/img/dash-1.webp" alt="Meta Ads Manager dashboard from a coaching account Sufiyan manages" loading="lazy" width="900" height="518"></button>
+        <button class="dash reveal" data-lb="assets/img/dash-2.webp"><img src="assets/img/dash-2.webp" alt="Meta Ads Manager campaign results from a coaching account" loading="lazy" width="900" height="523"></button>
+        <button class="dash reveal" data-lb="assets/img/dash-3.webp"><img src="assets/img/dash-3.webp" alt="Meta Ads Manager spend and results dashboard" loading="lazy" width="900" height="515"></button>
+      </div>
+      <p class="caption">Real Meta Ads Manager dashboards from accounts I manage. Tap to enlarge · <a href="https://www.loom.com/share/845cd2089c7240b1abdaece6adccbdb7" target="_blank" rel="noopener">Watch my Go High Level funnel walkthrough →</a></p>
+    </div>
+  </section>
+
+  <!-- TESTIMONIALS -->
+  <section id="reviews">
+    <div class="wrap">
+      <div class="reveal">
+        <div class="kicker">Client words</div>
+        <h2>Clients said it <span class="serif">first.</span></h2>
+        <p class="sub">4 video reviews and written messages from coaches and founders I’ve worked with. They’re unscripted. Tap any video to hear it from them.</p>
+      </div>
+
+      <div class="testi-feature">
+        <figure class="vcard wide reveal">
+          <div class="vwrap wide">
+            <video controls preload="none" playsinline poster="assets/img/poster-anne-karin.webp" src="assets/video/testimonial-anne-karin.mp4" aria-label="Video testimonial from Anne Karin Nordskag, founder of Krystallklart Budskap"></video>
+            <button type="button" class="play-btn" aria-label="Play Anne Karin Nordskag's video testimonial"><span class="disc"><svg viewBox="0 0 24 24" fill="#231a05" aria-hidden="true"><path d="M6 3.8v16.4c0 .9 1 1.5 1.8 1L21 13a1.2 1.2 0 0 0 0-2L7.8 2.8C7 2.3 6 2.9 6 3.8Z"/></svg></span></button>
+            <span class="vdur">▶ 0:34</span>
+          </div>
+          <figcaption class="vcap"><div class="stars" aria-label="5 stars">★★★★★</div><b>Anne Karin Nordskag</b>Founder, Krystallklart Budskap · Norway</figcaption>
+        </figure>
+        <blockquote class="quote big reveal">
+          <div class="stars" aria-label="5 stars">★★★★★</div>
+          <p>“He’s highly skilled, reliable, always friendly and incredibly service-minded. <mark>He responds quickly and delivers just as quickly.</mark> If you’re looking for a Media Buyer and Tech Expert you can truly count on, I highly recommend Sufiyan.”</p>
+          <div class="who"><b>Anne Karin Nordskag</b>Founder, Krystallklart Budskap · Norway</div>
+        </blockquote>
+      </div>
+
+      <div class="video-grid">
+        <figure class="vcard reveal">
+          <div class="vwrap tall">
+            <video controls preload="none" playsinline poster="assets/img/poster-eva.webp" src="assets/video/testimonial-eva.mp4" aria-label="Video testimonial from Eva"></video>
+            <button type="button" class="play-btn" aria-label="Play Eva's video testimonial"><span class="disc"><svg viewBox="0 0 24 24" fill="#231a05" aria-hidden="true"><path d="M6 3.8v16.4c0 .9 1 1.5 1.8 1L21 13a1.2 1.2 0 0 0 0-2L7.8 2.8C7 2.3 6 2.9 6 3.8Z"/></svg></span></button>
+            <span class="vdur">▶ 0:57</span>
+          </div>
+          <figcaption class="vcap"><div class="stars" aria-label="5 stars">★★★★★</div><b>Eva</b>Video reference · client review</figcaption>
+        </figure>
+        <figure class="vcard reveal">
+          <div class="vwrap tall">
+            <video controls preload="none" playsinline poster="assets/img/poster-1.webp" src="assets/video/testimonial-1.mp4" aria-label="Client video testimonial from Norway"></video>
+            <button type="button" class="play-btn" aria-label="Play client video testimonial from Norway"><span class="disc"><svg viewBox="0 0 24 24" fill="#231a05" aria-hidden="true"><path d="M6 3.8v16.4c0 .9 1 1.5 1.8 1L21 13a1.2 1.2 0 0 0 0-2L7.8 2.8C7 2.3 6 2.9 6 3.8Z"/></svg></span></button>
+            <span class="vdur">▶ 1:00</span>
+          </div>
+          <figcaption class="vcap"><div class="stars" aria-label="5 stars">★★★★★</div><b>Client testimonial</b>Norway · video review</figcaption>
+        </figure>
+        <figure class="vcard reveal">
+          <div class="vwrap tall">
+            <video controls preload="none" playsinline poster="assets/img/poster-2.webp" src="assets/video/testimonial-2.mp4" aria-label="Client video testimonial"></video>
+            <button type="button" class="play-btn" aria-label="Play client video testimonial"><span class="disc"><svg viewBox="0 0 24 24" fill="#231a05" aria-hidden="true"><path d="M6 3.8v16.4c0 .9 1 1.5 1.8 1L21 13a1.2 1.2 0 0 0 0-2L7.8 2.8C7 2.3 6 2.9 6 3.8Z"/></svg></span></button>
+            <span class="vdur">▶ 1:40</span>
+          </div>
+          <figcaption class="vcap"><div class="stars" aria-label="5 stars">★★★★★</div><b>Client testimonial</b>Video review</figcaption>
+        </figure>
+      </div>
+
+      <div class="quotes-grid">
+        <blockquote class="quote reveal">
+          <div class="stars" aria-label="5 stars">★★★★★</div>
+          <p>“I have worked with Sufyan for months and he has been very professional, service-minded and skilled in helping me with brand building, tech support, marketing, social media understanding and has designed a great new website for me. I highly recommend Sufyan and will miss working with him.”</p>
+          <div class="who"><b>Chamilla Skjelstad</b>Coach · Norway · chamillaskjelstad.no</div>
+          <button class="proof" data-lb="assets/img/slack-chamilla.webp" aria-label="View Chamilla's original Slack message"><img src="assets/img/slack-chamilla.webp" alt="Slack message from Chamilla Skjelstad recommending Sufiyan" loading="lazy" width="2000" height="194"></button>
+        </blockquote>
+        <blockquote class="quote reveal">
+          <div class="stars" aria-label="5 stars">★★★★★</div>
+          <p>“30 sales from Sunday’s webinar 🎉 … If we get 12+ customers on Wednesday’s webinar, we will break another record and hit 1 million NOK in revenue in July 💥”</p>
+          <div class="who"><b>Pia Torper</b>Client · Norway · webinar launch</div>
+          <button class="proof" data-lb="assets/img/slack-pia.webp" aria-label="View Pia's original Slack message"><img src="assets/img/slack-pia.webp" alt="Slack message from Pia Torper: 30 sales from Sunday's webinar, good work team" loading="lazy" width="1374" height="336"></button>
+        </blockquote>
+      </div>
+
+      <div class="testi-cta reveal">
+        <a class="btn btn-gold" href="#quiz">Want results like these? Book your free call <span class="arr">→</span></a>
+        <p class="hero-note">1 month free · only 5 coaches · Christmas launch offer</p>
+      </div>
+    </div>
+  </section>
+  <noscript><style>.play-btn,.vdur{display:none}</style></noscript>
+
+  <!-- FOUNDER -->
+  <section id="founder">
+    <div class="wrap">
+      <div class="founder-panel reveal">
+        <div class="founder-grid">
+          <figure class="founder-photo">
+            <img src="assets/img/founder.webp" alt="Portrait of Sufiyan Pathan, founder of Funnel Ops" width="800" height="800" loading="lazy">
+            <figcaption><b>Sufiyan Pathan</b><span>Founder, Funnel Ops</span></figcaption>
+          </figure>
+          <div class="founder-copy">
+            <div class="kicker">Meet your founder</div>
+            <h2>Hi, I’m Sufiyan. <span class="serif">I build every system myself.</span></h2>
+            <p>I’m a growth marketer based in Ahmedabad, India, working remotely with coaches in Norway, the US and the UK. I help coaches turn their best webinar into an <b>automated selling system</b>, with Meta ads, an evergreen webinar funnel and email and SMS follow-up working together every day.</p>
+            <p>When you take one of the 5 free spots, <b>you work directly with me</b>. I plan, build and manage your ads and funnel personally. There’s no account manager and no junior hand-off, and if anything is unclear you can message me directly.</p>
+            <div class="founder-stats">
+              <div class="founder-stat"><b>$800K+</b><span>client revenue from automated webinars</span></div>
+              <div class="founder-stat"><b>1M NOK</b><span>in 30 days for a health coach</span></div>
+              <div class="founder-stat"><b>$250K+/mo</b><span>ad spend managed</span></div>
+              <div class="founder-stat"><b>170+</b><span>campaigns · 10+ accounts</span></div>
+            </div>
+            <div class="founder-ctas">
+              <a class="btn btn-gold" href="#quiz">Check if you qualify <span class="arr">→</span></a>
+              <a class="btn btn-wa" href="https://wa.me/13155970333?text=Hi%20Sufiyan%2C%20I%20have%20a%20question%20about%20the%20Funnel%20Ops%201-month-free%20offer" target="_blank" rel="noopener"><svg class="wa-ico" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2Zm5.2 14.2c-.2.6-1.3 1.2-1.8 1.2-.5.1-1 .2-3.4-.7-2.9-1.2-4.7-4.1-4.9-4.3-.1-.2-1.1-1.5-1.1-2.9s.7-2 1-2.3c.2-.3.5-.3.7-.3h.5c.2 0 .4 0 .6.5l.9 2.1c.1.2.1.4 0 .6l-.4.6-.4.5c-.1.1-.3.3-.1.6.2.3.8 1.4 1.8 2.2 1.2 1.1 2.3 1.5 2.6 1.6.3.1.5.1.7-.1l1-1.2c.2-.3.4-.2.7-.1l2.1 1c.3.2.5.3.6.4 0 .1 0 .7-.2 1.2Z"/></svg> Ask me on WhatsApp</a>
+            </div>
+            <div class="founder-sign">Sufiyan Pathan, founder of Funnel Ops</div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- QUALIFY -->
+  <section class="alt" id="qualify">
+    <div class="wrap">
+      <div class="reveal">
+        <div class="kicker">Only 5 spots</div>
+        <h2>Is this offer <span class="serif">right for you?</span></h2>
+        <p class="sub">I can only build and manage 5 systems properly in January, so I’m choosing coaches this will genuinely work for.</p>
+      </div>
+      <div class="qual-grid">
+        <div class="qual yes reveal">
+          <h3>✅ This is for you if…</h3>
+          <ul>
+            <li>You already have an offer or programme people pay for</li>
+            <li>You have a webinar that converts, or you’re ready to record one</li>
+            <li>You want booked calls and sales coming in from January</li>
+            <li>You can invest in ad spend (paid directly to Meta/Google)</li>
+            <li>You want a system, not another launch you have to perform live</li>
+          </ul>
+        </div>
+        <div class="qual no reveal">
+          <h3>🚫 This is not for you if…</h3>
+          <ul>
+            <li>You don’t have an offer yet and need help creating one</li>
+            <li>You expect sales with zero ad budget</li>
+            <li>You want guaranteed revenue. No honest marketer can promise that.</li>
+            <li>You’re not ready to start in January</li>
+          </ul>
+        </div>
+      </div>
+
+      <div class="quiz reveal" id="quiz">
+        <div class="quiz-head">
+          <div>
+            <h3>Check if you qualify</h3>
+            <p style="color:var(--muted);margin:8px 0 0;font-size:15px">Answer 3 quick questions. If you qualify, you go straight to my calendar to pick a time for your free call.</p>
+          </div>
+          <span class="time">⏱ 60 seconds</span>
+        </div>
+        <div class="prog" aria-hidden="true"><i id="quiz-bar"></i></div>
+        <div id="quiz-body" aria-live="polite"></div>
+        <noscript><p style="color:var(--muted)">To check if you qualify, message me on WhatsApp and I’ll ask you the 3 questions there.</p><a class="btn btn-wa" href="https://wa.me/13155970333?text=Hi%20Sufiyan%2C%20I%20have%20a%20question%20about%20the%20Funnel%20Ops%201-month-free%20offer" target="_blank" rel="noopener">Ask on WhatsApp</a></noscript>
+      </div>
+    </div>
+  </section>
+
+  <!-- HOW IT WORKS -->
+  <section>
+    <div class="wrap">
+      <div class="reveal">
+        <div class="kicker">How it works</div>
+        <h2>Holidays for you. <span class="serif">Revenue from January.</span></h2>
+      </div>
+      <div class="timeline">
+        <div class="tl now reveal"><div class="when">Step 1 · Now</div><h3>Book your free call</h3><p>Answer the 3 quick questions. If you qualify, you book a time on my calendar and we look at your offer, webinar and numbers together.</p></div>
+        <div class="tl reveal"><div class="when">Step 2 · December</div><h3>I build your system</h3><p>Funnel, landing page, ads, tracking and follow-up, all built while you enjoy Christmas and New Year.</p></div>
+        <div class="tl reveal"><div class="when">Step 3 · January</div><h3>Ads go live, sales start</h3><p>Your automated webinar starts bringing in leads, booked calls and sales every day, not just in launch week.</p></div>
+        <div class="tl reveal"><div class="when">Step 4 · After month 1</div><h3>You decide</h3><p>Happy with the results? We continue on a normal monthly plan. Not for you? No lock-in and no hard feelings.</p></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- FAQ -->
+  <section class="alt" id="faq">
+    <div class="wrap">
+      <div class="center reveal">
+        <div class="kicker">Questions</div>
+        <h2>Before you <span class="serif">ask…</span></h2>
+      </div>
+      <div class="faq">
+        <details><summary>Is it really free? What’s the catch?</summary><div class="ans"><p>Yes. My service fee for the first month is $0. I’m launching Funnel Ops and taking 5 founding coaches to build case studies and long-term partnerships. The only cost is your ad spend, which you pay directly to Meta/Google from your own ad account. I never touch that money.</p></div></details>
+        <details><summary>How much ad spend do I need?</summary><div class="ans"><p>It depends on your niche and ticket price. On our call I’ll look at your offer and give you an honest starting budget: enough to get real data in January without burning money. If the numbers don’t make sense for you, I’ll tell you straight.</p></div></details>
+        <details><summary>What if I don’t have a webinar yet?</summary><div class="ans"><p>That’s fine, as long as you have a proven offer and you’re willing to record one webinar with my guidance in December. If you already have a webinar that converts live, even better: we automate that one.</p></div></details>
+        <details><summary>What happens after the free month?</summary><div class="ans"><p>You decide. If the system is bringing in calls and sales, we continue on a standard monthly plan, agreed before we start so there are no surprises. If not, you keep everything we built and we part ways. There’s no lock-in.</p></div></details>
+        <details><summary>Why only 5 coaches?</summary><div class="ans"><p>Because I personally build and manage every system: ads, funnel and automation. Five is what I can do properly in January. When the spots are filled, the offer closes.</p></div></details>
+        <details><summary>Who is behind Funnel Ops?</summary><div class="ans"><p>I’m Sufiyan Pathan, a growth marketer based in Ahmedabad, India, working remotely with coaches in Norway, the US and the UK. I’ve managed $250K+/month in ad spend across 170+ campaigns and generated $800K+ in client revenue from automated webinar funnels.</p></div></details>
+      </div>
+      <div class="help-strip reveal">
+        <div>
+          <h3>Any questions? Ask me directly on WhatsApp</h3>
+          <p>No bots and no support desk. Message me personally at <b>+1 315 597 0333</b> and I’ll reply myself.</p>
+        </div>
+        <a class="btn btn-wa" href="https://wa.me/13155970333?text=Hi%20Sufiyan%2C%20I%20have%20a%20question%20about%20the%20Funnel%20Ops%201-month-free%20offer" target="_blank" rel="noopener"><svg class="wa-ico" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2Zm5.2 14.2c-.2.6-1.3 1.2-1.8 1.2-.5.1-1 .2-3.4-.7-2.9-1.2-4.7-4.1-4.9-4.3-.1-.2-1.1-1.5-1.1-2.9s.7-2 1-2.3c.2-.3.5-.3.7-.3h.5c.2 0 .4 0 .6.5l.9 2.1c.1.2.1.4 0 .6l-.4.6-.4.5c-.1.1-.3.3-.1.6.2.3.8 1.4 1.8 2.2 1.2 1.1 2.3 1.5 2.6 1.6.3.1.5.1.7-.1l1-1.2c.2-.3.4-.2.7-.1l2.1 1c.3.2.5.3.6.4 0 .1 0 .7-.2 1.2Z"/></svg> Ask on WhatsApp</a>
+      </div>
+    </div>
+  </section>
+
+  <!-- FINAL CTA -->
+  <section class="final">
+    <div class="wrap reveal">
+      <div class="kicker">🎄 Christmas launch offer</div>
+      <h2>Your competitors are resting.<br><span class="serif">Your funnel doesn’t have to.</span></h2>
+      <p class="sub">5 coaches. 1 month free. Built in December, selling from January. Book your free qualification call before the spots are gone.</p>
+      <div class="spots"><span class="dots" data-dots></span><span><b data-spots>5</b> of 5 spots open</span></div>
+      <div class="hero-ctas">
+        <a class="btn btn-gold" href="#quiz">Check if you qualify <span class="arr">→</span></a>
+        <a class="btn btn-wa" href="https://wa.me/13155970333?text=Hi%20Sufiyan%2C%20I%20have%20a%20question%20about%20the%20Funnel%20Ops%201-month-free%20offer" target="_blank" rel="noopener"><svg class="wa-ico" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2Zm5.2 14.2c-.2.6-1.3 1.2-1.8 1.2-.5.1-1 .2-3.4-.7-2.9-1.2-4.7-4.1-4.9-4.3-.1-.2-1.1-1.5-1.1-2.9s.7-2 1-2.3c.2-.3.5-.3.7-.3h.5c.2 0 .4 0 .6.5l.9 2.1c.1.2.1.4 0 .6l-.4.6-.4.5c-.1.1-.3.3-.1.6.2.3.8 1.4 1.8 2.2 1.2 1.1 2.3 1.5 2.6 1.6.3.1.5.1.7-.1l1-1.2c.2-.3.4-.2.7-.1l2.1 1c.3.2.5.3.6.4 0 .1 0 .7-.2 1.2Z"/></svg> Ask on WhatsApp</a>
+        <a class="btn btn-ghost" href="mailto:digitalsufiyanpathan@gmail.com?subject=Funnel%20Ops%20%E2%80%94%201%20month%20free%20offer">Email instead</a>
+      </div>
+      <a class="founder-chip" href="#founder"><img src="assets/img/founder.webp" alt="Sufiyan Pathan, founder of Funnel Ops" width="46" height="46" loading="lazy"><span>You work <b>directly with me, Sufiyan</b></span></a>
+      <p class="hero-note">Merry Christmas and Happy New Year 🎉 Sufiyan, founder of Funnel Ops · WhatsApp +1 315 597 0333</p>
+    </div>
+  </section>
+</main>
+
+<footer>
+  <div class="wrap foot">
+    <div><strong style="color:var(--ink);font-family:var(--display)">Funnel<span style="color:var(--gold)">Ops</span></strong> · by Sufiyan Pathan · Ahmedabad, India · Remote worldwide</div>
+    <div>
+      <a href="https://wa.me/13155970333?text=Hi%20Sufiyan%2C%20I%20have%20a%20question%20about%20the%20Funnel%20Ops%201-month-free%20offer" target="_blank" rel="noopener">WhatsApp +1 315 597 0333</a> ·
+      <a href="mailto:digitalsufiyanpathan@gmail.com">digitalsufiyanpathan@gmail.com</a>
+    </div>
+  </div>
+  <div class="wrap" style="margin-top:14px;font-size:12.5px">Results shown are from past client accounts and are not a guarantee of future revenue. Ad spend is paid by the client directly to the ad platform.</div>
+</footer>
+
+<div class="sticky" id="sticky">
+  <div class="txt">1 month FREE<span><b data-spots>5</b> of 5 spots left</span></div>
+  <a class="btn btn-gold" href="#quiz">Check if you qualify</a>
+</div>
+
+<a class="wa-float" href="https://wa.me/13155970333?text=Hi%20Sufiyan%2C%20I%20have%20a%20question%20about%20the%20Funnel%20Ops%201-month-free%20offer" target="_blank" rel="noopener" aria-label="Ask Sufiyan directly on WhatsApp, +1 315 597 0333"><svg class="wa-ico" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2Zm5.2 14.2c-.2.6-1.3 1.2-1.8 1.2-.5.1-1 .2-3.4-.7-2.9-1.2-4.7-4.1-4.9-4.3-.1-.2-1.1-1.5-1.1-2.9s.7-2 1-2.3c.2-.3.5-.3.7-.3h.5c.2 0 .4 0 .6.5l.9 2.1c.1.2.1.4 0 .6l-.4.6-.4.5c-.1.1-.3.3-.1.6.2.3.8 1.4 1.8 2.2 1.2 1.1 2.3 1.5 2.6 1.6.3.1.5.1.7-.1l1-1.2c.2-.3.4-.2.7-.1l2.1 1c.3.2.5.3.6.4 0 .1 0 .7-.2 1.2Z"/></svg><span>Questions? Ask me directly</span></a>
+
+<div class="lb" id="lb" role="dialog" aria-modal="true" aria-label="Image viewer" hidden>
+  <div class="lb-scrim" data-close></div>
+  <button class="lb-close" data-close aria-label="Close">×</button>
+  <img id="lb-img" alt="">
+</div>
+
+<script>
+/* ======= EDIT THIS when a coach signs up: how many of the 5 spots are still open ======= */
+var SPOTS_LEFT = 5;
+/* ======================================================================================= */
+
+document.body.classList.remove('no-js');
+var reduce = matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+// Spots: dots + numbers everywhere
+(function(){
+  document.querySelectorAll('[data-dots]').forEach(function(d){
+    var h=''; for(var i=0;i<5;i++) h+='<span class="dot'+(i<SPOTS_LEFT?' open':'')+'"></span>'; d.innerHTML=h;
+  });
+  document.querySelectorAll('[data-spots]').forEach(function(e){e.textContent=SPOTS_LEFT;});
+  var t=document.getElementById('spots-top'); if(t) t.textContent=SPOTS_LEFT;
+})();
+
+// Nav material on scroll + sticky mobile CTA after hero
+(function(){
+  var nav=document.getElementById('navbar'), st=document.getElementById('sticky'), wa=document.querySelector('.wa-float');
+  function on(){ nav.classList.toggle('scrolled',scrollY>8); st.classList.toggle('show',scrollY>520); wa.classList.toggle('show',scrollY>520); }
+  addEventListener('scroll',on,{passive:true}); on();
+})();
+
+// Reveal on scroll
+(function(){
+  var io=new IntersectionObserver(function(es){es.forEach(function(e){ if(e.isIntersecting){e.target.classList.add('in');io.unobserve(e.target);} });},{rootMargin:'0px 0px -8% 0px',threshold:.08});
+  document.querySelectorAll('.reveal').forEach(function(el,i){ el.style.transitionDelay=(reduce?0:(i%3)*70)+'ms'; io.observe(el); });
+})();
+
+// Count-up stats
+(function(){
+  var io=new IntersectionObserver(function(es){es.forEach(function(e){
+    if(!e.isIntersecting) return; io.unobserve(e.target); if(reduce) return;
+    var el=e.target,to=+el.dataset.count,pre=el.dataset.prefix||'',suf=el.dataset.suffix||'',t0=performance.now();
+    (function step(t){var p=Math.min((t-t0)/1400,1),k=1-Math.pow(1-p,4); el.textContent=pre+Math.round(to*k)+suf; if(p<1) requestAnimationFrame(step);})(t0);
+  });},{threshold:.6});
+  document.querySelectorAll('[data-count]').forEach(function(el){io.observe(el);});
+})();
+
+// System pipeline: glowing leads flowing from Ads to Booked call
+(function(){
+  var g=document.getElementById('flow'); if(!g) return; var NS='http://www.w3.org/2000/svg';
+  for(var i=0;i<6;i++){
+    var c=document.createElementNS(NS,'circle'); c.setAttribute('r',i%2?5:6.5); c.setAttribute('class','flow');
+    if(reduce){ c.setAttribute('cx',100+i*180); c.setAttribute('cy',170); g.appendChild(c); continue; }
+    var a=document.createElementNS(NS,'animateMotion'); a.setAttribute('dur','4.8s'); a.setAttribute('repeatCount','indefinite'); a.setAttribute('begin',(-i*0.8)+'s');
+    a.setAttribute('calcMode','spline'); a.setAttribute('keyPoints','0;1'); a.setAttribute('keyTimes','0;1'); a.setAttribute('keySplines','.45 0 .2 1');
+    var m=document.createElementNS(NS,'mpath'); m.setAttribute('href','#wire'); a.appendChild(m); c.appendChild(a); g.appendChild(c);
+  }
+})();
+
+// Testimonial videos: tap poster to play, one at a time
+(function(){
+  var cards=document.querySelectorAll('.vcard');
+  cards.forEach(function(card){
+    var video=card.querySelector('video'),btn=card.querySelector('.play-btn');
+    if(!video)return;
+    if(btn)btn.addEventListener('click',function(){video.play();});
+    video.addEventListener('play',function(){
+      card.classList.add('playing');
+      cards.forEach(function(other){ if(other!==card){var v=other.querySelector('video');if(v&&!v.paused)v.pause();} });
+    });
+    video.addEventListener('ended',function(){card.classList.remove('playing');});
+  });
+})();
+
+// Lightbox for dashboards and Slack proof
+(function(){
+  var lb=document.getElementById('lb'),img=document.getElementById('lb-img'),last=null;
+  function open(src,alt){ last=document.activeElement; img.src=src; img.alt=alt||''; lb.hidden=false; lb.classList.add('open'); document.body.style.overflow='hidden';
+    requestAnimationFrame(function(){requestAnimationFrame(function(){lb.classList.add('show');});}); lb.querySelector('.lb-close').focus(); }
+  function close(){ lb.classList.remove('show'); setTimeout(function(){lb.classList.remove('open'); lb.hidden=true; document.body.style.overflow=''; if(last) last.focus();},280); }
+  document.querySelectorAll('[data-lb]').forEach(function(b){ b.addEventListener('click',function(){ var i=b.querySelector('img'); open(b.dataset.lb,i?i.alt:''); }); });
+  lb.querySelectorAll('[data-close]').forEach(function(b){b.addEventListener('click',close);});
+  addEventListener('keydown',function(e){ if(e.key==='Escape'&&lb.classList.contains('open')) close(); });
+})();
+
+// FAQ: only one open at a time
+(function(){
+  var ds=document.querySelectorAll('.faq details');
+  ds.forEach(function(d){ d.addEventListener('toggle',function(){ if(d.open) ds.forEach(function(o){ if(o!==d) o.open=false; }); }); });
+})();
+
+// Countdown to 1 Jan 2027 (local time)
+(function(){
+  var target=new Date('2027-01-01T00:00:00');
+  function pad(n){return String(n).padStart(2,'0')}
+  function tick(){
+    var diff=Math.max(0,target-new Date());
+    var d=Math.floor(diff/864e5),h=Math.floor(diff/36e5)%24,m=Math.floor(diff/6e4)%60,s=Math.floor(diff/1e3)%60;
+    document.getElementById('cd-d').textContent=d;
+    document.getElementById('cd-h').textContent=pad(h);
+    document.getElementById('cd-m').textContent=pad(m);
+    document.getElementById('cd-s').textContent=pad(s);
+  }
+  tick();setInterval(tick,1000);
+})();
+
+// Gentle snow (respects reduced motion)
+(function(){
+  if(reduce)return;
+  var c=document.getElementById('snow'),x=c.getContext('2d'),W,H,flakes=[];
+  function resize(){W=c.width=innerWidth;H=c.height=innerHeight}
+  resize();addEventListener('resize',resize);
+  var N=Math.min(70,Math.floor(innerWidth/18));
+  for(var i=0;i<N;i++)flakes.push({x:Math.random()*innerWidth,y:Math.random()*innerHeight,r:Math.random()*2+.5,s:Math.random()*.6+.2,drift:Math.random()*1.2-.6,ph:Math.random()*6.28});
+  (function draw(t){
+    x.clearRect(0,0,W,H);x.fillStyle='rgba(248,243,227,.85)';
+    flakes.forEach(function(f){
+      f.y+=f.s;f.x+=Math.sin(t/1600+f.ph)*.3+f.drift*.15;
+      if(f.y>H+4){f.y=-4;f.x=Math.random()*W}
+      if(f.x>W+4)f.x=-4;if(f.x<-4)f.x=W+4;
+      x.beginPath();x.arc(f.x,f.y,f.r,0,6.29);x.fill();
+    });
+    requestAnimationFrame(draw);
+  })(0);
+})();
+
+// Qualification quiz: 3 questions with branching
+(function(){
+  var WA='https://wa.me/13155970333?text=';
+  var CALENDLY='https://calendly.com/digitalsufiyanpathan/45min';
+  var WA_ICON='<svg class="wa-ico" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2Zm5.2 14.2c-.2.6-1.3 1.2-1.8 1.2-.5.1-1 .2-3.4-.7-2.9-1.2-4.7-4.1-4.9-4.3-.1-.2-1.1-1.5-1.1-2.9s.7-2 1-2.3c.2-.3.5-.3.7-.3h.5c.2 0 .4 0 .6.5l.9 2.1c.1.2.1.4 0 .6l-.4.6-.4.5c-.1.1-.3.3-.1.6.2.3.8 1.4 1.8 2.2 1.2 1.1 2.3 1.5 2.6 1.6.3.1.5.1.7-.1l1-1.2c.2-.3.4-.2.7-.1l2.1 1c.3.2.5.3.6.4 0 .1 0 .7-.2 1.2Z"/></svg>';
+  var questions=[
+    {q:'Do you have an existing coaching offer or programme?',
+     opts:[{label:'Yes',good:true},{label:'Not yet',good:false}],
+     fail:{title:'You need an existing offer first',
+       body:'The free month builds an automated webinar system around an offer people already pay for. Without an offer yet, January would be too early, and I don\'t want to waste your spot. Message me and I\'ll guide you on what to set up first, so you\'re ready when the next spots open.',
+       msg:'Hi Sufiyan, I don\'t have a coaching offer yet and I\'d like guidance on what to do first for the Funnel Ops offer.'}},
+    {q:'Do you have a webinar already, or are you ready to record one this month?',
+     opts:[{label:'Yes, I have one',good:true},{label:'Ready to record',good:true},{label:'Not yet',good:false}],
+     fail:{title:'Let\'s get your webinar ready first',
+       body:'The system automates your webinar, so we need one recorded, or you need to be ready to record it this month with my guidance. If neither is possible yet, message me and I\'ll help you plan the fastest way to get webinar-ready.',
+       msg:'Hi Sufiyan, I have a coaching offer but no webinar yet. Can you guide me on getting webinar-ready for Funnel Ops?'}},
+    {q:'Do you have an ad budget to invest in January?',
+     opts:[{label:'Yes',good:true},{label:'No ad budget',good:false}],
+     fail:{title:'You don\'t qualify for the free month yet',
+       body:'My service is free for the month, but the ads themselves need a budget, paid by you directly to Meta/Google. Without one, the system has no way to bring you leads and booked calls. When you have an ad budget ready, message me and we\'ll look at it again. Want to know what budget you\'d need? Ask me directly:',
+       msg:'Hi Sufiyan, I don\'t have an ad budget right now. Can you guide me on what budget I\'d need for the Funnel Ops free month?'}}
+  ];
+  var answers=[],step=0,failedAt=-1,qualified=false;
+  var body=document.getElementById('quiz-body'),bar=document.getElementById('quiz-bar');
+  function focusHead(){ var h=body.querySelector('.q'); if(h)h.focus({preventScroll:true}); }
+  function backRestart(backLabel){
+    return '<div class="quiz-actions" style="margin-top:6px">'+
+      '<button type="button" class="quiz-back" id="quiz-back">'+backLabel+'</button>'+
+      '<button type="button" class="quiz-back" id="quiz-restart">Start again</button></div>';
+  }
+  function wireBackRestart(backStep){
+    var back=document.getElementById('quiz-back');
+    if(back)back.addEventListener('click',function(){failedAt=-1;qualified=false;step=backStep;render(true);});
+    var restart=document.getElementById('quiz-restart');
+    if(restart)restart.addEventListener('click',function(){answers=[];step=0;failedAt=-1;qualified=false;render(true);});
+  }
+  function render(focus){
+    if(failedAt>=0){
+      var f=questions[failedAt].fail;
+      bar.style.width=((failedAt+1)/questions.length*100)+'%';
+      body.innerHTML='<div class="quiz-result show"><div class="q" tabindex="-1">'+f.title+'</div>'+
+        '<p>'+f.body+'</p>'+
+        '<div class="quiz-actions"><a class="btn btn-wa" href="'+WA+encodeURIComponent(f.msg)+'" target="_blank" rel="noopener">'+WA_ICON+' Ask me for guidance</a></div>'+
+        backRestart('← Back to question '+(failedAt+1))+'</div>';
+      wireBackRestart(failedAt);
+    }else if(qualified){
+      bar.style.width='100%';
+      body.innerHTML='<div class="quiz-result show"><div class="q" tabindex="-1">🎉 You qualify. Book your free call.</div>'+
+        '<p>All three answers are good to go. Pick a time on my calendar and we\'ll plan your automated webinar system for January. Only 5 coaches get the free month, so grab your time while spots are open.</p>'+
+        '<ul class="quiz-summary">'+
+          '<li><b>Offer:</b> '+answers[0]+'</li>'+
+          '<li><b>Webinar:</b> '+answers[1]+'</li>'+
+          '<li><b>Ad budget:</b> '+answers[2]+'</li></ul>'+
+        '<div class="quiz-actions"><a class="btn btn-gold" href="'+CALENDLY+'" target="_blank" rel="noopener">Book my free call <span class="arr">→</span></a>'+
+        '<a class="btn btn-ghost" href="'+WA+encodeURIComponent('Hi Sufiyan, I have a question about the Funnel Ops 1-month-free offer.')+'" target="_blank" rel="noopener">Questions? WhatsApp me</a></div>'+
+        backRestart('← Back to question 3')+'</div>';
+      wireBackRestart(2);
+    }else{
+      bar.style.width=(step/questions.length*100)+'%';
+      var item=questions[step];
+      body.innerHTML='<div class="q" tabindex="-1">'+(step+1)+' / '+questions.length+' · '+item.q+'</div><div class="opts">'+
+        item.opts.map(function(o,i){return '<button type="button" class="opt" data-i="'+i+'">'+o.label+'</button>'}).join('')+'</div>'+
+        (step>0?'<button type="button" class="quiz-back" id="quiz-back">← Back</button>':'');
+      body.querySelectorAll('.opt').forEach(function(b){
+        b.addEventListener('click',function(){
+          var opt=item.opts[+b.dataset.i];
+          answers[step]=opt.label;
+          if(!opt.good){failedAt=step;}
+          else if(step===questions.length-1){qualified=true;}
+          else{step++;}
+          render(true);
+        });
+      });
+      var back=document.getElementById('quiz-back');
+      if(back)back.addEventListener('click',function(){step--;render(true);});
+    }
+    if(focus){ body.classList.remove('swap'); void body.offsetWidth; body.classList.add('swap'); focusHead(); }
+  }
+  render(false);
+})();
+</script>
+</body>
+</html>
