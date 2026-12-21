@@ -1,0 +1,360 @@
+<!DOCTYPE html>
+<html>
+<head>
+<meta charset="utf-8">
+<style>
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  html, body { width: 1080px; height: 1920px; overflow: hidden; background: #06140f; }
+  body { font-family: 'Inter Display', 'Inter', sans-serif; color: #fff; position: relative; }
+  #bg { position: absolute; inset: 0;
+        background: radial-gradient(ellipse 120% 70% at 50% 35%, #124432 0%, #0a2a1e 45%, #05110c 100%); }
+  #vignette { position: absolute; inset: 0; background: radial-gradient(ellipse at center, transparent 55%, rgba(0,0,0,.55) 100%); }
+  #snow { position: absolute; inset: 0; }
+  .flake { position: absolute; border-radius: 50%; background: #fff; }
+  .abs { position: absolute; }
+  .center { left: 0; right: 0; text-align: center; }
+  .scene { position: absolute; inset: 0; opacity: 0; }
+  .gold { color: #f5c451; }
+  .red { color: #ff5a5a; }
+  .h { font-weight: 900; letter-spacing: -0.02em; line-height: .95; }
+  .card { background: rgba(255,255,255,.06); border: 2px solid rgba(255,255,255,.13); border-radius: 36px;
+          box-shadow: 0 30px 80px rgba(0,0,0,.35); }
+  .label { white-space: nowrap; font-weight: 700; font-size: 34px; letter-spacing: .14em; color: rgba(255,255,255,.6); }
+  .pill { display: inline-block; padding: 16px 34px; border-radius: 999px; font-weight: 800; font-size: 36px; letter-spacing: .12em; }
+
+  #brand { top: 175px; font-weight: 800; font-size: 30px; letter-spacing: .3em; color: rgba(255,255,255,.75); }
+  #brand b { color: #f5c451; }
+
+  /* captions */
+  #cap { top: 1345px; display: flex; justify-content: center; }
+  #capbox { max-width: 940px; padding: 20px 34px; border-radius: 26px; background: rgba(0,0,0,.6);
+            font-weight: 800; font-size: 58px; line-height: 1.18; text-align: center; letter-spacing: -0.01em; }
+  #capbox em { font-style: normal; color: #f5c451; }
+
+  /* S1 */
+  .dash-days { display: flex; gap: 16px; }
+  .day { width: 96px; height: 96px; border-radius: 18px; border: 3px dashed rgba(255,255,255,.25);
+         display: flex; align-items: flex-end; justify-content: center; padding-bottom: 8px;
+         font-size: 22px; font-weight: 700; color: rgba(255,255,255,.4); }
+  /* S2 */
+  .fbar { position: absolute; left: 50%; height: 150px; display: flex; align-items: center; justify-content: center;
+          font-weight: 900; font-size: 46px; letter-spacing: .06em; color: #fff;
+          clip-path: polygon(0 0, 100% 0, calc(100% - 50px) 100%, 50px 100%); }
+  .coin { position: absolute; width: 56px; height: 56px; border-radius: 50%; background: #f5c451; color: #6b4c00;
+          font-weight: 900; font-size: 34px; display: flex; align-items: center; justify-content: center; }
+  /* S3 */
+  .bar { position: absolute; bottom: 0; width: 56px; border-radius: 12px 12px 0 0;
+         background: linear-gradient(#f5c451, #1f7a4d); }
+  /* S4 */
+  .slot { height: 88px; border-radius: 22px; border: 3px solid #f5c451; display: flex; align-items: center; justify-content: center;
+          font-weight: 800; font-size: 36px; color: #f5c451; letter-spacing: .06em; background: rgba(245,196,81,.08); }
+  .chip { display: inline-block; padding: 14px 30px; border-radius: 999px; background: #1f7a4d; border: 2px solid #3fbf7f;
+          font-weight: 800; font-size: 38px; letter-spacing: .08em; margin: 0 8px; }
+  /* S5 */
+  .row { position: absolute; left: 60px; right: 60px; height: 140px; display: flex; align-items: center; gap: 40px; }
+  .box { width: 96px; height: 96px; border-radius: 50%; border: 5px solid rgba(255,255,255,.35); position: relative; flex: none; }
+  .row .t { font-weight: 900; font-size: 68px; }
+  /* S6 */
+  .seat { width: 130px; height: 130px; border-radius: 50%; background: radial-gradient(circle at 35% 30%, #ffe08a, #e0a823);
+          color: #3d2a00; font-weight: 900; font-size: 60px; display: flex; align-items: center; justify-content: center;
+          box-shadow: 0 0 40px rgba(245,196,81,.45); }
+  #btn { left: 160px; width: 760px; height: 160px; border-radius: 999px; background: linear-gradient(#ffd56b, #f0b429);
+         color: #0b2a1e; font-weight: 900; font-size: 76px; letter-spacing: .04em; display: flex; align-items: center; justify-content: center; }
+</style>
+</head>
+<body>
+<div id="bg"></div>
+<div id="snow"></div>
+<div id="vignette"></div>
+
+<div id="brand" class="abs center">FUNNEL <b>●</b> OPS</div>
+
+<!-- S1: 0–3 -->
+<div class="scene" id="s1">
+  <div id="s1a" class="abs center h" style="top:330px;font-size:170px;">FUNNEL</div>
+  <div id="s1b" class="abs center h gold" style="top:500px;font-size:118px;">NOT SELLING?</div>
+  <div id="s1card" class="abs card" style="top:720px;left:110px;width:860px;height:540px;padding:44px 50px;">
+    <div style="display:flex;justify-content:space-between;align-items:flex-start;">
+      <div>
+        <div class="label">SALES THIS MONTH</div>
+        <div id="s1zero" class="h red" style="font-size:190px;margin-top:6px;transform-origin:left center;">0</div>
+      </div>
+      <svg width="330" height="200" viewBox="0 0 360 200" style="margin-top:40px">
+        <line x1="0" y1="190" x2="360" y2="190" stroke="rgba(255,255,255,.15)" stroke-width="3"/>
+        <path id="s1line" d="M0 120 L70 140 L140 160 L210 172 L280 182 L360 186" fill="none" stroke="#ff5a5a" stroke-width="8" stroke-linecap="round" stroke-dasharray="420" stroke-dashoffset="420"/>
+      </svg>
+    </div>
+    <div class="label" style="margin:34px 0 18px;">BOOKED CALLS: <span class="red">0</span></div>
+    <div class="dash-days">
+      <div class="day">MON</div><div class="day">TUE</div><div class="day">WED</div><div class="day">THU</div>
+      <div class="day">FRI</div><div class="day">SAT</div><div class="day">SUN</div>
+    </div>
+  </div>
+</div>
+
+<!-- S2: 3–8 -->
+<div class="scene" id="s2">
+  <div id="s2a" class="abs center h" style="top:330px;font-size:112px;">1 BROKEN <span class="red">STEP</span></div>
+  <div id="s2sub" class="abs center label" style="top:470px;">IT'S NOT YOUR COACHING</div>
+  <div id="f1" class="fbar" style="top:620px;width:900px;margin-left:-450px;">LANDING PAGE</div>
+  <div id="f2" class="fbar" style="top:796px;width:740px;margin-left:-370px;">ADS &amp; TRACKING</div>
+  <div id="f3" class="fbar" style="top:972px;width:580px;margin-left:-290px;">FOLLOW-UP</div>
+  <div id="leak" class="abs pill" style="top:820px;left:820px;background:#ff5a5a;color:#fff;font-size:30px;padding:12px 22px;">LEAK</div>
+  <div id="coins"></div>
+</div>
+
+<!-- S3: 8–15 -->
+<div class="scene" id="s3">
+  <div id="chart" class="abs" style="left:90px;width:900px;top:760px;height:480px;opacity:.16;filter:blur(1.5px);"></div>
+  <div id="s3tag" class="abs center" style="top:290px;"><span class="pill" style="border:3px solid #f5c451;color:#f5c451;">SUFIYAN · FUNNEL OPS</span></div>
+  <div id="c1" class="abs center h gold" style="top:420px;font-size:210px;">$0K+</div>
+  <div id="c1l" class="abs center label" style="top:640px;color:#fff;font-size:40px;">GENERATED FOR COACHES</div>
+  <div id="c2" class="abs center h" style="top:780px;font-size:170px;">1M NOK</div>
+  <div id="c2l" class="abs center label" style="top:965px;color:#fff;font-size:40px;">IN 30 DAYS · ONE HEALTH COACH</div>
+  <div id="s3chip" class="abs center" style="top:1090px;"><span class="pill" style="background:#1f7a4d;border:2px solid #3fbf7f;">170+ CAMPAIGNS</span></div>
+</div>
+
+<!-- S4: 15–24 -->
+<div class="scene" id="s4">
+  <div id="s4tag" class="abs center" style="top:270px;"><span class="pill" style="background:#c0392b;color:#fff;">🎁 CHRISTMAS GIFT</span></div>
+  <div id="s4a" class="abs center h gold" style="top:365px;font-size:200px;">FREE</div>
+  <div id="s4b" class="abs center h" style="top:555px;font-size:104px;">FUNNEL AUDIT</div>
+  <div id="s4card" class="abs card" style="top:800px;left:110px;width:860px;height:480px;padding:34px 46px;">
+    <div style="display:flex;justify-content:space-between;align-items:center;">
+      <div style="font-weight:900;font-size:48px;">Pick your spot</div>
+      <div class="pill" style="background:#f5c451;color:#0b2a1e;font-size:30px;padding:10px 24px;">45 MIN · 1-ON-1</div>
+    </div>
+    <div style="display:grid;grid-template-columns:1fr 1fr;gap:18px;margin-top:28px;">
+      <div class="slot" id="sl1">SPOT 1</div><div class="slot" id="sl2">SPOT 2</div>
+      <div class="slot" id="sl3">SPOT 3</div><div class="slot" id="sl4">SPOT 4</div>
+      <div class="slot" id="sl5" style="grid-column:1 / span 2;">SPOT 5 · ONLY 5 COACHES</div>
+    </div>
+  </div>
+  <div id="chips" class="abs center" style="top:690px;">
+    <span class="chip" id="ch1">FUNNEL</span><span class="chip" id="ch2">ADS</span><span class="chip" id="ch3">TECH</span>
+  </div>
+</div>
+
+<!-- S5: 24–32 -->
+<div class="scene" id="s5">
+  <div id="s5a" class="abs center h" style="top:320px;font-size:120px;">YOUR 3 FIXES</div>
+  <div id="s5b" class="abs center h gold" style="top:450px;font-size:112px;">FOR JANUARY</div>
+  <div id="s5card" class="abs card" style="top:640px;left:110px;width:860px;height:540px;">
+    <div class="row" style="top:40px;"><div class="box" id="b1"></div><div class="t">Funnel</div></div>
+    <div class="row" style="top:200px;"><div class="box" id="b2"></div><div class="t">Ads</div></div>
+    <div class="row" style="top:360px;"><div class="box" id="b3"></div><div class="t">Follow-up</div></div>
+  </div>
+  <div id="stamp" class="abs" style="top:1110px;left:540px;padding:16px 30px;border:6px solid #f5c451;border-radius:20px;color:#f5c451;font-weight:900;font-size:50px;letter-spacing:.06em;background:#0b2a1e;">YOURS TO KEEP</div>
+</div>
+
+<!-- S6: 32–40 -->
+<div class="scene" id="s6">
+  <div id="s6a" class="abs center h gold" style="top:300px;font-size:210px;">ONLY 5</div>
+  <div id="s6b" class="abs center h" style="top:500px;font-size:150px;">SPOTS</div>
+  <div id="seats" class="abs center" style="top:720px;display:flex;justify-content:center;gap:26px;">
+    <div class="seat" id="se1">1</div><div class="seat" id="se2">2</div><div class="seat" id="se3">3</div><div class="seat" id="se4">4</div><div class="seat" id="se5">5</div>
+  </div>
+  <div id="s6url" class="abs center" style="top:920px;"><span class="pill" style="background:rgba(255,255,255,.08);border:2px solid rgba(255,255,255,.25);font-size:46px;letter-spacing:.02em;font-weight:700;">audit.funnelops.agency</span></div>
+  <div id="btn" class="abs" style="top:1080px;">BOOK FREE</div>
+  <div id="arrow" class="abs center" style="top:1560px;">
+    <div style="font-weight:900;font-size:40px;letter-spacing:.2em;color:#f5c451;">TAP BELOW</div>
+    <svg width="90" height="90" viewBox="0 0 90 90" style="margin-top:6px"><path d="M15 25 L45 55 L75 25" fill="none" stroke="#f5c451" stroke-width="12" stroke-linecap="round" stroke-linejoin="round"/></svg>
+  </div>
+</div>
+
+<div id="cap" class="abs center"><div id="capbox"></div></div>
+
+<script>
+const params = new URLSearchParams(location.search);
+const SHOW_CAPS = params.get('captions') !== '0';
+
+const clamp = (x, a = 0, b = 1) => Math.min(b, Math.max(a, x));
+const p = (t, a, b) => clamp((t - a) / (b - a));
+const eo = x => 1 - Math.pow(1 - x, 3);
+const back = x => { const c1 = 1.9, c3 = c1 + 1; return 1 + c3 * Math.pow(x - 1, 3) + c1 * Math.pow(x - 1, 2); };
+const $ = id => document.getElementById(id);
+function st(el, o) { if (typeof el === 'string') el = $(el); Object.assign(el.style, o); }
+// pop-in: fade + scale with overshoot
+function pop(id, t, a, d = 0.4, from = 0.6) {
+  const k = p(t, a, a + d);
+  st(id, { opacity: clamp(k * 2), transform: `scale(${from + (1 - from) * back(k)})` });
+}
+// slide-up in
+function rise(id, t, a, d = 0.45, dist = 60) {
+  const k = eo(p(t, a, a + d));
+  st(id, { opacity: k, transform: `translateY(${(1 - k) * dist}px)` });
+}
+
+/* ---------- snow ---------- */
+let seed = 7; const rnd = () => (seed = (seed * 16807) % 2147483647) / 2147483647;
+const flakes = [];
+for (let i = 0; i < 70; i++) {
+  const el = document.createElement('div'); el.className = 'flake';
+  const s = 3 + rnd() * 7; el.style.width = el.style.height = s + 'px';
+  el.style.opacity = 0.15 + rnd() * 0.45;
+  $('snow').appendChild(el);
+  flakes.push({ el, x: rnd() * 1080, y: rnd() * 1920, v: 40 + rnd() * 70, a: 10 + rnd() * 25, f: 0.3 + rnd() * 0.6, ph: rnd() * 6.28 });
+}
+/* ---------- chart bars (S3) ---------- */
+const bars = [];
+for (let i = 0; i < 12; i++) {
+  const b = document.createElement('div'); b.className = 'bar';
+  b.style.left = (i * 76) + 'px'; $('chart').appendChild(b);
+  bars.push({ b, h: 60 + Math.pow(i / 11, 1.6) * 400 + (i % 3) * 20 });
+}
+/* ---------- coins (S2) ---------- */
+const coins = [];
+for (let i = 0; i < 6; i++) {
+  const c = document.createElement('div'); c.className = 'coin'; c.textContent = '$';
+  $('coins').appendChild(c); coins.push({ c, x: 850 + (i % 3) * 55, d: i * 0.17 });
+}
+
+/* ---------- captions ---------- */
+const CAPS = [
+  [0.15, 1.7, 'Coaches — your funnel <em>isn’t selling</em>,'],
+  [1.7, 2.95, 'and it’s <em>not your coaching.</em>'],
+  [3.1, 4.4, 'It’s <em>one broken step.</em>'],
+  [4.4, 5.9, 'Your page, your ads,'],
+  [5.9, 7.9, 'or your follow-up.'],
+  [8.1, 9.5, 'I’m Sufiyan from <em>Funnel Ops.</em>'],
+  [9.5, 11.6, 'I’ve generated over <em>$800K</em> for coaches,'],
+  [11.6, 14.9, 'and helped one health coach do <em>1M NOK</em> in 30 days.'],
+  [15.1, 17.2, 'This Christmas, I’m giving <em>5 coaches</em>'],
+  [17.2, 19.4, 'a <em>free</em> 45-minute funnel audit.'],
+  [19.4, 22.2, 'We go through your funnel, your ads and your tech —'],
+  [22.2, 23.9, 'in <em>plain language.</em>'],
+  [24.1, 26.0, 'You leave with the <em>3 fixes</em>'],
+  [26.0, 28.2, 'that matter most for <em>January.</em>'],
+  [28.2, 29.6, '<em>Yours to keep,</em>'],
+  [29.6, 31.9, 'whether we work together or not.'],
+  [32.1, 33.4, '<em>Only 5 spots,</em>'],
+  [33.4, 35.8, 'and I review every funnel personally.'],
+  [35.8, 37.6, 'Tap below and book'],
+  [37.6, 39.8, 'your <em>free audit</em> now.'],
+];
+let lastCap = null;
+
+/* ---------- scenes ---------- */
+const SCENES = [['s1', 0, 3], ['s2', 3, 8], ['s3', 8, 15], ['s4', 15, 24], ['s5', 24, 32], ['s6', 32, 40.5]];
+function sceneEnv(t, a, b, last) {
+  const i = p(t, a - 0.05, a + 0.3), o = last ? 1 : 1 - p(t, b - 0.25, b);
+  return { op: Math.min(i, o), sc: 1 + (1 - o) * 0.06, y: (1 - eo(i)) * 40 };
+}
+
+function render(t) {
+  // snow
+  for (const f of flakes) {
+    const y = (f.y + t * f.v) % 1960 - 20;
+    const x = f.x + Math.sin(t * f.f + f.ph) * f.a;
+    f.el.style.transform = `translate(${x}px, ${y}px)`;
+  }
+  st('brand', { opacity: p(t, 0.3, 0.9) });
+
+  SCENES.forEach(([id, a, b], k) => {
+    const e = sceneEnv(t, a, b, k === SCENES.length - 1);
+    st(id, { opacity: e.op, transform: `translateY(${e.y}px) scale(${e.sc})`, display: e.op <= 0 ? 'none' : 'block' });
+  });
+
+  /* S1 */
+  pop('s1a', t, 0.05, 0.4, 0.4);
+  pop('s1b', t, 0.3, 0.4, 0.4);
+  rise('s1card', t, 0.55, 0.5, 90);
+  $('s1line').style.strokeDashoffset = 420 * (1 - eo(p(t, 0.8, 1.8)));
+  st('s1zero', { transform: `scale(${1 + 0.07 * Math.max(0, Math.sin(t * 7))})` });
+
+  /* S2 */
+  pop('s2a', t, 3.05, 0.4, 0.5);
+  rise('s2sub', t, 3.35);
+  const hl = [[4.45, 5.2], [5.2, 5.95], [5.95, 6.8]];
+  ['f1', 'f2', 'f3'].forEach((id, i) => {
+    const k = eo(p(t, 3.4 + i * 0.25, 3.8 + i * 0.25));
+    const on = t >= hl[i][0] && t < hl[i][1];
+    const broken = i === 1 && t >= 6.8;
+    let bg = on ? '#2fa36a' : '#1b6b44';
+    if (broken) bg = '#d64545';
+    const shake = broken ? Math.sin(t * 70) * 10 * (1 - p(t, 6.8, 7.4)) : 0;
+    const s = on ? 1.05 : 1;
+    st(id, { opacity: k, background: bg, transform: `translate(${shake}px, ${(1 - k) * 40}px) scale(${s})`,
+             boxShadow: 'none', filter: on ? 'drop-shadow(0 0 30px rgba(245,196,81,.7))' : 'none' });
+  });
+  pop('leak', t, 6.9, 0.35, 0.3);
+  coins.forEach(({ c, x, d }) => {
+    const k = p(t, 7.0 + d, 7.9 + d);
+    st(c, { left: x + 'px', top: (880 + k * k * 380) + 'px', opacity: k > 0 && k < 1 ? 1 - k * 0.6 : 0,
+            transform: `rotate(${k * 300}deg)` });
+  });
+
+  /* S3 */
+  rise('s3tag', t, 8.1);
+  bars.forEach(({ b, h }, i) => { b.style.height = (h * eo(p(t, 8.3 + i * 0.08, 9.3 + i * 0.08))) + 'px'; });
+  pop('c1', t, 8.5, 0.4, 0.7);
+  const n = Math.round(800 * eo(p(t, 9.6, 11.4)));
+  $('c1').textContent = `$${n}K+`;
+  rise('c1l', t, 9.8);
+  pop('c2', t, 12.0, 0.45, 0.4);
+  rise('c2l', t, 12.4);
+  pop('s3chip', t, 13.4, 0.4, 0.5);
+
+  /* S4 */
+  pop('s4tag', t, 15.1, 0.4, 0.5);
+  pop('s4a', t, 15.35, 0.5, 0.3);
+  rise('s4b', t, 15.7);
+  rise('s4card', t, 16.3, 0.5, 90);
+  ['sl1', 'sl2', 'sl3', 'sl4', 'sl5'].forEach((id, i) => pop(id, t, 16.8 + i * 0.18, 0.35, 0.6));
+  [['ch1', 19.9], ['ch2', 20.7], ['ch3', 21.4]].forEach(([id, a]) => pop(id, t, a, 0.35, 0.4));
+
+  /* S5 */
+  pop('s5a', t, 24.05, 0.4, 0.5);
+  pop('s5b', t, 24.3, 0.4, 0.5);
+  rise('s5card', t, 24.6, 0.5, 80);
+  [['b1', 25.6], ['b2', 26.4], ['b3', 27.2]].forEach(([id, a]) => {
+    const k = p(t, a, a + 0.3);
+    const el = $(id);
+    el.style.background = k > 0 ? `rgba(47,163,106,${k})` : 'transparent';
+    el.style.borderColor = k > 0 ? '#3fbf7f' : 'rgba(255,255,255,.35)';
+    el.style.transform = `scale(${k > 0 ? back(k) * 0.15 + 0.85 + 0 : 1})`;
+    el.innerHTML = `<svg width="96" height="96" viewBox="0 0 96 96" style="position:absolute;left:-5px;top:-5px"><path d="M26 50 L42 65 L72 33" fill="none" stroke="#fff" stroke-width="11" stroke-linecap="round" stroke-linejoin="round" stroke-dasharray="70" stroke-dashoffset="${70 * (1 - eo(p(t, a + 0.05, a + 0.35)))}"/></svg>`;
+  });
+  {
+    const k = p(t, 28.3, 28.7);
+    st('stamp', { opacity: k > 0 ? 1 : 0, transform: `rotate(-8deg) scale(${k > 0 ? 2.2 - 1.2 * eo(k) : 2})` });
+  }
+
+  /* S6 */
+  pop('s6a', t, 32.05, 0.45, 0.3);
+  pop('s6b', t, 32.35, 0.4, 0.5);
+  ['se1', 'se2', 'se3', 'se4', 'se5'].forEach((id, i) => {
+    const a = 32.6 + i * 0.16, k = p(t, a, a + 0.35);
+    const pulse = t > 34 ? 1 + 0.05 * Math.sin((t - i * 0.2) * 5) : 1;
+    st(id, { opacity: clamp(k * 2), transform: `scale(${(0.3 + 0.7 * back(k)) * pulse})` });
+  });
+  rise('s6url', t, 33.6);
+  {
+    const k = p(t, 34.6, 35.0);
+    const pulse = t > 35.2 ? 1 + 0.045 * Math.sin((t - 35.2) * 6) : 1;
+    st('btn', { opacity: clamp(k * 2), transform: `scale(${(0.5 + 0.5 * back(k)) * pulse})`,
+                boxShadow: `0 0 ${50 + 40 * Math.max(0, Math.sin((t - 35.2) * 6))}px rgba(245,196,81,.6)` });
+  }
+  {
+    const k = eo(p(t, 35.8, 36.2));
+    st('arrow', { opacity: k, transform: `translateY(${Math.abs(Math.sin(t * 4.5)) * 22}px)` });
+  }
+
+  /* captions */
+  const capEl = $('cap');
+  if (!SHOW_CAPS) { capEl.style.display = 'none'; }
+  else {
+    const c = CAPS.find(([a, b]) => t >= a && t < b);
+    if (!c) { capEl.style.opacity = 0; }
+    else {
+      if (c !== lastCap) { $('capbox').innerHTML = c[2]; lastCap = c; }
+      const k = p(t, c[0], c[0] + 0.12);
+      st(capEl, { opacity: 1, transform: `scale(${0.92 + 0.08 * eo(k)})` });
+    }
+  }
+}
+window.render = render;
+render(0);
+</script>
+</body>
+</html>
