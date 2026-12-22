@@ -1,0 +1,333 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Free 15-min fit check | FitCoachJas</title>
+<meta name="description" content="Lose weight eating the food your family cooks. Book a free 15-minute fit check with the FitCoachJas team. Built for busy women and men in Canada.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Schibsted+Grotesk:wght@500;800&display=swap" rel="stylesheet">
+<!--
+  SETUP (3 values, then paste this whole file into a GHL "Custom code" element or host it):
+  1. PIXEL_ID      : your Meta pixel ID (fires PageView + Lead).
+  2. WEBHOOK_URL   : a GHL Inbound Webhook URL (Automation > Workflow > trigger "Inbound Webhook").
+                     Map name, phone, email, goal, concern, ready, city into the contact.
+  3. BOOKING_URL   : the GHL calendar for the FREE 15-min fit check.
+-->
+<script>
+window.FCJ = {
+  PIXEL_ID: "YOUR_PIXEL_ID",
+  WEBHOOK_URL: "YOUR_GHL_INBOUND_WEBHOOK_URL",
+  BOOKING_URL: "YOUR_FREE_15MIN_CALENDAR_URL"
+};
+</script>
+<script>
+!function(f,b,e,v,n,t,s){if(f.fbq)return;n=f.fbq=function(){n.callMethod?n.callMethod.apply(n,arguments):n.queue.push(arguments)};if(!f._fbq)f._fbq=n;n.push=n;n.loaded=!0;n.version='2.0';n.queue=[];t=b.createElement(e);t.async=!0;t.src=v;s=b.getElementsByTagName(e)[0];s.parentNode.insertBefore(t,s)}(window,document,'script','https://connect.facebook.net/en_US/fbevents.js');
+if (!/YOUR_/.test(FCJ.PIXEL_ID)) { fbq('init', FCJ.PIXEL_ID); fbq('track', 'PageView'); }
+</script>
+<style>
+:root{--teal:#0f3d3e;--deep:#0a2b2c;--coral:#ff6b4a;--sand:#fff4ec;--ink:#14201f;--mut:#56706e;--line:#dce6e4}
+*{box-sizing:border-box;min-width:0}
+html{scroll-behavior:smooth}
+body{margin:0;background:#fff;color:var(--ink);font:17px/1.55 "Schibsted Grotesk",system-ui,-apple-system,Segoe UI,sans-serif;overflow-x:clip}
+img{max-width:100%;display:block}
+h1,h2,h3{font-weight:800;line-height:1.08;margin:0 0 14px}
+h1{font-size:clamp(32px,6vw,52px)}
+h2{font-size:clamp(26px,4vw,38px)}
+h3{font-size:20px}
+p{margin:0 0 14px}
+.wrap{max-width:1180px;margin:auto;padding:0 max(5vw,16px)}
+.band{padding:clamp(40px,6vw,80px) 0}
+/* top bar */
+.bar{background:var(--deep);color:#fff;font-size:15px;text-align:center;padding:10px 16px}
+.bar b{color:var(--coral)}
+/* hero */
+.hero{background:var(--teal);color:#fff}
+.hero .wrap{display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,.9fr);gap:clamp(24px,4vw,56px);align-items:start}
+.hero p.lead{font-size:19px;color:#d6ebe8;max-width:56ch}
+.ticks{list-style:none;padding:0;margin:18px 0 0;display:grid;gap:8px}
+.ticks li{padding-left:30px;position:relative}
+.ticks li::before{content:"";position:absolute;left:0;top:5px;width:18px;height:18px;border-radius:50%;background:var(--coral);
+  -webkit-mask:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 20 20'%3E%3Ccircle cx='10' cy='10' r='10'/%3E%3C/svg%3E")}
+.ticks li::after{content:"";position:absolute;left:6px;top:9px;width:6px;height:9px;border:solid var(--teal);border-width:0 2px 2px 0;transform:rotate(45deg)}
+.proof{display:flex;flex-wrap:wrap;gap:22px;margin-top:26px}
+.proof b{display:block;font-size:30px;color:var(--coral);line-height:1}
+.proof span{font-size:14px;color:#bcd9d5}
+/* form card */
+.card{background:#fff;color:var(--ink);border-radius:18px;padding:clamp(20px,3vw,30px);box-shadow:0 24px 60px rgba(0,0,0,.25)}
+.card h2{font-size:26px}
+.card .sub{color:var(--mut);font-size:15px}
+label{display:block;font-weight:500;font-size:15px;margin:14px 0 6px}
+input,select{width:100%;font:inherit;font-size:16px;padding:13px 14px;border:1.5px solid var(--line);border-radius:10px;background:#fff;color:var(--ink);min-height:48px}
+input:focus,select:focus,button:focus-visible,a:focus-visible{outline:3px solid var(--coral);outline-offset:2px;border-color:var(--teal)}
+.row{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:12px}
+.chips{display:flex;flex-wrap:wrap;gap:8px}
+.chips input{position:absolute;opacity:0;width:1px;height:1px}
+.chips label{margin:0;padding:10px 14px;border:1.5px solid var(--line);border-radius:999px;cursor:pointer;font-weight:500;min-height:44px;display:flex;align-items:center}
+.chips input:checked+label{background:var(--teal);border-color:var(--teal);color:#fff}
+.chips input:focus-visible+label{outline:3px solid var(--coral);outline-offset:2px}
+button,.btn{display:inline-flex;justify-content:center;align-items:center;width:100%;margin-top:20px;font:800 18px/1.2 inherit;font-family:inherit;color:#fff;background:var(--coral);border:0;border-radius:12px;padding:17px 20px;cursor:pointer;text-decoration:none;min-height:56px}
+button:hover,.btn:hover{background:#f0532f}
+button[disabled]{opacity:.6;cursor:wait}
+.fine{font-size:13px;color:var(--mut);margin-top:10px;text-align:center}
+.err{color:#b42318;font-size:14px;margin-top:8px;display:none}
+.steps-bar{display:flex;gap:6px;margin:6px 0 4px}
+.steps-bar i{flex:1;height:5px;border-radius:3px;background:var(--line)}
+.steps-bar i.on{background:var(--coral)}
+.step{display:none}.step.on{display:block}
+.back{background:none;color:var(--mut);font-weight:500;font-size:15px;margin-top:8px;min-height:44px}
+.back:hover{background:none;color:var(--ink)}
+/* done state */
+.done{text-align:center}
+.done .big{font-size:46px;line-height:1;color:var(--coral);margin-bottom:8px}
+/* sections */
+.sand{background:var(--sand)}
+.grid3{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:20px}
+.tile{background:#fff;border-radius:16px;padding:22px}
+.sand .tile{background:#fff}
+.tag{display:inline-block;font-size:14px;font-weight:500;background:var(--sand);color:var(--teal);padding:4px 10px;border-radius:999px;margin-bottom:10px}
+.who{display:grid;grid-template-columns:minmax(0,.8fr) minmax(0,1.2fr);gap:clamp(24px,4vw,56px);align-items:center}
+.photo{aspect-ratio:4/5;border-radius:18px;background:linear-gradient(160deg,#cfe3e0,#9fc4bf);display:flex;align-items:flex-end;padding:16px;color:var(--teal);font-weight:500}
+.certs{display:flex;flex-wrap:wrap;gap:8px;margin-top:14px}
+.certs span{border:1.5px solid var(--line);border-radius:999px;padding:6px 12px;font-size:14px}
+.results{display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:12px;margin-top:20px}
+.results div{background:#fff;border-radius:14px;padding:16px}
+.results b{display:block;font-size:26px;color:var(--teal);line-height:1.1}
+.results span{font-size:14px;color:var(--mut)}
+.vs{display:grid;gap:12px;margin-top:18px}
+.vs div{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:12px}
+.vs s{color:var(--mut)}
+.vs p{margin:0;background:#fff;border-radius:12px;padding:14px}
+.vs p:last-child{border-left:4px solid var(--coral)}
+.faq details{border-bottom:1.5px solid var(--line);padding:16px 0}
+.faq summary{font-weight:800;cursor:pointer;font-size:18px;min-height:32px}
+.faq details p{margin:10px 0 0;color:var(--mut)}
+.cta-band{background:var(--teal);color:#fff;text-align:center}
+.cta-band .btn{width:auto;padding:17px 34px}
+footer{background:var(--deep);color:#9fbdb9;font-size:14px;padding:28px 0;text-align:center}
+footer a{color:#fff}
+.sticky{position:fixed;left:0;right:0;bottom:0;padding:10px 16px calc(10px + env(safe-area-inset-bottom));background:rgba(10,43,44,.96);display:none;z-index:20}
+.sticky .btn{margin:0}
+@media(max-width:860px){
+  .hero .wrap,.who{grid-template-columns:minmax(0,1fr)}
+  .grid3{grid-template-columns:minmax(0,1fr)}
+  .sticky{display:block}
+  body{padding-bottom:78px}
+}
+@media(max-width:460px){.row,.vs div{grid-template-columns:minmax(0,1fr)}}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
+</style>
+</head>
+<body>
+
+<div class="bar">Free 15-minute fit check · <b>limited spots this week</b> · for women and men across Canada</div>
+
+<section class="hero band" id="top">
+  <div class="wrap">
+    <div>
+      <h1>Lose the weight without giving up the food your family cooks.</h1>
+      <p class="lead">PCOS, thyroid, after pregnancy, or just a long-hours life in Canada: we build a plan around roti, dal and sabzi, and around the hours you actually have.</p>
+      <ul class="ticks">
+        <li>No starving, no "diet chart" copied from the internet</li>
+        <li>Home workouts that fit 20–30 minutes</li>
+        <li>A coach who checks in and keeps you accountable</li>
+      </ul>
+      <div class="proof">
+        <div><b>29</b><span>client check-ins shared</span></div>
+        <div><b>32 kg</b><span>top result (Jun to Nov)</span></div>
+        <div><b>ISSA</b><span>certified trainer and nutritionist</span></div>
+      </div>
+    </div>
+
+    <form class="card" id="lead" novalidate>
+      <h2>Get your free fit check</h2>
+      <p class="sub">Answer 3 quick questions. Takes 30 seconds.</p>
+      <div class="steps-bar"><i class="on"></i><i></i><i></i></div>
+
+      <div class="step on" data-s="1">
+        <label>What is your main goal?</label>
+        <div class="chips" role="radiogroup">
+          <input type="radio" name="goal" id="g1" value="Lose 10–20 lbs"><label for="g1">Lose 10–20 lbs</label>
+          <input type="radio" name="goal" id="g2" value="Lose 20–40 lbs"><label for="g2">Lose 20–40 lbs</label>
+          <input type="radio" name="goal" id="g3" value="Lose 40+ lbs"><label for="g3">Lose 40+ lbs</label>
+          <input type="radio" name="goal" id="g4" value="Tone and get stronger"><label for="g4">Tone and get stronger</label>
+        </div>
+        <label>Anything we should know about?</label>
+        <div class="chips">
+          <input type="radio" name="concern" id="c1" value="PCOS / PCOD"><label for="c1">PCOS / PCOD</label>
+          <input type="radio" name="concern" id="c2" value="Thyroid"><label for="c2">Thyroid</label>
+          <input type="radio" name="concern" id="c3" value="After pregnancy"><label for="c3">After pregnancy</label>
+          <input type="radio" name="concern" id="c4" value="Shift work / long hours"><label for="c4">Long hours / shifts</label>
+          <input type="radio" name="concern" id="c5" value="None"><label for="c5">None</label>
+        </div>
+        <p class="err" id="e1">Please pick a goal.</p>
+        <button type="button" id="n1">Next</button>
+      </div>
+
+      <div class="step" data-s="2">
+        <label>If the plan is a good fit, are you ready to invest in coaching?</label>
+        <div class="chips">
+          <input type="radio" name="ready" id="r1" value="Yes, ready to start"><label for="r1">Yes, ready to start</label>
+          <input type="radio" name="ready" id="r2" value="Maybe, want to learn more"><label for="r2">Maybe, tell me more</label>
+          <input type="radio" name="ready" id="r3" value="Just looking for tips"><label for="r3">Just looking for tips</label>
+        </div>
+        <label for="city">Your city</label>
+        <input id="city" name="city" placeholder="e.g. Brampton" autocomplete="address-level2">
+        <p class="err" id="e2">Please pick one option.</p>
+        <button type="button" id="n2">Next</button>
+        <button type="button" class="back" data-back="1">Back</button>
+      </div>
+
+      <div class="step" data-s="3">
+        <label for="name">First name</label>
+        <input id="name" name="name" autocomplete="given-name" required>
+        <label for="phone">Phone (WhatsApp if you have it)</label>
+        <input id="phone" name="phone" type="tel" autocomplete="tel" inputmode="tel" placeholder="(555) 555-0123" required>
+        <label for="email">Email</label>
+        <input id="email" name="email" type="email" autocomplete="email" required>
+        <p class="err" id="e3">Please add your name, a valid phone and email.</p>
+        <button type="submit" id="go">Get my free fit check</button>
+        <button type="button" class="back" data-back="2">Back</button>
+        <p class="fine">We'll text or call you within a few minutes during business hours. No spam.</p>
+      </div>
+
+      <div class="step done" data-s="4">
+        <div class="big">✓</div>
+        <h2>You're in, <span id="nm">friend</span>!</h2>
+        <p class="sub">Pick a time for your free 15-minute fit check now, so you don't miss a spot.</p>
+        <a class="btn" id="book" href="#">Choose my call time</a>
+        <p class="fine">Can't pick now? Our team will reach out on WhatsApp shortly.</p>
+      </div>
+    </form>
+  </div>
+</section>
+
+<section class="band sand">
+  <div class="wrap">
+    <h2>Sound familiar?</h2>
+    <div class="grid3">
+      <div class="tile"><span class="tag">PCOS</span><h3>Eating less, but the belly fat stays</h3><p>Under-eating raises cortisol and makes PCOS fat loss harder. You need the right structure, not less food.</p></div>
+      <div class="tile"><span class="tag">After pregnancy</span><h3>The weight that never left</h3><p>A simple, flexible plan you can follow at home with a baby, without strict diets.</p></div>
+      <div class="tile"><span class="tag">Busy life in Canada</span><h3>No time for 2 hours on a treadmill</h3><p>Short home workouts and the meals you already cook. Built for shifts, kids and long commutes.</p></div>
+    </div>
+  </div>
+</section>
+
+<section class="band">
+  <div class="wrap who">
+    <div class="photo">Jas before and after photo</div>
+    <div>
+      <h2>Hi, I'm Jaspreet (Jas).</h2>
+      <p>A few years ago I gained over 30 pounds from stress, long work hours and poor eating. I tried keto, fasting and supplements and spent hours in the gym with little to show for it.</p>
+      <p>What finally worked was simpler: the food I grew up with in the right amounts, smarter training, and habits that fit a busy life. That's the approach my team uses with every client.</p>
+      <div class="certs"><span>ISSA Elite Trainer</span><span>ISSA Certified Personal Trainer</span><span>ISSA Nutritionist</span><span>ISSA Bodybuilding Specialist</span></div>
+    </div>
+  </div>
+</section>
+
+<section class="band sand">
+  <div class="wrap">
+    <h2>Real clients. Their own check-ins.</h2>
+    <p>Weights and dates come from each client's own progress check-ins, shared with permission. Results vary from person to person.</p>
+    <div class="results" id="res"></div>
+  </div>
+</section>
+
+<section class="band">
+  <div class="wrap">
+    <h2>What coaching means here</h2>
+    <div class="vs" id="vs"></div>
+  </div>
+</section>
+
+<section class="band sand">
+  <div class="wrap faq">
+    <h2>Questions</h2>
+    <details><summary>Is the fit check really free?</summary><p>Yes. It's a 15-minute call with our team to understand your goal, routine and food. If coaching looks like a good fit, we'll explain the programs. No obligation.</p></details>
+    <details><summary>I have PCOS or thyroid. Can you help?</summary><p>Many of our clients do. This is fitness and lifestyle coaching, not medical care, so keep your doctor involved. We work alongside their advice.</p></details>
+    <details><summary>Do I have to give up roti and rice?</summary><p>No. We make the meals your family already cooks work for your goal, in the right amounts.</p></details>
+    <details><summary>I don't have time for the gym.</summary><p>Most plans use home workouts of 20–30 minutes. We build around your shifts, kids and commute.</p></details>
+  </div>
+</section>
+
+<section class="band cta-band">
+  <div class="wrap">
+    <h2>Your plan starts with one short call.</h2>
+    <p>Free, 15 minutes, no pressure.</p>
+    <a class="btn" href="#lead">Get my free fit check</a>
+  </div>
+</section>
+
+<footer>
+  <div class="wrap">FitCoachJas · Fitness and lifestyle coaching, not medical advice · <a href="mailto:team@fitcoachjas.com">team@fitcoachjas.com</a> · <a href="https://fitcoachjas.com/termsfitcoachjas">Terms</a></div>
+</footer>
+
+<div class="sticky"><a class="btn" href="#lead">Get my free fit check</a></div>
+
+<script>
+{
+  const results = [
+    ["32 kg","Jun to Nov"],["26 kg","May to Sep 2025"],["18.4 kg","Jan to Jul"],["13 kg","Jan to Apr"],
+    ["11.1 kg","Apr to Jul"],["10.7 kg","Nov 2025 to Feb"],["10.4 kg","Aug to Oct 2025"],["10 kg","Jun to Sep"],
+    ["9.8 kg","Nov 2025 to Jan"],["9.6 kg","Sep to Dec"],["9.4 kg","Aug to Dec"],["8.9 kg","May to Sep 2025"]
+  ];
+  document.getElementById('res').innerHTML = results.map(([k,d]) => `<div><b>${k} down</b><span>${d}</span></div>`).join('');
+
+  const vs = [
+    ["Starvation-level calorie cuts","Enough food to feel normal, from meals your family already cooks"],
+    ["Workouts copied from the internet","Training written for your body, your space and your time"],
+    ["Lose it, gain it back, repeat","Habits you learn to keep after coaching ends"]
+  ];
+  document.getElementById('vs').innerHTML = vs.map(([a,b]) => `<div><p><s>${a}</s></p><p>${b}</p></div>`).join('');
+
+  const form = document.getElementById('lead');
+  const bars = form.querySelectorAll('.steps-bar i');
+  const val = n => (form.querySelector(`input[name="${n}"]:checked`) || {}).value || '';
+  const show = n => {
+    form.querySelectorAll('.step').forEach(s => s.classList.toggle('on', s.dataset.s == n));
+    bars.forEach((b,i) => b.classList.toggle('on', i < Math.min(n,3)));
+    form.querySelectorAll('.err').forEach(e => e.style.display = 'none');
+  };
+  const err = id => { document.getElementById(id).style.display = 'block'; };
+
+  document.getElementById('n1').addEventListener('click', () => val('goal') ? show(2) : err('e1'));
+  document.getElementById('n2').addEventListener('click', () => val('ready') ? show(3) : err('e2'));
+  form.querySelectorAll('[data-back]').forEach(b => b.addEventListener('click', () => show(b.dataset.back)));
+
+  // Keep UTM / fbclid so every lead in GHL shows which ad it came from
+  const qs = new URLSearchParams(location.search);
+  const utm = {};
+  ['utm_source','utm_medium','utm_campaign','utm_content','utm_term','fbclid'].forEach(k => { if (qs.get(k)) utm[k] = qs.get(k); });
+
+  form.addEventListener('submit', async e => {
+    e.preventDefault();
+    const name = document.getElementById('name').value.trim();
+    const phone = document.getElementById('phone').value.trim();
+    const email = document.getElementById('email').value.trim();
+    if (!name || phone.replace(/\D/g,'').length < 10 || !/^\S+@\S+\.\S+$/.test(email)) return err('e3');
+
+    const go = document.getElementById('go');
+    go.disabled = true; go.textContent = 'Sending…';
+    const lead = { name, phone, email, goal: val('goal'), concern: val('concern'), ready: val('ready'),
+      city: document.getElementById('city').value.trim(), source: 'lead-page', page: location.href, ...utm };
+    const eventID = 'lead-' + Date.now();
+
+    try {
+      if (!/YOUR_/.test(FCJ.WEBHOOK_URL)) {
+        await fetch(FCJ.WEBHOOK_URL, { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify({ ...lead, event_id: eventID }) });
+      }
+    } catch (x) { /* still show the booking step; GHL can be checked later */ }
+
+    if (window.fbq && !/YOUR_/.test(FCJ.PIXEL_ID)) fbq('track', 'Lead', { content_name: 'Free fit check', lead_quality: lead.ready }, { eventID });
+
+    document.getElementById('nm').textContent = name.split(' ')[0];
+    const b = new URL(/YOUR_/.test(FCJ.BOOKING_URL) ? 'https://fitcoachjas.com' : FCJ.BOOKING_URL);
+    b.searchParams.set('first_name', name); b.searchParams.set('phone', phone); b.searchParams.set('email', email);
+    document.getElementById('book').href = b.toString();
+    show(4);
+    form.scrollIntoView({ block: 'start' });
+  });
+}
+</script>
+</body>
+</html>
