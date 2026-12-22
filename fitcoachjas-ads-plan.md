@@ -185,3 +185,41 @@ Assumptions: Canada only, Meta (FB + IG). Suggested total test budget is **CAD $
 - FitCoachJas's own ad account, spend and pixel (not among the connected Meta accounts).
 - Live ads for Coach Hina, Desire Fitness and Parambodyfitmind: the Meta Ad Library returned errors or couldn't show the page. Paste their Ad Library links and I'll pull them.
 - Real Canadian coaching prices behind the competitors' "book a call" walls.
+
+---
+
+## 8. UPDATE: FitCoachJas account data and the best option (22 Dec 2026)
+
+### What the account shows (act_1529649007886206, CAD)
+- **Feb–Jun 2026: $61,821 spent, 4,979 message conversations, about $12.42 each on average.** No spend since June.
+- Every campaign optimised for **DMs** (Instagram / WhatsApp). Leads recorded: 10. Purchases: 5. **What happened after the DM (calls booked, clients) is not tracked in Meta.** That is the biggest gap.
+- **Instagram DM is far cheaper than WhatsApp DM:** Canada Insta DM campaign about $12/conversation, WhatsApp DM campaign about $28. Australia test about $35.
+- The ads that worked were aimed at **women 30+** (PCOS, post-pregnancy, thyroid, perimenopause), not the "men working long hours" angle of the VSL.
+
+### Best ads to reuse (cost per conversation, CAD)
+| Ad | Spend | Conversations | Cost / conversation | Notes |
+|---|---|---|---|---|
+| **PCOS 3× more belly fat (video)** | $7,635 (4 copies) | 852 | **$8.96** | Proven at scale. Hinglish line "Khana kam karna PCOS mein ulta kaam karta hai" |
+| **Rating on exercise (video)** | $1,407 | 166 | **$8.48** | Highest click rate in the account (3.4%) |
+| **HOOK 3 CTA6** ("training hard but stomach isn't shrinking") | $2,412 | 252 | **$9.57** | "DM START" call to action |
+| **After Pregnancy, Amrinder Kaur 5 kg in 6 weeks** | $3,537 (incl. relaunch) | 354 | **$9.99** | Best in the Canada campaign; relaunch $6.95 |
+| **Sharanjeet Kaur 10 kg in 6 weeks** | $439 | 63 | $6.98 | Cheapest, small sample. "In Canada, who has 2 hours for the treadmill?" Worth more budget |
+| If You Are 30+ (hormones) | $2,900 | 263 | $11.03 | Good volume |
+| Avoid: thyroid / facial hair / home workout on WhatsApp | | | $30–60 | Too costly |
+
+### Canada market (Google search ads, Brampton, mobile, 22 Dec)
+- Google is dominated by **weight-loss clinics and telehealth** (Hers, Felix Health, MyRocky, Shoppers Drug Mart free weight care, mwmcc "plans from $75/month"), **Noom** ("lose 15 lbs in 15 weeks"), **Indian dietitians for NRIs** (Fitelo, Rupal's Diet Clinic, video call from India), and women's coaching (freyia.ca, month-to-month).
+- **Almost no desi 1:1 coach advertises on Google in Canada.** The fight is on Meta, where FitCoachJas already has proven ads.
+- Price anchors people see: **$75/month clinics, free "weight care" visits, $15/hr trainers.** So a free call or a $9.99 call is fine. Coaching around $150–300/month needs the "personal coach who knows desi food" difference made clear.
+
+### THE BEST OPTION for the 7-day trial
+**Don't start from a new, untested funnel. Put the proven ads into a funnel that ends in a booked call.**
+
+1. **Main campaign (70% of budget): Leads, Instant Form, higher intent.** Use the top 5 ads above with the same videos and copy, changing only the last line to "Tap below to book your free 15-min fit check". Women 30–55, Canada, Advantage+. The form asks: goal · PCOS / thyroid / post-pregnancy / none · "Ready to invest in coaching if it's a fit?". The thank-you screen opens the calendar.
+   *Why:* no pixel needed (the account has almost no purchase data, so a Sales campaign won't learn in 7 days). Meta optimises on its own form, and you get a phone number to call, not just a DM.
+2. **Keep the winner on Instagram DM (20%):** "PCOS 3× belly fat" plus "Sharanjeet Kaur" to Instagram DM only (no WhatsApp). The DM goal is changed to **booking the call in chat** using a saved reply with the calendar link.
+3. **Retargeting (10%): paid $9.99 call page.** Video viewers, IG engagers and form openers who didn't book see the $9.99 "comes off your first month" offer.
+4. **Setter rule:** every lead gets a call or WhatsApp **within 5 minutes**. Log Booked / Showed / Closed in GHL every day. This proves your results to the company.
+
+**Price answer:** free call for the cold form (most volume), $9.99 only on the retargeting page.
+**Day 7 target:** cost per *showed* call under about $40 CAD, and every booking traceable to an ad.
