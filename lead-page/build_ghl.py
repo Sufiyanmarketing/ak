@@ -156,7 +156,15 @@ root_css = '''
 #lvRoot a{text-decoration:none}
 /* accents */
 #lvRoot .bar b,#lvRoot .proof b{color:#ff6b4a!important}
-#lvRoot .results b,#lvRoot .stat b{color:#0f3d3e!important}
+#lvRoot .stat b{color:#0f3d3e!important}
+#lvRoot .proofwall h2{color:#fff!important}
+#lvRoot .proofwall .pw-sub{color:#a9c7c3!important}
+#lvRoot .proofwall .eyebrow{color:#ff6b4a!important}
+#lvRoot .pw-cap b{color:#ff6b4a!important}
+#lvRoot .pw-card.body .pw-cap b{color:#ffd2c6!important}
+#lvRoot .pw-cap span{color:#93b3af!important}
+#lvRoot .pw-btn{background:rgba(255,255,255,.08)!important;color:#fff!important}
+#lvRoot .pw-zoomcap{color:#0f3d3e!important}
 #lvRoot .stat span{color:#56706e!important}
 #lvRoot .done .big{background:#ff6b4a!important;color:#fff!important}
 #lvRoot .tag{color:#0f3d3e!important}
