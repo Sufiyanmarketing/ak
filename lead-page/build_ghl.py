@@ -2,7 +2,10 @@
 """
 Build a single GoHighLevel Custom Code block from lead-page/index.html.
 
-    python3 build_ghl.py                 # writes ghl-block.html
+    python3 build_ghl.py                       # lead page: index.html next to this script -> ghl-block.html
+    python3 build_ghl.py ../thank-you --noindex  # any page folder: <folder>/index.html -> <folder>/ghl-block.html
+Each page folder may hold: assets/ (images), images.json (GHL media URLs), ghl-guard.css (page-specific
+colour/font overrides, written already scoped to #lvRoot), ghl-above-fold.txt (one image file name per line).
     python3 build_ghl.py --noindex       # also adds the noindex script (ads / thank-you pages)
 
 Images: put GHL media-library URLs in images.json as {"file.webp": "https://..."}.
@@ -13,12 +16,14 @@ Re-run after every change to index.html; never hand-edit ghl-block.html.
 """
 import base64, json, os, re, sys
 
-HERE = os.path.dirname(os.path.abspath(__file__))
+_args = [a for a in sys.argv[1:] if not a.startswith('--')]
+HERE = os.path.abspath(_args[0]) if _args else os.path.dirname(os.path.abspath(__file__))
 SRC = os.path.join(HERE, 'index.html')
 OUT = os.path.join(HERE, 'ghl-block.html')
 FAVICON = ('https://images.leadconnectorhq.com/image/f_webp/q_80/r_96/u_https://assets.cdn.filesafe.space/'
            'RvPe084WBhuM5fJJ0fbU/media/67f50db6420e385ce5181101.png')
-ABOVE_FOLD = {'jas-speaking-to-camera-in-his-video.webp'}   # VSL poster: first thing people see
+_af = os.path.join(HERE, 'ghl-above-fold.txt')
+ABOVE_FOLD = set(open(_af).read().split()) if os.path.exists(_af) else set()   # first images people see: no lazy-load
 NOINDEX = '--noindex' in sys.argv
 
 src = open(SRC, encoding='utf-8').read()
@@ -31,6 +36,10 @@ head_scripts = re.findall(r'<script>(.*?)</script>', src.split('<body>')[0], re.
 body = src.split('<body>', 1)[1].rsplit('</body>', 1)[0]
 main_js = re.search(r'<script>\s*\{(.*)\}\s*</script>\s*$', body, re.S).group(1)
 markup = body[:body.rindex('<script>')].strip()
+# external scripts (e.g. GHL form_embed.js) go after the block, as plain tags, not inside #lvRoot
+ext_scripts = re.findall(r'<script\s+src="[^"]+"[^>]*></script>', markup)
+for t in ext_scripts: markup = markup.replace(t, '')
+markup = markup.strip()
 
 
 # ---------------------------------------------------------------- 1. CSS scoping
@@ -154,60 +163,10 @@ root_css = '''
 #lvRoot h1,#lvRoot h2,#lvRoot h3,#lvRoot h4{color:#14201f!important}
 #lvRoot p,#lvRoot li,#lvRoot span,#lvRoot label,#lvRoot dt,#lvRoot dd{letter-spacing:inherit}
 #lvRoot a{text-decoration:none}
-/* accents */
-#lvRoot .bar b,#lvRoot .proof b{color:#ff6b4a!important}
-#lvRoot .stat b{color:#0f3d3e!important}
-#lvRoot .proofwall h2{color:#fff!important}
-#lvRoot .proofwall .pw-sub{color:#a9c7c3!important}
-#lvRoot .proofwall .eyebrow{color:#ff6b4a!important}
-#lvRoot .pw-cap b{color:#ff6b4a!important}
-#lvRoot .pw-card.body .pw-cap b{color:#ffd2c6!important}
-#lvRoot .pw-cap span{color:#93b3af!important}
-#lvRoot .pw-btn{background:rgba(255,255,255,.08)!important;color:#fff!important}
-#lvRoot .pw-zoomcap{color:#0f3d3e!important}
-#lvRoot .vwall .pw-btn{background:#fff!important;color:#0f3d3e!important}
-#lvRoot .vw-card figcaption b{color:#fff!important}
-#lvRoot .vw-card figcaption span{color:#ffb39f!important}
-#lvRoot .vw-chip{color:#fff!important}
-#lvRoot .bar .gold,#lvRoot .ny-chip{color:#f5c451!important}
-#lvRoot .ny-chip span{color:#3a2a00!important}
-#lvRoot .ribbon{color:#5a4200!important}
-#lvRoot .ribbon b{color:#3a2a00!important}
-#lvRoot .ribbon .timer i{color:#ffe39a!important;background:#3a2a00!important}
-#lvRoot .timer i{color:#fff}
-#lvRoot .gift-tag{color:#a3720d!important}
-#lvRoot .gift p{color:#56706e!important}
-#lvRoot .cta-band .timer i{color:#fff!important}
-#lvRoot .st-offer{color:#d6ebe8!important}
-#lvRoot .stat span{color:#56706e!important}
-#lvRoot .done .big{background:#ff6b4a!important;color:#fff!important}
-#lvRoot .tag{color:#0f3d3e!important}
-/* dark sections: restate light text, or GHL's grey headings vanish on teal */
-#lvRoot .bar{color:#fff!important}
-#lvRoot .hero,#lvRoot .hero h1,#lvRoot .hero li,#lvRoot .hero .vsl .cap{color:#fff!important}
-#lvRoot .hero p.lead{color:#d6ebe8!important}
-#lvRoot .hero .proof span{color:#bcd9d5!important}
-#lvRoot .hero .card,#lvRoot .hero .card label,#lvRoot .hero .card h2{color:#14201f!important}
-#lvRoot .hero .card .chips input:checked+label{color:#fff!important}
-#lvRoot .cta-band,#lvRoot .cta-band h2,#lvRoot .cta-band p{color:#fff!important}
-#lvRoot footer{color:#9fbdb9!important}
-#lvRoot footer a{color:#fff!important;text-decoration:underline}
-/* buttons and button-links */
-#lvRoot .btn,#lvRoot #n1,#lvRoot #n2,#lvRoot #go{background-color:#ff6b4a!important;color:#fff!important;text-decoration:none!important}
-#lvRoot .back{background:none!important;color:#56706e!important}
-#lvRoot .certgrid button{background:#fff!important;color:#14201f!important}
-#lvRoot dialog button{background:#0f3d3e!important;color:#fff!important}
-#lvRoot input{color:#14201f!important;background:#fff!important}
-
-/* 7. iOS: backdrop blur on a fixed/sticky bar is recomputed every scroll frame and shakes.
-   Solid background on touch screens. */
-@media (hover:none){
-  #lvRoot .sticky{-webkit-backdrop-filter:none!important;backdrop-filter:none!important;background:#0a2b2c!important}
-  #lvRoot .vsl .cap{-webkit-backdrop-filter:none!important;backdrop-filter:none!important;background:rgba(10,43,44,.8)!important}
-}
-#lvRoot .sticky{contain:layout paint style}
 '''
-css = f'@import url("{font_href}");\n' + root_css + css
+_g = os.path.join(HERE, 'ghl-guard.css')
+page_guard = open(_g).read() if os.path.exists(_g) else ''
+css = f'@import url("{font_href}");\n' + root_css + page_guard + css
 
 unscoped = count_unscoped(css)
 report.append(f'Unscoped selectors left: {len(unscoped)}' + (f' -> {unscoped}' if unscoped else ''))
@@ -218,7 +177,7 @@ img_map = {}
 mp = os.path.join(HERE, 'images.json')
 if os.path.exists(mp):
     img_map = json.load(open(mp))
-assets = sorted(os.listdir(os.path.join(HERE, 'assets')))
+assets = sorted(os.listdir(os.path.join(HERE, 'assets'))) if os.path.isdir(os.path.join(HERE, 'assets')) else []
 needs_upload = [a for a in assets if a not in img_map]
 
 def img_url(fname):
@@ -330,7 +289,7 @@ favicon = f'''<script>
 
 noindex = '''<script>
 (function(){
-  // GHL owns <head>; ads and thank-you pages should not show up in Google
+  // GHL owns the document head; ads and thank-you pages should not show up in Google
   if (!document.querySelector('meta[name="robots"]')) {
     var m = document.createElement("meta"); m.name = "robots"; m.content = "noindex, nofollow"; document.head.appendChild(m);
   }
@@ -338,6 +297,7 @@ noindex = '''<script>
 </script>'''
 
 out = f'<style>\n{css}\n</style>\n<div id="lvRoot">\n{markup}\n</div><!-- /#lvRoot -->\n{script}\n{favicon}\n' + (noindex + '\n' if NOINDEX else '')
+out += ''.join(t + '\n' for t in ext_scripts)
 for bad in ('<!DOCTYPE', '<html', '<head', '<body'):
     assert not re.search(re.escape(bad) + r'[\s>]', out, re.I), bad   # '<header' must not trip '<head'
 open(OUT, 'w', encoding='utf-8').write(out)

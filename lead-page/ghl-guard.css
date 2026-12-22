@@ -1,0 +1,53 @@
+/* lead page: colours GHL must not override (scoped already; added by build_ghl.py) */
+/* accents */
+#lvRoot .bar b,#lvRoot .proof b{color:#ff6b4a!important}
+#lvRoot .stat b{color:#0f3d3e!important}
+#lvRoot .proofwall h2{color:#fff!important}
+#lvRoot .proofwall .pw-sub{color:#a9c7c3!important}
+#lvRoot .proofwall .eyebrow{color:#ff6b4a!important}
+#lvRoot .pw-cap b{color:#ff6b4a!important}
+#lvRoot .pw-card.body .pw-cap b{color:#ffd2c6!important}
+#lvRoot .pw-cap span{color:#93b3af!important}
+#lvRoot .pw-btn{background:rgba(255,255,255,.08)!important;color:#fff!important}
+#lvRoot .pw-zoomcap{color:#0f3d3e!important}
+#lvRoot .vwall .pw-btn{background:#fff!important;color:#0f3d3e!important}
+#lvRoot .vw-card figcaption b{color:#fff!important}
+#lvRoot .vw-card figcaption span{color:#ffb39f!important}
+#lvRoot .vw-chip{color:#fff!important}
+#lvRoot .bar .gold,#lvRoot .ny-chip{color:#f5c451!important}
+#lvRoot .ny-chip span{color:#3a2a00!important}
+#lvRoot .ribbon{color:#5a4200!important}
+#lvRoot .ribbon b{color:#3a2a00!important}
+#lvRoot .ribbon .timer i{color:#ffe39a!important;background:#3a2a00!important}
+#lvRoot .timer i{color:#fff}
+#lvRoot .gift-tag{color:#a3720d!important}
+#lvRoot .gift p{color:#56706e!important}
+#lvRoot .cta-band .timer i{color:#fff!important}
+#lvRoot .st-offer{color:#d6ebe8!important}
+#lvRoot .stat span{color:#56706e!important}
+#lvRoot .done .big{background:#ff6b4a!important;color:#fff!important}
+#lvRoot .tag{color:#0f3d3e!important}
+/* dark sections: restate light text, or GHL's grey headings vanish on teal */
+#lvRoot .bar{color:#fff!important}
+#lvRoot .hero,#lvRoot .hero h1,#lvRoot .hero li,#lvRoot .hero .vsl .cap{color:#fff!important}
+#lvRoot .hero p.lead{color:#d6ebe8!important}
+#lvRoot .hero .proof span{color:#bcd9d5!important}
+#lvRoot .hero .card,#lvRoot .hero .card label,#lvRoot .hero .card h2{color:#14201f!important}
+#lvRoot .hero .card .chips input:checked+label{color:#fff!important}
+#lvRoot .cta-band,#lvRoot .cta-band h2,#lvRoot .cta-band p{color:#fff!important}
+#lvRoot footer{color:#9fbdb9!important}
+#lvRoot footer a{color:#fff!important;text-decoration:underline}
+/* buttons and button-links */
+#lvRoot .btn,#lvRoot #n1,#lvRoot #n2,#lvRoot #go{background-color:#ff6b4a!important;color:#fff!important;text-decoration:none!important}
+#lvRoot .back{background:none!important;color:#56706e!important}
+#lvRoot .certgrid button{background:#fff!important;color:#14201f!important}
+#lvRoot dialog button{background:#0f3d3e!important;color:#fff!important}
+#lvRoot input{color:#14201f!important;background:#fff!important}
+
+/* 7. iOS: backdrop blur on a fixed/sticky bar is recomputed every scroll frame and shakes.
+   Solid background on touch screens. */
+@media (hover:none){
+  #lvRoot .sticky{-webkit-backdrop-filter:none!important;backdrop-filter:none!important;background:#0a2b2c!important}
+  #lvRoot .vsl .cap{-webkit-backdrop-filter:none!important;backdrop-filter:none!important;background:rgba(10,43,44,.8)!important}
+}
+#lvRoot .sticky{contain:layout paint style}

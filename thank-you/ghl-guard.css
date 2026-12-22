@@ -1,0 +1,33 @@
+/* thank-you page: colours GHL must not override (already scoped; added by build_ghl.py) */
+#lvRoot .eyebrow{color:#ff6b4a!important}
+#lvRoot .bar{color:#fff!important}
+#lvRoot .bar b{color:#f5c451!important}
+#lvRoot .bar .timer i,#lvRoot .timer i{color:#fff}
+#lvRoot .hero,#lvRoot .hero h1{color:#fff!important}
+#lvRoot .hero .lead{color:#d6ebe8!important}
+#lvRoot .steps li{color:#d6ebe8!important}
+#lvRoot .steps li.now{color:#14201f!important}
+#lvRoot .steps li span{color:#fff!important}
+#lvRoot .steps li.done span{color:#06301e!important}
+#lvRoot .card-head h2{color:#14201f!important}
+#lvRoot .card-head p{color:#56706e!important}
+#lvRoot .ribbon{color:#5a4200!important}
+#lvRoot .ribbon b{color:#3a2a00!important}
+#lvRoot .ribbon .timer i{color:#ffe39a!important;background:#3a2a00!important}
+#lvRoot .gift-tag{color:#a3720d!important}
+#lvRoot .gift p{color:#56706e!important}
+#lvRoot .gift .status{color:#0f3d3e!important}
+#lvRoot .expect p,#lvRoot .faq details p,#lvRoot .fine,#lvRoot .tip,#lvRoot .coach figcaption{color:#56706e!important}
+#lvRoot .proof b{color:#ff6b4a!important}
+#lvRoot .proof span{color:#93b3af!important}
+#lvRoot .help,#lvRoot .help h2{color:#fff!important}
+#lvRoot .help p{color:#d6ebe8!important}
+#lvRoot footer{color:#9fbdb9!important}
+#lvRoot footer a{color:#fff!important;text-decoration:underline}
+#lvRoot .btn{background-color:#ff6b4a;color:#fff!important;text-decoration:none!important}
+#lvRoot .btn.ghost{background-color:transparent;color:#0f3d3e!important}
+#lvRoot .help .btn.ghost{color:#fff!important}
+#lvRoot .faq summary{color:#14201f!important}
+#lvRoot .chips span{color:#14201f!important}
+/* iOS: fixed bar keeps a solid background (no blur) and repaints in its own box */
+#lvRoot .sticky{contain:layout paint style}
