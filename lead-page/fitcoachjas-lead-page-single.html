@@ -154,6 +154,16 @@ footer a{color:#fff}
 }
 @media(max-width:460px){.row,.vs div{grid-template-columns:minmax(0,1fr)}}
 
+/* stats band */
+/* highlighted stats band */
+.stats{background:linear-gradient(135deg,#ff6b4a,#ff8a5c);padding:clamp(28px,4vw,44px) 0}
+.stats .wrap{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:clamp(12px,2vw,20px)}
+.stat{background:#fff;border-radius:18px;padding:clamp(18px,2.4vw,26px);box-shadow:0 14px 34px rgba(120,30,10,.18);position:relative;overflow:hidden}
+.stat::before{content:"";position:absolute;left:0;top:0;bottom:0;width:5px;background:var(--teal)}
+.stat b{display:block;font-size:clamp(38px,5vw,54px);line-height:1;color:var(--teal);letter-spacing:-.03em;font-variant-numeric:tabular-nums}
+.stat b small{font-size:.5em;letter-spacing:0}
+.stat span{display:block;margin-top:8px;font-size:15px;color:var(--mut);letter-spacing:.01em}
+@media(max-width:640px){.stats .wrap{grid-template-columns:repeat(3,minmax(0,1fr));gap:8px}.stat{padding:14px 10px 14px 14px;border-radius:14px}.stat b{font-size:30px}.stat span{font-size:12.5px;line-height:1.35}}
 /* ---------- Refinements: type, touch response, materials, motion ---------- */
 :root{--ease:cubic-bezier(.2,.8,.2,1);--press:100ms}
 body{-webkit-font-smoothing:antialiased;-moz-osx-font-smoothing:grayscale;text-rendering:optimizeLegibility}
@@ -240,11 +250,6 @@ dialog button:hover{background:var(--deep)}
         <li>Home workouts that fit 20–30 minutes</li>
         <li>A coach who checks in and keeps you accountable</li>
       </ul>
-      <div class="proof">
-        <div><b>29</b><span>client check-ins shared</span></div>
-        <div><b>32 kg</b><span>top result (Jun to Nov)</span></div>
-        <div><b>ISSA</b><span>certified trainer and nutritionist</span></div>
-      </div>
     </div>
 
     <form class="card" id="lead" novalidate>
@@ -308,6 +313,14 @@ dialog button:hover{background:var(--deep)}
         <p class="fine">Can't pick now? Our team will reach out on WhatsApp shortly.</p>
       </div>
     </form>
+  </div>
+</section>
+
+<section class="stats" aria-label="Results at a glance">
+  <div class="wrap">
+    <div class="stat"><b>29</b><span>client check-ins shared</span></div>
+    <div class="stat"><b>32<small> kg</small></b><span>top result, June to November</span></div>
+    <div class="stat"><b>ISSA</b><span>certified trainer and nutritionist</span></div>
   </div>
 </section>
 
@@ -535,7 +548,7 @@ dialog button:hover{background:var(--deep)}
 
   // Sections ease in once as they arrive (skipped for reduced motion)
   if (!calm.matches && 'IntersectionObserver' in window) {
-    const els = document.querySelectorAll('.grid3 .tile,.certgrid button,.vid,.results div,.vs > div');
+    const els = document.querySelectorAll('.stat,.grid3 .tile,.certgrid button,.vid,.results div,.vs > div');
     els.forEach(el => el.classList.add('reveal'));
     const revealObs = new IntersectionObserver(es => es.forEach(x => {
       if (x.isIntersecting) { x.target.classList.add('in'); revealObs.unobserve(x.target); }
