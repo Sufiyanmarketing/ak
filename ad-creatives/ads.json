@@ -1,0 +1,84 @@
+[
+  {
+    "file": "01-search-2am",
+    "type": "search",
+    "photo": "photos/01-woman-laptop-night.jpg",
+    "time": "1:47 AM",
+    "query": "why is my weight not going down",
+    "suggestions": [
+      ["why is my weight not going down ", "even after eating less"],
+      ["why is my weight not going down ", "with pcos"],
+      ["why is my weight not going down ", "after pregnancy"],
+      ["why is my weight not going down ", "after 10,000 steps a day"]
+    ],
+    "line1": "Searched this at 2 am?",
+    "line2": "Here's the real answer.",
+    "sub": "From Jas, an ISSA-certified coach who lost 30+ lbs on the food he grew up with.",
+    "cta": "Get my free fit check"
+  },
+  {
+    "file": "02-chat-mumma-salad",
+    "type": "chat",
+    "photo": "photos/02-woman-office-lunch.jpg",
+    "contact": "Mumma",
+    "messages": [
+      ["in", "Beta, khana khaya?", "1:12 pm"],
+      ["in", "Roti kyun chhod di? Kamzor ho jaogi", "1:13 pm"],
+      ["out", "Haan Mumma. Bas salad. Diet pe hoon.", "1:31 pm"]
+    ],
+    "caption": "— typed at her desk, still hungry, scale still the same",
+    "line1": "Let's retire",
+    "highlight": "\u201cbas salad\u201d.",
+    "inline": false,
+    "cta": "Keep the roti. Get fit"
+  },
+  {
+    "file": "03-chat-india-trip",
+    "type": "chat",
+    "photo": "photos/03-man-packing-suitcase.jpg",
+    "contact": "Family \u2764\ufe0f",
+    "messages": [
+      ["in", "Ticket book ho gayi? Kab aa rahe ho?", "8:02 pm"],
+      ["in", "Sab poochh rahe hain. Photo bhejo na", "8:03 pm"],
+      ["out", "Abhi nahi Mumma. Aake milte hain.", "8:40 pm"]
+    ],
+    "caption": "— the 4th photo request he dodged this month",
+    "line1": "Land in India",
+    "highlight": "feeling proud.",
+    "inline": false,
+    "cta": "Start before the flight"
+  },
+  {
+    "file": "04-notes-tried-everything",
+    "type": "notes",
+    "photo": "photos/04-kitchen-counter.jpg",
+    "noteTitle": "Things I tried this year",
+    "items": [
+      ["Ajwain water every morning", true],
+      ["Detox juice for 21 days", true],
+      ["Keto (lasted 9 days)", true],
+      ["Skipped dinner", true],
+      ["Ghar ka khana, right portions", false]
+    ],
+    "line1": "Tried everything?",
+    "line2": "Try your own kitchen.",
+    "sub": "Fat loss built around roti, dal and sabzi. Short home workouts.",
+    "cta": "Get my free fit check"
+  },
+  {
+    "file": "05-notes-new-year",
+    "type": "notes",
+    "photo": "photos/05-new-year-sparklers.jpg",
+    "noteTitle": "New Year resolutions",
+    "items": [
+      ["2024: get fit", true],
+      ["2025: get fit (for real)", true],
+      ["2026: get fit, no excuses", true],
+      ["2027: get a plan that fits my life", false]
+    ],
+    "line1": "Same resolution again?",
+    "line2": "Change the plan.",
+    "sub": "Free 15-min fit check until Dec 27. Plus 2 free gifts.",
+    "cta": "Claim my free fit check"
+  }
+]
