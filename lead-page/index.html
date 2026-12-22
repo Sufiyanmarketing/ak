@@ -15,12 +15,14 @@
                     fbc, fbp, page_url, referrer, event_id, submitted_at, timezone, user_agent.
                      Map name, phone, email, goal, concern, ready, city into the contact.
   3. BOOKING_URL   : the GHL calendar for the FREE 15-min fit check.
+  4. THANK_YOU_URL : optional. If set, the lead is sent there (with ?first_name=) after the form.
 -->
 <script>
 window.FCJ = {
   PIXEL_ID: "YOUR_PIXEL_ID",
   WEBHOOK_URL: "https://services.leadconnectorhq.com/hooks/RvPe084WBhuM5fJJ0fbU/webhook-trigger/5d158211-0c45-4394-b5cf-734d065e4e7d",
-  BOOKING_URL: "YOUR_FREE_15MIN_CALENDAR_URL"
+  BOOKING_URL: "YOUR_FREE_15MIN_CALENDAR_URL",
+  THANK_YOU_URL: ""   // optional: a separate thank-you page. Empty = show the booking step on this page.
 };
 </script>
 <script>
@@ -68,10 +70,11 @@ input:focus,select:focus,button:focus-visible,a:focus-visible{outline:3px solid 
 .chips label{margin:0;padding:10px 14px;border:1.5px solid var(--line);border-radius:999px;cursor:pointer;font-weight:500;min-height:44px;display:flex;align-items:center}
 .chips input:checked+label{background:var(--teal);border-color:var(--teal);color:#fff}
 .chips input:focus-visible+label{outline:3px solid var(--coral);outline-offset:2px}
-button,.btn{display:inline-flex;justify-content:center;align-items:center;width:100%;margin-top:20px;font:800 18px/1.2 inherit;font-family:inherit;color:#fff;background:var(--coral);border:0;border-radius:12px;padding:17px 20px;cursor:pointer;text-decoration:none;min-height:56px}
+button,.btn{display:inline-flex;justify-content:center;align-items:center;width:100%;margin-top:20px;font:800 18px/1.2 sans-serif;font-family:inherit;color:#fff;background:var(--coral);border:0;border-radius:12px;padding:17px 20px;cursor:pointer;text-decoration:none;min-height:56px}
 button:hover,.btn:hover{background:#f0532f}
 button[disabled]{opacity:.6;cursor:wait}
 .fine{font-size:13px;color:var(--mut);margin-top:10px;text-align:center}
+.hp{position:absolute;left:-9999px;width:1px;height:1px;overflow:hidden}
 .err{color:#b42318;font-size:14px;margin-top:8px;display:none}
 .steps-bar{display:flex;gap:6px;margin:6px 0 4px}
 .steps-bar i{flex:1;height:5px;border-radius:3px;background:var(--line)}
@@ -103,7 +106,7 @@ button[disabled]{opacity:.6;cursor:wait}
 .vsl.on .cap{display:none}
 /* certificates */
 .certgrid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:16px;margin-top:18px}
-.certgrid button{display:block;margin:0;padding:0;background:#fff;border-radius:12px;overflow:hidden;color:var(--ink);text-align:left;font:500 15px/1.3 inherit;font-family:inherit;box-shadow:0 6px 18px rgba(15,61,62,.08)}
+.certgrid button{display:block;margin:0;padding:0;background:#fff;border-radius:12px;overflow:hidden;color:var(--ink);text-align:left;font:500 15px/1.3 sans-serif;font-family:inherit;box-shadow:0 6px 18px rgba(15,61,62,.08)}
 .certgrid button:hover{background:#fff;transform:translateY(-2px)}
 .certgrid img{width:100%;height:auto;aspect-ratio:480/371;object-fit:contain;background:#fff}
 .certgrid span{display:block;padding:10px 12px}
@@ -290,6 +293,7 @@ dialog button:hover{background:var(--deep)}
         <input id="phone" name="phone" type="tel" autocomplete="tel" inputmode="tel" placeholder="(555) 555-0123" required>
         <label for="email">Email</label>
         <input id="email" name="email" type="email" autocomplete="email" required>
+        <div class="hp" aria-hidden="true"><label for="website">Leave this empty</label><input id="website" name="website" tabindex="-1" autocomplete="off"></div>
         <p class="err" id="e3" role="alert">Please check the fields marked in red.</p>
         <button type="submit" id="go">Get my free fit check</button>
         <button type="button" class="back" data-back="2">Back</button>
@@ -511,7 +515,8 @@ dialog button:hover{background:var(--deep)}
   form.querySelectorAll('[data-back]').forEach(b => b.addEventListener('click', () => show(b.dataset.back)));
 
   // Inline validation: check a field when you leave it, clear the warning as soon as it's fixed
-  const rules = { name: v => v.trim().length > 0, phone: v => v.replace(/\D/g,'').length >= 10, email: v => /^\S+@\S+\.\S+$/.test(v.trim()) };
+  const rules = { name: v => v.trim().length > 1, phone: v => { const d = v.replace(/\D/g,''); return d.length === 10 || (d.length === 11 && d[0] === '1'); }, email: v => /^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(v.trim()) };
+  const msgs = { name: 'Please enter your name.', phone: 'Please enter a 10-digit phone number, like 416 555 0123.', email: 'Please enter a valid email, like name@gmail.com.' };
   Object.keys(rules).forEach(id => {
     const el = document.getElementById(id);
     el.addEventListener('blur', () => { if (el.value) el.classList.toggle('bad', !rules[id](el.value)); });
@@ -537,19 +542,49 @@ dialog button:hover{background:var(--deep)}
     els.forEach((el,i) => { el.style.transitionDelay = (i % 4) * 50 + 'ms'; revealObs.observe(el); });
   }
 
-  // Keep UTM / fbclid so every lead in GHL shows which ad it came from
+  // Every ad/click id we can find, so the GHL contact shows exactly which ad, ad set and campaign it came from
   const qs = new URLSearchParams(location.search);
   const utm = {};
-  ['utm_source','utm_medium','utm_campaign','utm_content','utm_term','fbclid'].forEach(k => { if (qs.get(k)) utm[k] = qs.get(k); });
+  ['utm_source','utm_medium','utm_campaign','utm_term','utm_content','fbclid','gclid','ad_id','adset_id','campaign_id'].forEach(k => { utm[k] = qs.get(k) || ''; });
+
+  const send = async lead => {
+    const body = JSON.stringify(lead);
+    try {
+      // keepalive lets the request finish even if we navigate to the thank-you page straight after
+      const r = await fetch(FCJ.WEBHOOK_URL, { method: 'POST', keepalive: true, headers: { 'Content-Type': 'application/json' }, body });
+      if (r.ok) return;
+      throw new Error('status ' + r.status);
+    } catch (x) {
+      // text/plain needs no CORS pre-check; GHL still parses the JSON body. The answer is opaque, so a sent request counts as delivered.
+      try { await fetch(FCJ.WEBHOOK_URL, { method: 'POST', mode: 'no-cors', keepalive: true, headers: { 'Content-Type': 'text/plain;charset=UTF-8' }, body }); } catch (y) {}
+    }
+  };
+
+  const showDone = (first, name, phone, email) => {
+    document.getElementById('nm').textContent = first;
+    const b = new URL(/YOUR_/.test(FCJ.BOOKING_URL) ? 'https://fitcoachjas.com' : FCJ.BOOKING_URL);
+    b.searchParams.set('first_name', name); b.searchParams.set('phone', phone); b.searchParams.set('email', email);
+    document.getElementById('book').href = b.toString();
+    show(4);
+    form.scrollIntoView({ block: 'start' });
+  };
 
   form.addEventListener('submit', async e => {
     e.preventDefault();
     const name = document.getElementById('name').value.trim();
     const phone = document.getElementById('phone').value.trim();
     const email = document.getElementById('email').value.trim();
-    const bad = Object.keys(rules).filter(id => !rules[id](document.getElementById(id).value));
-    bad.forEach(id => document.getElementById(id).classList.add('bad'));
-    if (bad.length) { document.getElementById(bad[0]).focus(); return err('e3'); }
+    const first = name.split(/\s+/)[0];
+
+    // Bots fill hidden fields. Look successful, send nothing.
+    if (document.getElementById('website').value) return showDone(first, name, phone, email);
+
+    // Check fields in the order they appear; stop at the first problem and put the cursor there
+    const e3 = document.getElementById('e3');
+    for (const id of ['name','phone','email']) {
+      const el = document.getElementById(id);
+      if (!rules[id](el.value)) { el.classList.add('bad'); e3.textContent = msgs[id]; e3.style.display = 'block'; el.focus(); return; }
+    }
 
     const go = document.getElementById('go');
     go.disabled = true; go.textContent = 'Sending…';
@@ -560,37 +595,28 @@ dialog button:hover{background:var(--deep)}
     const score = ready.startsWith('Yes') ? 'Hot' : ready.startsWith('Maybe') ? 'Warm' : 'Cold';
     const digits = phone.replace(/\D/g, '');
     const lead = {
-      // contact
-      first_name: parts[0], last_name: parts.slice(1).join(' '), full_name: name,
-      phone: digits.length === 10 ? '+1' + digits : (phone.startsWith('+') ? phone : '+' + digits),
-      email, city: document.getElementById('city').value.trim(), country: 'CA',
-      // answers
+      // the same person under every name a GHL workflow might look for
+      name, full_name: name, first_name: parts[0], last_name: parts.slice(1).join(' '),
+      phone: '+1' + digits.slice(-10), email, city: document.getElementById('city').value.trim(), country: 'CA',
       goal: val('goal'), health_concern: val('concern'), ready_to_invest: ready, lead_score: score,
       tags: ['fit-check-lead', 'lead-page', 'score-' + score.toLowerCase()].join(','),
-      // where the lead came from
-      source: 'Lead page - Free fit check', utm_source: '', utm_medium: '', utm_campaign: '', utm_content: '', utm_term: '', fbclid: '', ...utm,
-      fbc: cookie('_fbc'), fbp: cookie('_fbp'),
-      page_url: location.href, referrer: document.referrer,
-      // for matching with the Meta pixel and for the booking link
+      source: 'Lead page - Free fit check', ...utm,
+      fbc: cookie('_fbc'), fbp: cookie('_fbp'), page_url: location.href, referrer: document.referrer,
       event_id: eventID, submitted_at: new Date().toISOString(),
       timezone: Intl.DateTimeFormat().resolvedOptions().timeZone, user_agent: navigator.userAgent
     };
 
-    try {
-      if (!/YOUR_/.test(FCJ.WEBHOOK_URL)) {
-        // Sent as a plain form post: works from any website without a CORS check, and GHL reads every field
-        await fetch(FCJ.WEBHOOK_URL, { method: 'POST', mode: 'no-cors', keepalive: true, body: new URLSearchParams(lead) });
-      }
-    } catch (x) { /* still show the booking step; GHL can be checked later */ }
-
+    await send(lead);
     if (window.fbq && !/YOUR_/.test(FCJ.PIXEL_ID)) fbq('track', 'Lead', { content_name: 'Free fit check', lead_quality: score }, { eventID });
 
-    document.getElementById('nm').textContent = name.split(' ')[0];
-    const b = new URL(/YOUR_/.test(FCJ.BOOKING_URL) ? 'https://fitcoachjas.com' : FCJ.BOOKING_URL);
-    b.searchParams.set('first_name', name); b.searchParams.set('phone', phone); b.searchParams.set('email', email);
-    document.getElementById('book').href = b.toString();
-    show(4);
-    form.scrollIntoView({ block: 'start' });
+    if (FCJ.THANK_YOU_URL) {
+      try {
+        const t = new URL(FCJ.THANK_YOU_URL, location.href); t.searchParams.set('first_name', first);
+        location.replace(t.toString()); // replace: the back button must not land on a filled-in form
+        return;
+      } catch (x) { /* bad URL: fall through to the booking step on this page */ }
+    }
+    showDone(first, name, phone, email);
   });
 }
 </script>
