@@ -97,7 +97,7 @@ button[disabled]{opacity:.6;cursor:wait}
 .vsl button:hover{background:rgba(0,0,0,.05)}
 .vsl button span{width:78px;height:78px;border-radius:50%;background:var(--coral);display:block;position:relative;box-shadow:0 8px 24px rgba(0,0,0,.35)}
 .vsl button span::after{content:"";position:absolute;left:31px;top:24px;border-style:solid;border-width:15px 0 15px 24px;border-color:transparent transparent transparent #fff}
-.vsl .cap{position:absolute;left:14px;bottom:10px;margin:0;font-size:14px;background:rgba(0,0,0,.6);padding:4px 10px;border-radius:6px;pointer-events:none}
+.vsl .cap{position:absolute;left:12px;top:12px;margin:0;font-size:14px;font-weight:500;background:rgba(10,43,44,.55);-webkit-backdrop-filter:blur(12px);backdrop-filter:blur(12px);padding:4px 10px;border-radius:6px;pointer-events:none}
 .vsl.on .cap{display:none}
 /* certificates */
 .certgrid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:16px;margin-top:18px}
@@ -148,7 +148,72 @@ footer a{color:#fff}
   body{padding-bottom:78px}
 }
 @media(max-width:460px){.row,.vs div{grid-template-columns:minmax(0,1fr)}}
-@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
+
+/* ---------- Refinements: type, touch response, materials, motion ---------- */
+:root{--ease:cubic-bezier(.2,.8,.2,1);--press:100ms}
+body{-webkit-font-smoothing:antialiased;-moz-osx-font-smoothing:grayscale;text-rendering:optimizeLegibility}
+/* size-specific tracking: tight display, neutral body, open small text */
+h1{letter-spacing:-.028em;line-height:1.04}
+h2{letter-spacing:-.022em;line-height:1.08}
+h3,.card h2{letter-spacing:-.012em}
+.proof b,.results b{letter-spacing:-.02em;font-variant-numeric:tabular-nums}
+.fine,.proof span,.vid small,.results span,.photo figcaption,.cap,.len,.tag{letter-spacing:.01em}
+p,.lead{text-wrap:pretty}h1,h2{text-wrap:balance}
+
+/* respond on press, not on release */
+button,.btn,.chips label,.certgrid button{-webkit-tap-highlight-color:transparent;touch-action:manipulation;transition:transform var(--press) ease-out,background-color 160ms ease,border-color 160ms ease,color 160ms ease,box-shadow 200ms ease}
+button:active,.btn:active{transform:scale(.97)}
+.chips label:active{transform:scale(.95)}
+.certgrid button:hover{transform:none;box-shadow:0 10px 26px rgba(15,61,62,.14)}
+.certgrid button:active{transform:scale(.98)}
+.vsl button span,.vid button span{transition:transform 180ms var(--ease)}
+.vsl button:hover span,.vid button:hover span{transform:scale(1.06)}
+.vsl button:active span,.vid button:active span{transform:scale(.92);transition-duration:var(--press)}
+.vsl button:active,.vid button:active,.back:active{transform:none}
+input,select{transition:border-color 160ms ease,box-shadow 160ms ease}
+input:focus,select:focus{outline:none;border-color:var(--teal);box-shadow:0 0 0 4px rgba(15,61,62,.14)}
+button:focus-visible,a:focus-visible,.chips input:focus-visible+label{outline:3px solid var(--coral);outline-offset:3px;border-radius:12px}
+input.bad{border-color:#b42318;box-shadow:0 0 0 4px rgba(180,35,24,.1)}
+.err{transition:opacity 160ms ease}
+
+/* progress fills, not jumps */
+.steps-bar i{position:relative;overflow:hidden;background:var(--line)}
+.steps-bar i::after{content:"";position:absolute;inset:0;background:var(--coral);transform:scaleX(0);transform-origin:left;transition:transform 380ms var(--ease)}
+.steps-bar i.on{background:var(--line)}
+.steps-bar i.on::after{transform:scaleX(1)}
+
+/* done state: check settles, no bounce */
+.done .big{display:inline-grid;place-items:center;width:64px;height:64px;border-radius:50%;background:var(--coral);color:#fff;font-size:34px;margin-bottom:12px}
+
+/* frosted sticky CTA that steps aside when the form is on screen */
+.sticky{background:rgba(10,43,44,.7);-webkit-backdrop-filter:blur(20px) saturate(180%);backdrop-filter:blur(20px) saturate(180%);border-top:1px solid rgba(255,255,255,.14);transition:transform 340ms var(--ease),opacity 240ms ease}
+.sticky.away{transform:translateY(110%);opacity:0;pointer-events:none}
+
+/* certificate viewer: a real surface over a dimmed, blurred page */
+dialog{box-shadow:0 40px 90px rgba(0,0,0,.35);overflow:hidden}
+dialog::backdrop{background:rgba(10,43,44,.55);-webkit-backdrop-filter:blur(8px);backdrop-filter:blur(8px)}
+dialog button{background:var(--teal)}
+dialog button:hover{background:var(--deep)}
+
+/* gentle reveal for long sections */
+.reveal{opacity:0;transform:translateY(14px);transition:opacity 600ms ease,transform 700ms var(--ease)}
+.reveal.in{opacity:1;transform:none}
+
+@media(prefers-reduced-motion:reduce){
+  html{scroll-behavior:auto}
+  *,*::before,*::after{transition-duration:1ms!important;animation-duration:1ms!important}
+  button:active,.btn:active,.chips label:active,.certgrid button:active{transform:none}
+  .reveal{opacity:1;transform:none}
+  .sticky.away{transform:none}
+}
+@media(prefers-reduced-transparency:reduce){
+  .sticky{background:var(--deep);-webkit-backdrop-filter:none;backdrop-filter:none}
+  dialog::backdrop{background:rgba(10,43,44,.9);-webkit-backdrop-filter:none;backdrop-filter:none}
+}
+@media(prefers-contrast:more){
+  :root{--mut:#2f4544;--line:#7a9290}
+  .vid,.tile,.results div,.certgrid button{border:1.5px solid var(--ink)}
+}
 </style>
 </head>
 <body>
@@ -223,7 +288,7 @@ footer a{color:#fff}
         <input id="phone" name="phone" type="tel" autocomplete="tel" inputmode="tel" placeholder="(555) 555-0123" required>
         <label for="email">Email</label>
         <input id="email" name="email" type="email" autocomplete="email" required>
-        <p class="err" id="e3">Please add your name, a valid phone and email.</p>
+        <p class="err" id="e3" role="alert">Please check the fields marked in red.</p>
         <button type="submit" id="go">Get my free fit check</button>
         <button type="button" class="back" data-back="2">Back</button>
         <p class="fine">We'll text or call you within a few minutes during business hours. No spam.</p>
@@ -359,12 +424,36 @@ footer a{color:#fff}
   const dlg = document.createElement('dialog');
   dlg.innerHTML = '<img alt=""><form method="dialog"><button>Close</button></form>';
   document.body.appendChild(dlg);
+  const calm = matchMedia('(prefers-reduced-motion: reduce)');
+  // Opens from the certificate you tapped and closes back into it (same path both ways)
+  let from = null, anim = null;
+  const fromRect = () => {
+    const a = from.getBoundingClientRect(), d = dlg.getBoundingClientRect();
+    return `translate(${a.left + a.width/2 - (d.left + d.width/2)}px,${a.top + a.height/2 - (d.top + d.height/2)}px) scale(${a.width / d.width})`;
+  };
   cg.addEventListener('click', e => {
     const b = e.target.closest('button'); if (!b) return;
     const [f,t] = certs[b.dataset.i]; const im = dlg.querySelector('img');
     im.src = 'assets/' + f; im.alt = t + ' certificate';
-    dlg.showModal ? dlg.showModal() : window.open(im.src);
+    if (!dlg.showModal) return window.open(im.src);
+    from = b; dlg.showModal();
+    anim?.cancel();
+    anim = calm.matches
+      ? dlg.animate([{opacity:0},{opacity:1}], {duration:180})
+      : dlg.animate([{transform:fromRect(), opacity:.4},{transform:'none', opacity:1}], {duration:380, easing:'cubic-bezier(.2,.8,.2,1)'});
   });
+  const closeDlg = () => {
+    if (!dlg.open) return;
+    const live = getComputedStyle(dlg).transform; // start from where it is now
+    anim?.cancel();
+    anim = calm.matches || !from
+      ? dlg.animate([{opacity:1},{opacity:0}], {duration:160})
+      : dlg.animate([{transform: live === 'none' ? 'none' : live, opacity:1},{transform:fromRect(), opacity:0}], {duration:300, easing:'cubic-bezier(.4,0,.6,1)'});
+    anim.onfinish = () => dlg.close();
+  };
+  dlg.querySelector('form').addEventListener('submit', e => { e.preventDefault(); closeDlg(); });
+  dlg.addEventListener('cancel', e => { e.preventDefault(); closeDlg(); });
+  dlg.addEventListener('click', e => { if (e.target === dlg) closeDlg(); });
 
   // Client video testimonials (real videos from the FitCoachJas results page)
   const cdn = 'https://assets.cdn.filesafe.space/RvPe084WBhuM5fJJ0fbU/media/transcoded_videos/';
@@ -396,16 +485,55 @@ footer a{color:#fff}
   const form = document.getElementById('lead');
   const bars = form.querySelectorAll('.steps-bar i');
   const val = n => (form.querySelector(`input[name="${n}"]:checked`) || {}).value || '';
+  // Steps enter from the side you're heading to; going back reverses the path. Interruptible.
+  let cur = 1, stepAnim = null;
   const show = n => {
-    form.querySelectorAll('.step').forEach(s => s.classList.toggle('on', s.dataset.s == n));
+    n = +n; const dir = n >= cur ? 1 : -1; cur = n;
+    const next = form.querySelector(`.step[data-s="${n}"]`);
+    form.querySelectorAll('.step').forEach(s => s.classList.toggle('on', s === next));
     bars.forEach((b,i) => b.classList.toggle('on', i < Math.min(n,3)));
     form.querySelectorAll('.err').forEach(e => e.style.display = 'none');
+    stepAnim?.cancel();
+    stepAnim = calm.matches
+      ? next.animate([{opacity:0},{opacity:1}], {duration:160})
+      : next.animate([{opacity:0, transform:`translateX(${28*dir}px)`},{opacity:1, transform:'none'}], {duration:340, easing:'cubic-bezier(.2,.8,.2,1)'});
+    const first = next.querySelector('input:not([type=radio]),input[type=radio]');
+    if (first && n === 3) first.focus({preventScroll:true});
   };
   const err = id => { document.getElementById(id).style.display = 'block'; };
+  // a choice clears its own error immediately
+  form.addEventListener('change', e => { if (e.target.type === 'radio') e.target.closest('.step').querySelector('.err').style.display = 'none'; });
 
   document.getElementById('n1').addEventListener('click', () => val('goal') ? show(2) : err('e1'));
   document.getElementById('n2').addEventListener('click', () => val('ready') ? show(3) : err('e2'));
   form.querySelectorAll('[data-back]').forEach(b => b.addEventListener('click', () => show(b.dataset.back)));
+
+  // Inline validation: check a field when you leave it, clear the warning as soon as it's fixed
+  const rules = { name: v => v.trim().length > 0, phone: v => v.replace(/\D/g,'').length >= 10, email: v => /^\S+@\S+\.\S+$/.test(v.trim()) };
+  Object.keys(rules).forEach(id => {
+    const el = document.getElementById(id);
+    el.addEventListener('blur', () => { if (el.value) el.classList.toggle('bad', !rules[id](el.value)); });
+    el.addEventListener('input', () => { if (el.classList.contains('bad') && rules[id](el.value)) el.classList.remove('bad'); });
+  });
+
+  // Sticky button steps aside while the form or the final call-to-action is on screen
+  const sticky = document.querySelector('.sticky');
+  const seen = new Set();
+  const stickyObs = new IntersectionObserver(es => {
+    es.forEach(x => x.isIntersecting ? seen.add(x.target) : seen.delete(x.target));
+    sticky.classList.toggle('away', seen.size > 0);
+  }, { threshold: 0.15 });
+  [form, document.querySelector('.cta-band')].forEach(el => el && stickyObs.observe(el));
+
+  // Sections ease in once as they arrive (skipped for reduced motion)
+  if (!calm.matches && 'IntersectionObserver' in window) {
+    const els = document.querySelectorAll('.grid3 .tile,.certgrid button,.vid,.results div,.vs > div');
+    els.forEach(el => el.classList.add('reveal'));
+    const revealObs = new IntersectionObserver(es => es.forEach(x => {
+      if (x.isIntersecting) { x.target.classList.add('in'); revealObs.unobserve(x.target); }
+    }), { rootMargin: '0px 0px -8% 0px' });
+    els.forEach((el,i) => { el.style.transitionDelay = (i % 4) * 50 + 'ms'; revealObs.observe(el); });
+  }
 
   // Keep UTM / fbclid so every lead in GHL shows which ad it came from
   const qs = new URLSearchParams(location.search);
@@ -417,7 +545,9 @@ footer a{color:#fff}
     const name = document.getElementById('name').value.trim();
     const phone = document.getElementById('phone').value.trim();
     const email = document.getElementById('email').value.trim();
-    if (!name || phone.replace(/\D/g,'').length < 10 || !/^\S+@\S+\.\S+$/.test(email)) return err('e3');
+    const bad = Object.keys(rules).filter(id => !rules[id](document.getElementById(id).value));
+    bad.forEach(id => document.getElementById(id).classList.add('bad'));
+    if (bad.length) { document.getElementById(bad[0]).focus(); return err('e3'); }
 
     const go = document.getElementById('go');
     go.disabled = true; go.textContent = 'Sending…';
