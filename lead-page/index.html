@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>Free 15-min fit check | FitCoachJas</title>
-<meta name="description" content="Lose weight eating the food your family cooks. Book a free 15-minute fit check with the FitCoachJas team. Built for busy women and men in Canada.">
+<meta name="description" content="Get fitter eating the food your family cooks. Book a free 15-minute fit check with the FitCoachJas team. Built for busy women and men in Canada.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Schibsted+Grotesk:wght@500;800&display=swap" rel="stylesheet">
 <!--
@@ -30,7 +30,12 @@ window.FCJ = {
 </script>
 <script>
 !function(f,b,e,v,n,t,s){if(f.fbq)return;n=f.fbq=function(){n.callMethod?n.callMethod.apply(n,arguments):n.queue.push(arguments)};if(!f._fbq)f._fbq=n;n.push=n;n.loaded=!0;n.version='2.0';n.queue=[];t=b.createElement(e);t.async=!0;t.src=v;s=b.getElementsByTagName(e)[0];s.parentNode.insertBefore(t,s)}(window,document,'script','https://connect.facebook.net/en_US/fbevents.js');
-if (!/YOUR_/.test(FCJ.PIXEL_ID)) { fbq('init', FCJ.PIXEL_ID); fbq('track', 'PageView'); }
+if (!/YOUR_/.test(FCJ.PIXEL_ID)) {
+  // autoConfig off: Meta would otherwise collect button text (e.g. the health-concern chips) and page metadata automatically,
+  // which can get the pixel's events restricted as health data. Only the events below are sent, with no health details.
+  fbq('set', 'autoConfig', false, FCJ.PIXEL_ID);
+  fbq('init', FCJ.PIXEL_ID); fbq('track', 'PageView');
+}
 </script>
 <style>
 :root{--teal:#0f3d3e;--deep:#0a2b2c;--coral:#ff6b4a;--sand:#fff4ec;--ink:#14201f;--mut:#56706e;--line:#dce6e4}
@@ -349,12 +354,19 @@ dialog button:hover{background:var(--deep)}
   :root{--mut:#2f4544;--line:#7a9290}
   .vid,.tile,.results div,.certgrid button{border:1.5px solid var(--ink)}
 }
+
+/* "free" highlight: marker stroke on light, gold on dark, white tag inside coral buttons */
+mark.free{background:linear-gradient(transparent 56%,#ffd86b 56%,#ffd86b 92%,transparent 92%);color:inherit;font-weight:800;padding:0 .08em;border-radius:2px}
+.bar mark.free,.hero mark.free,.cta-band mark.free,.st-offer mark.free{background:none;color:#f5c451}
+.hero .card mark.free{background:linear-gradient(transparent 56%,#ffd86b 56%,#ffd86b 92%,transparent 92%);color:inherit}
+button mark.free,.btn mark.free{background:#fff;color:#ff6b4a;border-radius:6px;padding:1px 7px;margin:0 1px;letter-spacing:.02em}
+.ribbon mark.free{background:none;color:#3a2a00}
 </style>
 </head>
 <body>
 
 <div class="bar offer" data-offer>
-  <span class="if-free"><b class="gold">New Year offer</b> · Free 15-min fit check until Dec 27, then US$9 · <span class="timer" data-timer aria-live="off"></span></span>
+  <span class="if-free"><b class="gold">New Year offer</b> · <mark class="free">Free</mark> 15-min fit check until Dec 27, then US$9 · <span class="timer" data-timer aria-live="off"></span></span>
   <span class="if-paid">15-min fit check · <b>US$9</b> · limited spots this week</span>
 </div>
 
@@ -362,8 +374,8 @@ dialog button:hover{background:var(--deep)}
   <div class="wrap">
     <div>
       <p class="ny-chip"><span>2027</span> New year, new start</p>
-      <h1>Lose the weight without giving up the food your family cooks.</h1>
-      <p class="lead">PCOS, thyroid, after pregnancy, or just a long-hours life in Canada: we build a plan around roti, dal and sabzi, and around the hours you actually have.</p>
+      <h1>Get fit without giving up the food your family cooks.</h1>
+      <p class="lead">Hormone struggles, after pregnancy, or just a long-hours life in Canada: we build a plan around roti, dal and sabzi, and around the hours you actually have.</p>
       <div class="vsl" id="vsl" data-yt="1bP6agLz_xE">
         <img src="assets/jas-speaking-to-camera-in-his-video.webp" alt="Jas speaking to camera in his video" width="640" height="360">
         <button type="button" id="vslplay" aria-label="Play Jas's video"><span></span></button>
@@ -378,13 +390,13 @@ dialog button:hover{background:var(--deep)}
 
     <form class="card" id="lead" novalidate>
       <div class="ribbon offer" data-offer>
-        <span class="if-free">Free until <b>Dec 27</b> · then US$9</span>
+        <span class="if-free"><mark class="free">Free</mark> until <b>Dec 27</b> · then US$9</span>
         <span class="if-free timer mini" data-timer aria-live="off"></span>
         <span class="if-paid">15-min fit check · <b>US$9</b></span>
       </div>
-      <h2>Get your<span class="if-free-i"> free</span> fit check</h2>
+      <h2>Get your<span class="if-free-i"> <mark class="free">free</mark></span> fit check</h2>
       <p class="sub">Answer 3 quick questions. Takes 30 seconds.</p>
-      <p class="gift-line"><span aria-hidden="true">🎁</span> Plus 2 free gifts after you sign up: the <b>Ghar Baithe 7-Day Fat Loss Workout Plan</b> and our free tools.</p>
+      <p class="gift-line"><span aria-hidden="true">🎁</span> Plus 2 <mark class="free">free</mark> gifts after you sign up: the <b>Ghar Baithe 7-Day Fat Loss Workout Plan</b> and our <mark class="free">free</mark> tools.</p>
       <div class="steps-bar"><i class="on"></i><i></i><i></i></div>
 
       <div class="step on" data-s="1">
@@ -430,17 +442,17 @@ dialog button:hover{background:var(--deep)}
         <input id="email" name="email" type="email" autocomplete="email" required>
         <div class="hp" aria-hidden="true"><label for="website">Leave this empty</label><input id="website" name="website" tabindex="-1" autocomplete="off"></div>
         <p class="err" id="e3" role="alert">Please check the fields marked in red.</p>
-        <button type="submit" id="go" data-paid="Book my fit check (US$9)">Get my free fit check</button>
+        <button type="submit" id="go" data-paid="Book my fit check (US$9)">Get my <mark class="free">free</mark> fit check</button>
         <button type="button" class="back" data-back="2">Back</button>
-        <p class="fine">We'll text or call you within a few minutes during business hours, and send your 2 free gifts. No spam.</p>
+        <p class="fine">We'll text or call you within a few minutes during business hours, and send your 2 <mark class="free">free</mark> gifts. No spam.</p>
       </div>
 
       <div class="step done" data-s="4">
         <div class="big">✓</div>
         <h2>You're in, <span id="nm">friend</span>!</h2>
-        <p class="sub">Pick a time for your free 15-minute fit check now, so you don't miss a spot.</p>
+        <p class="sub">Pick a time for your <mark class="free">free</mark> 15-minute fit check now, so you don't miss a spot.</p>
         <a class="btn" id="book" href="#">Choose my call time</a>
-        <p class="fine">Your 2 free gifts are on the way. Can't pick a time now? Our team will reach out on WhatsApp shortly.</p>
+        <p class="fine">Your 2 <mark class="free">free</mark> gifts are on the way. Can't pick a time now? Our team will reach out on WhatsApp shortly.</p>
       </div>
     </form>
   </div>
@@ -456,8 +468,8 @@ dialog button:hover{background:var(--deep)}
 
 <section class="gifts" aria-labelledby="gift-h">
   <div class="wrap">
-    <p class="eyebrow">Free when you sign up</p>
-    <h2 id="gift-h">2 free gifts, sent right after you fill the form.</h2>
+    <p class="eyebrow"><mark class="free">Free</mark> when you sign up</p>
+    <h2 id="gift-h">2 <mark class="free">free</mark> gifts, sent right after you fill the form.</h2>
     <div class="gift-grid">
       <article class="gift">
         <div class="gift-ic" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M3 10h3v4H3zM18 10h3v4h-3zM6 8h2v8H6zM16 8h2v8h-2zM8 11h8v2H8z"/></svg></div>
@@ -468,11 +480,11 @@ dialog button:hover{background:var(--deep)}
       <article class="gift">
         <div class="gift-ic" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M5 11h14a7 7 0 0 1-14 0zM9 4c0 2 2 2 2 4M13 4c0 2 2 2 2 4"/></svg></div>
         <p class="gift-tag">Gift 2 · Free tools</p>
-        <h3>Free tools for real life</h3>
+        <h3><mark class="free">Free</mark> tools for real life</h3>
         <p>Free tools for home workouts, familiar desi food and busy days.</p>
       </article>
     </div>
-    <a class="btn gift-cta" href="#lead" data-paid="Book my fit check (US$9)">Get my free fit check</a>
+    <a class="btn gift-cta" href="#lead" data-paid="Book my fit check (US$9)">Get my <mark class="free">free</mark> fit check</a>
   </div>
 </section>
 
@@ -524,7 +536,7 @@ dialog button:hover{background:var(--deep)}
   </div>
   <div class="wrap pw-foot">
     <p class="pw-hint">Shared with each client's permission. Results vary from person to person.</p>
-    <a class="btn pw-cta" href="#lead" data-paid="Book my fit check (US$9)">Get my free fit check</a>
+    <a class="btn pw-cta" href="#lead" data-paid="Book my fit check (US$9)">Get my <mark class="free">free</mark> fit check</a>
   </div>
 </section>
 
@@ -560,7 +572,7 @@ dialog button:hover{background:var(--deep)}
 <section class="band sand">
   <div class="wrap faq">
     <h2>Questions</h2>
-    <details><summary>Is the fit check really free?</summary><p>Yes. It's a 15-minute call with our team to understand your goal, routine and food. If coaching looks like a good fit, we'll explain the programs. No obligation.</p></details>
+    <details><summary>Is the fit check really <mark class="free">free</mark>?</summary><p>Yes. It's a 15-minute call with our team to understand your goal, routine and food. If coaching looks like a good fit, we'll explain the programs. No obligation.</p></details>
     <details><summary>I have PCOS or thyroid. Can you help?</summary><p>Many of our clients do. This is fitness and lifestyle coaching, not medical care, so keep your doctor involved. We work alongside their advice.</p></details>
     <details><summary>Do I have to give up roti and rice?</summary><p>No. We make the meals your family already cooks work for your goal, in the right amounts.</p></details>
     <details><summary>I don't have time for the gym.</summary><p>Most plans use home workouts of 20–30 minutes. We build around your shifts, kids and commute.</p></details>
@@ -572,11 +584,11 @@ dialog button:hover{background:var(--deep)}
     <p class="ny-chip center"><span>2027</span> Start the year right</p>
     <h2>Your plan starts with one short call.</h2>
     <div class="offer" data-offer>
-      <p class="if-free">Free until Dec 27, then US$9. 15 minutes, no pressure.</p>
+      <p class="if-free"><mark class="free">Free</mark> until Dec 27, then US$9. 15 minutes, no pressure.</p>
       <div class="if-free timer big" data-timer aria-live="off"></div>
       <p class="if-paid">US$9, 15 minutes, no pressure.</p>
     </div>
-    <a class="btn" href="#lead" data-paid="Book my fit check (US$9)">Get my free fit check</a>
+    <a class="btn" href="#lead" data-paid="Book my fit check (US$9)">Get my <mark class="free">free</mark> fit check</a>
   </div>
 </section>
 
@@ -584,7 +596,7 @@ dialog button:hover{background:var(--deep)}
   <div class="wrap">FitCoachJas · Fitness and lifestyle coaching, not medical advice · <a href="mailto:team@fitcoachjas.com">team@fitcoachjas.com</a> · <a href="https://fitcoachjas.com/termsfitcoachjas">Terms</a></div>
 </footer>
 
-<div class="sticky"><p class="st-offer offer" data-offer><span class="if-free">Free offer ends in <span class="timer" data-timer aria-live="off"></span></span><span class="if-paid">Fit check · US$9</span></p><a class="btn" href="#lead" data-paid="Book my fit check (US$9)">Get my free fit check</a></div>
+<div class="sticky"><p class="st-offer offer" data-offer><span class="if-free"><mark class="free">Free</mark> offer ends in <span class="timer" data-timer aria-live="off"></span></span><span class="if-paid">Fit check · US$9</span></p><a class="btn" href="#lead" data-paid="Book my fit check (US$9)">Get my <mark class="free">free</mark> fit check</a></div>
 
 <script>
 {
@@ -838,7 +850,7 @@ dialog button:hover{background:var(--deep)}
     v.addEventListener('pause', () => { if (playing === v) { playing = null; vStrip.hold(false); } });
     v.addEventListener('ended', () => { if (playing === v) { playing = null; vStrip.hold(false); } });
     b.replaceWith(v); v.play().catch(() => {});
-    if (window.fbq && !/YOUR_/.test(FCJ.PIXEL_ID)) fbq('trackCustom', 'TestimonialPlay', { client: n });
+    if (window.fbq && !/YOUR_/.test(FCJ.PIXEL_ID)) fbq('trackCustom', 'TestimonialPlay');
   });
 
   const form = document.getElementById('lead');

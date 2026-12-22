@@ -232,8 +232,8 @@
         </div>
       </div>
       <div class="calendly-embed is-live">
-        <iframe src="https://api.leadconnectorhq.com/widget/booking/GoqEuXHphEOLpBB4rw1u"
-                id="GoqEuXHphEOLpBB4rw1u_1797925000001"
+        <iframe src="https://api.leadconnectorhq.com/widget/booking/QHT7wI594i0rK7zcyXXs"
+                id="QHT7wI594i0rK7zcyXXs_1797941932874"
                 title="Book your fit check" allow="payment" scrolling="no"
                 style="width:100%;border:none;overflow:hidden;"></iframe>
       </div>
@@ -382,11 +382,22 @@ window.FCJ = {
   PHONE: "+18888841548",
   PHONE_LABEL: "+1 (888) 884-1548"
 };
+// Read the first name the lead page passed, then remove it from the address bar before the pixel loads.
+// Meta treats a name in the page URL as personal data and can restrict the pixel for it.
+(function(){
+  try {
+    var u = new URL(location.href), fn = u.searchParams.get('first_name');
+    if (fn !== null) { window.FCJ_FN = fn; u.searchParams.delete('first_name'); history.replaceState(history.state, '', u.pathname + u.search + u.hash); }
+  } catch (e) {}
+})();
 !function(f,b,e,v,n,t,s){if(f.fbq)return;n=f.fbq=function(){n.callMethod?n.callMethod.apply(n,arguments):n.queue.push(arguments)};if(!f._fbq)f._fbq=n;n.push=n;n.loaded=!0;n.version='2.0';n.queue=[];t=b.createElement(e);t.async=!0;t.src=v;s=b.getElementsByTagName(e)[0];s.parentNode.insertBefore(t,s)}(window,document,'script','https://connect.facebook.net/en_US/fbevents.js');
-if (!/YOUR_/.test(FCJ.PIXEL_ID)) { fbq('init', FCJ.PIXEL_ID); fbq('track', 'PageView'); }
+if (!/YOUR_/.test(FCJ.PIXEL_ID)) {
+  fbq('set', 'autoConfig', false, FCJ.PIXEL_ID);   // no automatic button/page-text collection
+  fbq('init', FCJ.PIXEL_ID); fbq('track', 'PageView');
+}
 
   // first name from the lead page redirect (?first_name=)
-  const fn = (new URLSearchParams(location.search).get('first_name') || '').trim().slice(0, 30);
+  const fn = (window.FCJ_FN || new URLSearchParams(location.search).get('first_name') || '').trim().slice(0, 30);
   if (fn) document.getElementById('fn').textContent = fn.charAt(0).toUpperCase() + fn.slice(1);
   else document.getElementById('fn').closest('h1').textContent = "You're in! 🎉";
 
