@@ -87,9 +87,41 @@ button[disabled]{opacity:.6;cursor:wait}
 .sand .tile{background:#fff}
 .tag{display:inline-block;font-size:14px;font-weight:500;background:var(--sand);color:var(--teal);padding:4px 10px;border-radius:999px;margin-bottom:10px}
 .who{display:grid;grid-template-columns:minmax(0,.8fr) minmax(0,1.2fr);gap:clamp(24px,4vw,56px);align-items:center}
-.photo{aspect-ratio:4/5;border-radius:18px;background:linear-gradient(160deg,#cfe3e0,#9fc4bf);display:flex;align-items:flex-end;padding:16px;color:var(--teal);font-weight:500}
-.certs{display:flex;flex-wrap:wrap;gap:8px;margin-top:14px}
-.certs span{border:1.5px solid var(--line);border-radius:999px;padding:6px 12px;font-size:14px}
+.photo{margin:0}
+.photo img{width:100%;height:auto;border-radius:18px}
+.photo figcaption{font-size:14px;color:var(--mut);margin-top:8px}
+/* VSL */
+.vsl{position:relative;margin-top:22px;border-radius:16px;overflow:hidden;aspect-ratio:16/9;background:#000;box-shadow:0 18px 40px rgba(0,0,0,.3)}
+.vsl img,.vsl iframe{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;border:0}
+.vsl button{position:absolute;inset:0;width:100%;height:100%;margin:0;background:rgba(0,0,0,.15);border-radius:0;padding:0}
+.vsl button:hover{background:rgba(0,0,0,.05)}
+.vsl button span{width:78px;height:78px;border-radius:50%;background:var(--coral);display:block;position:relative;box-shadow:0 8px 24px rgba(0,0,0,.35)}
+.vsl button span::after{content:"";position:absolute;left:31px;top:24px;border-style:solid;border-width:15px 0 15px 24px;border-color:transparent transparent transparent #fff}
+.vsl .cap{position:absolute;left:14px;bottom:10px;margin:0;font-size:14px;background:rgba(0,0,0,.6);padding:4px 10px;border-radius:6px;pointer-events:none}
+.vsl.on .cap{display:none}
+/* certificates */
+.certgrid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:16px;margin-top:18px}
+.certgrid button{display:block;margin:0;padding:0;background:#fff;border-radius:12px;overflow:hidden;color:var(--ink);text-align:left;font:500 15px/1.3 inherit;font-family:inherit;box-shadow:0 6px 18px rgba(15,61,62,.08)}
+.certgrid button:hover{background:#fff;transform:translateY(-2px)}
+.certgrid img{width:100%;height:auto;aspect-ratio:480/371;object-fit:contain;background:#fff}
+.certgrid span{display:block;padding:10px 12px}
+dialog{border:0;border-radius:14px;padding:0;max-width:min(92vw,820px);background:#fff}
+dialog img{width:100%}
+dialog::backdrop{background:rgba(10,43,44,.8)}
+dialog form{margin:0}
+dialog button{margin:0;border-radius:0}
+/* video testimonials */
+.vids{display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:14px;margin:20px 0 14px}
+.vid{background:#fff;border:1.5px solid var(--line);border-radius:14px;overflow:hidden}
+.vid .box{position:relative;aspect-ratio:9/16;background:#000}
+.vid img,.vid video{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+.vid button{position:absolute;inset:0;width:100%;height:100%;margin:0;background:linear-gradient(180deg,transparent 60%,rgba(0,0,0,.55));border-radius:0;padding:0}
+.vid button span{width:56px;height:56px;border-radius:50%;background:rgba(255,107,74,.95);display:block;position:relative}
+.vid button span::after{content:"";position:absolute;left:22px;top:17px;border-style:solid;border-width:11px 0 11px 17px;border-color:transparent transparent transparent #fff}
+.vid .len{position:absolute;right:8px;bottom:8px;color:#fff;font-size:13px;background:rgba(0,0,0,.6);padding:2px 8px;border-radius:6px;pointer-events:none}
+.vid .meta{padding:12px}
+.vid b{display:block}
+.vid small{color:var(--mut);font-size:14px}
 .results{display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:12px;margin-top:20px}
 .results div{background:#fff;border-radius:14px;padding:16px}
 .results b{display:block;font-size:26px;color:var(--teal);line-height:1.1}
@@ -109,6 +141,7 @@ footer a{color:#fff}
 .sticky{position:fixed;left:0;right:0;bottom:0;padding:10px 16px calc(10px + env(safe-area-inset-bottom));background:rgba(10,43,44,.96);display:none;z-index:20}
 .sticky .btn{margin:0}
 @media(max-width:860px){
+  .certgrid{grid-template-columns:repeat(2,minmax(0,1fr))}
   .hero .wrap,.who{grid-template-columns:minmax(0,1fr)}
   .grid3{grid-template-columns:minmax(0,1fr)}
   .sticky{display:block}
@@ -127,6 +160,11 @@ footer a{color:#fff}
     <div>
       <h1>Lose the weight without giving up the food your family cooks.</h1>
       <p class="lead">PCOS, thyroid, after pregnancy, or just a long-hours life in Canada: we build a plan around roti, dal and sabzi, and around the hours you actually have.</p>
+      <div class="vsl" id="vsl" data-yt="1bP6agLz_xE">
+        <img src="assets/jas-speaking-to-camera-in-his-video.webp" alt="Jas speaking to camera in his video" width="640" height="360">
+        <button type="button" id="vslplay" aria-label="Play Jas's video"><span></span></button>
+        <p class="cap">Watch Jas's short video first</p>
+      </div>
       <ul class="ticks">
         <li>No starving, no "diet chart" copied from the internet</li>
         <li>Home workouts that fit 20–30 minutes</li>
@@ -215,13 +253,30 @@ footer a{color:#fff}
 
 <section class="band">
   <div class="wrap who">
-    <div class="photo">Jas before and after photo</div>
+    <figure class="photo"><img src="assets/jas-before-and-after-his-own-fitness-transformatio.webp" alt="Jas before and after his own fitness transformation" width="620" height="597"><figcaption>Jas's own before and after</figcaption></figure>
     <div>
       <h2>Hi, I'm Jaspreet (Jas).</h2>
       <p>A few years ago I gained over 30 pounds from stress, long work hours and poor eating. I tried keto, fasting and supplements and spent hours in the gym with little to show for it.</p>
       <p>What finally worked was simpler: the food I grew up with in the right amounts, smarter training, and habits that fit a busy life. That's the approach my team uses with every client.</p>
-      <div class="certs"><span>ISSA Elite Trainer</span><span>ISSA Certified Personal Trainer</span><span>ISSA Nutritionist</span><span>ISSA Bodybuilding Specialist</span></div>
     </div>
+  </div>
+</section>
+
+<section class="band sand" id="certs">
+  <div class="wrap">
+    <h2>Certified, and it's on paper.</h2>
+    <p>Every plan is written by an ISSA-certified trainer and nutritionist. Tap a certificate to see it full size.</p>
+    <div class="certgrid" id="certgrid"></div>
+  </div>
+</section>
+
+<section class="band" id="stories">
+  <div class="wrap">
+    <h2>9 clients, in their own words.</h2>
+    <p>Real clients, filmed on their own phones. Tap any video to watch it with sound.</p>
+    <div class="vids" id="vids"></div>
+    <p class="fine" style="text-align:left">Shared with each client's permission. Results vary from person to person.</p>
+    <a class="btn" href="#lead" style="max-width:420px">Get my free fit check</a>
   </div>
 </section>
 
@@ -279,6 +334,64 @@ footer a{color:#fff}
     ["Lose it, gain it back, repeat","Habits you learn to keep after coaching ends"]
   ];
   document.getElementById('vs').innerHTML = vs.map(([a,b]) => `<div><p><s>${a}</s></p><p>${b}</p></div>`).join('');
+
+  // VSL: load YouTube only when tapped (keeps the page fast)
+  const vsl = document.getElementById('vsl');
+  document.getElementById('vslplay').addEventListener('click', e => {
+    const f = document.createElement('iframe');
+    f.src = 'https://www.youtube-nocookie.com/embed/' + vsl.dataset.yt + '?autoplay=1&rel=0&playsinline=1&modestbranding=1';
+    f.title = "Jas's video: Your Last Weight Loss Program";
+    f.allow = 'accelerometer; autoplay; encrypted-media; gyroscope; picture-in-picture';
+    f.allowFullscreen = true;
+    e.currentTarget.remove(); vsl.appendChild(f); vsl.classList.add('on');
+    if (window.fbq && !/YOUR_/.test(FCJ.PIXEL_ID)) fbq('trackCustom', 'VSLPlay');
+  });
+
+  // Certificates (tap to enlarge)
+  const certs = [
+    ['issa-elite-trainer-issued-feb-2024-certificate-iss.webp','ISSA Elite Trainer (Feb 2024)'],
+    ['issa-certified-personal-trainer-certificate-issued.webp','ISSA Certified Personal Trainer'],
+    ['issa-nutritionist-certificate-issued-to-jaspreet-s.webp','ISSA Nutritionist'],
+    ['issa-specialist-in-bodybuilding-certificate-issued.webp','ISSA Specialist in Bodybuilding']
+  ];
+  const cg = document.getElementById('certgrid');
+  cg.innerHTML = certs.map(([f,t],i) => `<button type="button" data-i="${i}"><img src="assets/${f}" alt="${t} certificate issued to Jaspreet Singh" loading="lazy" width="480" height="360"><span>${t}</span></button>`).join('');
+  const dlg = document.createElement('dialog');
+  dlg.innerHTML = '<img alt=""><form method="dialog"><button>Close</button></form>';
+  document.body.appendChild(dlg);
+  cg.addEventListener('click', e => {
+    const b = e.target.closest('button'); if (!b) return;
+    const [f,t] = certs[b.dataset.i]; const im = dlg.querySelector('img');
+    im.src = 'assets/' + f; im.alt = t + ' certificate';
+    dlg.showModal ? dlg.showModal() : window.open(im.src);
+  });
+
+  // Client video testimonials (real videos from the FitCoachJas results page)
+  const cdn = 'https://assets.cdn.filesafe.space/RvPe084WBhuM5fJJ0fbU/media/transcoded_videos/';
+  const res = 'https://fitcoachjas-results.pages.dev/assets/videos/';
+  const vids = [
+    ['sukhman-kullar','Sukhman Kullar','89 kg → 79 kg','0:13', cdn+'cts-1576610da5e00598_480p.mp4'],
+    ['gurpreet-singh','Gurpreet Singh','9–10 kg down in two months','1:53', res+'gurpreet-singh.mp4'],
+    ['beant-kaur','Beant Kaur','Shares her coaching experience','1:36', cdn+'cts-228d824ba80c8bea_480p.mp4'],
+    ['bani-saini','Bani Saini','7.1 kg down, smaller waist and hips','2:10', res+'bani-saini.mp4'],
+    ['apramjeet-singh','Apramjeet Singh','7 kg down','1:24', res+'apramjeet-singh.mp4'],
+    ['gaganpreet-sidhu','Gaganpreet Sidhu','Shares her coaching experience','1:51', cdn+'cts-52fadcb156a059b0_480p.mp4'],
+    ['prabhdit-singh','Prabhdit Singh','5.3 kg down, stronger and more confident','2:57', res+'prabhdit-singh.mp4'],
+    ['jaideep-banga','Jaideep Banga','Stronger with bodyweight training','0:53', res+'jaideep-banga.mp4'],
+    ['daljeet-singh','Daljeet Singh','4.4 kg down, fitter','', res+'daljeet-singh.mp4']
+  ];
+  const vg = document.getElementById('vids');
+  vg.innerHTML = vids.map(([s,n,r,l],i) => `<div class="vid"><div class="box"><img src="assets/thumb-${s}.webp" alt="${n} testimonial video" loading="lazy" width="270" height="480"><button type="button" data-i="${i}" aria-label="Play ${n}'s video"><span></span></button>${l?`<span class="len">${l}</span>`:''}</div><div class="meta"><b>${n}</b><small>${r}</small></div></div>`).join('');
+  vg.addEventListener('click', e => {
+    const b = e.target.closest('button'); if (!b) return;
+    vg.querySelectorAll('video').forEach(v => v.pause());
+    const [s,n,,,src] = vids[b.dataset.i];
+    const v = document.createElement('video');
+    v.src = src; v.controls = true; v.playsInline = true; v.autoplay = true; v.poster = 'assets/thumb-' + s + '.webp';
+    b.closest('.box').querySelector('.len')?.remove();
+    b.replaceWith(v); v.play().catch(() => {});
+    if (window.fbq && !/YOUR_/.test(FCJ.PIXEL_ID)) fbq('trackCustom', 'TestimonialPlay', { client: n });
+  });
 
   const form = document.getElementById('lead');
   const bars = form.querySelectorAll('.steps-bar i');
