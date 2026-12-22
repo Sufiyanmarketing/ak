@@ -2,14 +2,26 @@
   {
     "file": "01-search-2am",
     "type": "search",
-    "photo": "photos/01-woman-laptop-night.jpg",
+    "photo": "photos/01-woman-laptop-night.png",
     "time": "1:47 AM",
     "query": "why is my weight not going down",
     "suggestions": [
-      ["why is my weight not going down ", "even after eating less"],
-      ["why is my weight not going down ", "with pcos"],
-      ["why is my weight not going down ", "after pregnancy"],
-      ["why is my weight not going down ", "after 10,000 steps a day"]
+      [
+        "why is my weight not going down ",
+        "even after eating less"
+      ],
+      [
+        "why is my weight not going down ",
+        "with pcos"
+      ],
+      [
+        "why is my weight not going down ",
+        "after pregnancy"
+      ],
+      [
+        "why is my weight not going down ",
+        "after 10,000 steps a day"
+      ]
     ],
     "line1": "Searched this at 2 am?",
     "line2": "Here's the real answer.",
@@ -19,46 +31,86 @@
   {
     "file": "02-chat-mumma-salad",
     "type": "chat",
-    "photo": "photos/02-woman-office-lunch.jpg",
+    "photo": "photos/02-woman-office-lunch.png",
     "contact": "Mumma",
     "messages": [
-      ["in", "Beta, khana khaya?", "1:12 pm"],
-      ["in", "Roti kyun chhod di? Kamzor ho jaogi", "1:13 pm"],
-      ["out", "Haan Mumma. Bas salad. Diet pe hoon.", "1:31 pm"]
+      [
+        "in",
+        "Beta, khana khaya?",
+        "1:12 pm"
+      ],
+      [
+        "in",
+        "Roti kyun chhod di? Kamzor ho jaogi",
+        "1:13 pm"
+      ],
+      [
+        "out",
+        "Haan Mumma. Bas salad. Diet pe hoon.",
+        "1:31 pm"
+      ]
     ],
     "caption": "— typed at her desk, still hungry, scale still the same",
     "line1": "Let's retire",
-    "highlight": "\u201cbas salad\u201d.",
+    "highlight": "“bas salad”.",
     "inline": false,
     "cta": "Keep the roti. Get fit"
   },
   {
     "file": "03-chat-india-trip",
     "type": "chat",
-    "photo": "photos/03-man-packing-suitcase.jpg",
-    "contact": "Family \u2764\ufe0f",
+    "photo": "photos/03-man-packing-suitcase.png",
+    "contact": "Family ❤️",
     "messages": [
-      ["in", "Ticket book ho gayi? Kab aa rahe ho?", "8:02 pm"],
-      ["in", "Sab poochh rahe hain. Photo bhejo na", "8:03 pm"],
-      ["out", "Abhi nahi Mumma. Aake milte hain.", "8:40 pm"]
+      [
+        "in",
+        "Ticket book ho gayi? Kab aa rahe ho?",
+        "8:02 pm"
+      ],
+      [
+        "in",
+        "Sab poochh rahe hain. Photo bhejo na",
+        "8:03 pm"
+      ],
+      [
+        "out",
+        "Abhi nahi Mumma. Aake milte hain.",
+        "8:40 pm"
+      ]
     ],
     "caption": "— the 4th photo request he dodged this month",
     "line1": "Land in India",
     "highlight": "feeling proud.",
     "inline": false,
-    "cta": "Start before the flight"
+    "cta": "Start before the flight",
+    "photoShift": 300
   },
   {
     "file": "04-notes-tried-everything",
     "type": "notes",
-    "photo": "photos/04-kitchen-counter.jpg",
+    "photo": "photos/04-kitchen-counter.png",
     "noteTitle": "Things I tried this year",
     "items": [
-      ["Ajwain water every morning", true],
-      ["Detox juice for 21 days", true],
-      ["Keto (lasted 9 days)", true],
-      ["Skipped dinner", true],
-      ["Ghar ka khana, right portions", false]
+      [
+        "Ajwain water every morning",
+        true
+      ],
+      [
+        "Detox juice for 21 days",
+        true
+      ],
+      [
+        "Keto (lasted 9 days)",
+        true
+      ],
+      [
+        "Skipped dinner",
+        true
+      ],
+      [
+        "Ghar ka khana, right portions",
+        false
+      ]
     ],
     "line1": "Tried everything?",
     "line2": "Try your own kitchen.",
@@ -68,13 +120,25 @@
   {
     "file": "05-notes-new-year",
     "type": "notes",
-    "photo": "photos/05-new-year-sparklers.jpg",
+    "photo": "photos/05-new-year-sparklers.png",
     "noteTitle": "New Year resolutions",
     "items": [
-      ["2024: get fit", true],
-      ["2025: get fit (for real)", true],
-      ["2026: get fit, no excuses", true],
-      ["2027: get a plan that fits my life", false]
+      [
+        "2024: get fit",
+        true
+      ],
+      [
+        "2025: get fit (for real)",
+        true
+      ],
+      [
+        "2026: get fit, no excuses",
+        true
+      ],
+      [
+        "2027: get a plan that fits my life",
+        false
+      ]
     ],
     "line1": "Same resolution again?",
     "line2": "Change the plan.",

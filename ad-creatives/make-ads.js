@@ -53,7 +53,7 @@ function html(ad) {
   *{box-sizing:border-box;margin:0}
   html,body{width:1080px;height:1350px;overflow:hidden;background:#0b0f0f;font-family:Inter,"Inter Display",system-ui,sans-serif;-webkit-font-smoothing:antialiased}
   .ad{position:relative;width:1080px;height:1350px;overflow:hidden;color:#fff}
-  .bg{position:absolute;inset:0;background:${bg ? `url('${bg}') center/cover` : `radial-gradient(900px 700px at 70% 45%,#2b3a3a,#0b0f0f)`};filter:saturate(.9)}
+  .bg{position:absolute;inset:0;background:${bg ? `url('${bg}') center/cover` : `radial-gradient(900px 700px at 70% 45%,#2b3a3a,#0b0f0f)`};filter:saturate(.9);transform:translateY(${ad.photoShift || 0}px);${ad.photoShift ? "-webkit-mask-image:linear-gradient(transparent,#000 260px);mask-image:linear-gradient(transparent,#000 260px)" : ""}}
   .shade{position:absolute;inset:0;background:linear-gradient(180deg,rgba(0,0,0,.55) 0%,rgba(0,0,0,.15) 30%,rgba(0,0,0,.25) 50%,rgba(0,0,0,.88) 72%,rgba(0,0,0,.96) 100%)}
   .top{position:absolute;left:56px;right:56px;top:48px}
   .clock{text-align:right;font:800 30px/1 "Inter Display",Inter;letter-spacing:.06em;color:${C.gold};margin:0 8px 26px}
