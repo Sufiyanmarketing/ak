@@ -129,7 +129,7 @@ css = scope_css(strip_comments(style))
 css = css.replace('#lvRoot{scroll-behavior:smooth}', '')
 css = css.replace('#lvRoot{scroll-behavior:auto}', '')
 # body padding for the sticky bar must live on our root now
-css = css.replace('#lvRoot{padding-bottom:78px}', '#lvRoot{padding-bottom:calc(78px + env(safe-area-inset-bottom))}')
+css = re.sub(r'#lvRoot\{padding-bottom:(\d+)px\}', r'#lvRoot{padding-bottom:calc(\1px + env(safe-area-inset-bottom))}', css)
 
 root_css = '''
 /* 2. Full-bleed out of GHL's column. overflow-x:clip (not hidden) so it does not
@@ -165,6 +165,20 @@ root_css = '''
 #lvRoot .pw-cap span{color:#93b3af!important}
 #lvRoot .pw-btn{background:rgba(255,255,255,.08)!important;color:#fff!important}
 #lvRoot .pw-zoomcap{color:#0f3d3e!important}
+#lvRoot .vwall .pw-btn{background:#fff!important;color:#0f3d3e!important}
+#lvRoot .vw-card figcaption b{color:#fff!important}
+#lvRoot .vw-card figcaption span{color:#ffb39f!important}
+#lvRoot .vw-chip{color:#fff!important}
+#lvRoot .bar .gold,#lvRoot .ny-chip{color:#f5c451!important}
+#lvRoot .ny-chip span{color:#3a2a00!important}
+#lvRoot .ribbon{color:#5a4200!important}
+#lvRoot .ribbon b{color:#3a2a00!important}
+#lvRoot .ribbon .timer i{color:#ffe39a!important;background:#3a2a00!important}
+#lvRoot .timer i{color:#fff}
+#lvRoot .gift-tag{color:#a3720d!important}
+#lvRoot .gift p{color:#56706e!important}
+#lvRoot .cta-band .timer i{color:#fff!important}
+#lvRoot .st-offer{color:#d6ebe8!important}
 #lvRoot .stat span{color:#56706e!important}
 #lvRoot .done .big{background:#ff6b4a!important;color:#fff!important}
 #lvRoot .tag{color:#0f3d3e!important}
