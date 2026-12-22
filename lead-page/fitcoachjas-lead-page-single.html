@@ -10,14 +10,16 @@
 <!--
   SETUP (3 values, then paste this whole file into a GHL "Custom code" element or host it):
   1. PIXEL_ID      : your Meta pixel ID (fires PageView + Lead).
-  2. WEBHOOK_URL   : a GHL Inbound Webhook URL (Automation > Workflow > trigger "Inbound Webhook").
+  2. WEBHOOK_URL   : DONE. GHL Inbound Webhook. Sends: first_name, last_name, full_name, phone (+1), email, city, country,
+                    goal, health_concern, ready_to_invest, lead_score (Hot/Warm/Cold), tags, source, utm_*, fbclid,
+                    fbc, fbp, page_url, referrer, event_id, submitted_at, timezone, user_agent.
                      Map name, phone, email, goal, concern, ready, city into the contact.
   3. BOOKING_URL   : the GHL calendar for the FREE 15-min fit check.
 -->
 <script>
 window.FCJ = {
   PIXEL_ID: "YOUR_PIXEL_ID",
-  WEBHOOK_URL: "YOUR_GHL_INBOUND_WEBHOOK_URL",
+  WEBHOOK_URL: "https://services.leadconnectorhq.com/hooks/RvPe084WBhuM5fJJ0fbU/webhook-trigger/5d158211-0c45-4394-b5cf-734d065e4e7d",
   BOOKING_URL: "YOUR_FREE_15MIN_CALENDAR_URL"
 };
 </script>
@@ -552,17 +554,37 @@ dialog button:hover{background:var(--deep)}
 
     const go = document.getElementById('go');
     go.disabled = true; go.textContent = 'Sending…';
-    const lead = { name, phone, email, goal: val('goal'), concern: val('concern'), ready: val('ready'),
-      city: document.getElementById('city').value.trim(), source: 'lead-page', page: location.href, ...utm };
     const eventID = 'lead-' + Date.now();
+    const cookie = k => (document.cookie.match('(?:^|; )' + k + '=([^;]*)') || [])[1] || '';
+    const parts = name.split(/\s+/);
+    const ready = val('ready');
+    const score = ready.startsWith('Yes') ? 'Hot' : ready.startsWith('Maybe') ? 'Warm' : 'Cold';
+    const digits = phone.replace(/\D/g, '');
+    const lead = {
+      // contact
+      first_name: parts[0], last_name: parts.slice(1).join(' '), full_name: name,
+      phone: digits.length === 10 ? '+1' + digits : (phone.startsWith('+') ? phone : '+' + digits),
+      email, city: document.getElementById('city').value.trim(), country: 'CA',
+      // answers
+      goal: val('goal'), health_concern: val('concern'), ready_to_invest: ready, lead_score: score,
+      tags: ['fit-check-lead', 'lead-page', 'score-' + score.toLowerCase()].join(','),
+      // where the lead came from
+      source: 'Lead page - Free fit check', utm_source: '', utm_medium: '', utm_campaign: '', utm_content: '', utm_term: '', fbclid: '', ...utm,
+      fbc: cookie('_fbc'), fbp: cookie('_fbp'),
+      page_url: location.href, referrer: document.referrer,
+      // for matching with the Meta pixel and for the booking link
+      event_id: eventID, submitted_at: new Date().toISOString(),
+      timezone: Intl.DateTimeFormat().resolvedOptions().timeZone, user_agent: navigator.userAgent
+    };
 
     try {
       if (!/YOUR_/.test(FCJ.WEBHOOK_URL)) {
-        await fetch(FCJ.WEBHOOK_URL, { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify({ ...lead, event_id: eventID }) });
+        // Sent as a plain form post: works from any website without a CORS check, and GHL reads every field
+        await fetch(FCJ.WEBHOOK_URL, { method: 'POST', mode: 'no-cors', keepalive: true, body: new URLSearchParams(lead) });
       }
     } catch (x) { /* still show the booking step; GHL can be checked later */ }
 
-    if (window.fbq && !/YOUR_/.test(FCJ.PIXEL_ID)) fbq('track', 'Lead', { content_name: 'Free fit check', lead_quality: lead.ready }, { eventID });
+    if (window.fbq && !/YOUR_/.test(FCJ.PIXEL_ID)) fbq('track', 'Lead', { content_name: 'Free fit check', lead_quality: score }, { eventID });
 
     document.getElementById('nm').textContent = name.split(' ')[0];
     const b = new URL(/YOUR_/.test(FCJ.BOOKING_URL) ? 'https://fitcoachjas.com' : FCJ.BOOKING_URL);
