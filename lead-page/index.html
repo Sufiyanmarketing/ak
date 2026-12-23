@@ -3,8 +3,8 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<title>Free 15-min fit check | FitCoachJas</title>
-<meta name="description" content="Get fitter eating the food your family cooks. Book a free 15-minute fit check with the FitCoachJas team. Built for busy women and men in Canada.">
+<title>Free fit check | FitCoachJas</title>
+<meta name="description" content="Get fitter eating the food your family cooks. Book a free fit check with the FitCoachJas team. Built for busy women and men in Canada.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Schibsted+Grotesk:wght@500;800&display=swap" rel="stylesheet">
 <!--
@@ -15,7 +15,7 @@
                     fbc, fbp, page_url, referrer, event_id, submitted_at, timezone, user_agent.
                      Map name, phone, email, goal, concern, ready, city into the contact.
   3. BOOKING_URL   : the GHL calendar for the FREE 15-min fit check.
-  4. THANK_YOU_URL : thank-you page; the lead is sent there (with ?first_name=) after the form.
+  4. THANK_YOU_URL : thank-you page; the lead is sent there after the form. No personal data goes in the URL (Meta policy).
   5. OFFER_ENDS    : when the free offer ends. After it, every timer hides and prices switch to PRICE_AFTER.
 -->
 <script>
@@ -368,8 +368,8 @@ button mark.free,.btn mark.free{background:#fff;color:#ff6b4a;border-radius:6px;
 <body>
 
 <div class="bar offer" data-offer>
-  <span class="if-free"><b class="gold">New Year offer</b> · <mark class="free">Free</mark> 15-min fit check until Dec 27, then US$9 · <span class="timer" data-timer aria-live="off"></span></span>
-  <span class="if-paid">15-min fit check · <b>US$9</b> · limited spots this week</span>
+  <span class="if-free"><b class="gold">New Year offer</b> · <mark class="free">Free</mark> fit check until Dec 27, then US$9 · <span class="timer" data-timer aria-live="off"></span></span>
+  <span class="if-paid">Fit check · <b>US$9</b> · limited spots this week</span>
 </div>
 
 <section class="hero band ny" id="top">
@@ -394,7 +394,7 @@ button mark.free,.btn mark.free{background:#fff;color:#ff6b4a;border-radius:6px;
       <div class="ribbon offer" data-offer>
         <span class="if-free"><mark class="free">Free</mark> until <b>Dec 27</b> · then US$9</span>
         <span class="if-free timer mini" data-timer aria-live="off"></span>
-        <span class="if-paid">15-min fit check · <b>US$9</b></span>
+        <span class="if-paid">Fit check · <b>US$9</b></span>
       </div>
       <h2>Get your<span class="if-free-i"> <mark class="free">free</mark></span> fit check</h2>
       <p class="sub">Answer 3 quick questions. Takes 30 seconds.</p>
@@ -455,7 +455,7 @@ button mark.free,.btn mark.free{background:#fff;color:#ff6b4a;border-radius:6px;
       <div class="step done" data-s="4">
         <div class="big">✓</div>
         <h2>You're in, <span id="nm">friend</span>!</h2>
-        <p class="sub">Pick a time for your <mark class="free">free</mark> 15-minute fit check now, so you don't miss a spot.</p>
+        <p class="sub">Pick a time for your <mark class="free">free</mark> fit check now, so you don't miss a spot.</p>
         <a class="btn" id="book" href="#">Choose my call time</a>
         <p class="fine">Your 2 <mark class="free">free</mark> gifts are on the way. Can't pick a time now? Our team will reach out on WhatsApp shortly.</p>
       </div>
@@ -577,7 +577,7 @@ button mark.free,.btn mark.free{background:#fff;color:#ff6b4a;border-radius:6px;
 <section class="band sand">
   <div class="wrap faq">
     <h2>Questions</h2>
-    <details><summary>Is the fit check really <mark class="free">free</mark>?</summary><p>Yes. It's a 15-minute call with our team to understand your goal, routine and food. If coaching looks like a good fit, we'll explain the programs. No obligation.</p></details>
+    <details><summary>Is the fit check really <mark class="free">free</mark>?</summary><p>Yes. It's a short call with our team to understand your goal, routine and food. If coaching looks like a good fit, we'll explain the programs. No obligation.</p></details>
     <details><summary>I have PCOS or thyroid. Can you help?</summary><p>Many of our clients do. This is fitness and lifestyle coaching, not medical care, so keep your doctor involved. We work alongside their advice.</p></details>
     <details><summary>Do I have to give up roti and rice?</summary><p>No. We make the meals your family already cooks work for your goal, in the right amounts.</p></details>
     <details><summary>I don't have time for the gym.</summary><p>Most plans use home workouts of 20–30 minutes. We build around your shifts, kids and commute.</p></details>
@@ -589,9 +589,9 @@ button mark.free,.btn mark.free{background:#fff;color:#ff6b4a;border-radius:6px;
     <p class="ny-chip center"><span>2027</span> Start the year right</p>
     <h2>Your plan starts with one short call.</h2>
     <div class="offer" data-offer>
-      <p class="if-free"><mark class="free">Free</mark> until Dec 27, then US$9. 15 minutes, no pressure.</p>
+      <p class="if-free"><mark class="free">Free</mark> until Dec 27, then US$9. No pressure.</p>
       <div class="if-free timer big" data-timer aria-live="off"></div>
-      <p class="if-paid">US$9, 15 minutes, no pressure.</p>
+      <p class="if-paid">US$9, no pressure.</p>
     </div>
     <a class="btn" href="#lead" data-paid="Book my fit check (US$9)">Get my <mark class="free">free</mark> fit check</a>
   </div>
@@ -933,8 +933,7 @@ button mark.free,.btn mark.free{background:#fff;color:#ff6b4a;border-radius:6px;
   const showDone = (first, name, phone, email) => {
     document.getElementById('nm').textContent = first;
     const b = new URL(/YOUR_/.test(FCJ.BOOKING_URL) ? 'https://fitcoachjas.com' : FCJ.BOOKING_URL);
-    b.searchParams.set('first_name', name); b.searchParams.set('phone', phone); b.searchParams.set('email', email);
-    document.getElementById('book').href = b.toString();
+        document.getElementById('book').href = b.toString();
     show(4);
     form.scrollIntoView({ block: 'start' });
   };
@@ -992,7 +991,7 @@ button mark.free,.btn mark.free{background:#fff;color:#ff6b4a;border-radius:6px;
 
     if (FCJ.THANK_YOU_URL) {
       try {
-        const t = new URL(FCJ.THANK_YOU_URL, location.href); t.searchParams.set('first_name', first);
+        const t = new URL(FCJ.THANK_YOU_URL, location.href);
         location.replace(t.toString()); // replace: the back button must not land on a filled-in form
         return;
       } catch (x) { /* bad URL: fall through to the booking step on this page */ }
