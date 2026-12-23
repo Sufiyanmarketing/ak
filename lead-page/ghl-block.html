@@ -129,6 +129,8 @@
 #lvRoot .fine{font-size:13px;color:var(--mut);margin-top:10px;text-align:center}
 #lvRoot .hp{position:absolute;left:-9999px;width:1px;height:1px;overflow:hidden}
 #lvRoot .err{color:#b42318;font-size:14px;margin-top:8px;display:none}
+#lvRoot .phone-row{display:grid;grid-template-columns:minmax(104px,36%) 1fr;gap:8px}
+#lvRoot .phone-row select{padding-left:10px;padding-right:8px}
 #lvRoot .steps-bar{display:flex;gap:6px;margin:6px 0 4px}
 #lvRoot .steps-bar i{flex:1;height:5px;border-radius:3px;background:var(--line)}
 #lvRoot .steps-bar i.on{background:var(--coral)}
@@ -401,9 +403,9 @@
 }
 
 
-#lvRoot mark.free{background:linear-gradient(transparent 56%,#ffd86b 56%,#ffd86b 92%,transparent 92%);color:inherit;font-weight:800;padding:0 .08em;border-radius:2px}
+#lvRoot mark.free{background:linear-gradient(transparent 42%,#ffd86b 42%,#ffd86b 96%,transparent 96%);color:inherit;font-weight:800;font-size:1.08em;padding:0 .12em;border-radius:3px}
 #lvRoot .bar mark.free,#lvRoot .hero mark.free,#lvRoot .cta-band mark.free,#lvRoot .st-offer mark.free{background:none;color:#f5c451}
-#lvRoot .hero .card mark.free{background:linear-gradient(transparent 56%,#ffd86b 56%,#ffd86b 92%,transparent 92%);color:inherit}
+#lvRoot .hero .card mark.free{background:linear-gradient(transparent 42%,#ffd86b 42%,#ffd86b 96%,transparent 96%);color:inherit}
 #lvRoot button mark.free,#lvRoot .btn mark.free{background:#fff;color:#ff6b4a;border-radius:6px;padding:1px 7px;margin:0 1px;letter-spacing:.02em}
 #lvRoot .ribbon mark.free{background:none;color:#3a2a00}
 
@@ -481,7 +483,10 @@
         <label for="name">First name</label>
         <input id="name" name="name" autocomplete="given-name" required>
         <label for="phone">Phone (WhatsApp if you have it)</label>
-        <input id="phone" name="phone" type="tel" autocomplete="tel" inputmode="tel" placeholder="(555) 555-0123" required>
+        <div class="phone-row">
+          <select id="country" name="country" aria-label="Country code"><option value="1" data-name="Canada" selected>CA +1</option><option value="1" data-name="United States">US +1</option><option value="91" data-name="India">IN +91</option><option value="92" data-name="Pakistan">PK +92</option><option value="44" data-name="United Kingdom">UK +44</option><option value="61" data-name="Australia">AU +61</option><option value="971" data-name="United Arab Emirates">AE +971</option></select>
+          <input id="phone" name="phone" type="tel" autocomplete="tel-national" inputmode="tel" placeholder="416 555 0123" required>
+        </div>
         <label for="email">Email</label>
         <input id="email" name="email" type="email" autocomplete="email" required>
         <div class="hp" aria-hidden="true"><label for="website">Leave this empty</label><input id="website" name="website" tabindex="-1" autocomplete="off"></div>
@@ -983,8 +988,8 @@ if (!/YOUR_/.test(FCJ.PIXEL_ID)) {
   form.querySelectorAll('[data-back]').forEach(b => b.addEventListener('click', () => show(b.dataset.back)));
 
   // Inline validation: check a field when you leave it, clear the warning as soon as it's fixed
-  const rules = { name: v => v.trim().length > 1, phone: v => { const d = v.replace(/\D/g,''); return d.length === 10 || (d.length === 11 && d[0] === '1'); }, email: v => /^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(v.trim()) };
-  const msgs = { name: 'Please enter your name.', phone: 'Please enter a 10-digit phone number, like 416 555 0123.', email: 'Please enter a valid email, like name@gmail.com.' };
+  const rules = { name: v => v.trim().length > 1, phone: v => { const d = v.replace(/\D/g,''); return d.length === 10 || d.length === 11; }, email: v => /^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(v.trim()) };
+  const msgs = { name: 'Please enter your name.', phone: 'Please enter a 10 or 11 digit phone number, like 416 555 0123.', email: 'Please enter a valid email, like name@gmail.com.' };
   Object.keys(rules).forEach(id => {
     const el = document.getElementById(id);
     el.addEventListener('blur', () => { if (el.value) el.classList.toggle('bad', !rules[id](el.value)); });
@@ -1061,11 +1066,16 @@ if (!/YOUR_/.test(FCJ.PIXEL_ID)) {
     const parts = name.split(/\s+/);
     const ready = val('ready');
     const score = ready.startsWith('Yes') ? 'Hot' : ready.startsWith('Maybe') ? 'Warm' : 'Cold';
+    const countryEl = document.getElementById('country');
+    const dial = countryEl.value;
+    const countryName = countryEl.options[countryEl.selectedIndex].dataset.name;
     const digits = phone.replace(/\D/g, '');
+    const national = digits.length === 11 && digits.startsWith(dial) ? digits.slice(dial.length) : digits;
+    const fullPhone = '+' + dial + national;
     const lead = {
       // the same person under every name a GHL workflow might look for
       name, full_name: name, first_name: parts[0], last_name: parts.slice(1).join(' '),
-      phone: '+1' + digits.slice(-10), email, city: document.getElementById('city').value.trim(), country: 'CA',
+      phone: fullPhone, email, city: document.getElementById('city').value.trim(), country: countryName,
       goal: val('goal'), health_concern: val('concern'), ready_to_invest: ready, lead_score: score,
       offer: offerOpen() ? 'New Year free fit check (until Dec 27)' : 'Fit check ' + FCJ.PRICE_AFTER,
       fit_check_price: offerOpen() ? '0' : FCJ.PRICE_AFTER,
@@ -1090,7 +1100,7 @@ if (!/YOUR_/.test(FCJ.PIXEL_ID)) {
         return;
       } catch (x) { /* bad URL: fall through to the booking step on this page */ }
     }
-    showDone(first, name, phone, email);
+    showDone(first, name, fullPhone, email);
   });
 
   }
