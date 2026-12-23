@@ -3,8 +3,8 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<title>Free fit check | FitCoachJas</title>
-<meta name="description" content="Get fitter eating the food your family cooks. Book a free fit check with the FitCoachJas team. Built for busy women and men in Canada.">
+<title>Free 1-1 consult | FitCoachJas</title>
+<meta name="description" content="Get fitter eating the food your family cooks. Book a free 1-1 consult with the FitCoachJas team. Built for busy women and men in Canada.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Schibsted+Grotesk:wght@500;800&display=swap" rel="stylesheet">
 <!--
@@ -14,7 +14,7 @@
                     goal, health_concern, ready_to_invest, lead_score (Hot/Warm/Cold), tags, source, utm_*, fbclid,
                     fbc, fbp, page_url, referrer, event_id, submitted_at, timezone, user_agent.
                      Map name, phone, email, goal, concern, ready, city into the contact.
-  3. BOOKING_URL   : the GHL calendar for the FREE 15-min fit check.
+  3. BOOKING_URL   : the GHL calendar for the FREE 1-1 consult.
   4. THANK_YOU_URL : thank-you page; the lead is sent there after the form. No personal data goes in the URL (Meta policy).
   5. OFFER_ENDS    : when the free offer ends. After it, every timer hides and prices switch to PRICE_AFTER.
 -->
@@ -24,7 +24,7 @@ window.FCJ = {
   WEBHOOK_URL: "https://services.leadconnectorhq.com/hooks/RvPe084WBhuM5fJJ0fbU/webhook-trigger/5d158211-0c45-4394-b5cf-734d065e4e7d",
   BOOKING_URL: "YOUR_FREE_15MIN_CALENDAR_URL",
   THANK_YOU_URL: "https://fitcoachjas.com/thx-youu",   // after the form; empty = show the booking step on this page
-  OFFER_ENDS: "2026-12-27T23:59:59-05:00",               // free fit check until then (Toronto time), US$9 after
+  OFFER_ENDS: "2026-12-27T23:59:59-05:00",               // free 1-1 consult until then (Toronto time), US$9 after
   PRICE_AFTER: "US$9"
 };
 </script>
@@ -368,8 +368,8 @@ button mark.free,.btn mark.free{background:#fff;color:#ff6b4a;border-radius:6px;
 <body>
 
 <div class="bar offer" data-offer>
-  <span class="if-free"><b class="gold">New Year offer</b> · <mark class="free">Free</mark> fit check until Dec 27, then US$9 · <span class="timer" data-timer aria-live="off"></span></span>
-  <span class="if-paid">Fit check · <b>US$9</b> · limited spots this week</span>
+  <span class="if-free"><b class="gold">New Year offer</b> · <mark class="free">Free</mark> 1-1 consult until Dec 27, then US$9 · <span class="timer" data-timer aria-live="off"></span></span>
+  <span class="if-paid">1-1 consult · <b>US$9</b> · limited spots this week</span>
 </div>
 
 <section class="hero band ny" id="top">
@@ -394,9 +394,9 @@ button mark.free,.btn mark.free{background:#fff;color:#ff6b4a;border-radius:6px;
       <div class="ribbon offer" data-offer>
         <span class="if-free"><mark class="free">Free</mark> until <b>Dec 27</b> · then US$9</span>
         <span class="if-free timer mini" data-timer aria-live="off"></span>
-        <span class="if-paid">Fit check · <b>US$9</b></span>
+        <span class="if-paid">1-1 consult · <b>US$9</b></span>
       </div>
-      <h2>Get your<span class="if-free-i"> <mark class="free">free</mark></span> fit check</h2>
+      <h2>Get your<span class="if-free-i"> <mark class="free">free</mark></span> 1-1 consult</h2>
       <p class="sub">Answer 3 quick questions. Takes 30 seconds.</p>
       <p class="gift-line"><span aria-hidden="true">🎁</span> Plus 2 <mark class="free">free</mark> gifts after you sign up: the <b>Ghar Baithe 7-Day Fat Loss Workout Plan</b> and our <mark class="free">free</mark> tools.</p>
       <div class="steps-bar"><i class="on"></i><i></i><i></i></div>
@@ -447,7 +447,7 @@ button mark.free,.btn mark.free{background:#fff;color:#ff6b4a;border-radius:6px;
         <input id="email" name="email" type="email" autocomplete="email" required>
         <div class="hp" aria-hidden="true"><label for="website">Leave this empty</label><input id="website" name="website" tabindex="-1" autocomplete="off"></div>
         <p class="err" id="e3" role="alert">Please check the fields marked in red.</p>
-        <button type="submit" id="go" data-paid="Book my fit check (US$9)">Get my <mark class="free">free</mark> fit check</button>
+        <button type="submit" id="go" data-paid="Book my 1-1 consult (US$9)">Get my <mark class="free">free</mark> 1-1 consult</button>
         <button type="button" class="back" data-back="2">Back</button>
         <p class="fine">We'll text or call you within a few minutes during business hours, and send your 2 <mark class="free">free</mark> gifts. No spam.</p>
       </div>
@@ -455,7 +455,7 @@ button mark.free,.btn mark.free{background:#fff;color:#ff6b4a;border-radius:6px;
       <div class="step done" data-s="4">
         <div class="big">✓</div>
         <h2>You're in, <span id="nm">friend</span>!</h2>
-        <p class="sub">Pick a time for your <mark class="free">free</mark> fit check now, so you don't miss a spot.</p>
+        <p class="sub">Pick a time for your <mark class="free">free</mark> 1-1 consult now, so you don't miss a spot.</p>
         <a class="btn" id="book" href="#">Choose my call time</a>
         <p class="fine">Your 2 <mark class="free">free</mark> gifts are on the way. Can't pick a time now? Our team will reach out on WhatsApp shortly.</p>
       </div>
@@ -489,7 +489,7 @@ button mark.free,.btn mark.free{background:#fff;color:#ff6b4a;border-radius:6px;
         <p>Free tools for home workouts, familiar desi food and busy days.</p>
       </article>
     </div>
-    <a class="btn gift-cta" href="#lead" data-paid="Book my fit check (US$9)">Get my <mark class="free">free</mark> fit check</a>
+    <a class="btn gift-cta" href="#lead" data-paid="Book my 1-1 consult (US$9)">Get my <mark class="free">free</mark> 1-1 consult</a>
   </div>
 </section>
 
@@ -541,7 +541,7 @@ button mark.free,.btn mark.free{background:#fff;color:#ff6b4a;border-radius:6px;
   </div>
   <div class="wrap pw-foot">
     <p class="pw-hint">Shared with each client's permission. Results vary from person to person.</p>
-    <a class="btn pw-cta" href="#lead" data-paid="Book my fit check (US$9)">Get my <mark class="free">free</mark> fit check</a>
+    <a class="btn pw-cta" href="#lead" data-paid="Book my 1-1 consult (US$9)">Get my <mark class="free">free</mark> 1-1 consult</a>
   </div>
 </section>
 
@@ -577,7 +577,7 @@ button mark.free,.btn mark.free{background:#fff;color:#ff6b4a;border-radius:6px;
 <section class="band sand">
   <div class="wrap faq">
     <h2>Questions</h2>
-    <details><summary>Is the fit check really <mark class="free">free</mark>?</summary><p>Yes. It's a short call with our team to understand your goal, routine and food. If coaching looks like a good fit, we'll explain the programs. No obligation.</p></details>
+    <details><summary>Is the 1-1 consult really <mark class="free">free</mark>?</summary><p>Yes. It's a short call with our team to understand your goal, routine and food. If coaching looks like a good fit, we'll explain the programs. No obligation.</p></details>
     <details><summary>I have PCOS or thyroid. Can you help?</summary><p>Many of our clients do. This is fitness and lifestyle coaching, not medical care, so keep your doctor involved. We work alongside their advice.</p></details>
     <details><summary>Do I have to give up roti and rice?</summary><p>No. We make the meals your family already cooks work for your goal, in the right amounts.</p></details>
     <details><summary>I don't have time for the gym.</summary><p>Most plans use home workouts of 20–30 minutes. We build around your shifts, kids and commute.</p></details>
@@ -593,7 +593,7 @@ button mark.free,.btn mark.free{background:#fff;color:#ff6b4a;border-radius:6px;
       <div class="if-free timer big" data-timer aria-live="off"></div>
       <p class="if-paid">US$9, no pressure.</p>
     </div>
-    <a class="btn" href="#lead" data-paid="Book my fit check (US$9)">Get my <mark class="free">free</mark> fit check</a>
+    <a class="btn" href="#lead" data-paid="Book my 1-1 consult (US$9)">Get my <mark class="free">free</mark> 1-1 consult</a>
   </div>
 </section>
 
@@ -601,7 +601,7 @@ button mark.free,.btn mark.free{background:#fff;color:#ff6b4a;border-radius:6px;
   <div class="wrap">FitCoachJas · Fitness and lifestyle coaching, not medical advice · <a href="mailto:team@fitcoachjas.com">team@fitcoachjas.com</a> · <a href="https://fitcoachjas.com/termsfitcoachjas">Terms</a></div>
 </footer>
 
-<div class="sticky"><p class="st-offer offer" data-offer><span class="if-free"><mark class="free">Free</mark> offer ends in <span class="timer" data-timer aria-live="off"></span></span><span class="if-paid">Fit check · US$9</span></p><a class="btn" href="#lead" data-paid="Book my fit check (US$9)">Get my <mark class="free">free</mark> fit check</a></div>
+<div class="sticky"><p class="st-offer offer" data-offer><span class="if-free"><mark class="free">Free</mark> offer ends in <span class="timer" data-timer aria-live="off"></span></span><span class="if-paid">1-1 consult · US$9</span></p><a class="btn" href="#lead" data-paid="Book my 1-1 consult (US$9)">Get my <mark class="free">free</mark> 1-1 consult</a></div>
 
 <script>
 {

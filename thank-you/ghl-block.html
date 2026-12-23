@@ -199,8 +199,8 @@
 </style>
 <div id="lvRoot">
 <div class="bar offer" data-offer>
-  <span class="if-free"><b>New Year offer</b> · Your fit check is free until Dec 27, then US$9 · <span class="timer" data-timer></span></span>
-  <span class="if-paid">Your 15-min fit check · US$9</span>
+  <span class="if-free"><b>New Year offer</b> · Your 1-1 consult is free until Dec 27, then US$9 · <span class="timer" data-timer></span></span>
+  <span class="if-paid">Your 1-1 consult · US$9</span>
 </div>
 
 <section class="hero" id="top">
@@ -208,7 +208,7 @@
   <div class="wrap">
     <div class="check" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg></div>
     <h1>You're in, <span id="fn">friend</span>! 🎉</h1>
-    <p class="lead">One last step: pick a time for your free 15-minute fit check below. Your 2 free gifts are already on their way.</p>
+    <p class="lead">One last step: pick a time for your free 1-1 consult below. Your 2 free gifts are already on their way.</p>
     <ol class="steps" aria-label="Your progress">
       <li class="done"><span>✓</span>Form sent</li>
       <li class="now" aria-current="step"><span>2</span>Book your call</li>
@@ -228,13 +228,13 @@
         <div class="ribbon offer" data-offer>
           <span class="if-free">Free until <b>Dec 27</b></span>
           <span class="if-free timer" data-timer></span>
-          <span class="if-paid">Fit check · <b>US$9</b></span>
+          <span class="if-paid">1-1 consult · <b>US$9</b></span>
         </div>
       </div>
       <div class="calendly-embed is-live">
         <iframe src="https://api.leadconnectorhq.com/widget/booking/1aKk6GX4Z9znILkERP7F"
                 id="1aKk6GX4Z9znILkERP7F_1798030618025" loading="eager"
-                title="Book your fit check" allow="payment" scrolling="no"
+                title="Book your 1-1 consult" allow="payment" scrolling="no"
                 style="width:100%;border:none;overflow:hidden;"></iframe>
       </div>
       <p class="cal-note"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 8v4l3 2"/></svg><span>Times are shown in your own time zone. Can't find a slot that works? Message us and we'll fit you in.</span></p>
@@ -304,7 +304,7 @@
 <section class="band faq" aria-labelledby="faq-h">
   <div class="wrap">
     <h2 id="faq-h">Questions</h2>
-    <details><summary>Is the call really free?</summary><p class="offer" data-offer><span class="if-free">Yes. Book before Dec 27 and your 15-minute fit check is free. After that, it costs US$9.</span><span class="if-paid">The 15-minute fit check costs US$9.</span></p></details>
+    <details><summary>Is the call really free?</summary><p class="offer" data-offer><span class="if-free">Yes. Book before Dec 27 and your 1-1 consult is free. After that, it costs US$9.</span><span class="if-paid">The 1-1 consult costs US$9.</span></p></details>
     <details><summary>What if I can't make my time?</summary><p>Message us on WhatsApp with the number you signed up with and we'll move it.</p></details>
     <details><summary>Do I have to buy coaching?</summary><p>No. If coaching is a good fit we'll explain how it works, but there's no obligation and no pressure to decide on the call.</p></details>
     <details><summary>Is this medical advice?</summary><p>No. This is fitness and lifestyle coaching. Keep your doctor in the loop for any medical condition.</p></details>
@@ -408,7 +408,7 @@ if (!/YOUR_/.test(FCJ.PIXEL_ID)) {
   const setOver = () => {
     LVROOT.querySelectorAll('[data-offer]').forEach(el => el.setAttribute('data-over', ''));
     const lead = LVROOT.querySelector('.hero .lead');
-    lead.textContent = 'One last step: pick a time for your 15-minute fit check below. Your 2 free gifts are already on their way.';
+    lead.textContent = 'One last step: pick a time for your 1-1 consult below. Your 2 free gifts are already on their way.';
   };
   const tick = () => {
     const ms = ends - Date.now();
