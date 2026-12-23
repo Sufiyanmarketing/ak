@@ -33,6 +33,7 @@ function topBlock(ad) {
       ${ad.messages.map(([side, t, time]) => `<div class="msg ${side}"><span>${esc(t)}</span><small>${esc(time)}</small></div>`).join('')}
       ${ad.caption ? `<p class="cap">${esc(ad.caption)}</p>` : ''}
     </div>`;
+  if (ad.type === 'photo') return `<div class="ptop">${esc(ad.topLine)}</div>`;
   if (ad.type === 'notes') return `
     <div class="note">
       <div class="nbar"><span>‹ Notes</span><span>Done</span></div>
@@ -44,7 +45,9 @@ function topBlock(ad) {
 
 function html(ad) {
   const bg = photoUrl(ad.photo);
-  const head = ad.highlight
+  const head = ad.type === 'photo'
+    ? `<h1><span class="w">${esc(ad.line1)}</span><br><mark>${esc(ad.highlight)}</mark></h1>`
+    : ad.highlight
     ? (ad.inline
         ? `<h1><span class="w">${esc(ad.line1)}</span> <mark>${esc(ad.highlight)}</mark></h1>`
         : `<h1><span class="w">${esc(ad.line1)}</span><br><mark>${esc(ad.highlight)}</mark></h1>`)
@@ -88,6 +91,7 @@ function html(ad) {
   .row{display:flex;align-items:center;justify-content:space-between;gap:24px}
   .cta{display:inline-flex;align-items:center;gap:18px;background:${C.coral};color:#fff;font:700 34px/1 Inter;padding:28px 40px;border-radius:999px}
   .brand{font:800 30px/1 "Inter Display",Inter;letter-spacing:-.01em}
+  .ptop{font:900 92px/1.04 "Inter Display",Inter;letter-spacing:-.03em;text-align:center;color:#fff;text-shadow:0 4px 24px rgba(0,0,0,.6);margin-top:8px}
   .brand span{color:${C.gold}}
   </style></head><body><div class="ad">
     <div class="bg"></div><div class="shade"></div>

@@ -144,5 +144,25 @@
     "line2": "Change the plan.",
     "sub": "Free 15-min fit check until Dec 27. Plus 2 free gifts.",
     "cta": "Claim my free fit check"
+  },
+  {
+    "file": "06-photo-burger-free-gifts",
+    "type": "photo",
+    "photo": "photos/04-woman-burger.png",
+    "topLine": "Burger chhodna zaroori nahi.",
+    "line1": "Keep your food.",
+    "highlight": "Lose the belly fat.",
+    "sub": "We teach you how to still enjoy your favourite food and lose belly fat. Book your free fit check, and get 2 free gifts: the Ghar Baithe 7-Day Fat Loss Workout Plan and free tools for home workouts, desi food and busy days. Results vary.",
+    "cta": "Get my free fit check"
+  },
+  {
+    "file": "07-photo-paratha-free-gifts",
+    "type": "photo",
+    "photo": "photos/05-man-paratha.png",
+    "topLine": "Paratha bhi khao.",
+    "line1": "Keep your food.",
+    "highlight": "Lose the belly fat.",
+    "sub": "We teach you how to still enjoy your favourite food and lose belly fat. Book your free fit check, and get 2 free gifts: the Ghar Baithe 7-Day Fat Loss Workout Plan and free tools for home workouts, desi food and busy days. Results vary.",
+    "cta": "Get my free fit check"
   }
 ]
