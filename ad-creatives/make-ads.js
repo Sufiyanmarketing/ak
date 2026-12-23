@@ -43,6 +43,14 @@ function topBlock(ad) {
   return '';
 }
 
+// the two free lead magnets, shown as gold chips on every ad (replaces the description text)
+function giftChips() {
+  return `<div class="gifts">
+    <div class="gchip"><b>FREE</b><span>Ghar Baithe 7-Day Fat Loss Workout Plan</span></div>
+    <div class="gchip"><b>FREE</b><span>Home workouts, desi food &amp; busy-day tools</span></div>
+  </div>`;
+}
+
 function html(ad) {
   const bg = photoUrl(ad.photo);
   const head = ad.type === 'photo'
@@ -87,7 +95,9 @@ function html(ad) {
   h1{font:900 96px/1.06 "Inter Display",Inter;letter-spacing:-.035em;margin-bottom:26px}
   h1 .w{color:#fff}
   h1 mark{background:${C.gold};color:${C.ink};padding:0 14px;box-decoration-break:clone;-webkit-box-decoration-break:clone}
-  .sub{font-size:33px;line-height:1.4;color:#ececec;max-width:900px;margin-bottom:38px}
+  .gifts{display:flex;flex-direction:column;align-items:flex-start;gap:14px;margin-bottom:38px}
+  .gchip{display:inline-flex;align-items:center;gap:16px;background:#ffd86b;color:#14201f;border-radius:999px;padding:12px 30px 12px 12px;font:800 34px/1.15 Inter;box-shadow:0 10px 30px rgba(0,0,0,.35)}
+  .gchip b{background:#14201f;color:#ffd86b;border-radius:999px;padding:9px 18px;font:900 24px/1 Inter;letter-spacing:.08em;flex:none}
   .row{display:flex;align-items:center;justify-content:space-between;gap:24px}
   .cta{display:inline-flex;align-items:center;gap:18px;background:${C.coral};color:#fff;font:700 34px/1 Inter;padding:28px 40px;border-radius:999px}
   .brand{font:800 30px/1 "Inter Display",Inter;letter-spacing:-.01em}
@@ -96,7 +106,7 @@ function html(ad) {
   </style></head><body><div class="ad">
     <div class="bg"></div><div class="shade"></div>
     <div class="top">${topBlock(ad)}</div>
-    <div class="bottom">${head}${ad.sub ? `<p class="sub">${esc(ad.sub)}</p>` : ''}
+    <div class="bottom">${head}${giftChips()}
       <div class="row"><span class="cta">${esc(ad.cta)} <span>→</span></span><span class="brand">FitCoach<span>Jas</span></span></div>
     </div>
   </div></body></html>`;
