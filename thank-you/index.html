@@ -317,7 +317,11 @@ footer a{color:#fff}
 <script>
 {
   // the lead page passes only the call day and time (?call=...): no name, phone or email in the URL
-  const callTxt = (new URLSearchParams(location.search).get('call') || '').trim().slice(0, 80);
+  const dom = /(^|\.)fitcoachjas\.com$/.test(location.hostname) ? '; domain=.fitcoachjas.com' : '';
+  const cookieCall = (document.cookie.match('(?:^|; )fcj_call=([^;]*)') || [])[1] || '';
+  if (cookieCall) document.cookie = 'fcj_call=; path=/; max-age=0' + dom;   // read once, then clear
+  let fromCookie = ''; try { fromCookie = decodeURIComponent(cookieCall); } catch (e) {}
+  const callTxt = ((new URLSearchParams(location.search).get('call')) || fromCookie || '').trim().slice(0, 80);
   document.getElementById('callWhen').textContent = callTxt
     ? callTxt + ' (Toronto time)'
     : 'We will confirm your call time with you on WhatsApp.';
