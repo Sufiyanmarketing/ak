@@ -1054,10 +1054,11 @@ input:disabled+label.slot{opacity:.35;text-decoration:line-through;cursor:not-al
       try {
         // only the call day and time go in the URL: no name, phone or email (Meta policy)
         const t = new URL(FCJ.THANK_YOU_URL, location.href);
-        t.searchParams.set('call', whenTxt);
+        t.searchParams.set('date', dayIn.value);
+        t.searchParams.set('time', timeIn.value);
         // backup in case the redirect drops the query string: a short cookie with the same day and time only
         const dom = /(^|\.)fitcoachjas\.com$/.test(location.hostname) ? '; domain=.fitcoachjas.com' : '';
-        document.cookie = 'fcj_call=' + encodeURIComponent(whenTxt) + '; path=/; max-age=1800; SameSite=Lax' + dom + (location.protocol === 'https:' ? '; Secure' : '');
+        document.cookie = 'fcj_call=' + encodeURIComponent('date=' + dayIn.value + '&time=' + timeIn.value) + '; path=/; max-age=1800; SameSite=Lax' + dom + (location.protocol === 'https:' ? '; Secure' : '');
         location.replace(t.toString());
         return;
       } catch (x) { /* bad URL: show the confirmation on this page instead */ }
