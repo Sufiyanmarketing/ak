@@ -404,7 +404,6 @@ if (!/YOUR_/.test(FCJ.PIXEL_ID)) {
   document.getElementById('callWhen').textContent = callTxt
     ? callTxt + ' (Toronto time)'
     : 'We will confirm your call time with you on WhatsApp.';
-  if (location.search) history.replaceState(null, '', location.pathname + location.hash);
 
   // ---------- offer: countdown + price switch ----------
   const ends = Date.parse(FCJ.OFFER_ENDS);
