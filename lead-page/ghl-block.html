@@ -1155,8 +1155,10 @@ if (!/YOUR_/.test(FCJ.PIXEL_ID)) {
 
     if (FCJ.THANK_YOU_URL) {
       try {
-        // no name, phone or email in the URL (Meta policy)
-        location.replace(new URL(FCJ.THANK_YOU_URL, location.href).toString());
+        // only the call day and time go in the URL: no name, phone or email (Meta policy)
+        const t = new URL(FCJ.THANK_YOU_URL, location.href);
+        t.searchParams.set('call', whenTxt);
+        location.replace(t.toString());
         return;
       } catch (x) { /* bad URL: show the confirmation on this page instead */ }
     }

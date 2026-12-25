@@ -3,12 +3,9 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<title>You're in! Book your free 1-1 consult | FitCoachJas</title>
+<title>Your call is booked | FitCoachJas</title>
 <meta name="robots" content="noindex, nofollow">
 <link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="preconnect" href="https://api.leadconnectorhq.com" crossorigin>
-<link rel="preconnect" href="https://link.msgsndr.com" crossorigin>
-<link rel="dns-prefetch" href="https://api.leadconnectorhq.com">
 <link href="https://fonts.googleapis.com/css2?family=Schibsted+Grotesk:wght@500;800&display=swap" rel="stylesheet">
 <!--
   SETUP
@@ -128,6 +125,10 @@ a{color:inherit}
 .gift .status svg{width:18px;height:18px;fill:none;stroke:#1f9d68;stroke-width:2.4;stroke-linecap:round;stroke-linejoin:round}
 .gift .btn{margin-top:auto;align-self:flex-start;min-height:48px;padding:12px 20px;font-size:16px}
 .tip{margin:18px 0 0;color:var(--mut);font-size:14.5px}
+.confirm{padding:clamp(22px,3vw,30px) clamp(18px,3vw,28px)}
+.confirm p{color:var(--mut)}
+.confirm .eyebrow{margin-bottom:6px}
+.when{font-size:clamp(22px,3.4vw,30px);font-weight:800;color:var(--teal);letter-spacing:-.02em;margin:0 0 12px !important}
 
 .expect{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px;margin-top:22px;counter-reset:x}
 .expect div{background:#fff;border-radius:18px;padding:22px;box-shadow:0 0 0 1px var(--line)}
@@ -196,11 +197,11 @@ footer a{color:#fff}
   <canvas id="confetti" aria-hidden="true"></canvas>
   <div class="wrap">
     <div class="check" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg></div>
-    <h1>You're in, <span id="fn">friend</span>! 🎉</h1>
-    <p class="lead">One last step: pick a time for your free 1-1 consult below. Your 2 free gifts are already on their way.</p>
+    <h1>Thank you, your call is booked! 🎉</h1>
+    <p class="lead">Thank you for booking your free 1-1 consult. We're looking forward to seeing you on the call. Your 2 free gifts are already on their way.</p>
     <ol class="steps" aria-label="Your progress">
-      <li class="done"><span>✓</span>Form sent</li>
-      <li class="now" aria-current="step"><span>2</span>Book your call</li>
+      <li class="done"><span>✓</span>Call booked</li>
+      <li class="now" aria-current="step"><span>2</span>See you on the call</li>
       <li><span>3</span>Get your plan</li>
     </ol>
   </div>
@@ -211,8 +212,8 @@ footer a{color:#fff}
     <div class="card">
       <div class="card-head">
         <div>
-          <h2>Pick your call time</h2>
-          <p>15 minutes on the phone with the FitCoachJas team. Choose any open slot.</p>
+          <h2>Your 1-1 consult</h2>
+          <p>With the FitCoachJas team</p>
         </div>
         <div class="ribbon offer" data-offer>
           <span class="if-free">Free until <b>Dec 27</b></span>
@@ -220,13 +221,11 @@ footer a{color:#fff}
           <span class="if-paid">1-1 consult · <b>US$9</b></span>
         </div>
       </div>
-      <div class="calendly-embed is-live">
-        <iframe src="https://api.leadconnectorhq.com/widget/booking/1aKk6GX4Z9znILkERP7F"
-                id="1aKk6GX4Z9znILkERP7F_1798030618025" loading="eager"
-                title="Book your 1-1 consult" allow="payment" scrolling="no"
-                style="width:100%;border:none;overflow:hidden;"></iframe>
+      <div class="confirm">
+        <p class="eyebrow">Date and time</p>
+        <p class="when" id="callWhen"></p>
+        <p>See you on the call! We'll confirm your time with you on WhatsApp or by phone. Can't make it? Message us or call us and we'll move it.</p>
       </div>
-      <p class="cal-note"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 8v4l3 2"/></svg><span>Times are shown in your own time zone. Can't find a slot that works? Message us and we'll fit you in.</span></p>
     </div>
   </div>
 </section>
@@ -259,7 +258,7 @@ footer a{color:#fff}
 <section class="band sand" aria-labelledby="exp-h">
   <div class="wrap">
     <p class="eyebrow">On your call</p>
-    <h2 id="exp-h">What happens in your 15 minutes</h2>
+    <h2 id="exp-h">What happens on your call</h2>
     <div class="expect">
       <div><h3>We listen</h3><p>Your goal, your health concerns (PCOS, thyroid, after pregnancy) and what has or hasn't worked before.</p></div>
       <div><h3>We look at your day</h3><p>Your work hours, the food your family cooks, and how much time you really have for workouts.</p></div>
@@ -302,11 +301,10 @@ footer a{color:#fff}
 
 <section class="band help">
   <div class="wrap">
-    <h2>Need a hand booking?</h2>
+    <h2>Need to change your time?</h2>
     <p>Our team is here Monday to Sunday, 9 am to 8 pm.</p>
     <div class="row">
-      <a class="btn" href="#book">Pick my call time</a>
-      <a class="btn ghost" id="call" href="tel:+18888841548">Call +1 (888) 884-1548</a>
+      <a class="btn" id="call" href="tel:+18888841548">Call +1 (888) 884-1548</a>
     </div>
   </div>
 </section>
@@ -315,15 +313,15 @@ footer a{color:#fff}
   <div class="wrap">FitCoachJas · Brampton, Ontario · Fitness and lifestyle coaching, not medical advice · <a href="mailto:team@fitcoachjas.com">team@fitcoachjas.com</a></div>
 </footer>
 
-<div class="sticky"><a class="btn" href="#book">Pick my call time</a></div>
 
-<script src="https://link.msgsndr.com/js/form_embed.js"></script>
 <script>
 {
-  // first name from the lead page redirect (?first_name=)
-  const fn = (window.FCJ_FN || new URLSearchParams(location.search).get('first_name') || '').trim().slice(0, 30);
-  if (fn) document.getElementById('fn').textContent = fn.charAt(0).toUpperCase() + fn.slice(1);
-  else document.getElementById('fn').closest('h1').textContent = "You're in! 🎉";
+  // the lead page passes only the call day and time (?call=...): no name, phone or email in the URL
+  const callTxt = (new URLSearchParams(location.search).get('call') || '').trim().slice(0, 80);
+  document.getElementById('callWhen').textContent = callTxt
+    ? callTxt + ' (Toronto time)'
+    : 'We will confirm your call time with you on WhatsApp.';
+  if (location.search) history.replaceState(null, '', location.pathname + location.hash);
 
   // ---------- offer: countdown + price switch ----------
   const ends = Date.parse(FCJ.OFFER_ENDS);
@@ -332,7 +330,7 @@ footer a{color:#fff}
   const setOver = () => {
     document.querySelectorAll('[data-offer]').forEach(el => el.setAttribute('data-over', ''));
     const lead = document.querySelector('.hero .lead');
-    lead.textContent = 'One last step: pick a time for your 1-1 consult below. Your 2 free gifts are already on their way.';
+    lead.textContent = 'Thank you for booking your 1-1 consult. We\'re looking forward to seeing you on the call. Your 2 free gifts are already on their way.';
   };
   const tick = () => {
     const ms = ends - Date.now();
@@ -364,11 +362,6 @@ footer a{color:#fff}
   const proof = [[25,0,128,96,'32 kg down','Jun to Nov'],[0,0,103,77,'26 kg down','May to Sep 2025'],[25,66.667,80,61.6,'18.4 kg down','Jan to Jul']];
   document.getElementById('proof').innerHTML = proof.map(([x,y,a,b,h,d]) =>
     `<figure><div class="img" role="img" aria-label="Client before and after: ${a} kg to ${b} kg, ${d}" style="background-image:url('${SP1}');background-position:${x}% ${y}%;background-size:500% 400%"></div><figcaption><b>${h}</b><span>${d}</span></figcaption></figure>`).join('');
-
-  // ---------- fixed bottom button steps aside while the calendar is on screen ----------
-  const sticky = document.querySelector('.sticky');
-  new IntersectionObserver(es => sticky.classList.toggle('away', es[0].isIntersecting), { threshold: 0.1 })
-    .observe(document.querySelector('.calendly-embed'));
 
   // ---------- one short gold confetti burst to celebrate the sign-up (skipped for reduced motion) ----------
   const cv = document.getElementById('confetti');
