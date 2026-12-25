@@ -51,7 +51,7 @@ p{margin:0 0 14px}
 .wrap{max-width:1180px;margin:auto;padding:0 max(5vw,16px)}
 .band{padding:clamp(40px,6vw,80px) 0}
 /* top bar */
-.bar{background:var(--deep);color:#fff;font-size:15px;text-align:center;padding:10px 16px}
+.bar{background:linear-gradient(90deg,#7d1420,var(--deep) 50%,#0f5132);color:#fff;font-size:15px;text-align:center;padding:10px 16px}
 .bar b{color:var(--coral)}
 /* hero */
 .hero{background:var(--teal);color:#fff}
@@ -86,12 +86,6 @@ button[disabled]{opacity:.6;cursor:wait}
 .err{color:#b42318;font-size:14px;margin-top:8px;display:none}
 .phone-row{display:grid;grid-template-columns:minmax(104px,36%) 1fr;gap:8px}
 .phone-row select{padding-left:10px;padding-right:8px}
-.steps-bar{display:flex;gap:6px;margin:6px 0 4px}
-.steps-bar i{flex:1;height:5px;border-radius:3px;background:var(--line)}
-.steps-bar i.on{background:var(--coral)}
-.step{display:none}.step.on{display:block}
-.back{background:none;color:var(--mut);font-weight:500;font-size:15px;margin-top:8px;min-height:44px}
-.back:hover{background:none;color:var(--ink)}
 /* done state */
 .done{text-align:center}
 .done .big{font-size:46px;line-height:1;color:var(--coral);margin-bottom:8px}
@@ -246,7 +240,7 @@ footer a{color:#fff}
 .gifts{background:#fff;padding:clamp(44px,6vw,80px) 0}
 .gift-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px;margin:22px 0 24px}
 .gift{position:relative;background:linear-gradient(160deg,#fffaf0,#fff4ec);border-radius:20px;padding:24px;box-shadow:0 0 0 1px rgba(201,150,30,.18),0 14px 34px rgba(120,80,10,.08);overflow:hidden}
-.gift::after{content:"FREE";position:absolute;top:16px;right:-30px;transform:rotate(35deg);background:var(--gold);color:#3a2a00;font-size:11px;font-weight:800;letter-spacing:.12em;padding:4px 36px}
+.gift::after{content:"FREE";position:absolute;top:16px;right:-30px;transform:rotate(35deg);background:#c8102e;color:#fff;font-size:11px;font-weight:800;letter-spacing:.12em;padding:4px 36px}
 .gift-ic{width:46px;height:46px;border-radius:14px;background:var(--teal);display:grid;place-items:center;margin-bottom:14px}
 .gift-ic svg{width:24px;height:24px;fill:none;stroke:#ffe39a;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
 .gift-tag{font-size:13px;font-weight:800;color:#a3720d;text-transform:uppercase;letter-spacing:.08em;margin:0 0 6px}
@@ -319,10 +313,6 @@ input.bad{border-color:#b42318;box-shadow:0 0 0 4px rgba(180,35,24,.1)}
 .err{transition:opacity 160ms ease}
 
 /* progress fills, not jumps */
-.steps-bar i{position:relative;overflow:hidden;background:var(--line)}
-.steps-bar i::after{content:"";position:absolute;inset:0;background:var(--coral);transform:scaleX(0);transform-origin:left;transition:transform 380ms var(--ease)}
-.steps-bar i.on{background:var(--line)}
-.steps-bar i.on::after{transform:scaleX(1)}
 
 /* done state: check settles, no bounce */
 .done .big{display:inline-grid;place-items:center;width:64px;height:64px;border-radius:50%;background:var(--coral);color:#fff;font-size:34px;margin-bottom:12px}
@@ -363,6 +353,50 @@ mark.free{background:linear-gradient(transparent 42%,#ffd86b 42%,#ffd86b 96%,tra
 .hero .card mark.free{background:linear-gradient(transparent 42%,#ffd86b 42%,#ffd86b 96%,transparent 96%);color:inherit}
 button mark.free,.btn mark.free{background:#fff;color:#ff6b4a;border-radius:6px;padding:1px 7px;margin:0 1px;letter-spacing:.02em}
 .ribbon mark.free{background:none;color:#3a2a00}
+
+/* ---- Christmas and New Year theme ---- */
+.lights{height:12px;margin:-4px 0 18px;background:radial-gradient(circle,#ffd86b 0 3px,transparent 3.6px) 0 50%/30px 12px repeat-x;opacity:.9}
+.ny-chip span.xmas{background:linear-gradient(135deg,#c8102e,#e0443a);color:#fff}
+.book{position:relative;overflow:hidden}
+.book::before{content:"";position:absolute;left:0;right:0;top:0;height:6px;background:linear-gradient(90deg,#c8102e,#0f5132 50%,#c8102e)}
+.book h2{margin-top:6px}
+.book .btn{margin-top:18px}
+[hidden]{display:none!important}
+
+/* ---- Booking popup: bottom sheet on phones, centred card on larger screens ---- */
+#callDlg{border:0;padding:0;margin:auto auto 0;width:100%;max-width:520px;max-height:92vh;max-height:92dvh;border-radius:24px 24px 0 0;background:#fff;color:var(--ink);box-shadow:0 -24px 60px rgba(0,0,0,.35);overflow-y:auto;overscroll-behavior:contain}
+@media(min-width:700px){#callDlg{margin:auto;border-radius:24px}}
+#callDlg::backdrop{background:rgba(10,43,44,.6)}
+#callDlg[open]{animation:sheetIn .36s cubic-bezier(.2,.8,.2,1)}
+@keyframes sheetIn{from{transform:translateY(40px);opacity:0}to{transform:none;opacity:1}}
+@media(prefers-reduced-motion:reduce){#callDlg[open]{animation:none}}
+.dlg-body{position:relative;padding:26px 22px calc(24px + env(safe-area-inset-bottom))}
+@media(min-width:700px){.dlg-body{padding:30px 30px 28px}}
+.dlg-body .x{position:absolute;top:14px;right:14px;width:40px;height:40px;min-height:40px;margin:0;padding:0;border-radius:50%;font-size:18px;line-height:1}
+.dlg-body h2{font-size:26px;margin-bottom:6px;padding-right:44px}
+.dlg-body .sub{color:var(--mut);font-size:15px;margin:0 0 4px}
+.tz{font-weight:500;color:var(--mut);font-size:13px;margin-left:4px}
+.day-row{display:flex;gap:8px;overflow-x:auto;scroll-snap-type:x proximity;padding:4px 2px 12px;margin:0 -2px;position:relative;scrollbar-width:none;-webkit-overflow-scrolling:touch}
+.day-row::-webkit-scrollbar{display:none}
+.day-row input,.time-grid input{position:absolute;opacity:0;width:1px;height:1px;margin:0;pointer-events:none}
+label.day{flex:none;scroll-snap-align:start;width:68px;min-height:84px;margin:0;padding:8px 4px;border:1.5px solid var(--line);border-radius:16px;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:3px;background:#fff;color:var(--ink);font-weight:500;cursor:pointer;user-select:none;-webkit-tap-highlight-color:transparent;transition:background-color 160ms ease,border-color 160ms ease,transform 100ms ease-out}
+label.day:active{transform:scale(.96)}
+label.day .dw{font-size:11.5px;font-weight:700;text-transform:uppercase;letter-spacing:.08em;color:var(--mut)}
+label.day b{font-size:24px;line-height:1;font-weight:800;letter-spacing:-.02em}
+label.day .dm{font-size:12px;color:var(--mut)}
+label.day.closed{opacity:.55;cursor:not-allowed}
+label.day.closed .dm{color:#c8102e;font-weight:700}
+input:checked+label.day{background:var(--teal);border-color:var(--teal);color:#fff}
+input:checked+label.day .dw,input:checked+label.day .dm{color:#d6ebe8}
+input:focus-visible+label{outline:3px solid var(--coral);outline-offset:2px}
+.time-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px;position:relative}
+label.slot{margin:0;min-height:52px;display:flex;align-items:center;justify-content:center;border:1.5px solid var(--line);border-radius:14px;background:#fff;color:var(--ink);font-weight:700;font-size:16px;cursor:pointer;user-select:none;-webkit-tap-highlight-color:transparent;transition:background-color 160ms ease,border-color 160ms ease,transform 100ms ease-out}
+label.slot:active{transform:scale(.96)}
+input:checked+label.slot{background:var(--teal);border-color:var(--teal);color:#fff}
+input:disabled+label.slot{opacity:.35;text-decoration:line-through;cursor:not-allowed}
+.time-grid .hint{grid-column:1/-1;margin:0;padding:14px 0;text-align:center;color:var(--mut);font-size:14px}
+@media(max-width:380px){.time-grid{grid-template-columns:repeat(2,minmax(0,1fr))}}
+#callDone{text-align:center;padding:8px 0 4px}
 </style>
 </head>
 <body>
@@ -373,9 +407,10 @@ button mark.free,.btn mark.free{background:#fff;color:#ff6b4a;border-radius:6px;
 </div>
 
 <section class="hero band ny" id="top">
+  <div class="lights" aria-hidden="true"></div>
   <div class="wrap">
     <div>
-      <p class="ny-chip"><span>2027</span> New year, new start</p>
+      <p class="ny-chip"><span class="xmas">🎄 Merry Christmas</span><span>2027</span> New year, new start</p>
       <h1>Get fit without giving up the food your family cooks.</h1>
       <p class="lead">Hormone struggles, after pregnancy, or just a long-hours life in Canada: we build a plan around roti, dal and sabzi, and around the hours you actually have.</p>
       <div class="vsl" id="vsl" data-yt="1bP6agLz_xE">
@@ -390,76 +425,18 @@ button mark.free,.btn mark.free{background:#fff;color:#ff6b4a;border-radius:6px;
       </ul>
     </div>
 
-    <form class="card" id="lead" novalidate>
+    <div class="card book">
       <div class="ribbon offer" data-offer>
         <span class="if-free"><mark class="free">Free</mark> until <b>Dec 27</b> · then US$9</span>
         <span class="if-free timer mini" data-timer aria-live="off"></span>
         <span class="if-paid">1-1 consult · <b>US$9</b></span>
       </div>
-      <h2>Get your<span class="if-free-i"> <mark class="free">free</mark></span> 1-1 consult</h2>
-      <p class="sub">Answer 3 quick questions. Takes 30 seconds.</p>
-      <p class="gift-line"><span aria-hidden="true">🎁</span> Plus 2 <mark class="free">free</mark> gifts after you sign up: the <b>Ghar Baithe 7-Day Fat Loss Workout Plan</b> and our <mark class="free">free</mark> tools.</p>
-      <div class="steps-bar"><i class="on"></i><i></i><i></i></div>
-
-      <div class="step on" data-s="1">
-        <label>What is your main goal?</label>
-        <div class="chips" role="radiogroup">
-          <input type="radio" name="goal" id="g1" value="Lose 10–20 lbs"><label for="g1">Lose 10–20 lbs</label>
-          <input type="radio" name="goal" id="g2" value="Lose 20–40 lbs"><label for="g2">Lose 20–40 lbs</label>
-          <input type="radio" name="goal" id="g3" value="Lose 40+ lbs"><label for="g3">Lose 40+ lbs</label>
-          <input type="radio" name="goal" id="g4" value="Tone and get stronger"><label for="g4">Tone and get stronger</label>
-        </div>
-        <label>Anything we should know about?</label>
-        <div class="chips">
-          <input type="radio" name="concern" id="c1" value="PCOS / PCOD"><label for="c1">PCOS / PCOD</label>
-          <input type="radio" name="concern" id="c2" value="Thyroid"><label for="c2">Thyroid</label>
-          <input type="radio" name="concern" id="c3" value="After pregnancy"><label for="c3">After pregnancy</label>
-          <input type="radio" name="concern" id="c4" value="Shift work / long hours"><label for="c4">Long hours / shifts</label>
-          <input type="radio" name="concern" id="c5" value="None"><label for="c5">None</label>
-        </div>
-        <p class="err" id="e1">Please pick a goal.</p>
-        <button type="button" id="n1">Next</button>
-      </div>
-
-      <div class="step" data-s="2">
-        <label>If the plan is a good fit, are you ready to invest in coaching?</label>
-        <div class="chips">
-          <input type="radio" name="ready" id="r1" value="Yes, ready to start"><label for="r1">Yes, ready to start</label>
-          <input type="radio" name="ready" id="r2" value="Maybe, want to learn more"><label for="r2">Maybe, tell me more</label>
-          <input type="radio" name="ready" id="r3" value="Just looking for tips"><label for="r3">Just looking for tips</label>
-        </div>
-        <label for="city">Your city</label>
-        <input id="city" name="city" placeholder="e.g. Brampton" autocomplete="address-level2">
-        <p class="err" id="e2">Please pick one option.</p>
-        <button type="button" id="n2">Next</button>
-        <button type="button" class="back" data-back="1">Back</button>
-      </div>
-
-      <div class="step" data-s="3">
-        <label for="name">First name</label>
-        <input id="name" name="name" autocomplete="given-name" required>
-        <label for="phone">Phone (WhatsApp if you have it)</label>
-        <div class="phone-row">
-          <select id="country" name="country" aria-label="Country code"><option value="1" data-name="Canada" selected>CA +1</option><option value="1" data-name="United States">US +1</option><option value="91" data-name="India">IN +91</option><option value="92" data-name="Pakistan">PK +92</option><option value="44" data-name="United Kingdom">UK +44</option><option value="61" data-name="Australia">AU +61</option><option value="971" data-name="United Arab Emirates">AE +971</option></select>
-          <input id="phone" name="phone" type="tel" autocomplete="tel-national" inputmode="tel" placeholder="416 555 0123" required>
-        </div>
-        <label for="email">Email</label>
-        <input id="email" name="email" type="email" autocomplete="email" required>
-        <div class="hp" aria-hidden="true"><label for="website">Leave this empty</label><input id="website" name="website" tabindex="-1" autocomplete="off"></div>
-        <p class="err" id="e3" role="alert">Please check the fields marked in red.</p>
-        <button type="submit" id="go" data-paid="Book my 1-1 consult (US$9)">Get my <mark class="free">free</mark> 1-1 consult</button>
-        <button type="button" class="back" data-back="2">Back</button>
-        <p class="fine">We'll text or call you within a few minutes during business hours, and send your 2 <mark class="free">free</mark> gifts. No spam.</p>
-      </div>
-
-      <div class="step done" data-s="4">
-        <div class="big">✓</div>
-        <h2>You're in, <span id="nm">friend</span>!</h2>
-        <p class="sub">Pick a time for your <mark class="free">free</mark> 1-1 consult now, so you don't miss a spot.</p>
-        <a class="btn" id="book" href="#">Choose my call time</a>
-        <p class="fine">Your 2 <mark class="free">free</mark> gifts are on the way. Can't pick a time now? Our team will reach out on WhatsApp shortly.</p>
-      </div>
-    </form>
+      <h2>Book your <mark class="free">free</mark> 1-1 consult</h2>
+      <p class="sub">Pick your day and time in 30 seconds. A real call with our team about your goal, your routine and the food you already eat.</p>
+      <p class="gift-line"><span aria-hidden="true">🎁</span> Plus 2 <mark class="free">free</mark> gifts when you book: the <b>Ghar Baithe 7-Day Fat Loss Workout Plan</b> and our <mark class="free">free</mark> tools.</p>
+      <button type="button" class="btn" data-open-call data-paid="Book my 1-1 consult (US$9)">Choose my call time</button>
+      <p class="fine">Free until Dec 27, then US$9. Merry Christmas and Happy New Year 🎄🎉</p>
+    </div>
   </div>
 </section>
 
@@ -489,7 +466,7 @@ button mark.free,.btn mark.free{background:#fff;color:#ff6b4a;border-radius:6px;
         <p>Free tools for home workouts, familiar desi food and busy days.</p>
       </article>
     </div>
-    <a class="btn gift-cta" href="#lead" data-paid="Book my 1-1 consult (US$9)">Get my <mark class="free">free</mark> 1-1 consult</a>
+    <a class="btn gift-cta" href="#call" data-open-call data-paid="Book my 1-1 consult (US$9)">Get my <mark class="free">free</mark> 1-1 consult</a>
   </div>
 </section>
 
@@ -541,7 +518,7 @@ button mark.free,.btn mark.free{background:#fff;color:#ff6b4a;border-radius:6px;
   </div>
   <div class="wrap pw-foot">
     <p class="pw-hint">Shared with each client's permission. Results vary from person to person.</p>
-    <a class="btn pw-cta" href="#lead" data-paid="Book my 1-1 consult (US$9)">Get my <mark class="free">free</mark> 1-1 consult</a>
+    <a class="btn pw-cta" href="#call" data-open-call data-paid="Book my 1-1 consult (US$9)">Get my <mark class="free">free</mark> 1-1 consult</a>
   </div>
 </section>
 
@@ -563,7 +540,7 @@ button mark.free,.btn mark.free{background:#fff;color:#ff6b4a;border-radius:6px;
   </div>
   <div class="wrap pw-foot">
     <p class="pw-hint">Drag to browse · tap a photo to see it bigger</p>
-    <a class="btn pw-cta" href="#lead">Start my own check-ins</a>
+    <a class="btn pw-cta" href="#call" data-open-call>Start my own check-ins</a>
   </div>
 </section>
 
@@ -586,14 +563,14 @@ button mark.free,.btn mark.free{background:#fff;color:#ff6b4a;border-radius:6px;
 
 <section class="band cta-band">
   <div class="wrap">
-    <p class="ny-chip center"><span>2027</span> Start the year right</p>
+    <p class="ny-chip center"><span class="xmas">🎄 Merry Christmas</span><span>2027</span> Start the year right</p>
     <h2>Your plan starts with one short call.</h2>
     <div class="offer" data-offer>
       <p class="if-free"><mark class="free">Free</mark> until Dec 27, then US$9. No pressure.</p>
       <div class="if-free timer big" data-timer aria-live="off"></div>
       <p class="if-paid">US$9, no pressure.</p>
     </div>
-    <a class="btn" href="#lead" data-paid="Book my 1-1 consult (US$9)">Get my <mark class="free">free</mark> 1-1 consult</a>
+    <a class="btn" href="#call" data-open-call data-paid="Book my 1-1 consult (US$9)">Get my <mark class="free">free</mark> 1-1 consult</a>
   </div>
 </section>
 
@@ -601,7 +578,42 @@ button mark.free,.btn mark.free{background:#fff;color:#ff6b4a;border-radius:6px;
   <div class="wrap">FitCoachJas · Fitness and lifestyle coaching, not medical advice · <a href="mailto:team@fitcoachjas.com">team@fitcoachjas.com</a> · <a href="https://fitcoachjas.com/termsfitcoachjas">Terms</a></div>
 </footer>
 
-<div class="sticky"><p class="st-offer offer" data-offer><span class="if-free"><mark class="free">Free</mark> offer ends in <span class="timer" data-timer aria-live="off"></span></span><span class="if-paid">1-1 consult · US$9</span></p><a class="btn" href="#lead" data-paid="Book my 1-1 consult (US$9)">Get my <mark class="free">free</mark> 1-1 consult</a></div>
+<dialog id="callDlg" aria-labelledby="callTitle">
+<form id="lead" novalidate>
+  <div class="dlg-body">
+    <button type="button" class="x" data-close aria-label="Close">✕</button>
+    <div class="dlg-fields">
+      <h2 id="callTitle">Book your <mark class="free">free</mark> 1-1 consult</h2>
+      <p class="sub">Tell us who you are and pick a time. Takes 30 seconds.</p>
+      <label for="name">Full name</label>
+      <input id="name" name="name" autocomplete="name" placeholder="e.g. Harpreet Kaur" required>
+      <label for="email">Email</label>
+      <input id="email" name="email" type="email" autocomplete="email" placeholder="you@example.com" required>
+      <label for="phone">Phone (WhatsApp if you have it)</label>
+      <div class="phone-row">
+        <select id="country" name="country" aria-label="Country code"><option value="1" data-name="Canada" selected>CA +1</option><option value="1" data-name="United States">US +1</option><option value="91" data-name="India">IN +91</option><option value="92" data-name="Pakistan">PK +92</option><option value="44" data-name="United Kingdom">UK +44</option><option value="61" data-name="Australia">AU +61</option><option value="971" data-name="United Arab Emirates">AE +971</option></select>
+        <input id="phone" name="phone" type="tel" autocomplete="tel-national" inputmode="tel" placeholder="416 555 0123" required>
+      </div>
+      <label>Pick a day</label>
+      <div class="day-row" id="dayRow" role="radiogroup" aria-label="Call day"></div>
+      <label>Pick a time <span class="tz">Toronto time</span></label>
+      <div class="time-grid" id="timeGrid" role="radiogroup" aria-label="Call time"><p class="hint">Pick a day first</p></div>
+      <p class="err" id="eCall" role="alert"></p>
+      <button type="submit" id="go" class="btn" data-paid="Book my 1-1 consult (US$9)">Book my <mark class="free">free</mark> 1-1 consult</button>
+      <p class="fine">We'll confirm your time on WhatsApp or by phone. No spam.</p>
+      <div class="hp" aria-hidden="true"><label for="website">Leave this empty</label><input id="website" name="website" tabindex="-1" autocomplete="off"></div>
+    </div>
+    <div class="done" id="callDone" hidden>
+      <div class="big">✓</div>
+      <h2>You're in, <span id="nm">friend</span>!</h2>
+      <p class="sub" id="whenTxt"></p>
+      <p class="fine">Your 2 <mark class="free">free</mark> gifts are on the way. See you on the call.</p>
+      <button type="button" class="btn" data-close>Close</button>
+    </div>
+  </div>
+</form>
+</dialog>
+<div class="sticky"><p class="st-offer offer" data-offer><span class="if-free"><mark class="free">Free</mark> offer ends in <span class="timer" data-timer aria-live="off"></span></span><span class="if-paid">1-1 consult · US$9</span></p><a class="btn" href="#call" data-open-call data-paid="Book my 1-1 consult (US$9)">Get my <mark class="free">free</mark> 1-1 consult</a></div>
 
 <script>
 {
@@ -858,31 +870,62 @@ button mark.free,.btn mark.free{background:#fff;color:#ff6b4a;border-radius:6px;
     if (window.fbq && !/YOUR_/.test(FCJ.PIXEL_ID)) fbq('trackCustom', 'TestimonialPlay');
   });
 
+  // ---------- Booking popup: name, email, phone, day and time ----------
   const form = document.getElementById('lead');
-  const bars = form.querySelectorAll('.steps-bar i');
-  const val = n => (form.querySelector(`input[name="${n}"]:checked`) || {}).value || '';
-  // Steps enter from the side you're heading to; going back reverses the path. Interruptible.
-  let cur = 1, stepAnim = null;
-  const show = n => {
-    n = +n; const dir = n >= cur ? 1 : -1; cur = n;
-    const next = form.querySelector(`.step[data-s="${n}"]`);
-    form.querySelectorAll('.step').forEach(s => s.classList.toggle('on', s === next));
-    bars.forEach((b,i) => b.classList.toggle('on', i < Math.min(n,3)));
-    form.querySelectorAll('.err').forEach(e => e.style.display = 'none');
-    stepAnim?.cancel();
-    stepAnim = calm.matches
-      ? next.animate([{opacity:0},{opacity:1}], {duration:160})
-      : next.animate([{opacity:0, transform:`translateX(${28*dir}px)`},{opacity:1, transform:'none'}], {duration:340, easing:'cubic-bezier(.2,.8,.2,1)'});
-    const first = next.querySelector('input:not([type=radio]),input[type=radio]');
-    if (first && n === 3) first.focus({preventScroll:true});
-  };
-  const err = id => { document.getElementById(id).style.display = 'block'; };
-  // a choice clears its own error immediately
-  form.addEventListener('change', e => { if (e.target.type === 'radio') e.target.closest('.step').querySelector('.err').style.display = 'none'; });
+  const callDlg = document.getElementById('callDlg');
+  const TZ = 'America/Toronto';                  // calls run on Toronto time
+  const p2 = n => String(n).padStart(2, '0');
+  const MON = ['Jan','Feb','Mar','Apr','May','Jun','Jul','Aug','Sep','Oct','Nov','Dec'];
+  const DOW = ['Sun','Mon','Tue','Wed','Thu','Fri','Sat'];
+  const CLOSED = { '12-25': 'Christmas', '01-01': "New Year's" };   // no calls on these days
+  const FIRST_HOUR = 10, LAST_HOUR = 20;         // one call per hour, 10 AM to 8 PM
+  const AHEAD = 14;                              // days shown in the picker
 
-  document.getElementById('n1').addEventListener('click', () => val('goal') ? show(2) : err('e1'));
-  document.getElementById('n2').addEventListener('click', () => val('ready') ? show(3) : err('e2'));
-  form.querySelectorAll('[data-back]').forEach(b => b.addEventListener('click', () => show(b.dataset.back)));
+  // Toronto date and hour right now, so the picker never offers a time that has passed
+  const tNow = (() => {
+    const o = {};
+    new Intl.DateTimeFormat('en-CA', { timeZone: TZ, year: 'numeric', month: '2-digit', day: '2-digit', hour: '2-digit', hour12: false })
+      .formatToParts(new Date()).forEach(p => { o[p.type] = p.value; });
+    return { y: +o.year, m: +o.month, d: +o.day, h: +o.hour % 24 };
+  })();
+  const calDays = Array.from({ length: AHEAD }, (_, i) => {
+    const t = new Date(Date.UTC(tNow.y, tNow.m - 1, tNow.d) + i * 86400000);
+    const m = t.getUTCMonth() + 1, d = t.getUTCDate(), md = p2(m) + '-' + p2(d);
+    return { key: t.getUTCFullYear() + '-' + md, dow: DOW[t.getUTCDay()], d, mon: MON[m - 1], closed: CLOSED[md], first: i === 0 };
+  });
+  const slotsFor = day => {
+    const out = [];
+    for (let h = FIRST_HOUR; h <= LAST_HOUR; h++) {
+      out.push({ h, label: (h % 12 || 12) + ':00 ' + (h < 12 ? 'AM' : 'PM'), past: day.first && h <= tNow.h });
+    }
+    return out;
+  };
+  const dayRow = document.getElementById('dayRow'), timeGrid = document.getElementById('timeGrid');
+  dayRow.innerHTML = calDays.map((x, i) =>
+    `<input type="radio" name="day" id="day${i}" value="${x.key}"${x.closed ? ' disabled' : ''}>` +
+    `<label class="day${x.closed ? ' closed' : ''}" for="day${i}"><span class="dw">${x.first ? 'Today' : x.dow}</span>` +
+    `<b>${x.d}</b><span class="dm">${x.closed ? 'Closed' : x.mon}</span></label>`).join('');
+  const renderTimes = key => {
+    const day = calDays.find(x => x.key === key);
+    timeGrid.innerHTML = slotsFor(day).map(s =>
+      `<input type="radio" name="time" id="t${s.h}" value="${p2(s.h)}:00"${s.past ? ' disabled' : ''}>` +
+      `<label class="slot" for="t${s.h}">${s.label}</label>`).join('');
+  };
+
+  // Open from any "book" button, close with the X, Escape, or a tap outside the sheet
+  document.addEventListener('click', e => {
+    if (e.target.closest('[data-open-call]')) { e.preventDefault(); if (!callDlg.open) callDlg.showModal(); }
+    if (e.target.closest('[data-close]')) callDlg.close();
+  });
+  callDlg.addEventListener('click', e => { if (e.target === callDlg) callDlg.close(); });
+
+  // Picking a day shows that day's times; any warning clears as soon as a choice is made
+  const eCall = document.getElementById('eCall');
+  const showErr = t => { eCall.textContent = t; eCall.style.display = 'block'; };
+  form.addEventListener('change', e => {
+    if (e.target.name === 'day') renderTimes(e.target.value);
+    if (e.target.type === 'radio') eCall.style.display = 'none';
+  });
 
   // Inline validation: check a field when you leave it, clear the warning as soon as it's fixed
   const rules = { name: v => v.trim().length > 1, phone: v => { const d = v.replace(/\D/g,''); return d.length === 10 || d.length === 11; }, email: v => /^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(v.trim()) };
@@ -930,12 +973,13 @@ button mark.free,.btn mark.free{background:#fff;color:#ff6b4a;border-radius:6px;
     }
   };
 
-  const showDone = (first, name, phone, email) => {
-    document.getElementById('nm').textContent = first;
-    const b = new URL(/YOUR_/.test(FCJ.BOOKING_URL) ? 'https://fitcoachjas.com' : FCJ.BOOKING_URL);
-        document.getElementById('book').href = b.toString();
-    show(4);
-    form.scrollIntoView({ block: 'start' });
+  const showDone = (first, when) => {
+    form.querySelector('.dlg-fields').hidden = true;
+    document.getElementById('nm').textContent = first || 'friend';
+    document.getElementById('whenTxt').textContent = when
+      ? 'Requested time: ' + when + ' (Toronto). We will confirm it with you on WhatsApp.'
+      : 'We will confirm your call time with you on WhatsApp.';
+    document.getElementById('callDone').hidden = false;
   };
 
   form.addEventListener('submit', async e => {
@@ -944,40 +988,45 @@ button mark.free,.btn mark.free{background:#fff;color:#ff6b4a;border-radius:6px;
     const phone = document.getElementById('phone').value.trim();
     const email = document.getElementById('email').value.trim();
     const first = name.split(/\s+/)[0];
+    const dayIn = form.querySelector('input[name="day"]:checked');
+    const timeIn = form.querySelector('input[name="time"]:checked');
 
-    // Bots fill hidden fields. Look successful, send nothing.
-    if (document.getElementById('website').value) return showDone(first, name, phone, email);
+    // Bots fill the hidden field. Look successful, send nothing.
+    if (document.getElementById('website').value) return showDone(first, '');
 
     // Check fields in the order they appear; stop at the first problem and put the cursor there
-    const e3 = document.getElementById('e3');
-    for (const id of ['name','phone','email']) {
+    for (const id of ['name', 'phone', 'email']) {
       const el = document.getElementById(id);
-      if (!rules[id](el.value)) { el.classList.add('bad'); e3.textContent = msgs[id]; e3.style.display = 'block'; el.focus(); return; }
+      if (!rules[id](el.value)) { el.classList.add('bad'); showErr(msgs[id]); el.focus(); return; }
     }
+    if (!dayIn) return showErr('Please pick a day for your call.');
+    if (!timeIn) return showErr('Please pick a time for your call.');
 
     const go = document.getElementById('go');
     go.disabled = true; go.textContent = 'Sending…';
     const eventID = 'lead-' + Date.now();
     const cookie = k => (document.cookie.match('(?:^|; )' + k + '=([^;]*)') || [])[1] || '';
     const parts = name.split(/\s+/);
-    const ready = val('ready');
-    const score = ready.startsWith('Yes') ? 'Hot' : ready.startsWith('Maybe') ? 'Warm' : 'Cold';
     const countryEl = document.getElementById('country');
     const dial = countryEl.value;
     const countryName = countryEl.options[countryEl.selectedIndex].dataset.name;
     const digits = phone.replace(/\D/g, '');
     const national = digits.length === 11 && digits.startsWith(dial) ? digits.slice(dial.length) : digits;
     const fullPhone = '+' + dial + national;
+    const dayObj = calDays.find(x => x.key === dayIn.value);
+    const timeLabel = timeIn.nextElementSibling.textContent;
+    const whenTxt = `${dayObj.dow} ${dayObj.mon} ${dayObj.d}, ${timeLabel}`;
     const lead = {
       // the same person under every name a GHL workflow might look for
       name, full_name: name, first_name: parts[0], last_name: parts.slice(1).join(' '),
-      phone: fullPhone, email, city: document.getElementById('city').value.trim(), country: countryName,
-      goal: val('goal'), health_concern: val('concern'), ready_to_invest: ready, lead_score: score,
-      offer: offerOpen() ? 'New Year free fit check (until Dec 27)' : 'Fit check ' + FCJ.PRICE_AFTER,
+      phone: fullPhone, email, country: countryName,
+      call_date: dayIn.value, call_time: timeIn.value, call_time_label: timeLabel,
+      call_timezone: TZ, call_requested: dayIn.value + ' ' + timeIn.value + ' (Toronto)',
+      offer: offerOpen() ? 'New Year free 1-1 consult (until Dec 27)' : 'Paid 1-1 consult ' + FCJ.PRICE_AFTER,
       fit_check_price: offerOpen() ? '0' : FCJ.PRICE_AFTER,
       lead_magnets: 'Ghar Baithe 7-Day Fat Loss Workout Plan; Free tools for home workouts, familiar desi food and busy days',
-      tags: ['fit-check-lead', 'lead-page', 'score-' + score.toLowerCase(), 'lead-magnet-ghar-baithe-7day', offerOpen() ? 'offer-ny-free' : 'offer-paid-9'].join(','),
-      source: 'Lead page - Free fit check', ...utm,
+      tags: ['fit-check-lead', 'lead-page', 'call-requested', 'lead-magnet-ghar-baithe-7day', offerOpen() ? 'offer-ny-free' : 'offer-paid-9'].join(','),
+      source: 'Lead page - Free 1-1 consult', ...utm,
       fbc: cookie('_fbc'), fbp: cookie('_fbp'), page_url: location.href, referrer: document.referrer,
       event_id: eventID, submitted_at: new Date().toISOString(),
       timezone: Intl.DateTimeFormat().resolvedOptions().timeZone, user_agent: navigator.userAgent
@@ -985,18 +1034,18 @@ button mark.free,.btn mark.free{background:#fff;color:#ff6b4a;border-radius:6px;
 
     await send(lead);
     if (window.fbq && !/YOUR_/.test(FCJ.PIXEL_ID)) {
-      fbq('track', 'Lead', { content_name: 'Free fit check', lead_quality: score }, { eventID });
+      fbq('track', 'Lead', { content_name: 'Free 1-1 consult' }, { eventID });
       await new Promise(r => setTimeout(r, 350));   // give the pixel beacon a moment before the page unloads
     }
 
     if (FCJ.THANK_YOU_URL) {
       try {
-        const t = new URL(FCJ.THANK_YOU_URL, location.href);
-        location.replace(t.toString()); // replace: the back button must not land on a filled-in form
+        // no name, phone or email in the URL (Meta policy)
+        location.replace(new URL(FCJ.THANK_YOU_URL, location.href).toString());
         return;
-      } catch (x) { /* bad URL: fall through to the booking step on this page */ }
+      } catch (x) { /* bad URL: show the confirmation on this page instead */ }
     }
-    showDone(first, name, fullPhone, email);
+    showDone(first, whenTxt);
   });
 }
 </script>
