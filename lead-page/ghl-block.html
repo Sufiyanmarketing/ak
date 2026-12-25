@@ -1129,22 +1129,18 @@ if (!/YOUR_/.test(FCJ.PIXEL_ID)) {
     const national = digits.length === 11 && digits.startsWith(dial) ? digits.slice(dial.length) : digits;
     const fullPhone = '+' + dial + national;
     const dayObj = calDays.find(x => x.key === dayIn.value);
-    const timeLabel = timeIn.nextElementSibling.textContent;
-    const whenTxt = `${dayObj.dow} ${dayObj.mon} ${dayObj.d}, ${timeLabel}`;
+    const whenTxt = `${dayObj.dow} ${dayObj.mon} ${dayObj.d}, ${(timeIn.nextElementSibling.textContent)}`;
+    // GHL date-time field format: MM-DD-YYYY HH:MM AM/PM, e.g. 12-26-2026 10:00 AM
+    const [yy, mm, dd] = dayIn.value.split('-');
+    const hour24 = +timeIn.value.split(':')[0];
+    const call_datetime = `${mm}-${dd}-${yy} ${p2(hour24 % 12 || 12)}:00 ${hour24 < 12 ? 'AM' : 'PM'}`;
+    // Only what GHL needs: contact details, the call time, the tag, and ad attribution
     const lead = {
-      // the same person under every name a GHL workflow might look for
-      name, full_name: name, first_name: parts[0], last_name: parts.slice(1).join(' '),
-      phone: fullPhone, email, country: countryName,
-      call_date: dayIn.value, call_time: timeIn.value, call_time_label: timeLabel,
-      call_timezone: TZ, call_requested: dayIn.value + ' ' + timeIn.value + ' (Toronto)',
-      offer: offerOpen() ? 'New Year free 1-1 consult (until Dec 27)' : 'Paid 1-1 consult ' + FCJ.PRICE_AFTER,
-      fit_check_price: offerOpen() ? '0' : FCJ.PRICE_AFTER,
-      lead_magnets: 'Ghar Baithe 7-Day Fat Loss Workout Plan; Free tools for home workouts, familiar desi food and busy days',
-      tags: ['fit-check-lead', 'lead-page', 'call-requested', 'lead-magnet-ghar-baithe-7day', offerOpen() ? 'offer-ny-free' : 'offer-paid-9'].join(','),
-      source: 'Lead page - Free 1-1 consult', ...utm,
-      fbc: cookie('_fbc'), fbp: cookie('_fbp'), page_url: location.href, referrer: document.referrer,
-      event_id: eventID, submitted_at: new Date().toISOString(),
-      timezone: Intl.DateTimeFormat().resolvedOptions().timeZone, user_agent: navigator.userAgent
+      first_name: parts[0], last_name: parts.slice(1).join(' '), full_name: name,
+      email, phone: fullPhone, country: countryName,
+      call_datetime,
+      tags: 'fit-check-lead,lead-page,call-requested',
+      source: 'Lead page - Free 1-1 consult', ...Object.fromEntries(Object.entries(utm).filter(([k, v]) => v))
     };
 
     await send(lead);
