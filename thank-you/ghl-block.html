@@ -130,6 +130,9 @@
       #lvRoot .booking-card .bc-note strong{color:var(--ink)!important;}
 
       
+      #lvRoot .book{max-width:1000px;margin:0 auto;padding:22px 12px 8px;}
+      #lvRoot .book[hidden]{display:none!important;}
+      #lvRoot .book iframe{display:block;width:100%;min-height:720px;border:0;overflow:hidden;background:#fff;border-radius:18px;}
       #lvRoot .steps-section{padding:38px 0 4px;}
       #lvRoot .steps{display:grid;grid-template-columns:repeat(3,1fr);gap:14px;margin:0 auto;max-width:960px;padding:0 20px;}
       #lvRoot .step{background:var(--paper);border:1px solid var(--line);border-radius:18px;padding:22px 20px;text-align:left;box-shadow:0 16px 34px rgba(7,41,30,.10);}
@@ -279,6 +282,11 @@
           </div>
         </div>
       </header>
+
+      <!-- Booking calendar: only for leads who have not picked a time yet -->
+      <section class="book" id="lvBook" hidden>
+        <iframe id="1aKk6GX4Z9znILkERP7F_1798287202868" data-src="https://api.leadconnectorhq.com/widget/booking/1aKk6GX4Z9znILkERP7F" title="Choose your call time" allow="payment" scrolling="no"></iframe>
+      </section>
 
       <!-- Confirmation steps -->
       <section class="steps-section">
@@ -535,18 +543,32 @@ if (!/YOUR_/.test(FCJ.PIXEL_ID)) {
       LVROOT.querySelector("#lvTime").textContent = fmtTime(booking.start);
       return;
     }
-    /* Came from the short form (no day or time picked): say we will call, not "booked" */
+    /* Came from the short form (no day or time picked): choose the time here */
+    showCalendar();
+  }
+
+  function showCalendar() {
     var set = function (sel, html) { var el = LVROOT.querySelector(sel); if (el) el.innerHTML = html; };
     set(".booked-pill", "Details received \u2713");
-    set(".hero h1", 'Thank you! <span class="accent">We\u2019ll contact you to set your call</span>');
-    set(".hero .sub", "Our team will call or message you on <strong>WhatsApp / email</strong> to pick a time that suits you. Please keep your phone nearby. Your 2 <strong>free gifts</strong> are on their way to your email and WhatsApp.");
-    set(".step.done h3", "1. Details received");
-    set(".step.done p", "We have your name, email and phone number.");
-    set(".step.active h3", "2. We set your call time");
-    set(".step.active p", "Our team will contact you to agree a day and time.");
-    set(".faq details:nth-of-type(1) .answer", "Our team will call or message you to agree a day and time. Please keep your phone nearby and check your spam folder too.");
-    set(".faq details:nth-of-type(3) summary", LVROOT.querySelector(".faq details:nth-of-type(3) summary").innerHTML.replace("preferred time", "call time"));
-    [".booking-card", ".calendar-note"].forEach(function (sel) { var el = LVROOT.querySelector(sel); if (el) el.style.display = "none"; });
+    set(".hero h1", 'Thank you! <span class="accent">Now pick your call time</span>');
+    set(".hero .sub", "Choose a day and time below to book your free 1-1 call.");
+    set(".support h2", "Can\u2019t find a time that works?");
+    set(".support p", "Email the team and we\u2019ll find one with you.");
+    set(".foot-note", "Free 1-1 call");
+    [".gift-badge", ".check-badge", ".booking-card", ".steps-section", ".calendar-note", ".prep", ".agenda", ".faq"].forEach(function (sel) { var el = LVROOT.querySelector(sel); if (el) el.style.display = "none"; });
+    var box = LVROOT.querySelector("#lvBook"), frame = box.querySelector("iframe");
+    frame.src = frame.getAttribute("data-src");
+    box.hidden = false;
+    var sc = document.createElement("script");
+    sc.src = "https://link.msgsndr.com/js/form_embed.js"; sc.async = true;
+    document.body.appendChild(sc);   /* GHL script that sizes the calendar */
+    /* Calendar tells the page when a time is booked: Schedule event, once, no personal details */
+    var sent = false;
+    window.addEventListener("message", function (e) {
+      if (sent || e.source !== frame.contentWindow || !Array.isArray(e.data) || e.data[0] !== "msgsndr-booking-complete") return;
+      sent = true;
+      fbq("track", "Schedule", { content_name: "Free 1-1 consult" }, { eventID: "schedule-" + Date.now() });
+    });
   }
 
   function icsStamp(d) { function p(n) { return (n < 10 ? "0" : "") + n; } return d.getFullYear() + p(d.getMonth() + 1) + p(d.getDate()) + "T" + p(d.getHours()) + p(d.getMinutes()) + "00"; }
