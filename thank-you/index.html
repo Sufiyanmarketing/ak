@@ -450,7 +450,20 @@ if (!/YOUR_/.test(FCJ.PIXEL_ID)) {
     if (booking.start) {
       LVROOT.querySelector("#lvDate").textContent = fmtDate(booking.start);
       LVROOT.querySelector("#lvTime").textContent = fmtTime(booking.start);
+      return;
     }
+    /* Came from the short form (no day or time picked): say we will call, not "booked" */
+    var set = function (sel, html) { var el = LVROOT.querySelector(sel); if (el) el.innerHTML = html; };
+    set(".booked-pill", "Details received \u2713");
+    set(".hero h1", 'Thank you! <span class="accent">We\u2019ll contact you to set your call</span>');
+    set(".hero .sub", "Our team will call or message you on <strong>WhatsApp / email</strong> to pick a time that suits you. Please keep your phone nearby. Your 2 <strong>free gifts</strong> are on their way to your email and WhatsApp.");
+    set(".step.done h3", "1. Details received");
+    set(".step.done p", "We have your name, email and phone number.");
+    set(".step.active h3", "2. We set your call time");
+    set(".step.active p", "Our team will contact you to agree a day and time.");
+    set(".faq details:nth-of-type(1) .answer", "Our team will call or message you to agree a day and time. Please keep your phone nearby and check your spam folder too.");
+    set(".faq details:nth-of-type(3) summary", LVROOT.querySelector(".faq details:nth-of-type(3) summary").innerHTML.replace("preferred time", "call time"));
+    [".booking-card", ".calendar-note"].forEach(function (sel) { var el = LVROOT.querySelector(sel); if (el) el.style.display = "none"; });
   }
 
   function icsStamp(d) { function p(n) { return (n < 10 ? "0" : "") + n; } return d.getFullYear() + p(d.getMonth() + 1) + p(d.getDate()) + "T" + p(d.getHours()) + p(d.getMinutes()) + "00"; }
