@@ -481,7 +481,8 @@ window.FCJ = { PIXEL_ID: "4804348219848310" };
 !function(f,b,e,v,n,t,s){if(f.fbq)return;n=f.fbq=function(){n.callMethod?n.callMethod.apply(n,arguments):n.queue.push(arguments)};if(!f._fbq)f._fbq=n;n.push=n;n.loaded=!0;n.version='2.0';n.queue=[];t=b.createElement(e);t.async=!0;t.src=v;s=b.getElementsByTagName(e)[0];s.parentNode.insertBefore(t,s)}(window,document,'script','https://connect.facebook.net/en_US/fbevents.js');
 if (!/YOUR_/.test(FCJ.PIXEL_ID)) {
   fbq('set', 'autoConfig', false, FCJ.PIXEL_ID);
-  fbq('init', FCJ.PIXEL_ID); fbq('track', 'PageView');
+  /* GHL's own tracking code may already load this pixel: then don't count the visit twice */
+  if (![].some.call(document.scripts, function (s) { return new RegExp("init['\"],\\s*['\"]" + FCJ.PIXEL_ID).test(s.textContent); })) { fbq('init', FCJ.PIXEL_ID); fbq('track', 'PageView'); }
 }
 
 /* GHL wraps this block in divs with their own padding and max-width. Zero them
@@ -600,6 +601,15 @@ if (!/YOUR_/.test(FCJ.PIXEL_ID)) {
     });
   }
 
+  /* Lead event: once per form sent. The form page leaves a short cookie; a refresh or a direct visit fires nothing. */
+  function fireLead() {
+    var m = document.cookie.match(/(?:^|; )fcj_lead=(lead-\d+)/);
+    if (!m) return;
+    document.cookie = "fcj_lead=; path=/; max-age=0; domain=.fitcoachjas.com";
+    fbq("track", "Lead", { content_name: "Free 1-1 consult" }, { eventID: m[1] });
+  }
+
+  fireLead();
   zeroWrappers();
   personalise();
   wireCalendarButton();

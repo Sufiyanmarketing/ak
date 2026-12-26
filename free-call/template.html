@@ -17,7 +17,8 @@ window.FCJ = {
 <script>
 !function(f,b,e,v,n,t,s){if(f.fbq)return;n=f.fbq=function(){n.callMethod?n.callMethod.apply(n,arguments):n.queue.push(arguments)};if(!f._fbq)f._fbq=n;n.push=n;n.loaded=!0;n.version='2.0';n.queue=[];t=b.createElement(e);t.async=!0;t.src=v;s=b.getElementsByTagName(e)[0];s.parentNode.insertBefore(t,s)}(window,document,'script','https://connect.facebook.net/en_US/fbevents.js');
 fbq('set', 'autoConfig', false, FCJ.PIXEL_ID);
-fbq('init', FCJ.PIXEL_ID); fbq('track', 'PageView');
+// GHL's own tracking code may already load this pixel: then don't count the visit twice
+if (![].some.call(document.scripts, function (s) { return new RegExp("init['\"],\\s*['\"]" + FCJ.PIXEL_ID).test(s.textContent); })) { fbq('init', FCJ.PIXEL_ID); fbq('track', 'PageView'); }
 </script>
 <style>
 :root{--ink:#0b1211;--gold:#f5c451;--coral:#ff6b4a;--coral2:#e9532f;--dark:#14201f;--mut:#5b6664;--line:#cfd6d3}
@@ -166,8 +167,13 @@ img{display:block;max-width:100%}
       $('err').textContent = "That didn't go through. Please check your connection and tap the button again.";
       return;
     }
-    fbq('track', 'Lead', { content_name: 'Free 1-1 consult' }, { eventID: 'lead-' + Date.now() });
-    await new Promise(r => setTimeout(r, 350));   // let the pixel event leave before the page changes
+    // The thank-you page fires the Lead event, once. This short cookie (no personal details) tells it a form was just sent.
+    const ours = /(^|\.)fitcoachjas\.com$/.test(location.hostname), leadId = 'lead-' + Date.now();
+    if (ours && FCJ.THANK_YOU_URL) document.cookie = 'fcj_lead=' + leadId + '; path=/; max-age=600; domain=.fitcoachjas.com';
+    if (!document.cookie.includes('fcj_lead=' + leadId)) {   // cookie blocked or another domain: fire it here instead
+      fbq('track', 'Lead', { content_name: 'Free 1-1 consult' }, { eventID: leadId });
+      await new Promise(r => setTimeout(r, 350));
+    }
     // no personal details in the URL (Meta policy); clear any call time saved by the older booking page
     document.cookie = 'fcj_call=; path=/; max-age=0' + (/(^|\.)fitcoachjas\.com$/.test(location.hostname) ? '; domain=.fitcoachjas.com' : '');
     if (FCJ.THANK_YOU_URL) location.replace(FCJ.THANK_YOU_URL); else showDone();
