@@ -36,7 +36,6 @@ for who, p in PAGES.items():
 #lvRoot .hero h1,#lvRoot .offer,#lvRoot .brand{color:#fff!important}
 #lvRoot .brand span,#lvRoot .people b{color:#f5c451!important}
 #lvRoot .hero h1 mark,#lvRoot .btn,#lvRoot .done,#lvRoot .done p{color:#14201f!important}
-#lvRoot .offer s{color:#c4cecb!important}
 #lvRoot .people span{color:#dfe6e3!important}
 #lvRoot .fine{color:#5b6664!important}
 #lvRoot .small{color:#a3b0ac!important}
