@@ -562,11 +562,17 @@ if (!/YOUR_/.test(FCJ.PIXEL_ID)) {
     var sc = document.createElement("script");
     sc.src = "https://link.msgsndr.com/js/form_embed.js"; sc.async = true;
     document.body.appendChild(sc);   /* GHL script that sizes the calendar */
+    /* GHL's script hides the calendar until it reports "loaded". If that signal is missed, show it anyway. */
+    setTimeout(function () {
+      if (getComputedStyle(frame).visibility !== "hidden") return;
+      ["opacity", "visibility", "pointer-events", "left", "position"].forEach(function (k) { frame.style.removeProperty(k); });
+    }, 7000);
     /* Calendar tells the page when a time is booked: Schedule event, once, no personal details */
     var sent = false;
     window.addEventListener("message", function (e) {
       if (sent || e.source !== frame.contentWindow || !Array.isArray(e.data) || e.data[0] !== "msgsndr-booking-complete") return;
       sent = true;
+      history.replaceState(null, "", location.pathname);   /* GHL may add booking details to the URL; Meta must not see them */
       fbq("track", "Schedule", { content_name: "Free 1-1 consult" }, { eventID: "schedule-" + Date.now() });
     });
   }
