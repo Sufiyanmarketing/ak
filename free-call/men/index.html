@@ -20,82 +20,71 @@ fbq('set', 'autoConfig', false, FCJ.PIXEL_ID);
 fbq('init', FCJ.PIXEL_ID); fbq('track', 'PageView');
 </script>
 <style>
-:root{--pine:#07291e;--pine2:#0b3d2c;--gold:#f2c14e;--red:#d93a2b;--red2:#b92a1d;--cream:#fff8ec;--ink:#17302a;--muted:#54685e;--line:#d9ccb0}
+:root{--ink:#0b1211;--gold:#f5c451;--coral:#ff6b4a;--coral2:#e9532f;--dark:#14201f;--mut:#5b6664;--line:#cfd6d3}
 *{box-sizing:border-box;margin:0;padding:0}
-body{font-family:"Schibsted Grotesk",system-ui,-apple-system,"Segoe UI",sans-serif;font-size:17px;line-height:1.5;color:var(--ink);background:var(--cream);-webkit-font-smoothing:antialiased}
+body{font-family:"Schibsted Grotesk",system-ui,-apple-system,"Segoe UI",sans-serif;font-size:17px;line-height:1.45;color:#fff;background:var(--ink);-webkit-font-smoothing:antialiased}
 img{display:block;max-width:100%}
-.hero{position:relative;background:var(--pine);overflow:hidden}
-.photo{position:absolute;inset:0 0 auto 0;height:300px}
-.photo img{width:100%;height:100%;object-fit:cover;object-position:50% 50%}
-.photo::after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,rgba(7,41,30,.35) 0,rgba(7,41,30,.1) 35%,var(--pine) 100%)}
-.in{position:relative;max-width:1120px;margin:0 auto;padding:16px 18px 34px}
+.hero{position:relative;background:var(--ink);overflow:hidden}
+.photo{position:absolute;inset:0 0 auto 0;height:330px}
+.photo img{width:100%;height:100%;object-fit:cover;object-position:50% 45%}
+.photo::after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,rgba(11,18,17,.45) 0,rgba(11,18,17,0) 30%,rgba(11,18,17,.35) 55%,var(--ink) 100%)}
+.in{position:relative;max-width:1080px;margin:0 auto;padding:16px 18px 36px}
 .brand{font-weight:900;font-size:19px;letter-spacing:-.02em;color:#fff}
 .brand span{color:var(--gold)}
-.hero h1{margin-top:132px;font-size:clamp(33px,8.8vw,58px);font-weight:900;line-height:1.05;letter-spacing:-.03em;color:#fff;text-wrap:balance}
-.lead{margin-top:10px;color:#dfeae0;max-width:52ch}
-.card{margin-top:18px;background:#fffdf7;border-radius:20px;padding:20px 18px;box-shadow:0 20px 44px rgba(0,0,0,.3);scroll-margin-top:12px}
-.card h2{font-size:21px;font-weight:900;letter-spacing:-.02em;line-height:1.2;margin-bottom:12px}
-.card label{display:block;font-weight:700;font-size:15px;margin:10px 0 5px}
-.card input{width:100%;height:50px;padding:0 14px;font:inherit;font-size:17px;color:var(--ink);background:#fff;border:1.5px solid var(--line);border-radius:12px}
-.card input:focus{outline:3px solid rgba(242,193,78,.6);outline-offset:1px;border-color:var(--pine2)}
-.card input.bad{border-color:var(--red)}
-.btn{display:flex;align-items:center;justify-content:center;width:100%;min-height:56px;margin-top:16px;padding:0 22px;border:0;border-radius:14px;background:var(--red);color:#fff;font:inherit;font-size:18px;font-weight:800;text-decoration:none;cursor:pointer;touch-action:manipulation}
-.btn:hover{background:var(--red2)}
+.hero h1{margin-top:150px;font-size:clamp(34px,9.4vw,62px);font-weight:900;line-height:1.12;letter-spacing:-.035em;color:#fff}
+.hero h1 span{display:block}
+.hero h1 mark{background:var(--gold);color:var(--dark);padding:0 9px;-webkit-box-decoration-break:clone;box-decoration-break:clone}
+.offer{margin-top:14px;font-size:20px;font-weight:800;color:#fff}
+.offer s{font-weight:500;color:#c4cecb}
+.card{margin-top:16px;background:#fff;border-radius:20px;padding:18px;scroll-margin-top:12px}
+.card label{display:block;font-weight:700;font-size:15px;margin:11px 0 5px;color:var(--dark)}
+.card label:first-child{margin-top:0}
+.card input{width:100%;height:50px;padding:0 14px;font:inherit;font-size:17px;color:var(--dark);background:#fff;border:1.5px solid var(--line);border-radius:12px}
+.card input:focus{outline:3px solid rgba(245,196,81,.75);outline-offset:1px;border-color:var(--dark)}
+.card input.bad{border-color:#c5321a}
+.btn{display:flex;align-items:center;justify-content:center;width:100%;min-height:58px;margin-top:16px;padding:0 22px;border:0;border-radius:999px;background:var(--coral);color:var(--dark);font:inherit;font-size:19px;font-weight:900;cursor:pointer;touch-action:manipulation}
+.btn:hover{background:#ff7f61}
 .btn:active{transform:scale(.98)}
-.btn:focus-visible{outline:3px solid var(--gold);outline-offset:3px}
+.btn:focus-visible{outline:3px solid var(--dark);outline-offset:3px}
 .btn:disabled{opacity:.7;cursor:default}
-.err{color:var(--red2);font-weight:700;font-size:15px}
+.err{color:#b32a13;font-weight:700;font-size:15px}
 .err:not(:empty){margin-top:12px}
-.fine{margin-top:11px;font-size:14px;line-height:1.45;color:var(--muted)}
+.fine{margin-top:11px;font-size:13.5px;line-height:1.45;color:var(--mut)}
 .hp{position:absolute;left:-9999px;width:1px;height:1px;overflow:hidden}
-.done{text-align:center;padding:26px 4px}
-.sec{max-width:1120px;margin:0 auto;padding:46px 18px 0}
-.sec h2{font-size:clamp(27px,5.4vw,40px);font-weight:900;letter-spacing:-.025em;line-height:1.1;text-wrap:balance}
-.people{list-style:none;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px;margin-top:18px}
+.done{text-align:center;padding:26px 4px;color:var(--dark)}
+.done b{display:block;font-size:22px;font-weight:900;line-height:1.2;margin-bottom:6px}
+.proof{max-width:1080px;margin:0 auto;padding:4px 18px 34px}
+.people{list-style:none;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px}
 .people img{width:100%;aspect-ratio:4/5;object-fit:cover;border-radius:14px}
-.people b{display:block;margin-top:9px;font-size:16px;line-height:1.2;font-weight:800}
-.people span{display:block;margin-top:3px;font-size:14px;line-height:1.35;color:var(--muted)}
-.get{list-style:none;margin-top:14px}
-.get li{padding:15px 0;border-bottom:1px solid var(--line)}
-.get li:last-child{border:0}
-.get b{display:block;font-size:19px;font-weight:800;line-height:1.25}
-.get span{color:var(--muted)}
-.end{margin-top:42px;background:var(--pine);color:#dfeae0}
-.end div{max-width:1120px;margin:0 auto;padding:36px 18px 30px}
-.end h2{color:#fff;font-size:clamp(25px,5vw,36px);font-weight:900;letter-spacing:-.025em;line-height:1.12}
-.end p{margin-top:9px;max-width:62ch}
-.end .btn{max-width:340px}
-.end .small{margin-top:26px;font-size:14px;color:#a9c0ae}
+.people b{display:block;margin-top:9px;font-size:17px;line-height:1.2;font-weight:900;color:var(--gold)}
+.people span{display:block;margin-top:2px;font-size:14px;line-height:1.35;color:#dfe6e3}
+.small{margin-top:20px;font-size:13px;line-height:1.5;color:#a3b0ac}
 @media(min-width:900px){
-  .photo{inset:0;height:auto}
-  .photo img{object-position:50% 40%}
-  .photo::after{background:linear-gradient(90deg,rgba(7,41,30,.94) 0,rgba(7,41,30,.72) 42%,rgba(7,41,30,.5) 100%)}
-  .in{display:grid;grid-template-columns:minmax(0,1fr) 420px;column-gap:56px;padding:24px 24px 64px}
+  .photo{inset:0 42% 0 0;height:auto}
+  .photo::after{background:linear-gradient(90deg,rgba(11,18,17,.35),rgba(11,18,17,.25) 50%,var(--ink) 100%),linear-gradient(180deg,rgba(11,18,17,.3),transparent 30%,rgba(11,18,17,.75))}
+  .in{display:grid;grid-template-columns:minmax(0,1fr) 400px;column-gap:48px;padding:24px 24px 48px;min-height:620px;grid-template-rows:auto 1fr}
   .brand{grid-column:1/-1}
-  .copy{align-self:center}
+  .copy{align-self:end}
   .hero h1{margin-top:0}
-  .lead{font-size:20px;margin-top:16px}
-  .card{margin-top:36px;padding:26px}
-  .sec{padding:64px 24px 0}
-  .people{gap:20px}.people b{font-size:20px}.people span{font-size:16px}
-  .get{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:32px}.get li{border:0}
-  .end div{padding:52px 24px 36px}
+  .offer{font-size:24px}
+  .card{align-self:center;padding:26px}
+  .proof{padding:40px 24px 48px}
+  .people{gap:20px;max-width:760px}.people b{font-size:22px}.people span{font-size:16px}
 }
 @media(prefers-reduced-motion:reduce){.btn:active{transform:none}}
 </style>
 </head>
 <body>
 <header class="hero">
-  <div class="photo"><img src="assets/hero-men.webp" alt=""></div>
+  <div class="photo"><img id="pic" src="assets/hero-men.webp" alt=""></div>
   <div class="in">
     <div class="brand">FitCoach<span>Jas</span></div>
     <div class="copy">
-      <h1>Get strong without giving up roti</h1>
-      <p class="lead">A free 1-1 call to build a plan around long shifts, ghar da khana and 20 to 30 minute workouts. No gym needed to start.</p>
+      <h1><span id="l1">Hard work</span><mark id="l2">needs direction.</mark></h1>
+      <p class="offer">Free 1-1 call. <s>Normally $100</s></p>
     </div>
     <form class="card" id="lead" novalidate>
       <div id="fields">
-        <h2>Get your free 1-1 call</h2>
         <label for="name">Name</label>
         <input id="name" name="name" autocomplete="name" required>
         <label for="email">Email</label>
@@ -103,33 +92,26 @@ img{display:block;max-width:100%}
         <label for="phone">Phone</label>
         <input id="phone" name="phone" type="tel" inputmode="tel" autocomplete="tel" placeholder="416 555 0123" required>
         <p class="err" id="err" role="alert"></p>
-        <button type="submit" class="btn" id="go">Get my free call</button>
-        <p class="fine">We'll call or message you to set a time, and send your free 7-day home workout plan. Submitting means you agree to be contacted by phone, WhatsApp and email. You can opt out any time.</p>
+        <button type="submit" class="btn" id="go">Book my free call</button>
+        <p class="fine">You agree to be contacted by phone, WhatsApp and email. Opt out any time.</p>
         <div class="hp" aria-hidden="true"><label for="website">Leave this empty</label><input id="website" name="website" tabindex="-1" autocomplete="off"></div>
       </div>
-      <div class="done" id="done" hidden><h2>Thank you, we have your details</h2><p>Keep your phone nearby. Our team will contact you to set your call time.</p></div>
+      <div class="done" id="done" hidden><b>Done. We have your details.</b><p>Keep your phone nearby. We'll contact you to set the call.</p></div>
     </form>
   </div>
 </header>
-<section class="sec">
-  <h2>Men we've coached</h2>
-  <ul class="people"><li><img src="assets/thumb-gurpreet-singh.webp" alt="Gurpreet, FitCoachJas client"><b>Gurpreet</b><span>9 to 10 kg down in two months</span></li><li><img src="assets/thumb-apramjeet-singh.webp" alt="Apramjeet, FitCoachJas client"><b>Apramjeet</b><span>7 kg down</span></li><li><img src="assets/thumb-prabhdit-singh.webp" alt="Prabhdit, FitCoachJas client"><b>Prabhdit</b><span>5.3 kg down and stronger</span></li></ul>
-  <p class="fine">Real clients, shared with permission. Results vary from person to person.</p>
+<section class="proof">
+  <ul class="people"><li><img src="assets/thumb-gurpreet-singh.webp" alt="Gurpreet, FitCoachJas client"><b>9 to 10 kg down</b><span>Gurpreet, two months</span></li><li><img src="assets/thumb-apramjeet-singh.webp" alt="Apramjeet, FitCoachJas client"><b>7 kg down</b><span>Apramjeet</span></li><li><img src="assets/thumb-prabhdit-singh.webp" alt="Prabhdit, FitCoachJas client"><b>5.3 kg down</b><span>Prabhdit, stronger too</span></li></ul>
+  <p class="small">Real clients, shared with permission. Results vary. Fitness and lifestyle coaching, not medical care. Top photo is an illustration. team@fitcoachjas.com</p>
 </section>
-<section class="sec">
-  <h2>What happens on the call</h2>
-  <ul class="get"><li><b>Your real week</b><span>Shifts, driving, sleep and what you eat at work and at home.</span></li><li><b>What has not worked</b><span>Gym plans you had no time for, or weight that came off and came back.</span></li><li><b>Your next steps</b><span>Simple food and training steps you can start this week. No obligation to join.</span></li></ul>
-</section>
-<section class="end"><div>
-  <h2>Your plan is written by a certified trainer</h2>
-  <p>Jas is an ISSA-certified trainer and nutritionist who gained over 30 pounds working long hours, then lost it eating the food he grew up with. The team coaches the same way.</p>
-  <a class="btn" href="#lead" id="again">Get my free call</a>
-  <p class="small">FitCoachJas offers fitness and lifestyle coaching, not medical care. Keep your doctor involved with any health condition. Top photo is an illustration, not a client. team@fitcoachjas.com</p>
-</div></section>
 <script>
 {
   const $ = id => document.getElementById(id);
   const form = $('lead');
+  // Same words and picture as the ad they tapped: ?a=1 to 4 (plain numbers, so no health topic is ever in the URL)
+  const ads = {"1": ["Hard work", "needs direction.", "hero-men.webp"], "2": ["Normal food.", "Real plan.", "hero-men.webp"], "3": ["Detox drinks", "won’t fix digestion.", "hero-men.webp"], "4": ["Flight date fixed.", "Start date?", "men-suitcase.webp"]};
+  const ad = ads[new URLSearchParams(location.search).get('a')];
+  if (ad) { $('l1').textContent = ad[0]; $('l2').textContent = ad[1]; const f = ad[2]; $('pic').src = 'assets/' + f; }
   // Canada/US numbers may be typed any way; other countries need a leading +
   const toPhone = v => {
     const d = v.replace(/\D/g, '');
@@ -145,12 +127,6 @@ img{display:block;max-width:100%}
   Object.keys(rules).forEach(id => $(id).addEventListener('input', () => {
     if ($(id).classList.contains('bad') && rules[id][0]($(id).value)) { $(id).classList.remove('bad'); $('err').textContent = ''; }
   }));
-  $('again').addEventListener('click', e => {
-    e.preventDefault();
-    form.scrollIntoView({ behavior: matchMedia('(prefers-reduced-motion: reduce)').matches ? 'auto' : 'smooth' });
-    $('name').focus({ preventScroll: true });
-  });
-
   // Which ad the lead came from (never shown to the visitor)
   const qs = new URLSearchParams(location.search), utm = {};
   ['utm_source','utm_medium','utm_campaign','utm_term','utm_content','fbclid','gclid','ad_id','adset_id','campaign_id'].forEach(k => { if (qs.get(k)) utm[k] = qs.get(k); });
@@ -187,7 +163,7 @@ img{display:block;max-width:100%}
       source: 'Free call page - ' + FCJ.CAMPAIGN, ...utm
     });
     if (!ok) {
-      go.disabled = false; go.textContent = 'Get my free call';
+      go.disabled = false; go.textContent = 'Book my free call';
       $('err').textContent = "That didn't go through. Please check your connection and tap the button again.";
       return;
     }
