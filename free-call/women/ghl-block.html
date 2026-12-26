@@ -179,15 +179,16 @@ if (![].some.call(document.scripts, function (s) { return new RegExp("init['\"],
   if (ad) { $('l1').textContent = ad[0]; $('l2').textContent = ad[1]; const f = ad[2]; $('pic').src = LV_IMG[f]; }
   // Canada/US numbers may be typed any way; other countries need a leading +
   const toPhone = v => {
-    const d = v.replace(/\D/g, '');
-    if (v.trim().startsWith('+')) return d.length >= 10 && d.length <= 15 ? '+' + d : '';
-    if (d.length === 10) return '+1' + d;
-    return d.length === 11 && d[0] === '1' ? '+' + d : '';
+    let d = v.replace(/\D/g, ''), intl = v.trim().startsWith('+');
+    if (!intl && d.startsWith('00')) { d = d.slice(2); intl = true; }               // 0044... is the same as +44...
+    if (!intl && d.length === 11 && d[0] === '0') d = d.slice(1);                   // 0416 555 0123
+    if (!intl && d.length === 10) return '+1' + d;
+    return d.length >= 10 && d.length <= 15 ? '+' + d : '';                         // 1 416..., 91 98765..., typed without the +
   };
   const rules = {
     name: [v => v.trim().length > 1, 'Please enter your name.'],
     email: [v => /^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(v.trim()), 'Please check your email, like name@gmail.com.'],
-    phone: [v => !!toPhone(v), 'Please enter a 10 digit phone number, like 416 555 0123. Outside Canada, start with + and your country code.']
+    phone: [v => !!toPhone(v), 'Please enter your full phone number, like 416 555 0123. Outside Canada, add your country code.']
   };
   Object.keys(rules).forEach(id => $(id).addEventListener('input', () => {
     if ($(id).classList.contains('bad') && rules[id][0]($(id).value)) { $(id).classList.remove('bad'); $('err').textContent = ''; }
