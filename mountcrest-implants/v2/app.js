@@ -98,7 +98,7 @@ function main() {
     busy = true; $("send").textContent = "Sending…"; $("msg").textContent = "";
     var name = val("name"), parts = name.split(/\s+/);
     var data = {name: name, full_name: name, first_name: parts[0], last_name: parts.slice(1).join(" "), phone: val("phone"),
-      company: "", company_name: "", source: "Implant landing page", submitted_at: new Date().toISOString(), page: location.origin + location.pathname};
+      company: "", company_name: "", source: F.dataset.source, interest: F.dataset.interest, submitted_at: new Date().toISOString(), page: location.origin + location.pathname};
     for (var k in src) data[k] = src[k];
     send(JSON.stringify(data)).then(function () {
       // Nothing about the person or their answers goes to the pixel.

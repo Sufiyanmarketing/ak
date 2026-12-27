@@ -99,6 +99,16 @@
 @media(prefers-reduced-motion:reduce){
 #lvRoot *{transition:none!important}
 }
+#lvRoot .hero .two{grid-template-areas:"intro form" "more form";grid-template-rows:auto 1fr;row-gap:0}
+#lvRoot .hero .intro{grid-area:intro}
+#lvRoot .hero form{grid-area:form}
+#lvRoot .hero .more{grid-area:more}
+@media(max-width:860px){
+#lvRoot .hero .two{grid-template-areas:"intro" "form" "more";grid-template-rows:none;row-gap:22px}
+#lvRoot .hero{padding-top:28px}
+#lvRoot .hero .sub{margin:14px 0}
+#lvRoot .hero .box{margin-top:0}
+}
 </style>
 <div id="lvRoot">
 <div class="top">Dental implant consultations in Hamilton</div>
@@ -109,18 +119,13 @@
 </div></header>
 
 <div class="band dark hero"><div class="w two">
-  <div>
+  <div class="intro">
     <p class="eye">Dental implants on Hamilton Mountain</p>
     <h1>Missing a tooth? See how a dental implant could fill the gap.</h1>
     <p class="sub">Get a close assessment, a clear explanation of your options and a written plan with estimated costs, before you decide anything.</p>
     <p class="big">Know your cost before you start.</p>
-    <ul class="box">
-      <li><b>Your visit includes:</b> a digital dental assessment and a discussion of your options.</li>
-      <li><b>You leave with:</b> a personalised plan, estimated costs and payment options.</li>
-    </ul>
-    <p class="pill">Caring for Hamilton families since 1980</p>
   </div>
-  <form id="lv-book" novalidate>
+  <form id="lv-book" data-source="Implant landing page" data-interest="Dental implant" novalidate>
     <div class="who"><img src="https://assets.cdn.filesafe.space/4qVVB8UPJMyTrZ2HJqD3/media/67696e164693510e3555a188.webp" alt="" decoding="async"><span>Your dentist is <b>Dr. TJ Dhillon</b></span></div>
     <h2>Book your implant consultation</h2>
     <p class="mut">Leave your name and number. Our team calls you to pick a time.</p>
@@ -135,6 +140,13 @@
     <p id="lv-msg" role="status"></p>
     <p class="fine">By sending this you agree that Mountcrest Dental may call or text you about your request. <a href="https://www.mountcrestdental.com/privacy-policy">Privacy policy</a>.</p>
   </form>
+  <div class="more">
+    <ul class="box">
+      <li><b>Your visit includes:</b> a digital dental assessment and a discussion of your options.</li>
+      <li><b>You leave with:</b> a personalised plan, estimated costs and payment options.</li>
+    </ul>
+    <p class="pill">Caring for Hamilton families since 1980</p>
+  </div>
 </div></div>
 
 <div class="band cream"><div class="w two mid">
@@ -328,7 +340,7 @@ function main() {
     busy = true; $("send").textContent = "Sending…"; $("msg").textContent = "";
     var name = val("name"), parts = name.split(/\s+/);
     var data = {name: name, full_name: name, first_name: parts[0], last_name: parts.slice(1).join(" "), phone: val("phone"),
-      company: "", company_name: "", source: "Implant landing page", submitted_at: new Date().toISOString(), page: location.origin + location.pathname};
+      company: "", company_name: "", source: F.dataset.source, interest: F.dataset.interest, submitted_at: new Date().toISOString(), page: location.origin + location.pathname};
     for (var k in src) data[k] = src[k];
     send(JSON.stringify(data)).then(function () {
       // Nothing about the person or their answers goes to the pixel.

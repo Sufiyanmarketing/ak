@@ -99,6 +99,16 @@
 @media(prefers-reduced-motion:reduce){
 #lvRoot *{transition:none!important}
 }
+#lvRoot .hero .two{grid-template-areas:"intro form" "more form";grid-template-rows:auto 1fr;row-gap:0}
+#lvRoot .hero .intro{grid-area:intro}
+#lvRoot .hero form{grid-area:form}
+#lvRoot .hero .more{grid-area:more}
+@media(max-width:860px){
+#lvRoot .hero .two{grid-template-areas:"intro" "form" "more";grid-template-rows:none;row-gap:22px}
+#lvRoot .hero{padding-top:28px}
+#lvRoot .hero .sub{margin:14px 0}
+#lvRoot .hero .box{margin-top:0}
+}
 #lvRoot .narrow-c{max-width:760px}
 #lvRoot .dark .sub{font-size:19px;margin:16px auto 26px;max-width:52ch}
 #lvRoot .dark .btn.huge{font-size:21px;min-height:66px;padding:16px 34px}
@@ -113,7 +123,7 @@
 }
 </style>
 <div id="lvRoot">
-<div class="top">Dental implant consultations in Hamilton</div>
+<div class="top">Your consultation request</div>
 <header><div class="w"><img class="logo" src="https://assets.cdn.filesafe.space/4qVVB8UPJMyTrZ2HJqD3/media/67586f33da8c3967e23efaae.webp" alt="Mountcrest Dental" decoding="async"><a class="call" href="tel:+19053888888">(905) 388-8888</a></div></header>
 <div class="band dark center"><div class="w narrow-c">
   <p class="eye">Step 2 of 2</p>
@@ -125,7 +135,7 @@
 <div class="band cream center"><div class="w narrow-c">
   <h2>What happens next</h2>
   <div class="steps two-up">
-    <div><b>1</b><h3>Your visit</h3><p>A digital dental assessment and a look at your gums, bone and bite.</p></div>
+    <div><b>1</b><h3>Your visit</h3><p>An assessment of your teeth and gums, and a talk about what you want to change.</p></div>
     <div><b>2</b><h3>Your plan</h3><p>Your options, estimated costs and payment options, before you decide anything.</p></div>
   </div>
 </div></div>

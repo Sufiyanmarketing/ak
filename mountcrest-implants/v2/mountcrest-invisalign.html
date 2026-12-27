@@ -1,0 +1,357 @@
+<style>
+#lvRoot{--coral:#f57d68;--deep:#a93a25;--ink:#241411;--dark:#2a1512;--cream:#fdf4ef;--mut:#6b544e;position:relative;display:block;isolation:isolate;box-sizing:border-box;width:var(--lvw,100vw);max-width:var(--lvw,100vw);margin-left:calc(50% - var(--lvw,100vw) / 2);margin-right:calc(50% - var(--lvw,100vw) / 2);overflow-x:clip;text-align:left;background:#fff;color:var(--ink);line-height:1.55;font-size:17px;font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,Helvetica,Arial,sans-serif!important}
+#lvRoot *{font-family:inherit!important;box-sizing:border-box;margin:0;padding:0;min-width:0}
+#lvRoot [id]{scroll-margin-top:80px}
+#lvRoot img,#lvRoot svg{display:block;max-width:100%}
+#lvRoot a{color:var(--deep)}
+#lvRoot .w{max-width:1140px;margin:0 auto;padding:0 20px}
+#lvRoot .two{display:grid;grid-template-columns:minmax(0,1.3fr) minmax(0,.9fr);gap:48px;align-items:start}
+#lvRoot .two.mid{grid-template-columns:minmax(0,1fr) minmax(0,1fr);align-items:center}
+#lvRoot .two.doc{grid-template-columns:minmax(0,.7fr) minmax(0,1fr)}
+#lvRoot h1,#lvRoot h2,#lvRoot h3{color:var(--ink)!important;line-height:1.12;letter-spacing:-.025em;font-weight:800}
+#lvRoot h1{font-size:clamp(34px,4.6vw,52px)}
+#lvRoot h2{font-size:clamp(27px,3.2vw,36px)}
+#lvRoot h3{font-size:19px}
+#lvRoot p,#lvRoot li,#lvRoot label,#lvRoot span,#lvRoot div,#lvRoot summary,#lvRoot b{color:inherit}
+#lvRoot .top{background:var(--dark);color:var(--coral);text-align:center;font-weight:700;font-size:14px;padding:8px 16px}
+#lvRoot header{position:sticky;top:0;z-index:9;background:rgba(255,255,255,.88);-webkit-backdrop-filter:blur(20px);backdrop-filter:blur(20px);box-shadow:0 1px 0 #efe2dc}
+#lvRoot header .w{display:flex;align-items:center;gap:16px;min-height:68px}
+#lvRoot .logo{height:40px;width:auto;margin-right:auto}
+#lvRoot .addr{font-size:14px;color:var(--mut)}
+#lvRoot a.call{color:var(--ink)!important;text-decoration:none;font-weight:700;border:2px solid var(--coral);border-radius:12px;padding:8px 14px;white-space:nowrap}
+#lvRoot .band{padding:clamp(48px,7vw,88px) 0}
+#lvRoot .cream{background:var(--cream)}
+#lvRoot .dark{background:var(--dark);color:#f3e3dd}
+#lvRoot .dark h1,#lvRoot .dark h2,#lvRoot .dark h3{color:#fff!important}
+#lvRoot .center{text-align:center}
+#lvRoot .center h2{margin-bottom:28px}
+#lvRoot .narrow{max-width:800px;text-align:left}
+#lvRoot .narrow .eye,#lvRoot .narrow h2{text-align:center}
+#lvRoot .eye{text-transform:uppercase;letter-spacing:.1em;font-size:13px;font-weight:700;color:var(--deep)!important;margin-bottom:12px}
+#lvRoot .dark .eye{color:var(--coral)!important}
+#lvRoot .hero .sub{margin:18px 0;font-size:19px;max-width:54ch}
+#lvRoot .big{font-size:clamp(23px,2.6vw,30px);font-weight:800;color:var(--coral)!important;line-height:1.2}
+#lvRoot .box{list-style:none;border:1px solid #6b443b;background:#371f1a;border-radius:14px;padding:16px 18px;margin:18px 0;display:grid;gap:10px;font-size:15px}
+#lvRoot .box li::before,#lvRoot .list li::before{content:"\2713";color:var(--coral);font-weight:800;margin-right:10px}
+#lvRoot .pill{display:inline-block;border:1px solid #6b443b;border-radius:10px;padding:9px 14px;font-size:14px;font-weight:700}
+#lvRoot form{background:#fff;color:var(--ink);border-radius:18px;padding:26px;display:grid;gap:8px;box-shadow:0 24px 60px -20px rgba(0,0,0,.55)}
+#lvRoot .hero form h2{color:var(--ink)!important;font-size:24px}
+#lvRoot .who{display:flex;gap:12px;align-items:center;font-size:14px}
+#lvRoot .who img{width:52px;height:52px;border-radius:50%;object-fit:cover;object-position:50% 12%;border:2px solid var(--coral)}
+#lvRoot label{font-weight:700;font-size:14px;margin-top:6px}
+#lvRoot input{width:100%;min-height:52px;border:1px solid #cdb4ac;border-radius:12px;padding:10px 14px;font-size:16px;background:#fff;color:var(--ink)}
+#lvRoot input:focus-visible,#lvRoot a:focus-visible,#lvRoot button:focus-visible,#lvRoot summary:focus-visible{outline:3px solid var(--coral);outline-offset:2px}
+#lvRoot input[aria-invalid=true]{border-color:#a11a13;box-shadow:0 0 0 1px #a11a13}
+#lvRoot .err{color:#a11a13!important;font-size:14px}
+#lvRoot .err:empty,#lvRoot #lv-msg:empty{display:none}
+#lvRoot #lv-msg{background:var(--cream);border-radius:10px;padding:10px 12px;font-size:15px}
+#lvRoot .hp{position:absolute;left:-9999px}
+#lvRoot .fine{font-size:13px;color:var(--mut)!important}
+#lvRoot .mut{color:var(--mut)!important;font-size:15px}
+#lvRoot .btn{display:inline-flex;align-items:center;justify-content:center;min-height:54px;padding:12px 26px;border:0;border-radius:12px;background:var(--deep);color:#fff!important;font-weight:800;font-size:17px;text-decoration:none;cursor:pointer;touch-action:manipulation;transition:transform .2s cubic-bezier(.2,.8,.2,1)}
+#lvRoot .btn:active{transform:scale(.97);transition-duration:.1s}
+#lvRoot form .btn{width:100%;margin-top:10px}
+#lvRoot .dark .btn{background:var(--coral);color:var(--ink)!important}
+#lvRoot .dark form .btn{background:var(--deep);color:#fff!important}
+#lvRoot .btn.line{background:transparent!important;border:2px solid var(--coral);color:var(--ink)!important}
+#lvRoot .dark .btn.line{color:#fff!important}
+#lvRoot .list{list-style:none;background:#fff;border-radius:16px;padding:6px 20px;margin:22px 0;box-shadow:0 14px 34px -18px rgba(80,30,15,.35)}
+#lvRoot .list li{padding:13px 0;border-bottom:1px solid #f0e2db;font-weight:600}
+#lvRoot .list li:last-child{border:0}
+#lvRoot .art{background:#fff;border-radius:18px;overflow:hidden;box-shadow:0 14px 34px -18px rgba(80,30,15,.35)}
+#lvRoot .art svg{width:100%;height:auto;background:#fff1ec}
+#lvRoot .doc>img{width:100%;aspect-ratio:4/5;object-fit:cover;object-position:50% 15%;border-radius:18px}
+#lvRoot .doc p{margin-top:12px}
+#lvRoot .doc .eye{margin:0 0 12px}
+#lvRoot .doc .role{color:var(--deep)!important;font-weight:700}
+#lvRoot .doc .role:empty{display:none}
+#lvRoot .doc .btn{margin-top:24px}
+#lvRoot .steps{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:18px;text-align:left}
+#lvRoot .steps>div{background:#371f1a;border:1px solid #6b443b;border-radius:16px;padding:24px;display:grid;gap:10px;align-content:start}
+#lvRoot .steps b{font-size:38px;line-height:1;color:var(--coral)}
+#lvRoot .gal{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:18px}
+#lvRoot .crop{overflow:hidden;border-radius:16px;aspect-ratio:16/10}
+#lvRoot .crop img{width:100%;height:100%;object-fit:cover}
+#lvRoot .crop:first-child img{transform:scale(1.12)}
+#lvRoot details{border:1px solid #ecdcd4;border-radius:14px;margin-bottom:10px;background:#fff}
+#lvRoot summary{cursor:pointer;padding:16px 18px;font-weight:700}
+#lvRoot details p{padding:0 18px 18px;color:var(--mut)!important}
+#lvRoot .final p{margin-bottom:24px}
+#lvRoot .row{display:flex;flex-wrap:wrap;gap:12px;justify-content:center}
+#lvRoot footer{background:#1b0d0b;color:#d9bfb7;font-size:14px;padding:32px 0}
+#lvRoot footer .w{display:grid;gap:10px}
+#lvRoot footer p,#lvRoot footer b{color:#d9bfb7!important}
+#lvRoot footer a{color:#fff!important;margin-right:14px}
+#lvRoot #lv-bar{display:none}
+@media(max-width:860px){
+#lvRoot .two,#lvRoot .two.mid,#lvRoot .two.doc,#lvRoot .steps,#lvRoot .gal{grid-template-columns:minmax(0,1fr)}
+#lvRoot .two{gap:28px}
+#lvRoot .addr{display:none}
+#lvRoot .logo{height:34px}
+#lvRoot footer{padding-bottom:calc(100px + env(safe-area-inset-bottom,0px))}
+#lvRoot #lv-bar{display:grid;grid-template-columns:auto 1fr;gap:10px;position:fixed;z-index:9;left:0;right:0;bottom:0;background:#fff;padding:10px 14px calc(10px + env(safe-area-inset-bottom,0px));box-shadow:0 -1px 0 #efe2dc;transition:transform .3s,visibility .3s}
+#lvRoot #lv-bar.off{transform:translateY(110%);visibility:hidden}
+#lvRoot #lv-bar .btn{min-height:48px}
+}
+@media(hover:none){
+#lvRoot header{background:#fff;-webkit-backdrop-filter:none;backdrop-filter:none}
+}
+@media(prefers-reduced-motion:reduce){
+#lvRoot *{transition:none!important}
+}
+#lvRoot .hero .two{grid-template-areas:"intro form" "more form";grid-template-rows:auto 1fr;row-gap:0}
+#lvRoot .hero .intro{grid-area:intro}
+#lvRoot .hero form{grid-area:form}
+#lvRoot .hero .more{grid-area:more}
+@media(max-width:860px){
+#lvRoot .hero .two{grid-template-areas:"intro" "form" "more";grid-template-rows:none;row-gap:22px}
+#lvRoot .hero{padding-top:28px}
+#lvRoot .hero .sub{margin:14px 0}
+#lvRoot .hero .box{margin-top:0}
+}
+</style>
+<div id="lvRoot">
+<div class="top">Invisalign consultations in Hamilton</div>
+<header><div class="w">
+  <img class="logo" src="https://assets.cdn.filesafe.space/4qVVB8UPJMyTrZ2HJqD3/media/67586f33da8c3967e23efaae.webp" alt="Mountcrest Dental" decoding="async">
+  <span class="addr">865 Upper James St, Hamilton</span>
+  <a class="call" href="tel:+19053888888">(905) 388-8888</a>
+</div></header>
+
+<div class="band dark hero"><div class="w two">
+  <div class="intro">
+    <p class="eye">Invisalign on Hamilton Mountain</p>
+    <h1>Want straighter teeth without metal braces?</h1>
+    <p class="sub">Find out whether Invisalign clear aligners suit your teeth, how long it may take and what it may cost, before you decide anything.</p>
+    <p class="big">Know your cost before you start.</p>
+  </div>
+  <form id="lv-book" data-source="Invisalign landing page" data-interest="Invisalign" novalidate>
+    <div class="who"><img src="https://assets.cdn.filesafe.space/4qVVB8UPJMyTrZ2HJqD3/media/67696e164693510e3555a188.webp" alt="" decoding="async"><span>Your dentist is <b>Dr. TJ Dhillon</b></span></div>
+    <h2>Book your Invisalign consultation</h2>
+    <p class="mut">Leave your name and number. Our team calls you to pick a time.</p>
+    <label for="lv-name">Full name</label>
+    <input id="lv-name" name="name" autocomplete="name" placeholder="Your full name" aria-describedby="lv-e-name">
+    <p class="err" id="lv-e-name" role="alert"></p>
+    <label for="lv-phone">Phone number</label>
+    <input id="lv-phone" name="phone" type="tel" inputmode="tel" autocomplete="tel" placeholder="(905) 123-4567" aria-describedby="lv-e-phone">
+    <p class="err" id="lv-e-phone" role="alert"></p>
+    <input class="hp" id="lv-web" name="website_url" tabindex="-1" autocomplete="off" aria-hidden="true">
+    <button class="btn" id="lv-send" type="submit">Book my consultation &#8594;</button>
+    <p id="lv-msg" role="status"></p>
+    <p class="fine">By sending this you agree that Mountcrest Dental may call or text you about your request. <a href="https://www.mountcrestdental.com/privacy-policy">Privacy policy</a>.</p>
+  </form>
+  <div class="more">
+    <ul class="box">
+      <li><b>Your visit includes:</b> an assessment of your teeth and bite, and a talk about what you want to change.</li>
+      <li><b>You leave with:</b> a personalised plan, estimated costs and payment options.</li>
+    </ul>
+    <p class="pill">Caring for Hamilton families since 1980</p>
+  </div>
+</div></div>
+
+<div class="band cream"><div class="w two mid">
+  <div>
+    <p class="eye">Your visit</p>
+    <h2>What your consultation covers</h2>
+    <ul class="list">
+      <li>A look at your teeth, gums and bite</li>
+      <li>Whether clear aligners suit your case</li>
+      <li>What you would like to change in your smile</li>
+      <li>How long treatment may take</li>
+      <li>A personalised treatment plan</li>
+      <li>Estimated costs and payment options</li>
+    </ul>
+    <a class="btn" href="#lv-book">Book my consultation &#8594;</a>
+  </div>
+  <div class="art"><svg viewBox="0 0 600 320" role="img" aria-label="Drawing of a clear aligner over a row of upper teeth"><path d="M40 70 Q300 10 560 70 L560 140 Q300 108 40 140 Z" fill="#ee9285"/><rect x="62" y="128" width="46" height="74" rx="16" fill="#fffaf2" stroke="#e8d9c8" stroke-width="2"/><rect x="110" y="120" width="52" height="88" rx="18" fill="#fffaf2" stroke="#e8d9c8" stroke-width="2"/><rect x="164" y="110" width="62" height="106" rx="21" fill="#fffaf2" stroke="#e8d9c8" stroke-width="2"/><rect x="228" y="104" width="70" height="116" rx="24" fill="#fffaf2" stroke="#e8d9c8" stroke-width="2"/><rect x="302" y="104" width="70" height="116" rx="24" fill="#fffaf2" stroke="#e8d9c8" stroke-width="2"/><rect x="374" y="110" width="62" height="106" rx="21" fill="#fffaf2" stroke="#e8d9c8" stroke-width="2"/><rect x="438" y="120" width="52" height="88" rx="18" fill="#fffaf2" stroke="#e8d9c8" stroke-width="2"/><rect x="492" y="128" width="46" height="74" rx="16" fill="#fffaf2" stroke="#e8d9c8" stroke-width="2"/><path d="M48 134 Q300 72 552 134 L548 204 Q456 214 432 226 Q300 252 168 226 Q144 214 52 204 Z" fill="#9fd4ea" fill-opacity=".34" stroke="#4f9fc0" stroke-width="4" stroke-linejoin="round"/><path d="M96 142 Q300 94 504 142" fill="none" stroke="#fff" stroke-width="6" stroke-linecap="round" opacity=".8"/></svg></div></div>
+
+<div class="band"><div class="w two mid doc">
+  <img src="https://assets.cdn.filesafe.space/4qVVB8UPJMyTrZ2HJqD3/media/67696e164693510e3555a188.webp" alt="Dr. TJ Dhillon" loading="lazy" decoding="async">
+  <div>
+    <p class="eye">Meet your dentist</p>
+    <h2>Dr. TJ Dhillon</h2>
+    <p class="role" id="lv-reg"></p>
+    <p>Dr. Dhillon takes time to explain each step, so you know what comes next.</p>
+    <p>Each plan is built around you, your mouth and your goals.</p>
+    <p>Bring your questions. You will get straight answers.</p>
+    <a class="btn" href="#lv-book">Book my consultation &#8594;</a>
+  </div>
+</div></div>
+
+<div class="band dark center"><div class="w">
+  <p class="eye">How it works</p>
+  <h2>Your path to a straighter smile</h2>
+  <div class="steps">
+    <div><b>1</b><h3>Consultation and exam</h3><p>We check your mouth and listen to what you want.</p></div>
+    <div><b>2</b><h3>Your treatment plan</h3><p>You see the planned steps, the likely timing and estimated costs before you decide.</p></div>
+    <div><b>3</b><h3>Your aligners</h3><p>You wear custom clear trays and change them on the schedule in your plan, with check-ups along the way.</p></div>
+  </div>
+</div></div>
+
+<div class="band cream center"><div class="w">
+  <p class="eye">Our clinic</p>
+  <h2>Inside Mountcrest Dental</h2>
+  <div class="gal">
+    <div class="crop"><img src="https://assets.cdn.filesafe.space/4qVVB8UPJMyTrZ2HJqD3/media/6769b390087a9c3ad129f60d.png" alt="The Mountcrest Dental team" loading="lazy" decoding="async"></div>
+    <div class="crop"><img src="https://assets.cdn.filesafe.space/4qVVB8UPJMyTrZ2HJqD3/media/6769c7a6469351a3b45a2a8b.png" alt="A patient talking with a dentist" loading="lazy" decoding="async"></div>
+  </div>
+</div></div>
+
+<div class="band center"><div class="w narrow">
+  <p class="eye">Questions</p>
+  <h2>Your questions, answered</h2>
+  <details><summary>How much does Invisalign cost?</summary><p>It depends on how much your teeth need to move and how long that takes. You get an estimate after your assessment, before you agree to anything.</p></details>
+  <details><summary>Will my insurance cover it?</summary><p>Orthodontic coverage differs a lot between plans. Bring your plan details and we can check what applies.</p></details>
+  <details><summary>Is Invisalign right for me?</summary><p>It is used for many cases of crowding, gaps and bite problems, but not all. An assessment shows whether it suits yours.</p></details>
+  <details><summary>How long do I wear the aligners?</summary><p>Usually 20 to 22 hours a day. You take them out to eat, brush and floss.</p></details>
+  <details><summary>How long does treatment take?</summary><p>Often between several months and two years. Your plan shows your own estimate.</p></details>
+  <details><summary>Are there any downsides?</summary><p>Expect some pressure or soreness with new trays. Results depend on wearing them as directed, and retainers are needed afterwards so teeth do not drift back.</p></details>
+  <details><summary>Where are you, and when are you open?</summary><p>865 Upper James St, Unit 4, Hamilton, ON L9C 3A3. Monday to Thursday 9 am to 6 pm, Friday 9 am to 2 pm, closed weekends.</p></details>
+</div></div>
+
+<div class="band dark center final"><div class="w">
+  <h2>Ready to ask about Invisalign?</h2>
+  <p>Book a consultation and get a clear plan for your smile.</p>
+  <div class="row"><a class="btn" href="#lv-book">Book my consultation &#8594;</a><a class="btn line" href="tel:+19053888888">Call (905) 388-8888</a></div>
+</div></div>
+
+<footer><div class="w">
+  <p><b>Visit us:</b> 865 Upper James St, Unit 4, Hamilton, ON L9C 3A3. <a href="https://www.google.com/maps/search/?api=1&query=Mountcrest+Dental+865+Upper+James+Street+Hamilton+Ontario">Directions</a></p>
+  <p>Invisalign is a trademark of Align Technology, Inc. This page is general information, not dental advice. Suitability, results and costs differ from person to person and are confirmed after an assessment.</p>
+  <p><a href="https://www.mountcrestdental.com/privacy-policy">Privacy policy</a> <a href="https://www.mountcrestdental.com/terms-of-use">Terms of use</a></p>
+</div></footer>
+<div id="lv-bar"><a class="btn line" href="tel:+19053888888">Call</a><a class="btn" href="#lv-book">Book consultation</a></div>
+</div><!-- /#lvRoot -->
+<script>
+/* ---------- Fill these in ---------- */
+var LVCFG = {
+  FORM_ENDPOINT: "https://services.leadconnectorhq.com/hooks/aToC3gOsJWUeNc2heTpJ/webhook-trigger/558fb05a-aec4-43f4-aab6-72f00fee20e8",
+  THANK_YOU_URL: "",   // full address of the thank-you page; empty shows a message on this page
+  REGISTRATION: "",    // e.g. "Dr. Dhillon is a general dentist." (the clinic must confirm)
+  LIVE_HOSTS: ["mountcrest.getyourbestsmile.com"], // the pixel runs only here
+  PIXEL_ID: "1040386055089735",
+  PIXEL_EVENT: "Lead"
+};
+(function () {
+var LVROOT = document.getElementById("lvRoot") || document;
+
+/* GHL wraps the block in padded, width-limited divs. Never touch overflow-x on html or body:
+   it makes the root a scroll container and iOS Safari ignores swipes for the first seconds. */
+var RESET = [["padding", "0px"], ["margin", "0px"], ["max-width", "none"], ["width", "100%"], ["border-width", "0px"], ["background-color", "transparent"]];
+function killGaps(compare) {
+  var wrote = 0;
+  for (var el = LVROOT.parentElement; el && el !== document.documentElement; el = el.parentElement) {
+    var cs = compare ? getComputedStyle(el) : null;
+    RESET.forEach(function (r) {
+      var p = r[0], v = r[1];
+      var mine = el.style.getPropertyPriority(p) === "important";
+      if (mine) return;
+      if (cs && p !== "width") {
+        var now = p === "padding" || p === "margin" || p === "border-width"
+          ? ["top", "right", "bottom", "left"].map(function (s) { return cs.getPropertyValue(p === "border-width" ? "border-" + s + "-width" : p + "-" + s); }).every(function (x) { return x === "0px"; })
+          : cs.getPropertyValue(p) === (p === "background-color" ? "rgba(0, 0, 0, 0)" : v);
+        if (now) return;
+      }
+      el.style.setProperty(p, v, "important"); wrote++;
+    });
+  }
+  [document.documentElement, document.body].forEach(function (el) { if (el.style.overflowX) { el.style.removeProperty("overflow-x"); wrote++; } });
+  return wrote;
+}
+
+function main() {
+  var $ = function (i) { return document.getElementById("lv-" + i); };
+  var live = LVCFG.LIVE_HOSTS.indexOf(location.hostname) > -1;
+
+  var fit = function () { LVROOT.style.setProperty("--lvw", document.documentElement.clientWidth + "px"); };
+  fit(); addEventListener("resize", fit); addEventListener("load", fit);
+  // Another GHL widget can leave the page locked.
+  var unlock = function () { if (document.body.style.overflow === "hidden") document.body.style.overflow = ""; };
+  var wait = 250;
+  (function again() { setTimeout(function () { unlock(); fit(); if (killGaps(true) && wait < 4000) { wait *= 2; again(); } }, wait); })();
+
+  if (live && LVCFG.PIXEL_ID) {
+    var had = !!window.fbq;
+    if (!had) !function(f,b,e,v,n,t,s){n=f.fbq=function(){n.callMethod?n.callMethod.apply(n,arguments):n.queue.push(arguments)};if(!f._fbq)f._fbq=n;n.push=n;n.loaded=!0;n.version='2.0';n.queue=[];t=b.createElement(e);t.async=!0;t.src=v;s=b.getElementsByTagName(e)[0];s.parentNode.insertBefore(t,s)}(window,document,'script','https://connect.facebook.net/en_US/fbevents.js');
+    // GHL's funnel settings may already have set this pixel up; a second init double counts.
+    var st = window.fbq.getState && window.fbq.getState();
+    var known = st && st.pixels.some(function (p) { return p.id === LVCFG.PIXEL_ID; });
+    if (!known) window.fbq("init", LVCFG.PIXEL_ID);
+    if (!had) window.fbq("track", "PageView");
+  }
+
+  $("reg").textContent = LVCFG.REGISTRATION;
+
+  // GHL can swallow hash links.
+  var calm = matchMedia("(prefers-reduced-motion:reduce)");
+  LVROOT.querySelectorAll('a[href^="#"]').forEach(function (a) {
+    a.addEventListener("click", function (e) {
+      var t = document.getElementById(a.getAttribute("href").slice(1));
+      if (!t) return;
+      e.preventDefault(); t.scrollIntoView({behavior: calm.matches ? "auto" : "smooth"});
+    });
+  });
+  /* Form */
+  var F = $("book"), val = function (i) { return $(i).value.trim(); };
+  var rules = {
+    name: function () { return val("name").length > 1 ? "" : "Enter your name."; },
+    phone: function () { return val("phone").replace(/\D/g, "").replace(/^1(?=\d{10}$)/, "").length === 10 ? "" : "Enter a 10-digit phone number."; }
+  };
+  function check(k) { var m = rules[k](); $("e-" + k).textContent = m; if ($(k)) $(k).setAttribute("aria-invalid", !!m); return !m; }
+  ["name", "phone"].forEach(function (k) { $(k).addEventListener("blur", function () { if ($(k).value) check(k); }); $(k).addEventListener("input", function () { if ($("e-" + k).textContent) check(k); }); });
+  var q = new URLSearchParams(location.search), src = {};
+  "utm_source utm_medium utm_campaign utm_term utm_content fbclid gclid ad_id adset_id campaign_id".split(" ").forEach(function (k) { if (q.get(k)) src[k] = q.get(k).slice(0, 200); });
+
+  function send(json) {
+    return fetch(LVCFG.FORM_ENDPOINT, {method: "POST", keepalive: true, headers: {"Content-Type": "application/json"}, body: json})
+      .then(function (r) { if (!r.ok) throw new Error("refused"); }, function () {
+        // No preflight for text/plain. The reply is unreadable, so a sent request counts as delivered.
+        return fetch(LVCFG.FORM_ENDPOINT, {method: "POST", keepalive: true, mode: "no-cors", headers: {"Content-Type": "text/plain;charset=UTF-8"}, body: json});
+      });
+  }
+  function thanks() {
+    F.reset(); F.innerHTML = '<h2 tabindex="-1">Request received</h2><p>The clinic will call you to choose a time. If you would rather call now, the number is <a href="tel:+19053888888">(905) 388-8888</a>.</p>'; F.firstChild.focus();
+  }
+  var busy = false;
+  F.addEventListener("submit", function (e) {
+    e.preventDefault(); e.stopPropagation(); if (busy) return;
+    Object.keys(rules).forEach(function (k) { $("e-" + k).textContent = ""; });
+    var order = ["name", "phone"];
+    for (var i = 0; i < order.length; i++) if (!check(order[i])) { $(order[i]).focus(); return; }
+    if ($("web").value) { thanks(); return; }
+    if (!LVCFG.FORM_ENDPOINT) { $("msg").textContent = "This preview isn't connected yet, so nothing was sent. Call (905) 388-8888 to book."; return; }
+    busy = true; $("send").textContent = "Sending…"; $("msg").textContent = "";
+    var name = val("name"), parts = name.split(/\s+/);
+    var data = {name: name, full_name: name, first_name: parts[0], last_name: parts.slice(1).join(" "), phone: val("phone"),
+      company: "", company_name: "", source: F.dataset.source, interest: F.dataset.interest, submitted_at: new Date().toISOString(), page: location.origin + location.pathname};
+    for (var k in src) data[k] = src[k];
+    send(JSON.stringify(data)).then(function () {
+      // Nothing about the person or their answers goes to the pixel.
+      var tracked = live && window.fbq;
+      if (tracked) window.fbq("trackSingle", LVCFG.PIXEL_ID, LVCFG.PIXEL_EVENT, {}, {eventID: "lv" + Date.now() + Math.random().toString(36).slice(2)});
+      if (!LVCFG.THANK_YOU_URL) return thanks();
+      setTimeout(function () {
+        try {
+          var u = new URL(LVCFG.THANK_YOU_URL, location.href); u.searchParams.set("first_name", parts[0]);
+          location.replace(u.href);
+        } catch (err) { thanks(); }
+      }, tracked ? 350 : 0);
+    }).catch(function () { $("msg").textContent = "That didn't go through. Your answers are still here. Try again, or call (905) 388-8888."; busy = false; $("send").textContent = "Book my consultation \u2192"; });
+  });
+
+  if ("IntersectionObserver" in window) new IntersectionObserver(function (r) { $("bar").classList.toggle("off", r[0].isIntersecting); }).observe(F);
+}
+
+// Writes only before first paint; anything that forces layout waits.
+function boot() {
+  killGaps(false);
+  if (window.requestIdleCallback) requestIdleCallback(main, {timeout: 400});
+  else requestAnimationFrame(function () { requestAnimationFrame(main); });
+}
+if (document.readyState === "loading") document.addEventListener("DOMContentLoaded", boot); else boot();
+})();
+</script>
+<script>
+// GHL adds its own icon after ours, so this runs again once the page has settled.
+(function(){function f(){document.querySelectorAll('link[rel*="icon"]').forEach(function(l){l.remove()});var l=document.createElement("link");l.rel="icon";l.href="https://storage.googleapis.com/msgsndr/4qVVB8UPJMyTrZ2HJqD3/media/6776b2cbce41a674e47ebc8f.png";document.head.appendChild(l)}f();addEventListener("load",f);setTimeout(f,1500)})();
+</script>

@@ -76,3 +76,6 @@ footer{padding-bottom:calc(100px + env(safe-area-inset-bottom,0px))}
 #lv-bar .btn{min-height:48px}}
 @media(hover:none){header{background:#fff;-webkit-backdrop-filter:none;backdrop-filter:none}}
 @media(prefers-reduced-motion:reduce){*{transition:none!important}}
+.hero .two{grid-template-areas:"intro form" "more form";grid-template-rows:auto 1fr;row-gap:0}
+.hero .intro{grid-area:intro}.hero form{grid-area:form}.hero .more{grid-area:more}
+@media(max-width:860px){.hero .two{grid-template-areas:"intro" "form" "more";grid-template-rows:none;row-gap:22px}.hero{padding-top:28px}.hero .sub{margin:14px 0}.hero .box{margin-top:0}}
