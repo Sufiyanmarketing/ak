@@ -27,7 +27,7 @@
 #lvRoot h1,#lvRoot h2,#lvRoot h3,#lvRoot .q,#lvRoot .brand,#lvRoot .vid strong{font-family:"Baloo 2",Mukta,sans-serif!important;color:#2e0a16!important}
 #lvRoot .plum,#lvRoot .plum p{color:#fff!important}
 #lvRoot .plum h3{color:#ffc21a!important}
-#lvRoot .btn,#lvRoot .opt input:checked+span{color:#fff!important}
+#lvRoot .btn{color:#fff!important}
 
 #lvRoot{--haldi:#ffc21a;--plum:#4a0f22;--chilli:#c81e1e;--cream:#fff3d1;--ink:#2e0a16;--line:#e2cfae;color-scheme:light}
 #lvRoot *{box-sizing:border-box;min-width:0}
@@ -43,20 +43,13 @@
 #lvRoot .lead{font-size:20px;line-height:1.4}
 #lvRoot .thali{display:block;width:100%;max-width:430px;margin:4px auto 0}
 #lvRoot .card{background:#fff;border-radius:18px;padding:22px;box-shadow:0 10px 0 #d99a00;scroll-margin-top:12px}
-#lvRoot .card fieldset{border:0;padding:0;margin:0}
-#lvRoot .step{font-weight:600;font-size:15px;margin-bottom:6px}
 #lvRoot .track{height:8px;border-radius:4px;background:var(--cream);margin-bottom:16px;overflow:hidden}#lvRoot .track i{display:block;height:100%;width:25%;background:var(--chilli);transition:width .25s}
-#lvRoot .q{font:800 25px/1.15 "Baloo 2",sans-serif;padding:0;margin-bottom:14px}
-#lvRoot .opt{position:relative;display:block;margin-bottom:10px}
-#lvRoot .opt input{position:absolute;opacity:0;inset:0;width:100%;height:100%;cursor:pointer;margin:0}
-#lvRoot .opt span{display:flex;align-items:center;min-height:54px;padding:9px 16px;border:2px solid var(--line);border-radius:12px;font-weight:600;font-size:18px;line-height:1.25}
-#lvRoot .opt:hover span{border-color:var(--plum)}#lvRoot .opt input:checked+span{background:var(--plum);border-color:var(--plum);color:#fff}#lvRoot .opt input:focus-visible+span{outline:3px solid var(--chilli);outline-offset:2px}
+#lvRoot .q{font:800 28px/1.1 "Baloo 2",sans-serif;padding:0;margin-bottom:14px}
 #lvRoot .f{display:block;font-weight:700;margin-bottom:12px}
 #lvRoot .f input{display:block;width:100%;height:52px;margin-top:4px;padding:0 14px;font:400 18px Mukta,sans-serif;color:var(--ink);background:#fff;border:2px solid var(--line);border-radius:12px}
 #lvRoot .f input:focus{outline:3px solid var(--haldi);border-color:var(--plum)}#lvRoot .f input.bad{border-color:var(--chilli)}
 #lvRoot .btn{display:flex;align-items:center;justify-content:center;min-height:58px;padding:8px 26px;border:0;border-radius:12px;background:var(--chilli);color:#fff;font:700 20px/1.2 Mukta,sans-serif;text-decoration:none;cursor:pointer}
-#lvRoot .btn:hover{background:#a81515}#lvRoot .btn:focus-visible,#lvRoot .back:focus-visible,#lvRoot .vid:focus-visible,#lvRoot summary:focus-visible{outline:3px solid var(--plum);outline-offset:3px}#lvRoot .btn:disabled{opacity:.7}#lvRoot .card .btn{width:100%}
-#lvRoot .back{background:none;border:0;min-height:44px;padding:0 8px 0 0;font:600 16px Mukta,sans-serif;text-decoration:underline;color:var(--ink);cursor:pointer}
+#lvRoot .btn:hover{background:#a81515}#lvRoot .btn:focus-visible,#lvRoot .vid:focus-visible,#lvRoot summary:focus-visible{outline:3px solid var(--plum);outline-offset:3px}#lvRoot .btn:disabled{opacity:.7}#lvRoot .card .btn{width:100%}
 #lvRoot .err{color:#a81515;font-weight:700;margin:0}#lvRoot .err:not(:empty){margin-bottom:10px}
 #lvRoot .fine{font-size:14px;line-height:1.4;margin:12px 0 0}
 #lvRoot .hp{position:absolute;left:-9999px}
@@ -83,7 +76,6 @@
 @media(max-width:899px){#lvRoot .vids{display:flex;overflow-x:auto;scroll-snap-type:x mandatory;margin-inline:-18px;padding-inline:18px;scroll-padding-left:18px}#lvRoot .vid{flex:0 0 190px;scroll-snap-align:start}#lvRoot .steps{grid-template-columns:repeat(2,minmax(0,1fr))}#lvRoot .thali{max-width:330px}
 #lvRoot .sticky{display:block;position:fixed;z-index:9;left:0;right:0;bottom:0;padding:10px 18px calc(10px + env(safe-area-inset-bottom));background:#fff;border-top:2px solid var(--line)}#lvRoot .sticky.away{visibility:hidden}}
 @media(max-width:640px){#lvRoot .two,#lvRoot .coach{grid-template-columns:1fr}#lvRoot .steps{grid-template-columns:1fr;gap:18px}#lvRoot .coach>img{max-width:230px}#lvRoot .certs img{width:calc(50% - 7px)}}
-@media(prefers-reduced-motion:reduce){#lvRoot .track i{transition:none}}
 
 </style>
 <div id="lvRoot">
@@ -105,31 +97,16 @@
       </svg>
     </div>
     <form class="card" id="lead" novalidate>
-      <p class="step" id="stepTxt" aria-live="polite">Question 1 of 3</p>
-      <div class="track"><i id="fill"></i></div>
-      <fieldset data-s="0"><legend class="q" tabindex="-1">What do you want most right now?</legend>
-        <label class="opt"><input type="radio" name="goal" value="Lose belly fat"><span>Lose belly fat</span></label>
-        <label class="opt"><input type="radio" name="goal" value="More energy after work"><span>More energy after work</span></label>
-        <label class="opt"><input type="radio" name="goal" value="Get back in shape after pregnancy"><span>Get back in shape after having a baby</span></label>
-        <label class="opt"><input type="radio" name="goal" value="Get stronger"><span>Get stronger</span></label></fieldset>
-      <fieldset data-s="1" hidden><legend class="q" tabindex="-1">When do you want to start?</legend>
-        <label class="opt"><input type="radio" name="start" value="This week"><span>This week</span></label>
-        <label class="opt"><input type="radio" name="start" value="This month"><span>This month</span></label>
-        <label class="opt"><input type="radio" name="start" value="Just looking"><span>I am just looking</span></label></fieldset>
-      <fieldset data-s="2" hidden><legend class="q" tabindex="-1">The call is free. Coaching is paid. If the plan fits you, are you ready to invest in it?</legend>
-        <label class="opt"><input type="radio" name="invest" value="Yes"><span>Yes, if it fits me</span></label>
-        <label class="opt"><input type="radio" name="invest" value="Need price first"><span>Maybe, I need the price first</span></label>
-        <label class="opt"><input type="radio" name="invest" value="Not now"><span>Not right now</span></label></fieldset>
-      <fieldset data-s="3" hidden><legend class="q" tabindex="-1">Where should we call you?</legend>
+      <div id="fields">
+        <h2 class="q">Book your free 1-1 call</h2>
         <label class="f">Name<input id="name" autocomplete="name"></label>
-        <label class="f">Mobile number<input id="phone" type="tel" inputmode="tel" autocomplete="tel" placeholder="416 555 0123"></label>
-        <label class="f">Email<input id="email" type="email" inputmode="email" autocomplete="email"></label>
+        <label class="f">WhatsApp number<input id="phone" type="tel" inputmode="tel" autocomplete="tel" placeholder="416 555 0123"></label>
         <div class="hp" aria-hidden="true"><label>Leave this empty<input id="website" tabindex="-1" autocomplete="off"></label></div>
         <p class="err" id="err" role="alert"></p>
-        <button class="btn" id="go" type="submit">Choose my call time</button>
-        <p class="fine">You agree that FitCoachJas can contact you by phone, WhatsApp and email about your call. Opt out any time.</p></fieldset>
-      <div id="done" hidden><p class="q">Thank you. Your details are complete.</p><p id="doneTxt">Keep your phone nearby. Our team will contact you to set the call.</p></div>
-      <button class="back" id="back" type="button" hidden>Back</button>
+        <button class="btn" id="go" type="submit">Book my free call</button>
+        <p class="fine">The call is free. Coaching is a paid program. You agree that FitCoachJas can contact you by WhatsApp and phone about your call. Opt out any time.</p>
+      </div>
+      <div id="done" hidden><p class="q">Thank you. We have your details.</p><p id="doneTxt">Our team will message you on WhatsApp to set the call.</p></div>
     </form>
   </div>
 </div></header>
@@ -180,7 +157,7 @@
 
 <section class="band end"><div class="w">
   <h2>Your next plan can start with the food at home</h2>
-  <p>Three quick questions, then choose your call time.</p>
+  <p>Leave your name and WhatsApp number, then choose your call time.</p>
   <a class="btn" href="#lead" data-go>Book my free 1-1 call</a>
   <p class="foot">Clients shared their videos with permission. Results vary. FitCoachJas gives fitness and lifestyle coaching, not medical advice. team@fitcoachjas.com · <a href="https://fitcoachjas.com/termsfitcoachjas">Terms</a></p>
 </div></section>
@@ -263,22 +240,6 @@ if (FCJ.LIVE) {
     a.querySelector('.shot').innerHTML = `<video src="${a.href}" controls autoplay playsinline></video>`;
   });
 
-  const steps = [...form.querySelectorAll('fieldset')]; let at = 0;
-  const show = (n, move) => {
-    at = n; steps.forEach((s, i) => { s.hidden = i !== n; });
-    $('stepTxt').textContent = n < 3 ? `Question ${n + 1} of 3` : 'Last step';
-    $('fill').style.width = (n + 1) * 25 + '%'; $('back').hidden = n === 0;
-    if (move) steps[n].querySelector('legend').focus({ preventScroll: true });
-  };
-  let key = false;                                // arrow keys move between answers without jumping ahead
-  form.addEventListener('keydown', e => {
-    key = /^Arrow/.test(e.key);
-    if (e.key === 'Enter' && e.target.type === 'radio') { e.preventDefault(); if (form.elements[e.target.name].value) show(at + 1, true); }
-  });
-  form.addEventListener('pointerdown', () => { key = false; });
-  form.addEventListener('click', e => { if (e.target.type === 'radio' && !key && at < 3) { const n = at + 1; setTimeout(() => show(n, true), 160); } });
-  $('back').addEventListener('click', () => show(at - 1, true));
-
   const toPhone = v => {
     let d = v.replace(/\D/g, ''), intl = v.trim().startsWith('+');
     if (!intl && d.startsWith('00')) { d = d.slice(2); intl = true; }
@@ -287,8 +248,7 @@ if (FCJ.LIVE) {
   };
   const rules = {
     name: [v => v.trim().length > 1, 'Please enter your name.'],
-    phone: [v => !!toPhone(v), 'Please enter your full mobile number, like 416 555 0123. Outside Canada and the US, start with + and your country code.'],
-    email: [v => /^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(v.trim()), 'Please check your email, like name@gmail.com.']
+    phone: [v => !!toPhone(v), 'Please enter your full WhatsApp number, like 416 555 0123. Outside Canada and the US, start with + and your country code.']
   };
   Object.keys(rules).forEach(id => $(id).addEventListener('input', () => { if (rules[id][0]($(id).value)) { $(id).classList.remove('bad'); $('err').textContent = ''; } }));
 
@@ -300,32 +260,28 @@ if (FCJ.LIVE) {
       catch (y) { return false; }
     }
   };
-  const done = t => { steps.forEach(s => { s.hidden = true; }); $('back').hidden = true; $('stepTxt').textContent = 'Done'; $('fill').style.width = '100%'; if (t) $('doneTxt').textContent = t; $('done').hidden = false; };
+  const done = t => { $('fields').hidden = true; if (t) $('doneTxt').textContent = t; $('done').hidden = false; };
 
   form.addEventListener('submit', async e => {
     e.preventDefault();
-    if (at < 3) return;
     if ($('website').value) return done();        // bots fill the hidden field
     for (const id of Object.keys(rules)) if (!rules[id][0]($(id).value)) { $(id).classList.add('bad'); $('err').textContent = rules[id][1]; $(id).focus(); return; }
-    const v = n => form.elements[n].value, name = $('name').value.trim(), parts = name.split(/\s+/);
-    // Hot = soon and ready. Cold = just looking, or not ready to pay.
-    const score = v('start') === 'Just looking' || v('invest') === 'Not now' ? 'Cold' : v('start') === 'This week' && v('invest') === 'Yes' ? 'Hot' : 'Warm';
-    if (!FCJ.LIVE) return done(`Preview only: nothing was sent. This lead would be marked ${score}, then go to your booking calendar.`);
+    const name = $('name').value.trim(), parts = name.split(/\s+/);
+    if (!FCJ.LIVE) return done('Preview only: nothing was sent. On the live site, this person goes to your booking calendar next.');
     const go = $('go'); go.disabled = true; go.textContent = 'Sending…';
     const utm = {};
     ['utm_source','utm_medium','utm_campaign','utm_term','utm_content','fbclid','ad_id','adset_id','campaign_id'].forEach(k => { if (qs.get(k)) utm[k] = qs.get(k); });
     const ok = await send({
-      first_name: parts[0], last_name: parts.slice(1).join(' '), full_name: name, email: $('email').value.trim(), phone: toPhone($('phone').value),
-      goal: v('goal'), start_when: v('start'), ready_to_invest: v('invest'), lead_score: score,
+      first_name: parts[0], last_name: parts.slice(1).join(' '), full_name: name, phone: toPhone($('phone').value),
       timezone: Intl.DateTimeFormat().resolvedOptions().timeZone,
-      tags: 'fit-check-lead,lead-page,roti-plan,lead-' + score.toLowerCase(), source: 'Roti plan page', ...utm
+      tags: 'fit-check-lead,lead-page,roti-plan', source: 'Roti plan page', ...utm
     });
-    if (!ok) { go.disabled = false; go.textContent = 'Choose my call time'; $('err').textContent = 'That did not go through. Please check your connection and tap the button again.'; return; }
-    // The thank-you page fires Lead when it finds this cookie. Cold leads get no cookie, so Meta learns only from better leads.
+    if (!ok) { go.disabled = false; go.textContent = 'Book my free call'; $('err').textContent = 'That did not go through. Please check your connection and tap the button again.'; return; }
+    // The thank-you page fires Lead when it finds this cookie.
     const id = 'lead-' + Date.now(), dom = '; path=/; domain=.fitcoachjas.com';
     document.cookie = 'fcj_call=; max-age=0' + dom;
-    document.cookie = score === 'Cold' ? 'fcj_lead=; max-age=0' + dom : 'fcj_lead=' + id + '; max-age=600' + dom;
-    if (score !== 'Cold' && !document.cookie.includes(id)) { fbq('track', 'Lead', { content_name: 'Free 1-1 consult' }, { eventID: id }); await new Promise(r => setTimeout(r, 350)); }
+    document.cookie = 'fcj_lead=' + id + '; max-age=600' + dom;
+    if (!document.cookie.includes(id)) { fbq('track', 'Lead', { content_name: 'Free 1-1 consult' }, { eventID: id }); await new Promise(r => setTimeout(r, 350)); }
     location.replace(FCJ.THANK_YOU_URL);
   });
 
