@@ -1,0 +1,9 @@
+.narrow-c{max-width:760px}
+.dark .sub{font-size:19px;margin:16px auto 26px;max-width:52ch}
+.dark .btn.huge{font-size:21px;min-height:66px;padding:16px 34px}
+.small{font-size:14px;margin-top:14px}
+.steps.two-up{grid-template-columns:repeat(2,minmax(0,1fr))}
+.cream .steps>div{background:#fff;border-color:#f0e2db}
+.face{width:150px;height:150px;border-radius:50%;object-fit:cover;object-position:50% 12%;margin:0 auto 18px;border:3px solid var(--coral)}
+.center h2+p{max-width:52ch;margin:0 auto}
+@media(max-width:860px){.steps.two-up{grid-template-columns:minmax(0,1fr)}footer{padding-bottom:32px}}
