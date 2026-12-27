@@ -120,7 +120,7 @@
 var LV_IMG={};
 window.FCJ = {
   PIXEL_ID: "4804348219848310",
-  WEBHOOK_URL: "https://services.leadconnectorhq.com/hooks/RvPe084WBhuM5fJJ0fbU/webhook-trigger/5d158211-0c45-4394-b5cf-734d065e4e7d",
+  WEBHOOK_URL: "https://services.leadconnectorhq.com/hooks/RvPe084WBhuM5fJJ0fbU/webhook-trigger/c504d295-bc4d-4b44-bca2-5ab85aab6f9f",
   LIVE: /(^|\.)fitcoachjas\.com$/.test(location.hostname) // anywhere else is a preview: nothing is sent, no pixel
 };
 if (FCJ.LIVE) {
@@ -205,10 +205,10 @@ if (FCJ.LIVE) {
     const at = new Date(+t.value), o = parts(at, OFFICE), h = +o.hour, label = fmt(at, { weekday: 'long', month: 'long', day: 'numeric', hour: 'numeric', minute: '2-digit', timeZoneName: 'short' });
     if (!FCJ.LIVE) { showDone(label); $('note').textContent = 'Preview only: nothing was sent.'; return; }
     const go = $('go'); go.disabled = true; go.textContent = 'Booking…';
-    const n = name.split(/\s+/);
+    const n = name.split(/\s+/), date = `${o.month}-${o.day}-${o.year}`, time = `${p2(h % 12 || 12)}:${o.minute} ${h < 12 ? 'AM' : 'PM'}`;
     const ok = await send({
       first_name: n[0], last_name: n.slice(1).join(' '), full_name: name, phone,
-      call_datetime: `${o.month}-${o.day}-${o.year} ${p2(h % 12 || 12)}:${o.minute} ${h < 12 ? 'AM' : 'PM'}`,   // Toronto time, GHL date-time format
+      call_date: date, call_time: time, call_datetime: date + ' ' + time,   // Toronto time, GHL date-time format
       call_time_local: label, timezone: here, tags: 'call-requested,roti-plan', source: 'Roti plan page - call time'
     });
     if (!ok) { go.disabled = false; go.textContent = 'Book this time'; $('err').textContent = 'That did not go through. Please check your connection and tap the button again.'; return; }

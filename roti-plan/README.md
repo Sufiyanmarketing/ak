@@ -10,5 +10,5 @@
 
 - Goes on fitcoachjas.com/thx-youu. Build with `python3 build_ghl.py thx --noindex` and paste `thx/ghl-block.html`.
 - The landing page passes the name and number in a 30-minute cookie (`fcj_contact`), never in the URL.
-- The webhook gets two posts for each person: first name and number, then the same plus `call_datetime` (Toronto time, `MM-DD-YYYY HH:MM AM/PM`), tag `call-requested`.
+- Two webhooks: the landing page posts name and number to `5d158211…`; this page posts name, number, `call_date`, `call_time` and `call_datetime` (Toronto time, `MM-DD-YYYY HH:MM AM/PM`), tag `call-requested`, to `c504d295…`.
 - Call hours, days off and notice time are at the top of the script. The page does not know which times are already taken in GoHighLevel.
