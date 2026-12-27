@@ -1,0 +1,274 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Roti plan landing page</title>
+<meta name="claude:search" content="Landing page for FitCoachJas online coaching. Visitors answer three quick questions, leave their details and go to a call calendar. Yellow and maroon page with an illustrated thali, client videos, coach certificates and FAQs.">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<link href="https://fonts.googleapis.com/css2?family=Baloo+2:wght@700;800&family=Mukta:wght@400;600;700&display=swap" rel="stylesheet">
+<script>
+window.FCJ = {
+  PIXEL_ID: "4804348219848310",
+  WEBHOOK_URL: "https://services.leadconnectorhq.com/hooks/RvPe084WBhuM5fJJ0fbU/webhook-trigger/5d158211-0c45-4394-b5cf-734d065e4e7d",
+  THANK_YOU_URL: "https://fitcoachjas.com/thank-youu",   // holds the booking calendar; fires Lead (from the cookie) and Schedule
+  LIVE: /(^|\.)fitcoachjas\.com$/.test(location.hostname) // anywhere else is a preview: nothing is sent, no pixel
+};
+if (FCJ.LIVE) {
+  !function(f,b,e,v,n,t,s){if(f.fbq)return;n=f.fbq=function(){n.callMethod?n.callMethod.apply(n,arguments):n.queue.push(arguments)};if(!f._fbq)f._fbq=n;n.push=n;n.loaded=!0;n.version='2.0';n.queue=[];t=b.createElement(e);t.async=!0;t.src=v;s=b.getElementsByTagName(e)[0];s.parentNode.insertBefore(t,s)}(window,document,'script','https://connect.facebook.net/en_US/fbevents.js');
+  fbq('set', 'autoConfig', false, FCJ.PIXEL_ID);          // stops Meta collecting button text from the answers
+  if (![].some.call(document.scripts, function (s) { return new RegExp("init['\"],\\s*['\"]" + FCJ.PIXEL_ID).test(s.textContent); })) { fbq('init', FCJ.PIXEL_ID); fbq('track', 'PageView'); }
+}
+</script>
+<style>
+:root{--haldi:#ffc21a;--plum:#4a0f22;--chilli:#c81e1e;--cream:#fff3d1;--ink:#2e0a16;--line:#e2cfae;color-scheme:light}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:#fff;color:var(--ink);font:17px/1.5 Mukta,"Segoe UI",sans-serif;overflow-x:clip}
+img{display:block;max-width:100%}
+h1,h2,h3{font-family:"Baloo 2",Mukta,sans-serif;font-weight:800;line-height:1.05;margin:0 0 12px}
+h1{font-size:clamp(42px,7vw,68px);line-height:.98}h2{font-size:clamp(30px,4.4vw,42px)}h3{font-size:22px;line-height:1.15;margin-bottom:6px}
+p{margin:0 0 12px;max-width:62ch}
+.band{padding:clamp(34px,5vw,68px) max(5vw,18px)}.w{max-width:1120px;margin-inline:auto}
+.hero{background:var(--haldi);padding-top:18px}
+.brand{font:800 21px/1 "Baloo 2",sans-serif;margin-bottom:22px}
+.top{display:grid;gap:22px 48px}
+.lead{font-size:20px;line-height:1.4}
+.thali{display:block;width:100%;max-width:430px;margin:4px auto 0}
+.card{background:#fff;border-radius:18px;padding:22px;box-shadow:0 10px 0 #d99a00;scroll-margin-top:12px}
+.card fieldset{border:0;padding:0;margin:0}
+.step{font-weight:600;font-size:15px;margin-bottom:6px}
+.track{height:8px;border-radius:4px;background:var(--cream);margin-bottom:16px;overflow:hidden}.track i{display:block;height:100%;width:25%;background:var(--chilli);transition:width .25s}
+.q{font:800 25px/1.15 "Baloo 2",sans-serif;padding:0;margin-bottom:14px}
+.opt{position:relative;display:block;margin-bottom:10px}
+.opt input{position:absolute;opacity:0;inset:0;width:100%;height:100%;cursor:pointer;margin:0}
+.opt span{display:flex;align-items:center;min-height:54px;padding:9px 16px;border:2px solid var(--line);border-radius:12px;font-weight:600;font-size:18px;line-height:1.25}
+.opt:hover span{border-color:var(--plum)}.opt input:checked+span{background:var(--plum);border-color:var(--plum);color:#fff}.opt input:focus-visible+span{outline:3px solid var(--chilli);outline-offset:2px}
+.f{display:block;font-weight:700;margin-bottom:12px}
+.f input{display:block;width:100%;height:52px;margin-top:4px;padding:0 14px;font:400 18px Mukta,sans-serif;color:var(--ink);background:#fff;border:2px solid var(--line);border-radius:12px}
+.f input:focus{outline:3px solid var(--haldi);border-color:var(--plum)}.f input.bad{border-color:var(--chilli)}
+.btn{display:flex;align-items:center;justify-content:center;min-height:58px;padding:8px 26px;border:0;border-radius:12px;background:var(--chilli);color:#fff;font:700 20px/1.2 Mukta,sans-serif;text-decoration:none;cursor:pointer}
+.btn:hover{background:#a81515}.btn:focus-visible,.back:focus-visible,.vid:focus-visible,summary:focus-visible{outline:3px solid var(--plum);outline-offset:3px}.btn:disabled{opacity:.7}.card .btn{width:100%}
+.back{background:none;border:0;min-height:44px;padding:0 8px 0 0;font:600 16px Mukta,sans-serif;text-decoration:underline;color:var(--ink);cursor:pointer}
+.err{color:#a81515;font-weight:700;margin:0}.err:not(:empty){margin-bottom:10px}
+.fine{font-size:14px;line-height:1.4;margin:12px 0 0}
+.hp{position:absolute;left:-9999px}
+.vids{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:16px;margin-top:22px}
+.vid{color:inherit;text-decoration:none;display:block;border-radius:14px}
+.shot{position:relative;aspect-ratio:9/14;border-radius:14px;overflow:hidden;background:var(--plum);margin-bottom:8px}.shot img,.shot video{width:100%;height:100%;object-fit:cover;display:block}
+.shot b{position:absolute;left:10px;bottom:10px;background:var(--haldi);color:var(--ink);border-radius:8px;padding:4px 10px;font-size:15px}
+.vid strong{display:block;font:800 20px/1.15 "Baloo 2",sans-serif}
+.plum{background:var(--plum);color:#fff}.cream{background:var(--cream)}
+.two{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:32px 56px}
+.plum .two h3{font-size:28px;color:var(--haldi)}
+.steps{list-style:none;margin:24px 0 0;padding:0;display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:26px}
+.steps li{border-top:6px solid var(--haldi);padding-top:14px}
+.coach{display:grid;grid-template-columns:300px minmax(0,1fr);gap:26px 48px;align-items:center}
+.coach>img{width:100%;border-radius:18px}
+.certs{display:flex;gap:14px;margin-top:18px}.certs img{width:200px;border:1px solid var(--line);border-radius:6px}
+ul.tick{margin:0;padding-left:22px}ul.tick li{margin-bottom:8px}
+details{border-top:2px solid var(--line)}details:last-of-type{border-bottom:2px solid var(--line)}
+summary{font-weight:700;font-size:19px;padding:15px 0;cursor:pointer}details p{padding-bottom:6px}
+.end{background:var(--haldi)}.end .btn{max-width:360px;margin-top:18px}
+.foot{font-size:14px;margin-top:34px;max-width:80ch}.foot a{color:inherit}
+.sticky{display:none}
+@media(min-width:900px){.top{grid-template-columns:minmax(0,1fr) 430px;align-items:start}.thali{margin:6px 0 0}.card{padding:28px}}
+@media(max-width:899px){.vids{display:flex;overflow-x:auto;scroll-snap-type:x mandatory;margin-inline:-18px;padding-inline:18px;scroll-padding-left:18px}.vid{flex:0 0 190px;scroll-snap-align:start}.steps{grid-template-columns:repeat(2,minmax(0,1fr))}.thali{max-width:330px}
+.sticky{display:block;position:fixed;z-index:9;left:0;right:0;bottom:0;padding:10px 18px calc(10px + env(safe-area-inset-bottom));background:#fff;border-top:2px solid var(--line)}.sticky.away{visibility:hidden}}
+@media(max-width:640px){.two,.coach{grid-template-columns:1fr}.steps{grid-template-columns:1fr;gap:18px}.coach>img{max-width:230px}.certs img{width:calc(50% - 7px)}}
+@media(prefers-reduced-motion:reduce){.track i{transition:none}}
+</style>
+</head>
+<body>
+<header class="band hero"><div class="w">
+  <div class="brand">FitCoachJas</div>
+  <div class="top">
+    <div>
+      <h1 id="h1">Lose fat. Keep your roti.</h1>
+      <p class="lead" id="sub">A plan built around the dal, sabzi and roti you already cook. 1-1 online coaching for desi women in Canada and the US.</p>
+      <svg class="thali" viewBox="0 0 430 330" role="img" aria-label="A steel thali with roti, dal, sabzi, dahi and salad">
+        <ellipse cx="222" cy="182" rx="196" ry="140" fill="#d99a00"/>
+        <ellipse cx="215" cy="168" rx="196" ry="140" fill="#aeb4b8"/><ellipse cx="215" cy="164" rx="196" ry="138" fill="#dfe3e5"/><ellipse cx="215" cy="166" rx="176" ry="121" fill="#c9ced1"/><ellipse cx="215" cy="169" rx="174" ry="118" fill="#eef0f1"/>
+        <g><ellipse cx="148" cy="204" rx="86" ry="56" fill="#a9682a"/><ellipse cx="148" cy="198" rx="86" ry="56" fill="#e3ab62"/><ellipse cx="156" cy="190" rx="84" ry="54" fill="#a9682a"/><ellipse cx="156" cy="185" rx="84" ry="54" fill="#efc07c"/>
+        <g fill="#b8722f"><ellipse cx="122" cy="176" rx="13" ry="7"/><ellipse cx="168" cy="162" rx="10" ry="5"/><ellipse cx="192" cy="190" rx="14" ry="7"/><ellipse cx="146" cy="206" rx="11" ry="5"/><ellipse cx="156" cy="184" rx="6" ry="3"/><ellipse cx="108" cy="196" rx="6" ry="3"/></g></g>
+        <g id="b1"><ellipse cx="154" cy="98" rx="50" ry="33" fill="#8e969b"/><ellipse cx="154" cy="90" rx="50" ry="32" fill="#f7f8f8"/><ellipse cx="154" cy="92" rx="42" ry="25" fill="#e39a12"/><path d="M122 88q30-16 62 2" stroke="#ffd057" stroke-width="5" fill="none" stroke-linecap="round"/><g fill="#3f7d2c"><circle cx="146" cy="96" r="4"/><circle cx="166" cy="100" r="3"/><circle cx="160" cy="88" r="3"/></g></g>
+        <g><ellipse cx="262" cy="92" rx="50" ry="33" fill="#8e969b"/><ellipse cx="262" cy="84" rx="50" ry="32" fill="#f7f8f8"/><ellipse cx="262" cy="86" rx="42" ry="25" fill="#2f6b27"/><g fill="#fff4dc"><rect x="238" y="76" width="16" height="12" rx="2"/><rect x="262" y="70" width="16" height="12" rx="2"/><rect x="270" y="90" width="16" height="12" rx="2"/><rect x="246" y="94" width="15" height="11" rx="2"/></g></g>
+        <g><ellipse cx="338" cy="154" rx="42" ry="29" fill="#8e969b"/><ellipse cx="338" cy="147" rx="42" ry="28" fill="#f7f8f8"/><ellipse cx="338" cy="149" rx="34" ry="21" fill="#fffdf5"/><path d="M318 147q18-10 38 1" stroke="#e8e0cb" stroke-width="4" fill="none" stroke-linecap="round"/></g>
+        <g><circle cx="284" cy="228" r="19" fill="#c81e1e"/><circle cx="284" cy="226" r="14" fill="#ee6a52"/><circle cx="316" cy="214" r="17" fill="#3f8a3a"/><circle cx="316" cy="212" r="13" fill="#d6edb3"/><circle cx="256" cy="244" r="15" fill="#8a2350"/><circle cx="256" cy="242" r="10" fill="#f3cbdc"/></g>
+      </svg>
+    </div>
+    <form class="card" id="lead" novalidate>
+      <p class="step" id="stepTxt" aria-live="polite">Question 1 of 3</p>
+      <div class="track"><i id="fill"></i></div>
+      <fieldset data-s="0"><legend class="q" tabindex="-1">What do you want most right now?</legend>
+        <label class="opt"><input type="radio" name="goal" value="Lose belly fat"><span>Lose belly fat</span></label>
+        <label class="opt"><input type="radio" name="goal" value="More energy after work"><span>More energy after work</span></label>
+        <label class="opt"><input type="radio" name="goal" value="Get back in shape after pregnancy"><span>Get back in shape after having a baby</span></label>
+        <label class="opt"><input type="radio" name="goal" value="Get stronger"><span>Get stronger</span></label></fieldset>
+      <fieldset data-s="1" hidden><legend class="q" tabindex="-1">When do you want to start?</legend>
+        <label class="opt"><input type="radio" name="start" value="This week"><span>This week</span></label>
+        <label class="opt"><input type="radio" name="start" value="This month"><span>This month</span></label>
+        <label class="opt"><input type="radio" name="start" value="Just looking"><span>I am just looking</span></label></fieldset>
+      <fieldset data-s="2" hidden><legend class="q" tabindex="-1">The call is free. Coaching is paid. If the plan fits you, are you ready to invest in it?</legend>
+        <label class="opt"><input type="radio" name="invest" value="Yes"><span>Yes, if it fits me</span></label>
+        <label class="opt"><input type="radio" name="invest" value="Need price first"><span>Maybe, I need the price first</span></label>
+        <label class="opt"><input type="radio" name="invest" value="Not now"><span>Not right now</span></label></fieldset>
+      <fieldset data-s="3" hidden><legend class="q" tabindex="-1">Where should we call you?</legend>
+        <label class="f">Name<input id="name" autocomplete="name"></label>
+        <label class="f">Mobile number<input id="phone" type="tel" inputmode="tel" autocomplete="tel" placeholder="416 555 0123"></label>
+        <label class="f">Email<input id="email" type="email" inputmode="email" autocomplete="email"></label>
+        <div class="hp" aria-hidden="true"><label>Leave this empty<input id="website" tabindex="-1" autocomplete="off"></label></div>
+        <p class="err" id="err" role="alert"></p>
+        <button class="btn" id="go" type="submit">Choose my call time</button>
+        <p class="fine">You agree that FitCoachJas can contact you by phone, WhatsApp and email about your call. Opt out any time.</p></fieldset>
+      <div id="done" hidden><p class="q">Thank you. Your details are complete.</p><p id="doneTxt">Keep your phone nearby. Our team will contact you to set the call.</p></div>
+      <button class="back" id="back" type="button" hidden>Back</button>
+    </form>
+  </div>
+</div></header>
+
+<section class="band"><div class="w">
+  <h2>Hear it from clients, on their own phones</h2>
+  <p>Tap a photo to watch. Results vary from person to person.</p>
+  <div class="vids" id="vids"></div>
+</div></section>
+
+<section class="band plum"><div class="w two">
+  <div><h3>Eating less, but the belly fat stays?</h3><p>Salad for lunch and no roti at night is hard to keep up. We set portions and protein from the food in your kitchen, then add training that suits your body.</p><p>Many clients come to us with PCOS. We work alongside your doctor’s advice.</p></div>
+  <div><h3>Shift is over. What do you eat now?</h3><p>A plan has to work on your longest day. We plan quick desi meals, shift-day food and 20–30 minute home workouts around your real hours.</p><p>No need to cook a separate meal for yourself.</p></div>
+</div></section>
+
+<section class="band"><div class="w">
+  <h2>What happens after you book</h2>
+  <ol class="steps">
+    <li><h3>Free 1-1 call</h3>We talk about your goal, your day and what you eat now.</li>
+    <li><h3>Your food plan</h3>Portions set around the meals your family already cooks.</li>
+    <li><h3>Your workouts</h3>At home or in the gym, for the time you have.</li>
+    <li><h3>Weekly check-in</h3>Your coach looks at your progress and changes the plan when needed.</li>
+  </ol>
+</div></section>
+
+<section class="band cream"><div class="w coach">
+  <img src="assets/jas.webp" alt="Coach Jaspreet Singh">
+  <div><h2>Coach Jas has been there too</h2>
+    <p>“A few years ago I gained over 30 pounds from stress, long work hours and poor eating. I tried keto, fasting and supplements and spent hours in the gym with little to show for it. What finally worked was simpler: the food I grew up with in the right amounts, smarter training, and habits that fit a busy life.”</p>
+    <p><b>Jaspreet Singh</b>, ISSA certified trainer and nutritionist, Brampton</p>
+    <div class="certs"><img src="assets/issa-elite-trainer-issued-feb-2024-certificate-iss.webp" alt="ISSA Elite Trainer certificate for Jaspreet Singh"><img src="assets/issa-nutritionist-certificate-issued-to-jaspreet-s.webp" alt="ISSA Nutritionist certificate for Jaspreet Singh"></div>
+  </div>
+</div></section>
+
+<section class="band"><div class="w two">
+  <div><h2>This is for you if</h2><ul class="tick"><li>You want to keep eating home food</li><li>You can give 20–30 minutes on workout days</li><li>You want a coach who checks in every week</li><li>You are ready to start soon</li></ul></div>
+  <div><h2>This is not for you if</h2><ul class="tick"><li>You want a crash diet or a promised number of kilos</li><li>You want only a free diet chart</li><li>You need medical diagnosis or treatment</li></ul></div>
+</div></section>
+
+<section class="band cream"><div class="w">
+  <h2>Questions before you book</h2>
+  <details open><summary>Is the call really free?</summary><p>Yes. There is no payment to book and no obligation after it.</p></details>
+  <details><summary>How much is coaching?</summary><p>It depends on the program and how long you need support. We tell you the price on the call, before you decide.</p></details>
+  <details><summary>I have PCOS or thyroid. Can you help me?</summary><p>Many of our clients do. We coach food, training and habits. This is not medical care, so keep your doctor involved and do not stop any medicine.</p></details>
+  <details><summary>Do I need a gym?</summary><p>No. Your plan can be for home or gym.</p></details>
+  <details><summary>I live in the US. Can I join?</summary><p>Yes. Coaching is online, and you choose your call time on the calendar.</p></details>
+</div></section>
+
+<section class="band end"><div class="w">
+  <h2>Your next plan can start with the food at home</h2>
+  <p>Three quick questions, then choose your call time.</p>
+  <a class="btn" href="#lead" data-go>Book my free 1-1 call</a>
+  <p class="foot">Clients shared their videos with permission. Results vary. FitCoachJas gives fitness and lifestyle coaching, not medical advice. team@fitcoachjas.com · <a href="https://fitcoachjas.com/termsfitcoachjas">Terms</a></p>
+</div></section>
+<div class="sticky away" id="sticky"><a class="btn" href="#lead" data-go>Book my free 1-1 call</a></div>
+<script>
+{
+  const $ = id => document.getElementById(id), form = $('lead'), qs = new URLSearchParams(location.search);
+  // ?a=2 matches the "shift is done" ad. Plain numbers keep health topics out of the URL.
+  if (qs.get('a') === '2') { $('h1').textContent = 'Shift is over. Dinner can still be roti.'; $('sub').textContent = 'Lose fat with simple desi meals and short home workouts that fit your work day. 1-1 online coaching in Canada and the US.'; }
+
+  const cdn = 'https://assets.cdn.filesafe.space/RvPe084WBhuM5fJJ0fbU/media/transcoded_videos/', res = 'https://fitcoachjas-results.pages.dev/assets/videos/';
+  $('vids').innerHTML = [
+    ['sukhman-kullar', 'Sukhman', '89 kg to 79 kg', '0:13', cdn + 'cts-1576610da5e00598_480p.mp4'],
+    ['bani-saini', 'Bani', '7.1 kg down, smaller waist', '2:10', res + 'bani-saini.mp4'],
+    ['beant-kaur', 'Beant', 'Talks about her coaching', '1:36', cdn + 'cts-228d824ba80c8bea_480p.mp4'],
+    ['gaganpreet-sidhu', 'Gaganpreet', 'Talks about her coaching', '1:51', cdn + 'cts-52fadcb156a059b0_480p.mp4'],
+    ['gurpreet-singh', 'Gurpreet', '9–10 kg down in two months', '1:53', res + 'gurpreet-singh.mp4']
+  ].map(([s, n, r, t, v]) => `<a class="vid" href="${v}" target="_blank" rel="noopener"><div class="shot"><img src="assets/thumb-${s}.webp" alt=""><b>Play ${t}</b></div><strong>${n}</strong>${r}</a>`).join('');
+  $('vids').addEventListener('click', e => {
+    const a = e.target.closest('.vid');
+    if (!a || !FCJ.LIVE) return;                 // preview: the link opens the video itself
+    e.preventDefault();
+    if (a.querySelector('video')) return;
+    a.querySelector('.shot').innerHTML = `<video src="${a.href}" controls autoplay playsinline></video>`;
+  });
+
+  const steps = [...form.querySelectorAll('fieldset')]; let at = 0;
+  const show = (n, move) => {
+    at = n; steps.forEach((s, i) => { s.hidden = i !== n; });
+    $('stepTxt').textContent = n < 3 ? `Question ${n + 1} of 3` : 'Last step';
+    $('fill').style.width = (n + 1) * 25 + '%'; $('back').hidden = n === 0;
+    if (move) steps[n].querySelector('legend').focus({ preventScroll: true });
+  };
+  let key = false;                                // arrow keys move between answers without jumping ahead
+  form.addEventListener('keydown', e => {
+    key = /^Arrow/.test(e.key);
+    if (e.key === 'Enter' && e.target.type === 'radio') { e.preventDefault(); if (form.elements[e.target.name].value) show(at + 1, true); }
+  });
+  form.addEventListener('pointerdown', () => { key = false; });
+  form.addEventListener('click', e => { if (e.target.type === 'radio' && !key && at < 3) { const n = at + 1; setTimeout(() => show(n, true), 160); } });
+  $('back').addEventListener('click', () => show(at - 1, true));
+
+  const toPhone = v => {
+    let d = v.replace(/\D/g, ''), intl = v.trim().startsWith('+');
+    if (!intl && d.startsWith('00')) { d = d.slice(2); intl = true; }
+    if (!intl && d.length === 10) return '+1' + d;
+    return d.length >= 11 && d.length <= 15 ? '+' + d : '';
+  };
+  const rules = {
+    name: [v => v.trim().length > 1, 'Please enter your name.'],
+    phone: [v => !!toPhone(v), 'Please enter your full mobile number, like 416 555 0123. Outside Canada and the US, start with + and your country code.'],
+    email: [v => /^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(v.trim()), 'Please check your email, like name@gmail.com.']
+  };
+  Object.keys(rules).forEach(id => $(id).addEventListener('input', () => { if (rules[id][0]($(id).value)) { $(id).classList.remove('bad'); $('err').textContent = ''; } }));
+
+  const send = async lead => {                    // true only when the lead left the phone
+    const body = JSON.stringify(lead);
+    try { return (await fetch(FCJ.WEBHOOK_URL, { method: 'POST', keepalive: true, headers: { 'Content-Type': 'application/json' }, body })).ok; }
+    catch (x) {
+      try { await fetch(FCJ.WEBHOOK_URL, { method: 'POST', mode: 'no-cors', keepalive: true, headers: { 'Content-Type': 'text/plain;charset=UTF-8' }, body }); return true; }
+      catch (y) { return false; }
+    }
+  };
+  const done = t => { steps.forEach(s => { s.hidden = true; }); $('back').hidden = true; $('stepTxt').textContent = 'Done'; $('fill').style.width = '100%'; if (t) $('doneTxt').textContent = t; $('done').hidden = false; };
+
+  form.addEventListener('submit', async e => {
+    e.preventDefault();
+    if (at < 3) return;
+    if ($('website').value) return done();        // bots fill the hidden field
+    for (const id of Object.keys(rules)) if (!rules[id][0]($(id).value)) { $(id).classList.add('bad'); $('err').textContent = rules[id][1]; $(id).focus(); return; }
+    const v = n => form.elements[n].value, name = $('name').value.trim(), parts = name.split(/\s+/);
+    // Hot = soon and ready. Cold = just looking, or not ready to pay.
+    const score = v('start') === 'Just looking' || v('invest') === 'Not now' ? 'Cold' : v('start') === 'This week' && v('invest') === 'Yes' ? 'Hot' : 'Warm';
+    if (!FCJ.LIVE) return done(`Preview only: nothing was sent. This lead would be marked ${score}, then go to your booking calendar.`);
+    const go = $('go'); go.disabled = true; go.textContent = 'Sending…';
+    const utm = {};
+    ['utm_source','utm_medium','utm_campaign','utm_term','utm_content','fbclid','ad_id','adset_id','campaign_id'].forEach(k => { if (qs.get(k)) utm[k] = qs.get(k); });
+    const ok = await send({
+      first_name: parts[0], last_name: parts.slice(1).join(' '), full_name: name, email: $('email').value.trim(), phone: toPhone($('phone').value),
+      goal: v('goal'), start_when: v('start'), ready_to_invest: v('invest'), lead_score: score,
+      timezone: Intl.DateTimeFormat().resolvedOptions().timeZone,
+      tags: 'fit-check-lead,lead-page,roti-plan,lead-' + score.toLowerCase(), source: 'Roti plan page', ...utm
+    });
+    if (!ok) { go.disabled = false; go.textContent = 'Choose my call time'; $('err').textContent = 'That did not go through. Please check your connection and tap the button again.'; return; }
+    // The thank-you page fires Lead when it finds this cookie. Cold leads get no cookie, so Meta learns only from better leads.
+    const id = 'lead-' + Date.now(), dom = '; path=/; domain=.fitcoachjas.com';
+    document.cookie = 'fcj_call=; max-age=0' + dom;
+    document.cookie = score === 'Cold' ? 'fcj_lead=; max-age=0' + dom : 'fcj_lead=' + id + '; max-age=600' + dom;
+    if (score !== 'Cold' && !document.cookie.includes(id)) { fbq('track', 'Lead', { content_name: 'Free 1-1 consult' }, { eventID: id }); await new Promise(r => setTimeout(r, 350)); }
+    location.replace(FCJ.THANK_YOU_URL);
+  });
+
+  const calm = matchMedia('(prefers-reduced-motion: reduce)').matches;
+  document.addEventListener('click', e => { if (e.target.closest('[data-go]')) { e.preventDefault(); form.scrollIntoView({ behavior: calm ? 'auto' : 'smooth' }); } });
+  const seen = new Set(), watch = new IntersectionObserver(es => { es.forEach(x => x.isIntersecting ? seen.add(x.target) : seen.delete(x.target)); $('sticky').classList.toggle('away', seen.size > 0); });
+  [form, document.querySelector('.hero h1'), document.querySelector('.end')].forEach(el => watch.observe(el));
+}
+</script>
+</body>
+</html>
