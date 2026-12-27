@@ -1,0 +1,5 @@
+#lvRoot{font-family:Mukta,"Segoe UI",sans-serif!important;background:#ffc21a!important;color:#2e0a16}
+#lvRoot h1,#lvRoot h2,#lvRoot .brand,#lvRoot .when{font-family:"Baloo 2",Mukta,sans-serif!important}
+#lvRoot h1,#lvRoot h2{color:#2e0a16!important}
+#lvRoot .when{color:#c81e1e!important}
+#lvRoot .btn,#lvRoot .pick input:checked+span{color:#fff!important}

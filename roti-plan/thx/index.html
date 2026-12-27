@@ -1,0 +1,157 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Choose call time</title>
+<meta name="claude:search" content="Thank-you page for FitCoachJas with a call calendar. The visitor picks a day and a time, then sees a confirmation. Yellow page with a white calendar card. Booking page, appointment picker.">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<link href="https://fonts.googleapis.com/css2?family=Baloo+2:wght@700;800&family=Mukta:wght@400;600;700&display=swap" rel="stylesheet">
+<script>
+window.FCJ = {
+  PIXEL_ID: "4804348219848310",
+  WEBHOOK_URL: "https://services.leadconnectorhq.com/hooks/RvPe084WBhuM5fJJ0fbU/webhook-trigger/5d158211-0c45-4394-b5cf-734d065e4e7d",
+  LIVE: /(^|\.)fitcoachjas\.com$/.test(location.hostname) // anywhere else is a preview: nothing is sent, no pixel
+};
+if (FCJ.LIVE) {
+  !function(f,b,e,v,n,t,s){if(f.fbq)return;n=f.fbq=function(){n.callMethod?n.callMethod.apply(n,arguments):n.queue.push(arguments)};if(!f._fbq)f._fbq=n;n.push=n;n.loaded=!0;n.version='2.0';n.queue=[];t=b.createElement(e);t.async=!0;t.src=v;s=b.getElementsByTagName(e)[0];s.parentNode.insertBefore(t,s)}(window,document,'script','https://connect.facebook.net/en_US/fbevents.js');
+  fbq('set', 'autoConfig', false, FCJ.PIXEL_ID);
+  if (![].some.call(document.scripts, function (s) { return new RegExp("init['\"],\\s*['\"]" + FCJ.PIXEL_ID).test(s.textContent); })) { fbq('init', FCJ.PIXEL_ID); fbq('track', 'PageView'); }
+}
+</script>
+<style>
+:root{--haldi:#ffc21a;--plum:#4a0f22;--chilli:#c81e1e;--ink:#2e0a16;--line:#e2cfae;color-scheme:light}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--haldi);color:var(--ink);font:17px/1.5 Mukta,"Segoe UI",sans-serif;overflow-x:clip}
+[hidden]{display:none!important}
+.page{background:var(--haldi);min-height:100vh;padding:18px max(4vw,16px) 48px}.w{max-width:940px;margin:auto}
+.brand{font:800 21px/1 "Baloo 2",sans-serif;margin-bottom:22px}
+h1,h2{font-family:"Baloo 2",Mukta,sans-serif;font-weight:800;line-height:1.05;margin:0}
+h1{font-size:clamp(34px,6vw,52px);margin-bottom:8px;overflow-wrap:anywhere}h2{font-size:24px}p{margin:0}.sub{font-size:19px;margin-bottom:20px}
+.card{background:#fff;border-radius:18px;padding:22px;box-shadow:0 10px 0 #d99a00}
+.cols{display:grid;gap:26px 40px}
+.grid{display:grid;grid-template-columns:repeat(7,minmax(0,1fr));gap:4px;margin-top:12px;text-align:center}
+.grid>span{font-size:14px;font-weight:600;padding-bottom:4px}
+.pick{position:relative;display:block}.pick input{position:absolute;inset:0;width:100%;height:100%;margin:0;opacity:0;cursor:pointer}
+.pick span{display:flex;align-items:center;justify-content:center;min-height:48px;border-radius:10px;font-weight:700;font-size:18px;background:#fff3d1}
+.pick:hover span{background:#ffdf85}.pick input:checked+span{background:var(--plum);color:#fff}.pick input:focus-visible+span{outline:3px solid var(--chilli);outline-offset:2px}
+.no{display:flex;align-items:center;justify-content:center;min-height:48px;color:#7c6a66;font-size:16px}
+.part{font-weight:700;margin:14px 0 6px}.times{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px}.times .pick span{font-size:16px;white-space:nowrap}
+.f{display:block;font-weight:700;margin-bottom:12px}.f input{display:block;width:100%;height:52px;margin-top:4px;padding:0 14px;font:400 18px Mukta,sans-serif;color:var(--ink);background:#fff;border:2px solid var(--line);border-radius:12px}.f input:focus{outline:3px solid var(--haldi);border-color:var(--plum)}
+.btn{display:block;width:100%;min-height:60px;margin-top:22px;padding:8px 20px;border:0;border-radius:12px;background:var(--chilli);color:#fff;font:700 20px/1.2 Mukta,sans-serif;cursor:pointer}
+.btn:hover{background:#a81515}.btn:focus-visible{outline:3px solid var(--plum);outline-offset:3px}.btn:disabled{opacity:.7}
+.err{color:#a81515;font-weight:700}.err:not(:empty){margin-top:14px}.tz{font-size:15px;margin-top:4px}
+#done{outline:0}
+.when{font:800 clamp(30px,6vw,46px)/1.1 "Baloo 2",sans-serif;color:var(--chilli);margin:4px 0 14px}
+@media(min-width:760px){.cols{grid-template-columns:repeat(2,minmax(0,1fr))}.card{padding:30px}}
+@media(max-width:400px){.card{padding:16px}}
+</style>
+</head>
+<body>
+<main class="page"><div class="w">
+  <div class="brand">FitCoachJas</div>
+  <h1 id="hi">Choose your call time</h1>
+  <p class="sub" id="sub">One last step. Pick a day and a time for your free 1-1 call.</p>
+  <form class="card" id="book" novalidate>
+    <div id="who" hidden><label class="f">Name<input id="name" autocomplete="name"></label><label class="f">WhatsApp number<input id="phone" type="tel" inputmode="tel" autocomplete="tel" placeholder="416 555 0123"></label></div>
+    <div class="cols">
+      <div role="radiogroup" aria-labelledby="month"><h2 id="month"></h2><div class="grid" id="days"></div></div>
+      <div role="radiogroup" aria-labelledby="dayTxt"><h2 id="dayTxt"></h2><p class="tz" id="tz"></p><div id="times"></div></div>
+    </div>
+    <p class="err" id="err" role="alert"></p>
+    <button class="btn" id="go" type="submit">Book this time</button>
+  </form>
+  <div class="card" id="done" tabindex="-1" hidden><h2>Your call time</h2><p class="when" id="when"></p><p id="note">We will confirm this time on WhatsApp. If it is already taken, we will offer you the closest free time.</p></div>
+</div></main>
+<script>
+{
+  const $ = id => document.getElementById(id), p2 = n => String(n).padStart(2, '0');
+  // ---- Change your call hours here. All hours are Toronto time.
+  const FIRST_HOUR = 10, LAST_HOUR = 20, DAYS = 14, NOTICE_HOURS = 2, CLOSED = ['12-25', '01-01'], OFFICE = 'America/Toronto';
+
+  const cookie = k => { const m = document.cookie.match('(?:^|; )' + k + '=([^;]*)'); try { return m ? decodeURIComponent(m[1]) : ''; } catch (x) { return ''; } };
+  const drop = k => { document.cookie = k + '=; path=/; max-age=0; domain=.fitcoachjas.com'; };
+  let who = {};                                   // name and WhatsApp number left by the landing page form (never in the URL)
+  try { who = JSON.parse(cookie('fcj_contact')) || {}; } catch (x) {}
+  if (!FCJ.LIVE) who = { name: 'Simran', phone: '+14165550123' };   // sample for the preview
+
+  // Lead fires once for each form sent. A refresh or a direct visit fires nothing.
+  const leadId = cookie('fcj_lead');
+  if (FCJ.LIVE && leadId) { drop('fcj_lead'); fbq('track', 'Lead', { content_name: 'Free 1-1 consult' }, { eventID: leadId }); }
+
+  const parts = (d, zone) => { const o = {}; new Intl.DateTimeFormat('en-CA', { timeZone: zone, year: 'numeric', month: '2-digit', day: '2-digit', hour: '2-digit', minute: '2-digit', hourCycle: 'h23' }).formatToParts(d).forEach(x => { o[x.type] = x.value; }); return o; };
+  const wall = (d, zone) => { const o = parts(d, zone); return Date.UTC(o.year, o.month - 1, o.day, o.hour, o.minute); };
+  const fromOffice = utcWall => new Date(utcWall - (wall(new Date(utcWall + 5 * 36e5), OFFICE) - (utcWall + 5 * 36e5)));
+  const here = Intl.DateTimeFormat().resolvedOptions().timeZone || OFFICE;
+  const fmt = (d, o) => new Intl.DateTimeFormat('en-US', { timeZone: here, ...o }).format(d);
+  const keyOf = d => { const o = parts(d, here); return `${o.year}-${o.month}-${o.day}`; };
+
+  // Every open slot, grouped by the visitor's own day
+  const slots = {}, now = Date.now(), t0 = parts(new Date(), OFFICE);
+  for (let i = 0; i < DAYS; i++) {
+    const day = Date.UTC(t0.year, t0.month - 1, +t0.day + i), x = new Date(day);
+    if (CLOSED.includes(p2(x.getUTCMonth() + 1) + '-' + p2(x.getUTCDate()))) continue;
+    for (let h = FIRST_HOUR; h <= LAST_HOUR; h++) { const at = fromOffice(day + h * 36e5); if (at - now > NOTICE_HOURS * 36e5) (slots[keyOf(at)] ||= []).push(at); }
+  }
+  const keys = Object.keys(slots), asDate = k => new Date(k + 'T12:00:00Z'), utc = (k, o) => new Intl.DateTimeFormat('en-US', { timeZone: 'UTC', ...o }).format(asDate(k));
+  const months = [...new Set([keys[0], keys[keys.length - 1]].map(k => utc(k, { month: 'long' })))];
+  $('month').textContent = months.join(' – ');
+  // Full weeks, Sunday to Saturday, so it reads like a wall calendar
+  let c = asDate(keys[0]); c.setUTCDate(c.getUTCDate() - c.getUTCDay());
+  let html = ['Sun','Mon','Tue','Wed','Thu','Fri','Sat'].map(d => `<span>${d}</span>`).join('');
+  const end = asDate(keys[keys.length - 1]); end.setUTCDate(end.getUTCDate() + 6 - end.getUTCDay());
+  for (; c <= end; c.setUTCDate(c.getUTCDate() + 1)) {
+    const k = c.toISOString().slice(0, 10), n = c.getUTCDate();
+    html += slots[k] ? `<label class="pick"><input type="radio" name="day" value="${k}" aria-label="${utc(k, { weekday: 'long', month: 'long', day: 'numeric' })}"><span>${n}</span></label>` : `<div class="no">${n}</div>`;
+  }
+  $('days').innerHTML = html;
+  $('tz').textContent = 'Times are in your time zone: ' + here.split('/').pop().replace(/_/g, ' ');
+
+  const showDay = k => {
+    $('dayTxt').textContent = utc(k, { weekday: 'long', month: 'short', day: 'numeric' });
+    const g = { Morning: [], Afternoon: [], Evening: [] };
+    slots[k].forEach(d => { const h = +parts(d, here).hour; g[h < 12 ? 'Morning' : h < 17 ? 'Afternoon' : 'Evening'].push(d); });
+    $('times').innerHTML = Object.entries(g).filter(x => x[1].length).map(([n, l]) => `<p class="part">${n}</p><div class="times">` + l.map(d => `<label class="pick"><input type="radio" name="time" value="${+d}"><span>${fmt(d, { hour: 'numeric', minute: '2-digit' })}</span></label>`).join('') + '</div>').join('');
+  };
+  const form = $('book');
+  form.elements.day.value !== undefined ? form.elements.day.value = keys[0] : form.elements.day.checked = true;
+  showDay(keys[0]);
+  form.addEventListener('change', e => { $('err').textContent = ''; if (e.target.name === 'day') showDay(e.target.value); });
+
+  const first = (who.name || '').trim().split(/\s+/)[0];
+  if (first) $('hi').textContent = first + ', choose your call time'; 
+  $('who').hidden = !!(who.name && who.phone);    // asked only if someone opens this page without the form
+
+  const showDone = t => { form.hidden = true; $('hi').textContent = first ? 'Thank you, ' + first : 'Thank you'; $('sub').textContent = 'We have your time. Keep your phone nearby.'; $('when').textContent = t; $('done').hidden = false; $('done').focus({ preventScroll: true }); scrollTo(0, 0); };
+  try { const b = sessionStorage.getItem('fcj_booked'); if (b && FCJ.LIVE && !leadId) showDone(b); } catch (x) {}
+
+  const toPhone = v => { let d = v.replace(/\D/g, ''), intl = v.trim().startsWith('+'); if (!intl && d.startsWith('00')) { d = d.slice(2); intl = true; } if (!intl && d.length === 10) return '+1' + d; return d.length >= 11 && d.length <= 15 ? '+' + d : ''; };
+  const send = async lead => {                    // true only when it left the phone
+    const body = JSON.stringify(lead);
+    try { return (await fetch(FCJ.WEBHOOK_URL, { method: 'POST', keepalive: true, headers: { 'Content-Type': 'application/json' }, body })).ok; }
+    catch (x) { try { await fetch(FCJ.WEBHOOK_URL, { method: 'POST', mode: 'no-cors', keepalive: true, headers: { 'Content-Type': 'text/plain;charset=UTF-8' }, body }); return true; } catch (y) { return false; } }
+  };
+  form.addEventListener('submit', async e => {
+    e.preventDefault();
+    const name = $('who').hidden ? who.name.trim() : $('name').value.trim(), phone = $('who').hidden ? who.phone : toPhone($('phone').value);
+    if (name.length < 2) { $('err').textContent = 'Please enter your name.'; return $('name').focus(); }
+    if (!phone) { $('err').textContent = 'Please enter your full WhatsApp number, like 416 555 0123.'; return $('phone').focus(); }
+    const t = form.querySelector('input[name="time"]:checked');
+    if (!t) { $('err').textContent = 'Please choose a time.'; return; }
+    const at = new Date(+t.value), o = parts(at, OFFICE), h = +o.hour, label = fmt(at, { weekday: 'long', month: 'long', day: 'numeric', hour: 'numeric', minute: '2-digit', timeZoneName: 'short' });
+    if (!FCJ.LIVE) { showDone(label); $('note').textContent = 'Preview only: nothing was sent.'; return; }
+    const go = $('go'); go.disabled = true; go.textContent = 'Booking…';
+    const n = name.split(/\s+/);
+    const ok = await send({
+      first_name: n[0], last_name: n.slice(1).join(' '), full_name: name, phone,
+      call_datetime: `${o.month}-${o.day}-${o.year} ${p2(h % 12 || 12)}:${o.minute} ${h < 12 ? 'AM' : 'PM'}`,   // Toronto time, GHL date-time format
+      call_time_local: label, timezone: here, tags: 'call-requested,roti-plan', source: 'Roti plan page - call time'
+    });
+    if (!ok) { go.disabled = false; go.textContent = 'Book this time'; $('err').textContent = 'That did not go through. Please check your connection and tap the button again.'; return; }
+    fbq('track', 'Schedule', { content_name: 'Free 1-1 consult' }, { eventID: 'schedule-' + Date.now() });
+    drop('fcj_contact'); try { sessionStorage.setItem('fcj_booked', label); } catch (x) {}
+    showDone(label);
+  });
+}
+</script>
+</body>
+</html>

@@ -5,3 +5,10 @@
 - The form sends to the webhook only on fitcoachjas.com. Anywhere else it is a preview.
 - The form asks only for name and WhatsApp number. Every lead fires the Meta Lead event on the thank-you page.
 - The webhook gets no email, so the workflow must create the contact from the phone number.
+
+## Call time page (`thx/`)
+
+- Goes on fitcoachjas.com/thx-youu. Build with `python3 build_ghl.py thx --noindex` and paste `thx/ghl-block.html`.
+- The landing page passes the name and number in a 30-minute cookie (`fcj_contact`), never in the URL.
+- The webhook gets two posts for each person: first name and number, then the same plus `call_datetime` (Toronto time, `MM-DD-YYYY HH:MM AM/PM`), tag `call-requested`.
+- Call hours, days off and notice time are at the top of the script. The page does not know which times are already taken in GoHighLevel.

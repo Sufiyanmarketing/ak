@@ -10,7 +10,7 @@
 window.FCJ = {
   PIXEL_ID: "4804348219848310",
   WEBHOOK_URL: "https://services.leadconnectorhq.com/hooks/RvPe084WBhuM5fJJ0fbU/webhook-trigger/5d158211-0c45-4394-b5cf-734d065e4e7d",
-  THANK_YOU_URL: "https://fitcoachjas.com/thank-youu",   // holds the booking calendar; fires Lead (from the cookie) and Schedule
+  THANK_YOU_URL: "https://fitcoachjas.com/thx-youu",   // roti-plan/thx: day and time picker; fires Lead (from the cookie) and Schedule
   LIVE: /(^|\.)fitcoachjas\.com$/.test(location.hostname) // anywhere else is a preview: nothing is sent, no pixel
 };
 if (FCJ.LIVE) {
@@ -217,6 +217,8 @@ summary{font-weight:700;font-size:19px;padding:15px 0;cursor:pointer}details p{p
     document.cookie = 'fcj_call=; max-age=0' + dom;
     document.cookie = 'fcj_lead=' + id + '; max-age=600' + dom;
     if (!document.cookie.includes(id)) { fbq('track', 'Lead', { content_name: 'Free 1-1 consult' }, { eventID: id }); await new Promise(r => setTimeout(r, 350)); }
+    // The next page needs the name and number. A 30-minute cookie keeps them out of the URL (Meta policy).
+    document.cookie = 'fcj_contact=' + encodeURIComponent(JSON.stringify({ name, phone: toPhone($('phone').value) })) + '; max-age=1800; secure; samesite=lax' + dom;
     location.replace(FCJ.THANK_YOU_URL);
   });
 
