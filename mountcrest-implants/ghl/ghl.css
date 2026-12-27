@@ -1,0 +1,36 @@
+/* GHL centres custom code in a narrow column; --lvw excludes a desktop scrollbar, which 100vw does not. */
+:root{position:relative;display:block;isolation:isolate;box-sizing:border-box;text-align:left;
+width:var(--lvw,100vw);max-width:var(--lvw,100vw);margin-left:calc(50% - var(--lvw,100vw) / 2);margin-right:calc(50% - var(--lvw,100vw) / 2);overflow-x:clip}
+/* Locked on the root and inherited, so no tag can fall back to GHL's font. */
+:root{font-family:-apple-system,BlinkMacSystemFont,"SF Pro Text","Segoe UI",Roboto,Helvetica,Arial,sans-serif!important}
+*{font-family:inherit!important}
+[id]{scroll-margin-top:5rem}
+
+/* GHL styles bare tags with the same weight as ours, so colours are restated. */
+h1,h2,h3{color:var(--ink)!important}
+.mut,.parts .mut,.parts dd,details p{color:var(--mut)!important}
+p.err{color:#a11a13!important}
+p,dt,summary,legend,label.f,.ok span,.visit li,.three article{color:var(--ink)}
+header .logo,header .tel,.end dd a{color:var(--ink)!important}
+.three a,.ok a{color:var(--deep)!important}
+.chips label{color:var(--ink)!important}
+.chips label:has(:checked){color:#fff!important}
+
+/* Dark areas: top note, cost band, footer. */
+#lv-note,#lv-note .w{color:#fff!important}
+.cost h2,.cost li b{color:#fff!important}
+.cost .lead{color:#f3ddd6!important}
+.cost li span{color:#e3c8c0!important}
+footer,footer p{color:#e3c8c0!important}
+footer a{color:#fff!important}
+
+/* Buttons */
+.btn{background:var(--deep);color:#fff!important}
+.btn.alt{background:var(--ink)}
+.cost .btn{background:var(--coral);color:var(--ink)!important}
+
+.teambox{overflow:hidden;border-radius:1.5rem;margin-top:.5rem}
+.doc .teambox .team{margin:0;border-radius:0;transform:scale(1.12)}
+
+/* iOS recomputes a blur on a sticky or fixed bar every scroll frame, which shakes. */
+@media(hover:none){header,#lv-bar{background:#fff;-webkit-backdrop-filter:none;backdrop-filter:none}}
