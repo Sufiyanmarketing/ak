@@ -2,9 +2,10 @@
 <html lang="en">
 <head>
 <meta charset="utf-8">
-<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="viewport" content="width=device-width,initial-scale=1">
 <meta name="robots" content="noindex,nofollow">
 <title>Ads and landing pages: PCOD, thyroid, diabetes</title>
+<meta name="claude:search" content="A swipe file of competitor ads and landing pages in three categories: PCOD/PCOS, thyroid and diabetes. Switch category, switch between landing pages and ads, sort by days running, open full page screenshots and ad text, and follow links to the live page or Meta Ad Library. Card grid with coloured category tabs.">
 <style>
 :root{--bg:#f4f5f3;--card:#fff;--ink:#16201b;--mute:#5a655f;--line:#dde1dc;--ac:#a3315f;--warn:#8a4b00;--warnbg:#fff3df}
 body[data-c=thyroid]{--ac:#0b6b66}body[data-c=diabetes]{--ac:#2a50a8}
@@ -63,7 +64,7 @@ const D={"pcos": {"lp": [{"k": "teamlimitlesscoaching-com", "b": "Aliaa (Limitle
 const $=s=>document.querySelector(s),e=s=>String(s).replace(/[&<>"]/g,m=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[m]));
 const lib=i=>'https://www.facebook.com/ads/library/?id='+i;
 let c='pcos',k='lp';
-function read(){const h=location.hash.slice(1).split('/');if(D[h[0]])c=h[0];if(h[1]==='ads'||h[1]==='lp')k=h[1]}
+function read(){const h=location.hash.slice(1).split('-');if(D[h[0]])c=h[0];if(h[1]==='ads'||h[1]==='lp')k=h[1]}
 const days=d=>d.toLocaleString('en-US')+' days';
 function card(x,n){const L=k==='lp',img=L?`img/${x.k}-t.webp`:`img/${x.i}.webp`;
 return `<article class="card"><button class="pic" data-n="${n}" aria-label="Open ${e(x.b)}"><img loading="lazy" src="${img}" alt="${e(L?x.b+' landing page':x.h)}">${x.p?'<span class="tag">Best for us</span>':''}${L?'':`<span class="fmt">${x.f}</span>`}</button>
@@ -78,7 +79,7 @@ document.querySelectorAll('#cats button').forEach(b=>b.setAttribute('aria-presse
 document.querySelectorAll('#kinds button').forEach(b=>{b.setAttribute('aria-pressed',b.dataset.k===k);b.textContent=(b.dataset.k==='lp'?'Landing pages ':'Ads ')+D[c][b.dataset.k].length});
 cur=[...D[c][k]];if($('#sort').value==='d')cur.sort((a,b)=>b.d-a.d);
 $('#g').className='grid '+k;$('#g').innerHTML=cur.map(card).join('')}
-function go(){history.replaceState(null,'','#'+c+'/'+k);draw();scrollTo(0,0)}
+function go(){history.replaceState(null,'','#'+c+'-'+k);draw();scrollTo(0,0)}
 $('#cats').onclick=ev=>{const b=ev.target.closest('button');if(b){c=b.dataset.c;go()}};
 $('#kinds').onclick=ev=>{const b=ev.target.closest('button');if(b){k=b.dataset.k;go()}};
 $('#sort').onchange=draw;
